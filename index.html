@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d7482'/%3E%3Ctext x='50' y='68' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='Alexandria,sans-serif'%3E%D8%B3%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo.png">
 <style>
 :root{
   --pri:#0d7482;--pri2:#1498a6;--pri-d:#095a66;--pri-l:#e6f6f8;--pri-b:#bce6ec;
@@ -1042,7 +1042,7 @@ tbody tr:hover{background:#f4fafb}
 <div class="gate show" id="gate">
   <div class="gate-orbs"><span></span><span></span><span></span></div>
   <div class="gbox" id="gate-box">
-    <div class="gate-logo-ring"><div class="logo clogo">س</div></div>
+    <div class="gate-logo-ring"><div class="logo clogo"><img src="logo.png" alt="سنتر السنتر"></div></div>
     <h2 class="cname">إدارة سنتر السنتر</h2>
     <span class="gate-sub"><i></i>نظام إدارة الطلاب والحضور</span>
     <div id="gate-loading"><div class="spin"></div><p class="muted" id="gate-msg">جاري التحميل...</p>
@@ -3414,7 +3414,7 @@ function fmtDate(ds){const [y,m,d]=ds.split('-').map(Number);return d+' '+MONTHS
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)}
 function getStudent(id){return DB.students.find(s=>s.id===id)}
 function centerName(){return DB.settings.centerName||'إدارة سنتر السنتر'}
-function centerLogo(){return DB.settings.centerLogo||''}
+function centerLogo(){return DB.settings.centerLogo||'logo.png'}
 function currentPass(){return String(DB.settings.password||'12345')}
 function attId(studentId,date){return studentId+'_'+date}
 function sName(a){const s=getStudent(a.studentId);return s?s.name:a.name}
