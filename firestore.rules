@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // السماح فقط للمستخدمين المسجلين في Firebase Authentication
+    // لتقييد الدخول ببريد معين فقط، بدّل السطر التالي بـ:
+    // allow read, write: if request.auth != null && request.auth.token.email in ['admin@center.com'];
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
