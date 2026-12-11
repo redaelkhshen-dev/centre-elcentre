@@ -464,8 +464,8 @@ tbody tr:hover{background:#f4fafb}
             <div><b>مسح سريع (حضور / دفع)</b><small>دفع الشهر أو الحضور بـ QR • الكود • الاسم</small></div>
           </button>
           <button class="qcard" data-go="att">
-            <span class="qic t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
-            <div><b>تسجيل الحضور بـ QR</b><small>كاميرا QR • الكود • اسم الطالب</small></div>
+            <span class="qic t-purple"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <div><b>الحضور والغياب</b><small>سجل الحاضرين والغائبين • تعديل • طباعة</small></div>
           </button>
           <button class="qcard" data-go="payments">
             <span class="qic t-green"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
@@ -482,10 +482,6 @@ tbody tr:hover{background:#f4fafb}
           <button class="qcard" data-go="settings">
             <span class="qic t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
             <div><b>إعدادات السيستم</b><small>الصورة • الاسم • كلمة المرور</small></div>
-          </button>
-          <button class="qcard" onclick="go('att');setTimeout(()=>document.querySelector('[data-tab=absent]').click(),50)">
-            <span class="qic t-teal"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-            <div><b>متابعة الغياب وإبلاغ ولي الأمر</b><small>حصر الغياب اليومي وإرسال واتساب</small></div>
           </button>
         </div>
 
@@ -737,60 +733,44 @@ tbody tr:hover{background:#f4fafb}
 
       <!-- ATTENDANCE -->
       <section class="view" id="v-att">
-        <div class="page-title"><h2>الحضور والغياب</h2><span class="today-pill" id="clock2"></span></div>
-        <div class="seg" style="margin-bottom:14px">
-          <button class="active" data-tab="mark">تسجيل الحضور</button>
-          <button data-tab="absent">متابعة الغياب</button>
-        </div>
-
-        <div id="tab-mark">
-          <div class="grid g2">
-            <div class="card">
-              <h3>📷 التسجيل بـ QR Code</h3>
-              <div class="scan-box" id="scanBox">
-                <div class="ph" style="text-align:center;padding:20px">📷<br>اضغط "تشغيل الكاميرا" ثم وجّه كارت الطالب نحو الكاميرا</div>
-                <video id="video" playsinline muted></video>
-                <div class="scan-frame"><div class="scan-line"></div></div>
-              </div>
-              <div class="row" style="margin-top:12px">
-                <button class="btn" id="camStart">▶️ تشغيل الكاميرا</button>
-                <button class="btn err" id="camStop" style="display:none">⏹ إيقاف</button>
-                <button class="btn sec" id="camFlip" style="display:none">🔄 تبديل الكاميرا</button>
-              </div>
-              <canvas id="scanCanvas" style="display:none"></canvas>
-            </div>
-            <div class="card">
-              <h3>⌨️ التسجيل بالاسم أو الكود</h3>
-              <input class="inp" id="att-input" placeholder="اكتب كود الطالب أو اسمه ثم Enter" style="font-size:17px;padding:14px">
-              <p class="small muted" style="margin-top:6px">💡 يمكن أيضاً استخدام قارئ باركود/QR موصل بالكمبيوتر — ضع المؤشر هنا وامسح الكارت.</p>
-              <div class="sugg" id="att-sugg"></div>
-              <div class="result" id="att-result"></div>
-            </div>
+        <div class="page-title">
+          <div class="row" style="gap:10px">
+            <h2>الحضور والغياب</h2>
+            <span class="today-pill" id="clock2"></span>
           </div>
-          <div class="card" style="margin-top:16px">
-            <div class="row" style="justify-content:space-between;margin-bottom:8px">
-              <h3 style="margin:0">📋 حضور اليوم <span class="badge ok" id="today-count">0</span></h3>
-              <span class="today-pill" id="today-label"></span>
-            </div>
-            <div class="tbl-wrap">
-              <table><thead><tr><th>#</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>اليوم</th><th>الساعة</th><th>طريقة التسجيل</th><th></th></tr></thead><tbody id="today-body"></tbody></table>
-            </div>
+          <div class="row" style="gap:8px">
+            <button class="btn ok sm" id="att-print-present">🖨 طباعة الحاضرين</button>
+            <button class="btn err sm" id="att-print-absent">🖨 طباعة الغائبين</button>
+            <button class="btn sm" id="att-print-all">🖨 طباعة الكل (حضور وغياب)</button>
           </div>
         </div>
 
-        <div id="tab-absent" style="display:none">
-          <div class="card" style="margin-bottom:14px">
-            <div class="grid g4">
-              <div><label class="f">التاريخ</label><input type="date" class="inp" id="ab-date"></div>
-              <div><label class="f">المرحلة</label><select class="inp" id="ab-stage"><option value="">كل المراحل</option></select></div>
-              <div><label class="f">الصف</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
-              <div style="display:flex;align-items:flex-end"><button class="btn err" style="width:100%" id="ab-commit">📝 اعتماد غياب الباقين</button></div>
-            </div>
-            <p class="small muted" style="margin-top:8px">"اعتماد الغياب" يسجّل الطلاب الذين لم يحضروا في هذا اليوم كـ <b>غائب</b> في السجل.</p>
+        <div class="card" style="margin-bottom:14px">
+          <div class="grid g4">
+            <div><label class="f">التاريخ</label><input type="date" class="inp" id="ab-date"></div>
+            <div><label class="f">المرحلة</label><select class="inp" id="ab-stage"><option value="">كل المراحل</option></select></div>
+            <div><label class="f">الصف</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
+            <div><label class="f">بحث بالاسم أو الكود</label><input class="inp" id="ab-search" placeholder="ابحث باسم الطالب أو الكود..."></div>
           </div>
-          <div class="grid g2">
-            <div class="card"><h3>✅ الحاضرون <span class="badge ok" id="ab-pc">0</span></h3><div class="list" id="ab-present"></div></div>
-            <div class="card"><h3>❌ الغائبون <span class="badge err" id="ab-ac">0</span></h3><div class="list" id="ab-absent"></div></div>
+          <div class="row" style="justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
+            <div class="row" style="gap:8px">
+              <span class="badge">الإجمالي: <b id="ab-tc">0</b></span>
+              <span class="badge ok">حضر: <b id="ab-pc-s">0</b></span>
+              <span class="badge err">غاب: <b id="ab-ac-s">0</b></span>
+              <span class="badge warn">النسبة: <b id="ab-rate">0%</b></span>
+            </div>
+            <button class="btn err sm" id="ab-commit">📝 اعتماد غياب الباقين</button>
+          </div>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h3>✅ الحاضرون <span class="badge ok" id="ab-pc">0</span></h3>
+            <div class="list" id="ab-present"></div>
+          </div>
+          <div class="card">
+            <h3>❌ الغائبون <span class="badge err" id="ab-ac">0</span></h3>
+            <div class="list" id="ab-absent"></div>
           </div>
         </div>
       </section>
@@ -3628,11 +3608,9 @@ function go(v){
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
-  if(v!=='att')stopCam();
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
   render();window.scrollTo(0,0);
-  if(v==='att'&&window.innerWidth>960)setTimeout(()=>$('#att-input').focus(),100);
   if(v==='qscan'&&window.innerWidth>960)setTimeout(()=>$('#qs-input').focus(),100);
 }
 $$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -3645,7 +3623,7 @@ function render(){
   if(currentView==='dash')renderDash();
   if(currentView==='students'){renderStudents();if($('#st-form-panel').style.display!=='none'&&!$('#f-id').value){const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;updateCardPreview()}}
   if(currentView==='qscan'&&typeof renderQsLog==='function')renderQsLog();
-  if(currentView==='att'){renderToday();renderAbsent()}
+  if(currentView==='att')renderAbsent();
   if(currentView==='payments')renderPayments();
   if(currentView==='reports')renderReports();
   if(currentView==='settings')renderSettings();
@@ -3954,90 +3932,79 @@ function showStudent(id,isNew){
 }
 function studentLog(id){const s=getStudent(id);closeModal();go('reports');$('#rp-from').value='';$('#rp-to').value='';$('#rp-status').value='';$('#rp-search').value=s.code;renderReports()}
 
-/* ============ Attendance ============ */
-let curAttTab='mark';
-$$('[data-tab]').forEach(b=>b.onclick=()=>{curAttTab=b.dataset.tab;$$('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
-  $('#tab-mark').style.display=curAttTab==='mark'?'':'none';$('#tab-absent').style.display=curAttTab==='absent'?'':'none';
-  if(curAttTab!=='mark')stopCam();render()});
-
-let audioCtx=null;
+/* ============ Attendance & Absence Log ============ */
+let audioCtx=null,detector=null;
 function beep(ok){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);
   o.frequency.value=ok?880:300;o.type=ok?'sine':'square';g.gain.setValueAtTime(.15,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(ok?.25:.45));o.start();o.stop(audioCtx.currentTime+(ok?.25:.45));
   if(navigator.vibrate)navigator.vibrate(ok?80:[60,60,60])}catch(e){}}
-
+function stopCam(){if(typeof stopQsCam==='function')stopQsCam()}
 function presentMsg(s,a){return `${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنحيطكم علماً بحضور الطالب اليوم ${a.day} ${fmtDate(a.date)} الساعة ${a.time}.\nشكراً لكم 🌹`}
 function absentMsg(s,date){return `${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنحيطكم علماً بغياب الطالب اليوم ${dayNameOf(date)} ${fmtDate(date)}.\nبرجاء المتابعة 🙏`}
-
-function markPresent(st,method){
-  const now=new Date(),date=ymd(now);
-  const ex=DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present');
-  if(ex){showResult('dup',st,ex);beep(false);return false}
-  const rec={id:attId(st.id,date),studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,date,day:DAYS[now.getDay()],time:timeStr(now),ts:now.getTime(),method,status:'present'};
-  Store.putAtt([rec]);showResult('ok',st,rec);beep(true);renderToday();return true;
-}
-function showResult(type,st,rec){
-  const r=$('#att-result');r.className='result show '+type;
-  if(type==='err'){r.innerHTML=`<div class="ri">⛔</div><div><b>${esc(st)}</b><div class="small">تأكد من الكود أو الكارت</div></div>`;return}
-  r.innerHTML=`<div class="ri">${type==='ok'?'✅':'⚠️'}</div><div style="flex:1;min-width:0"><b>${esc(st.name)}</b> <span class="code">${esc(st.code)}</span>
-   <div class="small">${esc(gradeLabel(st))}</div>
-   <div class="small">${type==='ok'?'تم تسجيل الحضور':'مسجّل حضور بالفعل اليوم'}: ${esc(rec.day)} ${esc(fmtDate(rec.date))} — الساعة <b>${esc(rec.time)}</b></div>
-   ${st.notes?`<div class="small muted">📝 ${esc(st.notes)}</div>`:''}</div>
-   <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,presentMsg(st,rec))}">💬 إبلاغ ولي الأمر</a>`;
-  if(window.innerWidth<=900&&!camOn)r.scrollIntoView({behavior:'smooth',block:'center'});
-}
 function findByCode(raw){let c=toLatinDigits(String(raw||'')).trim();if(c.toUpperCase().startsWith(QR_PREFIX))c=c.slice(QR_PREFIX.length);c=c.trim();return DB.students.find(s=>s.code===c)}
-
-const attInput=$('#att-input');
-attInput.oninput=()=>{
-  const v=attInput.value.trim();const box=$('#att-sugg');
-  if(!v){box.innerHTML='';return}
-  const q=norm(v);
-  const list=DB.students.filter(s=>norm(s.name).includes(q)||s.code.startsWith(toLatinDigits(v).replace(/^CS:/i,''))).slice(0,8);
-  box.innerHTML=list.length?list.map(s=>`<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span><div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickSugg('${s.id}')">✔ حضور</button></div>`).join(''):'<div class="it muted">لا يوجد طالب بهذا الاسم أو الكود</div>';
-};
-function pickSugg(id){const s=getStudent(id);const m=/^\d+$/.test(toLatinDigits(attInput.value.trim()))?'code':'name';markPresent(s,m);attInput.value='';$('#att-sugg').innerHTML='';if(window.innerWidth>900)attInput.focus()}
-attInput.onkeydown=e=>{
-  if(e.key!=='Enter')return;e.preventDefault();
-  const v=attInput.value.trim();if(!v)return;
-  const byCode=findByCode(v);
-  if(byCode){markPresent(byCode,/^cs:/i.test(v)?'qr':'code');attInput.value='';$('#att-sugg').innerHTML='';return}
-  const q=norm(v);const m=DB.students.filter(s=>norm(s.name).includes(q));
-  if(m.length===1){markPresent(m[0],'name');attInput.value='';$('#att-sugg').innerHTML=''}
-  else if(m.length===0){showResult('err','لا يوجد طالب بالكود أو الاسم: '+v);beep(false)}
-  else toast('يوجد أكثر من طالب — اختر من القائمة');
-};
-
-function renderToday(){
-  const t=today();$('#today-label').innerHTML=todayPillHTML();
-  const list=DB.attendance.filter(a=>a.date===t&&a.status==='present').sort((a,b)=>b.ts-a.ts);
-  $('#today-count').textContent=list.length;
-  $('#today-body').innerHTML=list.length?list.map((a,i)=>{const s=getStudent(a.studentId)||a;return `<tr><td>${list.length-i}</td><td class="code">${esc(a.code)}</td><td><b>${esc(sName(a))}</b></td><td>${esc(gradeLabel(s))}</td><td>${esc(a.day)}</td><td><span class="badge ok">${esc(a.time)}</span></td><td>${esc(METHODS[a.method]||a.method)}</td>
-   <td><div class="row" style="flex-wrap:nowrap;gap:4px">${s.parentWa?`<a class="btn sm wa" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}<button class="btn sm sec" onclick="delAtt('${a.id}')">🗑</button></div></td></tr>`}).join('')
-   :'<tr><td colspan="8" class="empty">لم يتم تسجيل حضور اليوم بعد</td></tr>';
-}
 function delAtt(id){if(!confirm('حذف هذا التسجيل؟'))return;Store.delAtt(id);render();toast('تم الحذف')}
 
-/* Absence */
 $('#ab-date').value=today();
-$('#ab-date').onchange=renderAbsent;$('#ab-grade').onchange=renderAbsent;
+$('#ab-date').onchange=renderAbsent;
+$('#ab-grade').onchange=renderAbsent;
+$('#ab-search').oninput=renderAbsent;
+
 function absentData(){
-  const date=$('#ab-date').value||today(),stage=$('#ab-stage').value,grade=$('#ab-grade').value;
-  const sts=DB.students.filter(s=>(!stage||s.stage===stage)&&(!grade||+s.grade===+grade));
+  const date=$('#ab-date').value||today(),stage=$('#ab-stage').value,grade=$('#ab-grade').value,q=$('#ab-search').value;
+  const sts=filteredStudents(q,stage,grade).sort((a,b)=>+a.code-+b.code);
   const recs=DB.attendance.filter(a=>a.date===date);
   const pres=new Map(recs.filter(a=>a.status==='present').map(a=>[a.studentId,a]));
   const absRec=new Set(recs.filter(a=>a.status==='absent').map(a=>a.studentId));
-  return{date,present:sts.filter(s=>pres.has(s.id)).map(s=>({s,a:pres.get(s.id)})).sort((x,y)=>x.a.ts-y.a.ts),absent:sts.filter(s=>!pres.has(s.id)).map(s=>({s,rec:absRec.has(s.id)}))};
+  return{
+    date,stage,grade,total:sts.length,
+    present:sts.filter(s=>pres.has(s.id)).map(s=>({s,a:pres.get(s.id)})).sort((x,y)=>x.a.ts-y.a.ts),
+    absent:sts.filter(s=>!pres.has(s.id)).map(s=>({s,rec:absRec.has(s.id)}))
+  };
 }
+
 function renderAbsent(){
   if(currentView!=='att')return;
   $('#ab-date').min=FB.on?FB.winStart:'';$('#ab-date').max=today();
-  const d=absentData();const isToday=d.date===today();
+  const d=absentData();
+  const rate=d.total?Math.round((d.present.length/d.total)*100):0;
   $('#ab-pc').textContent=d.present.length;$('#ab-ac').textContent=d.absent.length;
-  $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>`<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span><div class="small muted">${esc(gradeLabel(s))}</div></div><span class="badge ok">${esc(a.time)}</span></div>`).join(''):'<div class="empty">لا يوجد حضور</div>';
-  $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s,rec})=>`<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${rec?'<span class="badge err">مسجل غياب</span>':''}<div class="small muted">${esc(gradeLabel(s))}</div></div>
-    <div class="row" style="flex-wrap:nowrap;gap:4px">${isToday?`<button class="btn sm ok" onclick="manualPresent('${s.id}')">✔ حضور</button>`:''}<a class="btn sm wa" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬 إبلاغ</a></div></div>`).join(''):'<div class="empty">🎉 لا يوجد غياب</div>';
+  $('#ab-tc').textContent=d.total;$('#ab-pc-s').textContent=d.present.length;$('#ab-ac-s').textContent=d.absent.length;$('#ab-rate').textContent=rate+'%';
+
+  $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>`<div class="it">
+    <div>
+      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> <span class="badge ok">${esc(a.time)}</span>
+      <div class="small muted">${esc(gradeLabel(s))}</div>
+    </div>
+    <div class="row" style="flex-wrap:nowrap;gap:5px">
+      <button class="btn sm err" title="تحويل إلى غائب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>
+      ${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالحضور" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}
+    </div>
+  </div>`).join(''):'<div class="empty">لا يوجد طلاب حاضرون مطابقون للبحث</div>';
+
+  $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s,rec})=>`<div class="it">
+    <div>
+      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${rec?'<span class="badge err">مسجل غياب</span>':''}
+      <div class="small muted">${esc(gradeLabel(s))}</div>
+    </div>
+    <div class="row" style="flex-wrap:nowrap;gap:5px">
+      <button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>
+      ${!rec?`<button class="btn sm sec" title="تأكيد الغياب" onclick="setStudentStatus('${s.id}','absent')">✖ غائب</button>`:''}
+      ${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالغياب" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}
+    </div>
+  </div>`).join(''):'<div class="empty">🎉 لا يوجد طلاب غائبون</div>';
 }
-function manualPresent(id){markPresent(getStudent(id),'manual');renderAbsent()}
+
+function setStudentStatus(id,status){
+  const s=getStudent(id);if(!s)return;
+  const date=$('#ab-date').value||today();
+  if(FB.on&&date<FB.winStart)return toast('لا يمكن التعديل لتاريخ أقدم من '+ATT_WINDOW+' يوم');
+  const now=new Date();
+  const rec={id:attId(s.id,date),studentId:s.id,code:s.code,name:s.name,stage:s.stage,grade:s.grade,date,day:dayNameOf(date),time:timeStr(now),ts:now.getTime(),method:'manual',status};
+  Store.putAtt([rec]);
+  beep(status==='present');
+  render();
+  toast(status==='present'?'✅ تم تعديل الحالة إلى حاضر: '+s.name:'📝 تم تعديل الحالة إلى غائب: '+s.name);
+}
+
 $('#ab-commit').onclick=()=>{
   const d=absentData();const todo=d.absent.filter(x=>!x.rec);
   if(FB.on&&d.date<FB.winStart)return toast('لا يمكن اعتماد غياب لتاريخ أقدم من '+ATT_WINDOW+' يوم');
@@ -4048,46 +4015,61 @@ $('#ab-commit').onclick=()=>{
   renderAbsent();toast('✅ تم تسجيل غياب '+todo.length+' طالب');
 };
 
-/* ============ Camera / QR scanning ============ */
-let stream=null,camOn=false,facing='environment',detector=null,lastScan={t:'',at:0},scanTimer=null;
-const video=$('#video'),cv=$('#scanCanvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-async function startCam(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    alert('الكاميرا غير متاحة في هذا الوضع.\nلتشغيل الكاميرا على الموبايل يجب فتح البرنامج من رابط آمن (https) — راجع ملف التعليمات.\nيمكنك التسجيل بالكود أو الاسم.');return}
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720}},audio:false});
-  }catch(e){alert('تعذر تشغيل الكاميرا: '+(e.name==='NotAllowedError'?'لم يتم السماح باستخدام الكاميرا':e.message));return}
-  video.srcObject=stream;try{await video.play()}catch(e){}
-  camOn=true;$('#scanBox').classList.add('on');$('#camStart').style.display='none';$('#camStop').style.display='';$('#camFlip').style.display='';
-  if(!detector&&'BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))detector=new BarcodeDetector({formats:['qr_code']})}catch(e){detector=null}}
-  scanLoop();
+function printAttendanceReport(mode){
+  const d=absentData();
+  if(mode==='present'&&!d.present.length)return toast('لا يوجد طلاب حاضرون للطباعة');
+  if(mode==='absent'&&!d.absent.length)return toast('لا يوجد طلاب غائبون للطباعة');
+  if(mode==='all'&&!d.total)return toast('لا يوجد طلاب للطباعة');
+  const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
+  const gradeTxt=d.stage&&d.grade?('الصف '+ORD[+d.grade]+' '+STAGES[d.stage].suffix):'كل الصفوف';
+  const title=mode==='present'?'كشف الطلاب الحاضرين':(mode==='absent'?'كشف الطلاب الغائبين':'كشف الحضور والغياب الشامل');
+  const lg=DB.settings.logo,lgHtml=lg?`<img src="${lg}">`:esc(centerName().trim()[0]||'س');
+  const now=new Date();
+  const rate=d.total?Math.round((d.present.length/d.total)*100):0;
+  const sortByGrade=(a,b)=>(a.s.stage||'').localeCompare(b.s.stage||'')||(+a.s.grade-+b.s.grade)||(+a.s.code-+b.s.code);
+  const presList=d.present.slice().sort(sortByGrade);
+  const absList=d.absent.slice().sort(sortByGrade);
+
+  const presTable=presList.length?`
+    ${mode==='all'?`<h3 style="font-size:14px;color:#15803d;margin:10px 0 6px">✅ الحاضرون (${presList.length})</h3>`:''}
+    <table class="prep-tbl">
+      <thead><tr><th>#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>وقت الحضور</th><th>الطريقة</th><th>ولي الأمر</th></tr></thead>
+      <tbody>${presList.map(({s,a},i)=>`<tr><td>${i+1}</td><td style="font-family:var(--font-sans);font-weight:700">${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(gradeLabel(s))}</td><td>${esc(a.time)}</td><td>${esc(METHODS[a.method]||a.method)}</td><td dir="ltr">${esc(s.parentWa||'—')}</td></tr>`).join('')}</tbody>
+    </table>`:'';
+
+  const absTable=absList.length?`
+    ${mode==='all'?`<h3 style="font-size:14px;color:#dc2626;margin:14px 0 6px">❌ الغائبون (${absList.length})</h3>`:''}
+    <table class="prep-tbl">
+      <thead><tr><th>#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الحالة</th><th>ولي الأمر</th><th>ملاحظات</th></tr></thead>
+      <tbody>${absList.map(({s,rec},i)=>`<tr><td>${i+1}</td><td style="font-family:var(--font-sans);font-weight:700">${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(gradeLabel(s))}</td><td style="color:#dc2626;font-weight:700">${rec?'غائب (معتمد)':'لم يحضر'}</td><td dir="ltr">${esc(s.parentWa||'—')}</td><td>${esc(s.notes||'')}</td></tr>`).join('')}</tbody>
+    </table>`:'';
+
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r"><div class="plg">${lgHtml}</div><div><h2>${esc(centerName())}</h2><p>${title} — <b>${esc(dayNameOf(d.date))} ${esc(fmtDate(d.date))}</b></p></div></div>
+      <div style="text-align:left;font-size:11.5px;color:#526a7a">تاريخ الطباعة<br><b>${DAYS[now.getDay()]} ${fmtDate(ymd(now))}</b></div>
+    </div>
+    <div class="prep-meta">
+      <span>المرحلة: <b>${esc(stageTxt)}</b></span>
+      <span>الصف: <b>${esc(gradeTxt)}</b></span>
+      <span>الإجمالي: <b>${d.total}</b></span>
+      <span>الحاضرون: <b style="color:#15803d">${d.present.length}</b></span>
+      <span>الغائبون: <b style="color:#dc2626">${d.absent.length}</b></span>
+      <span>نسبة الحضور: <b>${rate}%</b></span>
+    </div>
+    ${mode==='present'?presTable:(mode==='absent'?absTable:presTable+absTable)}
+    <div class="prep-ft">
+      <span>إجمالي الكشف: <b>${mode==='present'?presList.length:(mode==='absent'?absList.length:d.total)}</b> طالب</span>
+      <span>توقيع الإدارة: ____________________</span>
+    </div>
+  </div>`;
+  setTimeout(()=>window.print(),150);
 }
-function stopCam(){camOn=false;clearTimeout(scanTimer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null;
-  $('#scanBox').classList.remove('on');$('#camStart').style.display='';$('#camStop').style.display='none';$('#camFlip').style.display='none'}
-async function scanLoop(){
-  if(!camOn)return;
-  try{
-    if(video.readyState>=2&&video.videoWidth){
-      let text=null;
-      if(detector){try{const r=await detector.detect(video);if(r&&r.length)text=r[0].rawValue}catch(e){detector=null}}
-      if(!text&&!detector&&window.jsQR){
-        const sc=Math.min(1,640/video.videoWidth),w=Math.round(video.videoWidth*sc),h=Math.round(video.videoHeight*sc);
-        cv.width=w;cv.height=h;cx.drawImage(video,0,0,w,h);const img=cx.getImageData(0,0,w,h);
-        const r=jsQR(img.data,w,h,{inversionAttempts:'attemptBoth'});if(r&&r.data)text=r.data;
-      }
-      if(text)onScan(text);
-    }
-  }catch(e){}
-  scanTimer=setTimeout(scanLoop,180);
-}
-function onScan(text){
-  const now=Date.now();if(text===lastScan.t&&now-lastScan.at<4000)return;lastScan={t:text,at:now};
-  const s=findByCode(text);
-  if(s)markPresent(s,'qr');else{showResult('err','كارت غير معروف: '+text);beep(false)}
-}
-$('#camStart').onclick=startCam;$('#camStop').onclick=stopCam;
-$('#camFlip').onclick=()=>{facing=facing==='environment'?'user':'environment';stopCam();startCam()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopCam();if(typeof stopQsCam==='function')stopQsCam()}});
+$('#att-print-present').onclick=()=>printAttendanceReport('present');
+$('#att-print-absent').onclick=()=>printAttendanceReport('absent');
+$('#att-print-all').onclick=()=>printAttendanceReport('all');
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 
 /* ============ Quick Scan (مسح سريع: دفع الشهر + حضور) ============ */
 let qsMode='pay',qsLog=[],qsStream=null,qsCamOn=false,qsFacing='environment',qsLastScan={t:'',at:0},qsTimer=null;
@@ -4227,7 +4209,6 @@ qsInput.onkeydown=e=>{
 async function startQsCam(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     alert('الكاميرا غير متاحة في هذا الوضع.\nلتشغيل الكاميرا على الموبايل يجب فتح البرنامج من رابط آمن (https).\nيمكنك استخدام الكود أو الاسم.');return}
-  stopCam();
   try{
     qsStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:qsFacing},width:{ideal:1280},height:{ideal:720}},audio:false});
   }catch(e){alert('تعذر تشغيل الكاميرا: '+(e.name==='NotAllowedError'?'لم يتم السماح باستخدام الكاميرا':e.message));return}
