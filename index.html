@@ -289,6 +289,43 @@ tbody tr:hover{background:#f4fafb}
 .st-act-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--bd);flex-wrap:wrap}
 @media (max-width:520px){.st-hero{flex-direction:column;align-items:stretch}.st-qr-box{align-self:center;margin-top:4px}.st-kpis,.st-info-grid,.st-act-main{grid-template-columns:1fr}}
 
+/* Custom Arabic Date & Month Picker */
+.adp-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border:1.5px solid var(--bd);border-radius:11px;background:#fbfdfe;cursor:pointer;text-align:right;font-size:13.5px;font-weight:600;color:var(--txt);transition:all .18s ease}
+.adp-trigger:hover{border-color:var(--pri-b);background:#fff;box-shadow:0 3px 10px rgba(13,116,130,.08)}
+.adp-trigger .adp-t-ic{color:#b08018;display:inline-flex;flex:none}
+.adp-trigger .adp-t-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.adp-trigger .adp-t-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adp-trigger .adp-t-txt.ph{color:var(--mut);font-weight:400}
+.adp-trigger .adp-t-arr{color:var(--mut);font-size:11px;flex:none}
+.adp-overlay{position:fixed;inset:0;background:rgba(12,35,48,.48);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:180;padding:16px}
+.adp-overlay.show{display:flex}
+.adp-box{background:#fff;border:1px solid var(--bd);border-radius:22px;width:100%;max-width:368px;box-shadow:0 24px 64px rgba(9,45,58,.24);overflow:hidden;animation:fade .18s ease}
+.adp-hd{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #eef3f6}
+.adp-hd h4{font-family:var(--font-display);font-size:17px;font-weight:800;color:var(--pri-d)}
+.adp-x{border:1px solid #e2e8f0;background:#f4f7fb;color:var(--pri-d);width:36px;height:36px;border-radius:11px;cursor:pointer;font-size:16px;display:grid;place-items:center;transition:all .18s ease}
+.adp-x:hover{background:var(--err-l);color:var(--err);border-color:#fecaca;transform:rotate(90deg)}
+.adp-body{padding:16px 18px 18px}
+.adp-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.adp-nav-btn{width:40px;height:40px;border-radius:12px;border:1px solid #e2e8f0;background:#f4f7fb;color:var(--pri-d);font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:all .16s ease}
+.adp-nav-btn:hover{background:var(--pri-l);border-color:var(--pri-b)}
+.adp-nav-title{font-family:var(--font-display);font-size:17.5px;font-weight:800;color:#0f172a;background:transparent;border:0;cursor:pointer;padding:6px 12px;border-radius:10px;transition:background .15s ease}
+.adp-nav-title:hover{background:#f1f5f9}
+.adp-wds{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px;text-align:center}
+.adp-wds span{font-size:12px;font-weight:600;color:#64748b;padding:4px 0}
+.adp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.adp-day{height:42px;border-radius:12px;border:1.5px solid transparent;background:transparent;font-family:var(--font-display);font-size:15px;font-weight:600;color:#1e293b;cursor:pointer;display:grid;place-items:center;transition:all .15s ease}
+.adp-day:hover:not(:disabled){background:#f1f5f9;border-color:#e2e8f0}
+.adp-day.today{border-color:var(--pri);color:var(--pri-d);background:var(--pri-l);font-weight:700}
+.adp-day.sel{background:linear-gradient(135deg,var(--pri-d),var(--pri2))!important;border-color:transparent!important;color:#fff!important;font-weight:800;box-shadow:0 4px 12px rgba(13,116,130,.28)}
+.adp-day:disabled{opacity:.3;cursor:not-allowed}
+.adp-months{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.adp-mo{padding:15px 8px;border-radius:14px;border:1.5px solid #e2e8f0;background:#f4f7fb;font-family:var(--font-display);font-size:14.5px;font-weight:600;color:#1e293b;cursor:pointer;text-align:center;transition:all .16s ease}
+.adp-mo:hover{background:#e9f4f6;border-color:var(--pri-b);color:var(--pri-d)}
+.adp-mo.cur{border-color:var(--pri);background:#fff;color:var(--pri-d);font-weight:700}
+.adp-mo.sel{background:linear-gradient(135deg,var(--pri-d),var(--pri2))!important;border-color:transparent!important;color:#fff!important;font-weight:800;box-shadow:0 5px 14px rgba(13,116,130,.28)}
+.adp-ft{margin-top:16px;padding-top:14px;border-top:1px solid #eef3f6;display:flex;gap:8px}
+.adp-ft .btn{flex:1;padding:12px 14px;font-size:14.5px;border-radius:13px}
+
 /* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b3a;color:#fff;padding:12px 22px;border-radius:13px;z-index:200;transition:.28s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(15,43,58,.3)}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -714,9 +751,12 @@ tbody tr:hover{background:#f4fafb}
         </div>
 
         <div class="card" style="margin-bottom:14px">
-          <div class="grid g3" style="margin-bottom:10px">
-            <div><label class="f">الشهر</label><select class="inp" id="pay-month"></select></div>
-            <div><label class="f">السنة</label><select class="inp" id="pay-year"></select></div>
+          <div class="grid g2" style="margin-bottom:10px">
+            <div>
+              <label class="f">الشهر والسنة</label>
+              <button type="button" class="adp-trigger" id="pay-my-btn"></button>
+              <input type="hidden" id="pay-month"><input type="hidden" id="pay-year">
+            </div>
             <div><label class="f">الحالة</label><select class="inp" id="pay-status"><option value="">الكل</option><option value="paid">دفعوا فقط</option><option value="unpaid">لم يدفعوا</option></select></div>
           </div>
           <div class="grid g3">
@@ -753,9 +793,12 @@ tbody tr:hover{background:#f4fafb}
         </div>
 
         <div class="qs-paybar" id="qs-paybar">
-          <div class="grid g4" style="align-items:end">
-            <div><label class="f">الشهر</label><select class="inp" id="qs-month"></select></div>
-            <div><label class="f">السنة</label><input class="inp" type="number" id="qs-year" min="2020" max="2040" dir="ltr" style="text-align:center"></div>
+          <div class="grid g3" style="align-items:end">
+            <div>
+              <label class="f">الشهر والسنة</label>
+              <button type="button" class="adp-trigger" id="qs-my-btn"></button>
+              <input type="hidden" id="qs-month"><input type="hidden" id="qs-year">
+            </div>
             <div><label class="f">المبلغ (ج.م)</label><input class="inp" type="number" min="0" step="1" id="qs-amt" placeholder="مثال: 200" dir="ltr" style="text-align:right"></div>
             <div><label class="f">ملاحظات (اختياري)</label><input class="inp" id="qs-notes" placeholder="كاش / فودافون كاش"></div>
           </div>
@@ -959,6 +1002,7 @@ tbody tr:hover{background:#f4fafb}
 </div>
 
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="adp-overlay" id="adpOverlay"><div class="adp-box" id="adpBox"></div></div>
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
 
@@ -3689,6 +3733,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 
 function render(){
   applyBrand();
+  if(typeof syncAllArDates==='function')syncAllArDates();
   const t=today(),pc=new Set(DB.attendance.filter(a=>a.date===t&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;
   if($('#head-att-pill'))$('#head-att-pill').textContent='حضور اليوم: '+pc;
   if(currentView==='dash')renderDash();
@@ -3713,14 +3758,10 @@ $('#ab-stage').onchange=()=>{fillGradeSelect($('#ab-grade'),$('#ab-stage').value
 $('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').value,'كل الصفوف');renderPayments()};
 (function(){let h='<option value="">اليوم</option>';for(let i=1;i<=31;i++)h+=`<option value="${i}">${i}</option>`;$('#f-day').innerHTML=h;
  $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
- const now=new Date(),y=now.getFullYear();
- const mOpts=MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
- $('#pay-month').innerHTML=mOpts;
- $('#pay-month').value=String(now.getMonth()+1);
- $('#pay-year').innerHTML=[y-1,y,y+1].map(yr=>`<option value="${yr}">${yr}</option>`).join('');
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1;
+ $('#pay-month').value=String(m);
  $('#pay-year').value=String(y);
- $('#qs-month').innerHTML=mOpts;
- $('#qs-month').value=String(now.getMonth()+1);
+ $('#qs-month').value=String(m);
  $('#qs-year').value=String(y);
  const la=localStorage.getItem('centerSystem_lastAmt')||'';
  if(la)$('#qs-amt').value=la;
@@ -3984,10 +4025,10 @@ $('#pay-export').onclick=()=>{
 };
 
 /* ============ Modal ============ */
-function openModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('show')}
+function openModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('show');if(typeof enhanceArDates==='function')enhanceArDates($('#modalBox'))}
 function closeModal(){$('#modal').classList.remove('show')}
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#adpOverlay')&&$('#adpOverlay').classList.contains('show'))closeAdp();else closeModal()}});
 function attStatsHTML(att){
   const p=att.filter(a=>a.status==='present'),ab=att.filter(a=>a.status==='absent');
   const last=p.slice().sort((a,b)=>b.ts-a.ts)[0];
@@ -4626,8 +4667,151 @@ function tickClock(){
   if($('#hero-greet'))$('#hero-greet').textContent=(h>=5&&h<12?'صباح الخير، أهلاً بك ☀️':'مساء الخير، أهلاً بك 🌙');
 }
 setInterval(tickClock,1000);tickClock();
-let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();$('#ab-date').value=lastDay;if(FB.on)startListeners();render()}},30000);
+let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();$('#ab-date').value=lastDay;syncAllArDates();if(FB.on)startListeners();render()}},30000);
 window.addEventListener('storage',e=>{if(e.key===LS_KEY&&!FB.on){DB=loadDB();checkGate()}});
+
+/* ============ Custom Arabic Date & Month Picker ============ */
+const ADP_CAL_SVG='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+const ADP_WDS=['سبت','أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+const adpOverlay=$('#adpOverlay'),adpBox=$('#adpBox');
+function closeAdp(){adpOverlay.classList.remove('show')}
+adpOverlay.onclick=e=>{if(e.target===adpOverlay)closeAdp()};
+
+function fmtDatePillLabel(val){
+  if(!val)return '';
+  const [y,m,d]=val.split('-').map(Number);
+  if(!y||!m||!d)return val;
+  const dt=new Date(y,m-1,d);
+  return `${DAYS[dt.getDay()]}، ${toArDigits(d)} ${MONTHS[m-1]} ${toArDigits(y)}`;
+}
+function syncDateBtn(inp){
+  const btn=inp._adpBtn;if(!btn)return;
+  const txt=btn.querySelector('.adp-t-txt');
+  if(inp.value){txt.textContent=fmtDatePillLabel(inp.value);txt.classList.remove('ph')}
+  else{txt.textContent=inp.dataset.ph||'اختر التاريخ...';txt.classList.add('ph')}
+}
+function syncAllArDates(){$$('input[type="date"]').forEach(syncDateBtn)}
+function enhanceArDates(root=document){
+  root.querySelectorAll('input[type="date"]').forEach(inp=>{
+    if(inp._adpBtn){syncDateBtn(inp);return}
+    inp.style.display='none';
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='adp-trigger';
+    btn.innerHTML=`<span class="adp-t-ic">${ADP_CAL_SVG}</span><span class="adp-t-txt"></span><span class="adp-t-arr">▾</span>`;
+    btn.onclick=()=>openArDatePicker(inp);
+    inp.insertAdjacentElement('afterend',btn);
+    inp._adpBtn=btn;
+    syncDateBtn(inp);
+  });
+}
+
+function openArDatePicker(inp){
+  const now=new Date(),todayStr=ymd(now);
+  let sel=inp.value||'';
+  let vy=now.getFullYear(),vm=now.getMonth();
+  if(sel){const p=sel.split('-').map(Number);if(p[0]&&p[1]){vy=p[0];vm=p[1]-1}}
+  let mode='days';
+  function pick(val){
+    inp.value=val;syncDateBtn(inp);closeAdp();
+    if(typeof inp.onchange==='function')inp.onchange({target:inp});
+    else inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function draw(){
+    if(mode==='months'){
+      const curY=now.getFullYear(),curM=now.getMonth();
+      adpBox.innerHTML=`
+        <div class="adp-hd"><h4>اختيار الشهر</h4><button type="button" class="adp-x" onclick="closeAdp()">✕</button></div>
+        <div class="adp-body">
+          <div class="adp-nav">
+            <button type="button" class="adp-nav-btn" id="adp-prev">‹</button>
+            <button type="button" class="adp-nav-title" id="adp-title">${toArDigits(vy)}</button>
+            <button type="button" class="adp-nav-btn" id="adp-next">›</button>
+          </div>
+          <div class="adp-months">${MONTHS.map((m,i)=>`<button type="button" class="adp-mo${i===vm?' sel':(vy===curY&&i===curM?' cur':'')}" data-m="${i}">${m}</button>`).join('')}</div>
+          <div class="adp-ft"><button type="button" class="btn" id="adp-back">العودة للأيام</button></div>
+        </div>`;
+      $('#adp-prev').onclick=()=>{vy--;draw()};
+      $('#adp-next').onclick=()=>{vy++;draw()};
+      $('#adp-back').onclick=()=>{mode='days';draw()};
+      adpBox.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{vm=+b.dataset.m;mode='days';draw()});
+      return;
+    }
+    const dim=new Date(vy,vm+1,0).getDate();
+    const offset=(new Date(vy,vm,1).getDay()+1)%7;
+    const min=inp.min||'',max=inp.max||'';
+    let cells='';
+    for(let i=0;i<offset;i++)cells+='<span></span>';
+    for(let d=1;d<=dim;d++){
+      const ds=`${vy}-${pad(vm+1)}-${pad(d)}`;
+      const dis=(min&&ds<min)||(max&&ds>max);
+      const cls='adp-day'+(ds===sel?' sel':(ds===todayStr?' today':''));
+      cells+=`<button type="button" class="${cls}" data-d="${ds}"${dis?' disabled':''}>${toArDigits(d)}</button>`;
+    }
+    adpBox.innerHTML=`
+      <div class="adp-hd"><h4>اختيار التاريخ</h4><button type="button" class="adp-x" onclick="closeAdp()">✕</button></div>
+      <div class="adp-body">
+        <div class="adp-nav">
+          <button type="button" class="adp-nav-btn" id="adp-prev">‹</button>
+          <button type="button" class="adp-nav-title" id="adp-title" title="اختر الشهر والسنة">${MONTHS[vm]} ${toArDigits(vy)}</button>
+          <button type="button" class="adp-nav-btn" id="adp-next">›</button>
+        </div>
+        <div class="adp-wds">${ADP_WDS.map(w=>`<span>${w}</span>`).join('')}</div>
+        <div class="adp-days">${cells}</div>
+        <div class="adp-ft">
+          <button type="button" class="btn" id="adp-today">اليوم</button>
+          ${!inp.required?'<button type="button" class="btn sec" style="flex:0 0 auto;padding:12px 18px" id="adp-clear">مسح</button>':''}
+        </div>
+      </div>`;
+    $('#adp-prev').onclick=()=>{vm--;if(vm<0){vm=11;vy--}draw()};
+    $('#adp-next').onclick=()=>{vm++;if(vm>11){vm=0;vy++}draw()};
+    $('#adp-title').onclick=()=>{mode='months';draw()};
+    $('#adp-today').onclick=()=>pick(todayStr);
+    if($('#adp-clear'))$('#adp-clear').onclick=()=>pick('');
+    adpBox.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>pick(b.dataset.d));
+  }
+  draw();adpOverlay.classList.add('show');
+}
+
+function bindArMonthPicker(btnId,monthId,yearId,onChange){
+  const btn=$(btnId),mEl=$(monthId),yEl=$(yearId);
+  if(!btn||!mEl||!yEl)return;
+  function sync(){
+    const m=Math.max(1,Math.min(12,+mEl.value||(new Date().getMonth()+1)));
+    const y=+yEl.value||new Date().getFullYear();
+    btn.innerHTML=`<span class="adp-t-ic">${ADP_CAL_SVG}</span><span class="adp-t-txt">${MONTHS[m-1]} ${toArDigits(y)}</span><span class="adp-t-arr">▾</span>`;
+  }
+  btn.onclick=()=>{
+    const now=new Date(),curY=now.getFullYear(),curM=now.getMonth()+1;
+    let selM=+mEl.value||curM,selY=+yEl.value||curY,vy=selY;
+    function pick(m,y){mEl.value=String(m);yEl.value=String(y);sync();closeAdp();if(onChange)onChange()}
+    function draw(){
+      adpBox.innerHTML=`
+        <div class="adp-hd"><h4>اختيار الشهر</h4><button type="button" class="adp-x" onclick="closeAdp()">✕</button></div>
+        <div class="adp-body">
+          <div class="adp-nav">
+            <button type="button" class="adp-nav-btn" id="adp-prev">‹</button>
+            <div class="adp-nav-title" style="cursor:default">${toArDigits(vy)}</div>
+            <button type="button" class="adp-nav-btn" id="adp-next">›</button>
+          </div>
+          <div class="adp-months">${MONTHS.map((mn,i)=>{
+            const mi=i+1,isSel=(vy===selY&&mi===selM),isCur=(vy===curY&&mi===curM);
+            return `<button type="button" class="adp-mo${isSel?' sel':(isCur?' cur':'')}" data-m="${mi}">${mn}</button>`;
+          }).join('')}</div>
+          <div class="adp-ft"><button type="button" class="btn" id="adp-cur-mo">هذا الشهر</button></div>
+        </div>`;
+      $('#adp-prev').onclick=()=>{vy--;draw()};
+      $('#adp-next').onclick=()=>{vy++;draw()};
+      $('#adp-cur-mo').onclick=()=>pick(curM,curY);
+      adpBox.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>pick(+b.dataset.m,vy));
+    }
+    draw();adpOverlay.classList.add('show');
+  };
+  sync();
+}
+
+enhanceArDates(document);
+bindArMonthPicker('#pay-my-btn','#pay-month','#pay-year',renderPayments);
+bindArMonthPicker('#qs-my-btn','#qs-month','#qs-year',()=>{if($('#qs-input').value.trim())renderQsSugg()});
 
 /* ============ Start ============ */
 (function start(){
