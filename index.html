@@ -74,6 +74,20 @@ svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stro
 .gsearch input:focus{background:#fff;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(20,152,166,.14)}
 .gsearch .gs-ic{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
 .gsearch kbd{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#7a90a0;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font-family:var(--font-mono)}
+.gsearch-dd{position:absolute;top:calc(100% + 8px);right:0;left:0;background:#fff;border:1px solid var(--bd);border-radius:16px;box-shadow:0 18px 44px rgba(9,45,58,.15);z-index:60;display:none;overflow:hidden;animation:fade .16s ease}
+.gsearch-dd.show{display:block}
+.gsearch-dd-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#f8fbfd;border-bottom:1px solid #eef3f6;font-size:11.5px;color:var(--mut);font-weight:600}
+.gsearch-dd-list{max-height:360px;overflow-y:auto}
+.gs-item{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;border:0;border-bottom:1px solid #f1f5f8;background:#fff;cursor:pointer;text-align:right;transition:background .15s ease}
+.gs-item:last-child{border-bottom:0}
+.gs-item:hover,.gs-item.active{background:#f0f9fa}
+.gs-av{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--pri-l),#d3f0f4);color:var(--pri-d);font-family:var(--font-display);font-weight:800;font-size:15px;display:grid;place-items:center;flex:none}
+.gs-item:hover .gs-av,.gs-item.active .gs-av{background:linear-gradient(135deg,var(--pri-d),var(--pri2));color:#fff}
+.gs-info{flex:1;min-width:0}
+.gs-name{font-size:13.5px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.gs-sub{font-size:11.5px;color:var(--mut);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gs-go{font-size:11.5px;font-weight:600;color:var(--pri);white-space:nowrap;opacity:.85}
+.gs-empty{padding:22px 16px;text-align:center;color:var(--mut);font-size:13px}
 .dhead-pills{display:flex;align-items:center;gap:8px;margin-right:auto}
 .pill-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--pri);color:#fff;box-shadow:0 2px 8px rgba(13,116,130,.2)}
 .pill-badge.green{background:var(--ok-l);color:var(--ok);box-shadow:none;border:1px solid #bce8ce}
@@ -428,8 +442,9 @@ tbody tr:hover{background:#f4fafb}
       </div>
       <div class="gsearch">
         <span class="gs-ic"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input id="top-search" placeholder="ابحث عن طالب بالاسم أو الكود...">
+        <input id="top-search" autocomplete="off" placeholder="ابحث عن طالب بالاسم أو الكود...">
         <kbd>Ctrl K</kbd>
+        <div class="gsearch-dd" id="top-search-dd"></div>
       </div>
       <div class="dhead-pills">
         <span class="today-pill" id="clock"></span>
@@ -3909,11 +3924,19 @@ function attStatsHTML(att){
 function showStudent(id,isNew){
   const s=getStudent(id);if(!s)return;
   const st=attStatsHTML(DB.attendance.filter(a=>a.studentId===id));
-  openModal(`<div class="mh"><h3>${isNew?'🎉 تم إضافة الطالب':'👨‍🎓 بيانات الطالب'}</h3><button class="x" onclick="closeModal()">✕</button></div>
+  const now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1),curMonthName=MONTHS[now.getMonth()]+' '+now.getFullYear();
+  const sPays=DB.payments.filter(p=>p.studentId===id).sort((a,b)=>(b.year-a.year)||(b.month-a.month));
+  const curPay=sPays.find(p=>p.monthKey===curMk);
+  const payBadge=curPay
+    ?`<span class="badge ok">✅ مدفوع (${esc(curMonthName)}${curPay.amount?' • '+esc(curPay.amount)+' ج.م':''})</span>`
+    :`<span class="badge err">⏳ غير مدفوع (${esc(curMonthName)})</span>`;
+  const paidList=sPays.length?sPays.slice(0,4).map(p=>`<span class="badge">${MONTHS[p.month-1]} ${p.year}</span>`).join(' ')+(sPays.length>4?` <span class="small muted">+${sPays.length-4}</span>`:''):'<span class="muted">لا توجد مدفوعات مسجلة</span>';
+  openModal(`<div class="mh"><h3>${isNew?'🎉 تم إضافة الطالب':'👨‍🎓 بيانات الطالب الكاملة'}</h3><button class="x" onclick="closeModal()">✕</button></div>
   <div class="qr-big"><img src="${qrDataURL(s.code,8)}" alt="QR"><div class="small muted">كود الطالب</div><div class="code" style="font-size:30px">${esc(s.code)}</div></div>
   <dl class="kv"><dt>الاسم</dt><dd>${esc(s.name)}</dd><dt>الصف</dt><dd>${esc(gradeLabel(s))}</dd>
-  <dt>واتس ولي الأمر</dt><dd dir="ltr" style="text-align:right">${esc(s.parentWa)}</dd><dt>هاتف الطالب</dt><dd dir="ltr" style="text-align:right">${esc(s.phone||'—')}</dd>
-  <dt>بداية الاشتراك</dt><dd>${esc(subLabel(s))}</dd><dt>ملاحظات</dt><dd>${esc(s.notes||'—')}</dd>
+  <dt>واتس ولي الأمر</dt><dd dir="ltr" style="text-align:right">${esc(s.parentWa||'—')}</dd><dt>هاتف الطالب</dt><dd dir="ltr" style="text-align:right">${esc(s.phone||'—')}</dd>
+  <dt>بداية الاشتراك</dt><dd>${esc(subLabel(s))}</dd><dt>حالة الشهر الحالي</dt><dd>${payBadge}</dd>
+  <dt>الشهور المسددة</dt><dd>${paidList}</dd><dt>ملاحظات</dt><dd>${esc(s.notes||'—')}</dd>
   <dt>الحضور</dt><dd id="md-counts">${st.counts}</dd>
   <dt>آخر حضور</dt><dd id="md-last">${st.last}</dd></dl>
   <div class="row" style="margin-top:16px">
@@ -4347,11 +4370,61 @@ $('#side-lock').onclick=lockApp;
 $('#set-lock').onclick=lockApp;
 if($('#mob-lock'))$('#mob-lock').onclick=lockApp;
 if($('#top-search')){
-  $('#top-search').onkeydown=e=>{
-    if(e.key==='Enter'){e.preventDefault();const q=$('#top-search').value.trim();go('students');$('#st-search').value=q;renderStudents()}
+  const ts=$('#top-search'),dd=$('#top-search-dd');
+  let gsIdx=-1,gsHits=[];
+  function closeGs(){dd.classList.remove('show');gsIdx=-1}
+  function openGsStudent(id){closeGs();ts.value='';showStudent(id)}
+  window.openGsStudent=openGsStudent;
+  function renderGs(){
+    const v=ts.value.trim();
+    if(!v){closeGs();return}
+    const q=norm(v),clean=toLatinDigits(v).replace(/^CS:/i,'');
+    gsHits=DB.students.filter(s=>norm(s.name).includes(q)||s.code.startsWith(clean)||(s.parentWa&&s.parentWa.includes(clean))).slice(0,8);
+    gsIdx=gsHits.length?0:-1;
+    const t=today(),now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1);
+    if(!gsHits.length){
+      dd.innerHTML=`<div class="gs-empty">لا توجد نتائج مطابقة لـ «<b>${esc(v)}</b>»</div>`;
+    }else{
+      dd.innerHTML=`<div class="gsearch-dd-hd"><span>نتائج البحث (${gsHits.length})</span><span>اضغط لعرض البيانات الكاملة</span></div>
+      <div class="gsearch-dd-list">${gsHits.map((s,i)=>{
+        const pres=DB.attendance.some(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
+        const paid=DB.payments.some(p=>p.id===payId(s.id,curMk));
+        const init=esc((s.name||'ط').trim()[0]||'ط');
+        return `<button type="button" class="gs-item${i===gsIdx?' active':''}" data-gsi="${i}" onmousedown="event.preventDefault();openGsStudent('${s.id}')">
+          <span class="gs-av">${init}</span>
+          <span class="gs-info">
+            <span class="gs-name">${esc(s.name)} <span class="code small">${esc(s.code)}</span></span>
+            <span class="gs-sub">
+              <span>${esc(gradeLabel(s))}</span>
+              ${pres?'<span class="badge ok">✅ حاضر اليوم</span>':''}
+              ${paid?'<span class="badge ok">💵 مدفوع</span>':'<span class="badge err">⏳ غير مدفوع</span>'}
+            </span>
+          </span>
+          <span class="gs-go">عرض ←</span>
+        </button>`;
+      }).join('')}</div>`;
+    }
+    dd.classList.add('show');
+  }
+  function updGsActive(){
+    dd.querySelectorAll('.gs-item').forEach((el,i)=>el.classList.toggle('active',i===gsIdx));
+    const act=dd.querySelector('.gs-item.active');if(act)act.scrollIntoView({block:'nearest'});
+  }
+  ts.oninput=renderGs;
+  ts.onfocus=()=>{if(ts.value.trim())renderGs()};
+  ts.onkeydown=e=>{
+    if(e.key==='ArrowDown'&&gsHits.length){e.preventDefault();gsIdx=(gsIdx+1)%gsHits.length;updGsActive();return}
+    if(e.key==='ArrowUp'&&gsHits.length){e.preventDefault();gsIdx=(gsIdx-1+gsHits.length)%gsHits.length;updGsActive();return}
+    if(e.key==='Escape'){closeGs();ts.blur();return}
+    if(e.key==='Enter'){
+      e.preventDefault();
+      if(gsHits.length){openGsStudent(gsHits[Math.max(0,gsIdx)].id);return}
+      const q=ts.value.trim();closeGs();go('students');$('#st-search').value=q;renderStudents();
+    }
   };
+  document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))closeGs()});
   document.addEventListener('keydown',e=>{
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#top-search').focus();$('#top-search').select()}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ts.focus();ts.select()}
   });
 }
 
