@@ -3,395 +3,570 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#0d7482">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>إدارة سنتر السنتر</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234338ca'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial'%3E%D8%B3%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d7482'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial'%3E%D8%B3%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --pri:#4338ca;--pri2:#6366f1;--pri-l:#eef2ff;--bg:#f4f6fb;--card:#fff;--txt:#1e293b;--mut:#64748b;
-  --bd:#e2e8f0;--ok:#16a34a;--ok-l:#dcfce7;--err:#dc2626;--err-l:#fee2e2;--warn:#d97706;--warn-l:#fef3c7;--wa:#25d366;
-  --r:14px;--sh:0 2px 10px rgba(15,23,42,.06);
+  --pri:#0d7482;--pri2:#1498a6;--pri-d:#095a66;--pri-l:#e6f6f8;--pri-b:#bce6ec;
+  --bg:#f2f6f9;--card:#ffffff;--txt:#162936;--mut:#64798a;--bd:#e3ebf0;
+  --ok:#15803d;--ok-l:#e6f7ed;--err:#dc2626;--err-l:#feecec;--warn:#c27803;--warn-l:#fef6e4;--wa:#22c55e;
+  --ic-teal-bg:#e3f6f8;--ic-teal:#0d7482;
+  --ic-blue-bg:#e8f1fd;--ic-blue:#2563eb;
+  --ic-green-bg:#e6f7ed;--ic-green:#16a34a;
+  --ic-purple-bg:#f2ecfe;--ic-purple:#7c3aed;
+  --ic-amber-bg:#fef4e2;--ic-amber:#d97706;
+  --ic-rose-bg:#fdebf0;--ic-rose:#e11d48;
+  --r:16px;--sh:0 2px 10px rgba(15,43,58,.045);--sh-h:0 10px 26px rgba(13,116,130,.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.6}
 button,input,select,textarea{font:inherit;color:inherit}
+svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
 .app{display:flex;min-height:100vh}
-/* Sidebar */
-.side{width:250px;background:linear-gradient(180deg,#312e81,#4338ca);color:#fff;position:fixed;top:0;bottom:0;right:0;padding:22px 14px;display:flex;flex-direction:column;gap:6px;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:12px}
-.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:24px;flex:none}
-.brand h1{font-size:17px;line-height:1.3}
-.brand small{opacity:.75;font-size:12px}
-.nav-btn{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;border:0;background:transparent;color:#e0e7ff;cursor:pointer;text-align:right;font-size:15px;width:100%}
-.nav-btn:hover{background:rgba(255,255,255,.1)}
-.nav-btn.active{background:#fff;color:var(--pri);font-weight:700}
-.nav-btn .ic{font-size:19px;width:24px;text-align:center}
-.side .foot{margin-top:auto;font-size:12px;opacity:.7;padding:8px}
-.main{flex:1;margin-right:250px;padding:26px;min-width:0}
+
+/* Sidebar — Clean Light ERP Style */
+.side{width:258px;background:var(--card);border-left:1px solid var(--bd);position:fixed;top:0;bottom:0;right:0;padding:18px 14px;display:flex;flex-direction:column;gap:4px;z-index:20;box-shadow:-2px 0 14px rgba(15,43,58,.03)}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--pri-d),var(--pri2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none;overflow:hidden;box-shadow:0 4px 12px rgba(13,116,130,.24);transition:transform .25s ease}
+.brand:hover .logo{transform:scale(1.06) rotate(-3deg)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h1{font-size:16px;line-height:1.3;color:var(--txt);font-weight:800}
+.brand small{color:var(--mut);font-size:12px}
+.nav-sec{font-size:11.5px;font-weight:700;color:#8aa0b0;padding:10px 10px 4px;letter-spacing:.3px}
+.nav-btn{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:12px;border:1px solid transparent;background:transparent;color:#354c5c;cursor:pointer;text-align:right;font-size:14.5px;font-weight:600;width:100%;position:relative;transition:all .2s ease}
+.nav-btn .ni{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,background .2s ease,color .2s ease}
+.nav-btn:hover{background:#f5f9fb;color:var(--pri-d);transform:translateX(-2px)}
+.nav-btn:hover .ni{transform:scale(1.1) rotate(-5deg);box-shadow:0 4px 10px rgba(13,116,130,.15)}
+.nav-btn.active{background:var(--pri-l);color:var(--pri-d);border-color:var(--pri-b);font-weight:700}
+.nav-btn.active::before{content:"";position:absolute;right:-14px;top:8px;bottom:8px;width:4px;border-radius:4px 0 0 4px;background:var(--pri)}
+.nav-btn.active .ni{background:linear-gradient(135deg,var(--pri-d),var(--pri2))!important;color:#fff!important;box-shadow:0 4px 12px rgba(13,116,130,.28)}
+.t-teal{background:var(--ic-teal-bg);color:var(--ic-teal)}
+.t-blue{background:var(--ic-blue-bg);color:var(--ic-blue)}
+.t-green{background:var(--ic-green-bg);color:var(--ic-green)}
+.t-purple{background:var(--ic-purple-bg);color:var(--ic-purple)}
+.t-amber{background:var(--ic-amber-bg);color:var(--ic-amber)}
+.t-rose{background:var(--ic-rose-bg);color:var(--ic-rose)}
+.side .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--bd);display:grid;gap:8px}
+.lock-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--bd);background:#f8fbfc;color:#415a6b;padding:9px 12px;border-radius:11px;cursor:pointer;font-size:13.5px;font-weight:600;transition:all .2s ease}
+.lock-btn:hover{background:var(--err-l);color:var(--err);border-color:#f9c6c6}
+.lock-btn:hover svg.ico{transform:scale(1.12) rotate(-8deg)}
+
+/* Main & Top Header */
+.main{flex:1;margin-right:258px;min-width:0;display:flex;flex-direction:column}
+.dhead{background:var(--card);border-bottom:1px solid var(--bd);padding:12px 26px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:15}
+.dhead-title{min-width:140px}
+.dhead-title strong{display:block;font-size:16px;color:var(--txt);line-height:1.25}
+.dhead-title span{font-size:12px;color:var(--mut)}
+.gsearch{flex:1;max-width:440px;position:relative;margin-right:auto}
+.gsearch input{width:100%;padding:9px 38px 9px 54px;border:1.5px solid var(--bd);border-radius:12px;background:#f7fafc;font-size:14px;outline:none;transition:all .2s ease}
+.gsearch input:focus{background:#fff;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(20,152,166,.14)}
+.gsearch .gs-ic{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.gsearch kbd{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#7a90a0;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font-family:Consolas,monospace}
+.dhead-pills{display:flex;align-items:center;gap:8px;margin-right:auto}
+.pill-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--pri);color:#fff;box-shadow:0 2px 8px rgba(13,116,130,.2)}
+.pill-badge.green{background:var(--ok-l);color:var(--ok);box-shadow:none;border:1px solid #bce8ce}
+.content{padding:22px 26px 32px;flex:1}
 .topbar{display:none}
 .bnav{display:none}
-/* Common */
-.view{display:none;animation:fade .2s}
+
+/* Views & Hero Banner */
+.view{display:none;animation:fade .22s ease}
 .view.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(125deg,#085763 0%,#0d7a89 52%,#17a0ab 100%);color:#fff;border-radius:20px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(9,90,102,.22);margin-bottom:22px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.hero::before{width:280px;height:280px;left:-70px;top:-110px}
+.hero::after{width:200px;height:200px;right:25%;bottom:-110px}
+.hero-txt{position:relative;z-index:1}
+.hero-txt h2{font-size:24px;font-weight:800;margin-bottom:4px;letter-spacing:-.2px}
+.hero-txt p{opacity:.9;font-size:13.5px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(108px,1fr));gap:10px;position:relative;z-index:1}
+.hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:15px;padding:12px 14px;text-align:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s ease}
+.hstat:hover{transform:translateY(-4px);background:rgba(255,255,255,.22)}
+.hstat b{display:block;font-size:25px;font-weight:800;line-height:1.15}
+.hstat span{font-size:12px;opacity:.92}
+
+/* Quick Access Tiles (ERP Style) */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
+.sec-head h3{font-size:15.5px;font-weight:800;color:var(--txt);display:flex;align-items:center;gap:8px}
+.sec-head h3 .dot-ic{width:26px;height:26px;border-radius:8px;background:var(--pri-l);color:var(--pri);display:grid;place-items:center}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.qcard{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:right;width:100%;box-shadow:var(--sh);transition:transform .24s cubic-bezier(.34,1.56,.64,1),box-shadow .24s ease,border-color .22s ease}
+.qcard:hover{transform:translateY(-4px);box-shadow:var(--sh-h);border-color:var(--pri-b)}
+.qcard:active{transform:translateY(-1px) scale(.99)}
+.qcard .qic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.qcard .qic svg.ico{width:23px;height:23px}
+.qcard:hover .qic{transform:scale(1.12) rotate(-6deg);box-shadow:0 8px 18px rgba(13,116,130,.18)}
+.qcard b{display:block;font-size:15px;color:var(--txt);margin-bottom:2px}
+.qcard small{display:block;font-size:12px;color:var(--mut)}
+
+/* Common UI */
 .page-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.page-title h2{font-size:22px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
-.card h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.page-title h2{font-size:21px;font-weight:800;display:flex;align-items:center;gap:9px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:18px;transition:box-shadow .2s ease}
+.card:hover{box-shadow:0 4px 16px rgba(15,43,58,.065)}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:13px;display:flex;align-items:center;gap:8px;color:var(--txt)}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.stat{display:flex;align-items:center;gap:14px}
-.stat .si{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}
-.stat b{font-size:26px;display:block;line-height:1.1}
-.stat span{color:var(--mut);font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;border:1px solid transparent;background:var(--pri);color:#fff;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;transition:.15s}
-.btn:hover{filter:brightness(1.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:11px;border:1px solid transparent;background:linear-gradient(135deg,var(--pri-d),var(--pri2));color:#fff;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 3px 10px rgba(13,116,130,.2);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,filter .18s ease}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1.5px);box-shadow:0 6px 16px rgba(13,116,130,.26)}
+.btn:hover svg.ico{transform:scale(1.12)}
 .btn:active{transform:scale(.97)}
-.btn.sec{background:#fff;color:var(--txt);border-color:var(--bd)}
-.btn.ok{background:var(--ok)}
-.btn.err{background:var(--err)}
-.btn.wa{background:var(--wa)}
-.btn.ghost{background:transparent;color:var(--pri);border-color:transparent}
-.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
-.btn.lg{padding:14px 22px;font-size:16px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-label.f{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:5px}
+.btn.sec{background:#fff;color:var(--txt);border-color:var(--bd);box-shadow:0 1px 3px rgba(15,43,58,.04)}
+.btn.sec:hover{border-color:var(--pri-b);background:#f7fbfc;color:var(--pri-d)}
+.btn.ok{background:linear-gradient(135deg,#15803d,#22c55e);box-shadow:0 3px 10px rgba(22,163,74,.22)}
+.btn.err{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 3px 10px rgba(220,38,38,.2)}
+.btn.wa{background:linear-gradient(135deg,#16a34a,#25d366);box-shadow:0 3px 10px rgba(37,211,102,.24)}
+.btn.ghost{background:transparent;color:var(--pri);border-color:transparent;box-shadow:none}
+.btn.ghost:hover{background:var(--pri-l);box-shadow:none}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn.lg{padding:13px 22px;font-size:15.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+label.f{display:block;font-size:13px;font-weight:700;color:#354c5c;margin-bottom:5px}
 label.f .req{color:var(--err)}
-.inp{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;outline:none;transition:.15s}
-.inp:focus{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.inp{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:11px;background:#fbfdfe;outline:none;transition:all .18s ease}
+.inp:focus{background:#fff;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(20,152,166,.15)}
 textarea.inp{min-height:80px;resize:vertical}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .muted{color:var(--mut)}
 .small{font-size:13px}
-.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--pri-l);color:var(--pri)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;background:var(--pri-l);color:var(--pri-d)}
 .badge.ok{background:var(--ok-l);color:var(--ok)}
 .badge.err{background:var(--err-l);color:var(--err)}
 .badge.warn{background:var(--warn-l);color:var(--warn)}
-.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--bd)}
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--bd);background:#fff;box-shadow:var(--sh)}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
-th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
-th{background:#f8fafc;color:#475569;font-size:13px;font-weight:700}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid #eef3f6;white-space:nowrap}
+th{background:#f7fafc;color:#4a6171;font-size:13px;font-weight:700}
 tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fafbff}
-.code{font-family:Consolas,monospace;font-weight:700;color:var(--pri);letter-spacing:1px}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:#f4fafb}
+.code{font-family:Consolas,monospace;font-weight:800;color:var(--pri);letter-spacing:1px}
 .empty{text-align:center;padding:30px;color:var(--mut)}
-.seg{display:inline-flex;background:#e9edf5;border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg button{border:0;background:transparent;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;color:#475569}
-.seg button.active{background:#fff;color:var(--pri);box-shadow:var(--sh)}
+.seg{display:inline-flex;background:#e5eef3;border-radius:13px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:10px;cursor:pointer;font-weight:700;color:#4b6272;transition:all .18s ease}
+.seg button.active{background:#fff;color:var(--pri-d);box-shadow:var(--sh)}
+
 /* Attendance */
-.scan-box{position:relative;background:#0f172a;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;color:#94a3b8}
+.scan-box{position:relative;background:#0d1f29;border-radius:15px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;color:#94b0be}
 .scan-box video{width:100%;height:100%;object-fit:cover;display:none}
 .scan-box.on video{display:block}
 .scan-box.on .ph{display:none}
-.scan-frame{position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.25);display:none}
+.scan-frame{position:absolute;inset:18%;border:3px solid rgba(255,255,255,.88);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.28);display:none}
 .scan-box.on .scan-frame{display:block}
-.scan-line{position:absolute;left:0;right:0;height:2px;background:#22d3ee;box-shadow:0 0 10px #22d3ee;animation:scan 2s linear infinite}
+.scan-line{position:absolute;left:0;right:0;height:2.5px;background:#2dd4bf;box-shadow:0 0 12px #2dd4bf;animation:scan 2s linear infinite}
 @keyframes scan{0%{top:0}50%{top:100%}100%{top:0}}
-.result{border-radius:14px;padding:16px;display:none;align-items:center;gap:14px;margin-top:14px;border:2px solid}
-.result.show{display:flex}
+.result{border-radius:15px;padding:16px;display:none;align-items:center;gap:14px;margin-top:14px;border:2px solid}
+.result.show{display:flex;animation:fade .2s ease}
 .result.ok{background:var(--ok-l);border-color:#86efac}
 .result.dup{background:var(--warn-l);border-color:#fcd34d}
 .result.err{background:var(--err-l);border-color:#fca5a5}
-.result .ri{font-size:38px}
-.result b{font-size:18px}
-.sugg{margin-top:8px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#fff}
+.result .ri{font-size:36px}
+.result b{font-size:17px}
+.sugg{margin-top:8px;border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:#fff;box-shadow:var(--sh)}
 .sugg:empty{display:none}
-.sugg .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.sugg .it{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-bottom:1px solid #eef3f6}
 .sugg .it:last-child{border-bottom:0}
-.list .it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px dashed var(--bd)}
+.list .it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 6px;border-bottom:1px dashed var(--bd)}
 .list .it:last-child{border-bottom:0}
-.clock{font-size:14px;color:var(--mut)}
+.clock{font-size:13.5px;color:var(--mut)}
+
 /* Modal */
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(12,35,48,.52);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal.show{display:flex}
-.modal .box{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px;animation:fade .2s}
+.modal .box{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 60px rgba(9,45,58,.24);animation:fade .2s}
 .modal .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.modal .mh h3{font-size:18px}
-.x{border:0;background:#f1f5f9;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
-.qr-big{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px;border:2px dashed var(--bd);border-radius:14px;margin-bottom:14px}
+.modal .mh h3{font-size:18px;font-weight:800}
+.x{border:0;background:#f1f6f9;width:36px;height:36px;border-radius:11px;cursor:pointer;font-size:17px;transition:all .18s ease}
+.x:hover{background:var(--err-l);color:var(--err);transform:rotate(90deg)}
+.qr-big{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border:2px dashed var(--pri-b);background:#f9fdfe;border-radius:16px;margin-bottom:14px}
 .qr-big img{width:200px;height:200px;image-rendering:pixelated}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:14px}
 .kv dt{color:var(--mut)}
-.kv dd{font-weight:600;word-break:break-word}
+.kv dd{font-weight:700;word-break:break-word}
+
 /* Toast */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f172a;color:#fff;padding:12px 20px;border-radius:12px;z-index:200;transition:.3s;max-width:90vw;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b3a;color:#fff;padding:12px 22px;border-radius:13px;z-index:200;transition:.28s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(15,43,58,.3)}
 .toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Sync pill */
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f2f7f9;color:#415a6b;border:1px solid var(--bd);white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
+.sync.ok{background:var(--ok-l);color:var(--ok);border-color:#bce8ce}
+.sync.ok i{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
+.sync.pend{background:var(--warn-l);color:var(--warn);border-color:#f6d992}
+.sync.pend i{background:#d97706}
+.sync.off{background:var(--err-l);color:var(--err);border-color:#f9c6c6}
+.sync.off i{background:#dc2626}
+
+/* Logo preview */
+.logo-prev{width:70px;height:70px;border-radius:18px;background:linear-gradient(135deg,var(--pri-d),var(--pri2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:32px;overflow:hidden;flex:none;border:2px solid var(--pri-b);box-shadow:0 6px 16px rgba(13,116,130,.18)}
+.logo-prev img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Gate (login / loading) */
+.gate{position:fixed;inset:0;z-index:300;background:linear-gradient(135deg,#074d58 0%,#0d7a89 55%,#18a4af 100%);display:none;align-items:center;justify-content:center;padding:18px}
+.gate.show{display:flex}
+.gate .gbox{background:#fff;border-radius:22px;padding:30px 26px;width:100%;max-width:400px;box-shadow:0 24px 64px rgba(5,36,44,.32);text-align:center}
+.gate .logo{margin:0 auto 14px;width:70px;height:70px;font-size:34px;border-radius:20px}
+.gate h2{font-size:21px;font-weight:800;margin-bottom:4px;color:var(--txt)}
+.gate form{text-align:right;margin-top:18px;display:grid;gap:12px}
+.gate .gerr{color:var(--err);font-size:13px;min-height:18px}
+.spin{width:38px;height:38px;border:4px solid var(--pri-l);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:18px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
 /* Print */
 #printArea{display:none}
 .pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10mm}
-.pcard{border:1.5px solid #333;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;page-break-inside:avoid;direction:rtl}
+.pcard{border:1.5px solid #0d7482;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;page-break-inside:avoid;direction:rtl}
 .pcard img{width:32mm;height:32mm;image-rendering:pixelated}
 .pcard h4{font-size:16px;margin-bottom:4px}
 .pcard p{font-size:12px}
-.pcard .cn{font-size:11px;color:#555;border-bottom:1px solid #ccc;margin-bottom:6px;padding-bottom:4px}
+.pcard .cn{font-size:11.5px;color:#0d7482;font-weight:700;border-bottom:1px solid #cce5e9;margin-bottom:6px;padding-bottom:4px}
 @media print{
   body{background:#fff}
-  .app,.modal,.toast{display:none!important}
+  .app,.modal,.toast,.gate{display:none!important}
   #printArea{display:block}
 }
+
 /* Mobile */
-@media (max-width:900px){
-  .side{display:none}
-  .main{margin-right:0;padding:14px 12px 90px}
-  .topbar{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#312e81,#4338ca);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:30;margin:-14px -12px 14px}
-  .topbar .logo{width:36px;height:36px;font-size:19px;border-radius:10px}
-  .topbar h1{font-size:16px}
-  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);z-index:30;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
-  .bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--mut);padding:5px 0;cursor:pointer;border-radius:10px}
-  .bnav button .ic{font-size:20px}
-  .bnav button.active{color:var(--pri);font-weight:700;background:var(--pri-l)}
+@media (max-width:960px){
+  .side,.dhead{display:none}
+  .main{margin-right:0}
+  .content{padding:14px 12px 92px}
+  .topbar{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#085763,#0f8694);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:30;box-shadow:0 4px 14px rgba(8,87,99,.2)}
+  .topbar .logo{width:38px;height:38px;font-size:19px;border-radius:11px;background:rgba(255,255,255,.18);box-shadow:none}
+  .topbar h1{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .sync{margin-right:auto;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25);font-size:11px;padding:4px 8px;max-width:115px;overflow:hidden;text-overflow:ellipsis}
+  .topbar .sync.ok i{background:#4ade80;box-shadow:none}
+  .topbar .mlock{border:0;background:rgba(255,255,255,.16);color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);z-index:30;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,43,58,.06)}
+  .bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);padding:6px 2px;cursor:pointer;border-radius:11px;transition:all .2s ease}
+  .bnav button svg.ico{width:20px;height:20px}
+  .bnav button.active{color:var(--pri-d);font-weight:800;background:var(--pri-l)}
+  .bnav button.active svg.ico{transform:scale(1.12) translateY(-1px)}
+  .hero{padding:18px 16px;border-radius:18px}
+  .hero-txt h2{font-size:19px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .hstat b{font-size:22px}
+  .qgrid{grid-template-columns:1fr;gap:10px}
   .g2,.g3{grid-template-columns:1fr}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .page-title h2{font-size:19px}
+  .page-title h2{font-size:18.5px}
   .card{padding:14px}
-  .stat b{font-size:22px}
-  .stat .si{width:44px;height:44px;font-size:20px}
 }
-/* Gate (login / loading) */
-.gate{position:fixed;inset:0;z-index:300;background:linear-gradient(135deg,#312e81,#4338ca 60%,#6366f1);display:none;align-items:center;justify-content:center;padding:18px}
-.gate.show{display:flex}
-.gate .gbox{background:#fff;border-radius:20px;padding:28px 24px;width:100%;max-width:400px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
-.gate .logo{margin:0 auto 12px;width:64px;height:64px;font-size:34px;background:var(--pri);color:#fff;border-radius:18px}
-.gate h2{font-size:20px;margin-bottom:4px}
-.gate form{text-align:right;margin-top:18px;display:grid;gap:12px}
-.gate .gerr{color:var(--err);font-size:13px;min-height:18px}
-.spin{width:38px;height:38px;border:4px solid #e0e7ff;border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:18px auto}
-@keyframes sp{to{transform:rotate(360deg)}}
-/* Sync pill */
-.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.15);color:#fff;white-space:nowrap}
-.sync i{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
-.sync.ok i{background:#4ade80}.sync.pend i{background:#fbbf24}.sync.off i{background:#f87171}
-.topbar .sync{margin-right:auto}
-.logo{overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover;display:block}
-.logo-prev{width:68px;height:68px;border-radius:16px;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;font-size:32px;overflow:hidden;flex:none;border:2px solid var(--bd)}
-.logo-prev img{width:100%;height:100%;object-fit:cover;display:block}
-.lock-btn{margin-top:8px;width:100%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;padding:7px 10px;border-radius:9px;cursor:pointer;font-size:13px}
-.lock-btn:hover{background:rgba(255,255,255,.2)}
 </style>
 </head>
 <body>
 <div class="app">
+  <!-- Right Sidebar -->
   <aside class="side">
-    <div class="brand"><div class="logo clogo">س</div><div><h1 class="cname">إدارة سنتر السنتر</h1><small>نظام إدارة الطلاب والحضور</small></div></div>
-    <button class="nav-btn active" data-v="dash"><span class="ic">🏠</span>الرئيسية</button>
-    <button class="nav-btn" data-v="students"><span class="ic">👨‍🎓</span>الطلاب</button>
-    <button class="nav-btn" data-v="add"><span class="ic">➕</span>إضافة طالب</button>
-    <button class="nav-btn" data-v="att"><span class="ic">✅</span>الحضور والغياب</button>
-    <button class="nav-btn" data-v="reports"><span class="ic">📊</span>سجل الحضور</button>
-    <button class="nav-btn" data-v="settings"><span class="ic">⚙️</span>الإعدادات والنسخ</button>
-    <div class="foot"><span class="sync"><i></i><span class="sync-t">وضع محلي</span></span><button class="lock-btn" id="side-lock">🔒 قفل البرنامج</button></div>
+    <div class="brand">
+      <div class="logo clogo">س</div>
+      <div><h1 class="cname">إدارة سنتر السنتر</h1><small>نظام إدارة الطلاب والحضور</small></div>
+    </div>
+
+    <div class="nav-sec">الأساسيات</div>
+    <button class="nav-btn active" data-v="dash">
+      <span class="ni t-teal"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+      الرئيسية
+    </button>
+    <button class="nav-btn" data-v="students">
+      <span class="ni t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+      الطلاب
+    </button>
+    <button class="nav-btn" data-v="add">
+      <span class="ni t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+      إضافة طالب
+    </button>
+
+    <div class="nav-sec">المتابعة والتقارير</div>
+    <button class="nav-btn" data-v="att">
+      <span class="ni t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
+      الحضور والغياب
+    </button>
+    <button class="nav-btn" data-v="reports">
+      <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+      سجل الحضور
+    </button>
+
+    <div class="nav-sec">النظام والإعدادات</div>
+    <button class="nav-btn" data-v="settings">
+      <span class="ni t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      الإعدادات والنسخ
+    </button>
+
+    <div class="foot">
+      <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
+      <button class="lock-btn" id="side-lock">
+        <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        قفل البرنامج
+      </button>
+    </div>
   </aside>
 
   <main class="main">
-    <div class="topbar"><div class="logo clogo">س</div><h1 class="cname">إدارة سنتر السنتر</h1><span class="sync"><i></i><span class="sync-t">وضع محلي</span></span></div>
+    <!-- Mobile Top Bar -->
+    <div class="topbar">
+      <div class="logo clogo">س</div>
+      <h1 class="cname">إدارة سنتر السنتر</h1>
+      <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
+      <button class="mlock" id="mob-lock" title="قفل البرنامج">
+        <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+    </div>
 
-    <!-- DASHBOARD -->
-    <section class="view active" id="v-dash">
-      <div class="page-title"><h2>👋 أهلاً بك</h2><span class="clock" id="clock"></span></div>
-      <div class="grid g4" style="margin-bottom:16px">
-        <div class="card stat"><div class="si" style="background:#eef2ff">👨‍🎓</div><div><b id="s-total">0</b><span>إجمالي الطلاب</span></div></div>
-        <div class="card stat"><div class="si" style="background:var(--ok-l)">✅</div><div><b id="s-present">0</b><span>حضور اليوم</span></div></div>
-        <div class="card stat"><div class="si" style="background:var(--err-l)">❌</div><div><b id="s-absent">0</b><span>لم يحضر اليوم</span></div></div>
-        <div class="card stat"><div class="si" style="background:var(--warn-l)">📈</div><div><b id="s-rate">0%</b><span>نسبة الحضور اليوم</span></div></div>
+    <!-- Desktop Top Header -->
+    <header class="dhead">
+      <div class="dhead-title">
+        <strong id="head-title">الرئيسية</strong>
+        <span id="clock"></span>
       </div>
-      <div class="grid g2">
-        <div class="card">
-          <h3>⚡ إجراءات سريعة</h3>
+      <div class="gsearch">
+        <span class="gs-ic"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input id="top-search" placeholder="ابحث عن طالب بالاسم أو الكود...">
+        <kbd>Ctrl K</kbd>
+      </div>
+      <div class="dhead-pills">
+        <span class="pill-badge" id="head-att-pill">حضور اليوم: 0</span>
+        <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- DASHBOARD -->
+      <section class="view active" id="v-dash">
+        <div class="hero">
+          <div class="hero-txt">
+            <h2 id="hero-greet">أهلاً بك</h2>
+            <p><span class="cname">إدارة سنتر السنتر</span> • <span id="hero-clock"></span></p>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat"><b id="s-total">0</b><span>إجمالي الطلاب</span></div>
+            <div class="hstat"><b id="s-present">0</b><span>حضور اليوم</span></div>
+            <div class="hstat"><b id="s-absent">0</b><span>لم يحضر اليوم</span></div>
+            <div class="hstat"><b id="s-rate">0%</b><span>نسبة الحضور</span></div>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h3><span class="dot-ic"><svg class="ico" style="width:15px;height:15px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>الوصول السريع</h3>
+        </div>
+        <div class="qgrid">
+          <button class="qcard" data-go="att">
+            <span class="qic t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
+            <div><b>تسجيل الحضور بـ QR</b><small>كاميرا QR • الكود • اسم الطالب</small></div>
+          </button>
+          <button class="qcard" data-go="add">
+            <span class="qic t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+            <div><b>إضافة طالب جديد</b><small>إنشاء كود وكارت QR تلقائياً</small></div>
+          </button>
+          <button class="qcard" data-go="students">
+            <span class="qic t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <div><b>قائمة الطلاب والكروت</b><small>بحث • فلترة • طباعة الكروت</small></div>
+          </button>
+          <button class="qcard" data-go="reports">
+            <span class="qic t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+            <div><b>سجل الحضور والغياب</b><small>تقارير بالتاريخ • تصدير Excel</small></div>
+          </button>
+          <button class="qcard" data-go="settings">
+            <span class="qic t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            <div><b>إعدادات السيستم</b><small>الصورة • الاسم • كلمة المرور</small></div>
+          </button>
+          <button class="qcard" onclick="go('att');setTimeout(()=>document.querySelector('[data-tab=absent]').click(),50)">
+            <span class="qic t-teal"><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <div><b>متابعة الغياب وإبلاغ ولي الأمر</b><small>حصر الغياب اليومي وإرسال واتساب</small></div>
+          </button>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h3><span class="ni t-teal" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>الطلاب حسب المرحلة</h3>
+            <div id="stage-stats" class="list"></div>
+          </div>
+          <div class="card">
+            <h3><span class="ni t-green" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>آخر عمليات الحضور اليوم</h3>
+            <div id="dash-recent" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="view" id="v-students">
+        <div class="page-title"><h2>الطلاب <span class="badge" id="st-count">0</span></h2>
+          <div class="row"><button class="btn sec" id="printAll">🖨️ طباعة الكروت</button><button class="btn" data-go="add">➕ إضافة طالب</button></div>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="grid g3">
+            <input class="inp" id="st-search" placeholder="🔍 بحث بالاسم أو الكود أو الهاتف">
+            <select class="inp" id="st-stage"><option value="">كل المراحل</option></select>
+            <select class="inp" id="st-grade"><option value="">كل الصفوف</option></select>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الهاتف</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th><th>إجراءات</th></tr></thead>
+            <tbody id="st-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADD / EDIT -->
+      <section class="view" id="v-add">
+        <div class="page-title"><h2 id="form-title">➕ إضافة طالب جديد</h2></div>
+        <form class="card" id="st-form" autocomplete="off">
+          <input type="hidden" id="f-id">
           <div class="grid g2">
-            <button class="btn lg" data-go="att">📷 تسجيل حضور</button>
-            <button class="btn lg ok" data-go="add">➕ إضافة طالب</button>
-            <button class="btn lg sec" data-go="students">👨‍🎓 قائمة الطلاب</button>
-            <button class="btn lg sec" data-go="reports">📊 سجل الحضور</button>
+            <div><label class="f">اسم الطالب <span class="req">*</span></label><input class="inp" id="f-name" required placeholder="الاسم بالكامل"></div>
+            <div><label class="f">كود الطالب (تلقائي)</label><input class="inp code" id="f-code" readonly></div>
+            <div><label class="f">رقم واتساب ولي الأمر <span class="req">*</span></label><input class="inp" id="f-wa" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
+            <div><label class="f">رقم هاتف الطالب</label><input class="inp" id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
+            <div><label class="f">المرحلة الدراسية <span class="req">*</span></label>
+              <select class="inp" id="f-stage" required><option value="">— اختر المرحلة —</option></select></div>
+            <div><label class="f">الصف الدراسي <span class="req">*</span></label>
+              <select class="inp" id="f-grade" required><option value="">— اختر المرحلة أولاً —</option></select></div>
+            <div><label class="f">بداية الاشتراك (اليوم) <span class="req">*</span></label>
+              <select class="inp" id="f-day" required></select></div>
+            <div><label class="f">بداية الاشتراك (الشهر) <span class="req">*</span></label>
+              <select class="inp" id="f-month" required></select></div>
           </div>
-        </div>
-        <div class="card">
-          <h3>📚 الطلاب حسب المرحلة</h3>
-          <div id="stage-stats" class="list"></div>
-        </div>
-      </div>
-      <div class="card" style="margin-top:16px">
-        <h3>🕒 آخر عمليات الحضور اليوم</h3>
-        <div id="dash-recent" class="list"></div>
-      </div>
-    </section>
+          <div style="margin-top:16px"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات عن الطالب..."></textarea></div>
+          <div class="row" style="margin-top:18px">
+            <button class="btn lg ok" type="submit" id="f-submit">💾 حفظ الطالب وإنشاء QR</button>
+            <button class="btn lg sec" type="button" id="f-cancel">إلغاء</button>
+          </div>
+        </form>
+      </section>
 
-    <!-- STUDENTS -->
-    <section class="view" id="v-students">
-      <div class="page-title"><h2>👨‍🎓 الطلاب <span class="badge" id="st-count">0</span></h2>
-        <div class="row"><button class="btn sec" id="printAll">🖨️ طباعة الكروت</button><button class="btn" data-go="add">➕ إضافة طالب</button></div>
-      </div>
-      <div class="card" style="margin-bottom:14px">
-        <div class="grid g3">
-          <input class="inp" id="st-search" placeholder="🔍 بحث بالاسم أو الكود أو الهاتف">
-          <select class="inp" id="st-stage"><option value="">كل المراحل</option></select>
-          <select class="inp" id="st-grade"><option value="">كل الصفوف</option></select>
+      <!-- ATTENDANCE -->
+      <section class="view" id="v-att">
+        <div class="page-title"><h2>الحضور والغياب</h2><span class="clock" id="clock2"></span></div>
+        <div class="seg" style="margin-bottom:14px">
+          <button class="active" data-tab="mark">تسجيل الحضور</button>
+          <button data-tab="absent">متابعة الغياب</button>
         </div>
-      </div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الهاتف</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th><th>إجراءات</th></tr></thead>
-          <tbody id="st-body"></tbody>
-        </table>
-      </div>
-    </section>
 
-    <!-- ADD / EDIT -->
-    <section class="view" id="v-add">
-      <div class="page-title"><h2 id="form-title">➕ إضافة طالب جديد</h2></div>
-      <form class="card" id="st-form" autocomplete="off">
-        <input type="hidden" id="f-id">
-        <div class="grid g2">
-          <div><label class="f">اسم الطالب <span class="req">*</span></label><input class="inp" id="f-name" required placeholder="الاسم بالكامل"></div>
-          <div><label class="f">كود الطالب (تلقائي)</label><input class="inp code" id="f-code" readonly></div>
-          <div><label class="f">رقم واتساب ولي الأمر <span class="req">*</span></label><input class="inp" id="f-wa" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
-          <div><label class="f">رقم هاتف الطالب</label><input class="inp" id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
-          <div><label class="f">المرحلة الدراسية <span class="req">*</span></label>
-            <select class="inp" id="f-stage" required><option value="">— اختر المرحلة —</option></select></div>
-          <div><label class="f">الصف الدراسي <span class="req">*</span></label>
-            <select class="inp" id="f-grade" required><option value="">— اختر المرحلة أولاً —</option></select></div>
-          <div><label class="f">بداية الاشتراك (اليوم) <span class="req">*</span></label>
-            <select class="inp" id="f-day" required></select></div>
-          <div><label class="f">بداية الاشتراك (الشهر) <span class="req">*</span></label>
-            <select class="inp" id="f-month" required></select></div>
-        </div>
-        <div style="margin-top:16px"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات عن الطالب..."></textarea></div>
-        <div class="row" style="margin-top:18px">
-          <button class="btn lg ok" type="submit" id="f-submit">💾 حفظ الطالب وإنشاء QR</button>
-          <button class="btn lg sec" type="button" id="f-cancel">إلغاء</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- ATTENDANCE -->
-    <section class="view" id="v-att">
-      <div class="page-title"><h2>✅ الحضور والغياب</h2><span class="clock" id="clock2"></span></div>
-      <div class="seg" style="margin-bottom:14px">
-        <button class="active" data-tab="mark">تسجيل الحضور</button>
-        <button data-tab="absent">متابعة الغياب</button>
-      </div>
-
-      <div id="tab-mark">
-        <div class="grid g2">
-          <div class="card">
-            <h3>📷 التسجيل بـ QR Code</h3>
-            <div class="scan-box" id="scanBox">
-              <div class="ph" style="text-align:center;padding:20px">📷<br>اضغط "تشغيل الكاميرا" ثم وجّه كارت الطالب نحو الكاميرا</div>
-              <video id="video" playsinline muted></video>
-              <div class="scan-frame"><div class="scan-line"></div></div>
+        <div id="tab-mark">
+          <div class="grid g2">
+            <div class="card">
+              <h3>📷 التسجيل بـ QR Code</h3>
+              <div class="scan-box" id="scanBox">
+                <div class="ph" style="text-align:center;padding:20px">📷<br>اضغط "تشغيل الكاميرا" ثم وجّه كارت الطالب نحو الكاميرا</div>
+                <video id="video" playsinline muted></video>
+                <div class="scan-frame"><div class="scan-line"></div></div>
+              </div>
+              <div class="row" style="margin-top:12px">
+                <button class="btn" id="camStart">▶️ تشغيل الكاميرا</button>
+                <button class="btn err" id="camStop" style="display:none">⏹ إيقاف</button>
+                <button class="btn sec" id="camFlip" style="display:none">🔄 تبديل الكاميرا</button>
+              </div>
+              <canvas id="scanCanvas" style="display:none"></canvas>
             </div>
-            <div class="row" style="margin-top:12px">
-              <button class="btn" id="camStart">▶️ تشغيل الكاميرا</button>
-              <button class="btn err" id="camStop" style="display:none">⏹ إيقاف</button>
-              <button class="btn sec" id="camFlip" style="display:none">🔄 تبديل الكاميرا</button>
+            <div class="card">
+              <h3>⌨️ التسجيل بالاسم أو الكود</h3>
+              <input class="inp" id="att-input" placeholder="اكتب كود الطالب أو اسمه ثم Enter" style="font-size:17px;padding:14px">
+              <p class="small muted" style="margin-top:6px">💡 يمكن أيضاً استخدام قارئ باركود/QR موصل بالكمبيوتر — ضع المؤشر هنا وامسح الكارت.</p>
+              <div class="sugg" id="att-sugg"></div>
+              <div class="result" id="att-result"></div>
             </div>
-            <canvas id="scanCanvas" style="display:none"></canvas>
           </div>
-          <div class="card">
-            <h3>⌨️ التسجيل بالاسم أو الكود</h3>
-            <input class="inp" id="att-input" placeholder="اكتب كود الطالب أو اسمه ثم Enter" style="font-size:17px;padding:14px">
-            <p class="small muted" style="margin-top:6px">💡 يمكن أيضاً استخدام قارئ باركود/QR موصل بالكمبيوتر — ضع المؤشر هنا وامسح الكارت.</p>
-            <div class="sugg" id="att-sugg"></div>
-            <div class="result" id="att-result"></div>
-          </div>
-        </div>
-        <div class="card" style="margin-top:16px">
-          <div class="row" style="justify-content:space-between;margin-bottom:8px">
-            <h3 style="margin:0">📋 حضور اليوم <span class="badge ok" id="today-count">0</span></h3>
-            <span class="small muted" id="today-label"></span>
-          </div>
-          <div class="tbl-wrap">
-            <table><thead><tr><th>#</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>اليوم</th><th>الساعة</th><th>طريقة التسجيل</th><th></th></tr></thead><tbody id="today-body"></tbody></table>
+          <div class="card" style="margin-top:16px">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px">
+              <h3 style="margin:0">📋 حضور اليوم <span class="badge ok" id="today-count">0</span></h3>
+              <span class="small muted" id="today-label"></span>
+            </div>
+            <div class="tbl-wrap">
+              <table><thead><tr><th>#</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>اليوم</th><th>الساعة</th><th>طريقة التسجيل</th><th></th></tr></thead><tbody id="today-body"></tbody></table>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="tab-absent" style="display:none">
+        <div id="tab-absent" style="display:none">
+          <div class="card" style="margin-bottom:14px">
+            <div class="grid g4">
+              <div><label class="f">التاريخ</label><input type="date" class="inp" id="ab-date"></div>
+              <div><label class="f">المرحلة</label><select class="inp" id="ab-stage"><option value="">كل المراحل</option></select></div>
+              <div><label class="f">الصف</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
+              <div style="display:flex;align-items:flex-end"><button class="btn err" style="width:100%" id="ab-commit">📝 اعتماد غياب الباقين</button></div>
+            </div>
+            <p class="small muted" style="margin-top:8px">"اعتماد الغياب" يسجّل الطلاب الذين لم يحضروا في هذا اليوم كـ <b>غائب</b> في السجل.</p>
+          </div>
+          <div class="grid g2">
+            <div class="card"><h3>✅ الحاضرون <span class="badge ok" id="ab-pc">0</span></h3><div class="list" id="ab-present"></div></div>
+            <div class="card"><h3>❌ الغائبون <span class="badge err" id="ab-ac">0</span></h3><div class="list" id="ab-absent"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="view" id="v-reports">
+        <div class="page-title"><h2>سجل الحضور والغياب</h2><button class="btn ok" id="rp-export">⬇️ تصدير Excel</button></div>
         <div class="card" style="margin-bottom:14px">
           <div class="grid g4">
-            <div><label class="f">التاريخ</label><input type="date" class="inp" id="ab-date"></div>
-            <div><label class="f">المرحلة</label><select class="inp" id="ab-stage"><option value="">كل المراحل</option></select></div>
-            <div><label class="f">الصف</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
-            <div style="display:flex;align-items:flex-end"><button class="btn err" style="width:100%" id="ab-commit">📝 اعتماد غياب الباقين</button></div>
+            <div><label class="f">من تاريخ</label><input type="date" class="inp" id="rp-from"></div>
+            <div><label class="f">إلى تاريخ</label><input type="date" class="inp" id="rp-to"></div>
+            <div><label class="f">الحالة</label><select class="inp" id="rp-status"><option value="">الكل</option><option value="present">حاضر</option><option value="absent">غائب</option></select></div>
+            <div><label class="f">بحث</label><input class="inp" id="rp-search" placeholder="اسم أو كود"></div>
           </div>
-          <p class="small muted" style="margin-top:8px">"اعتماد الغياب" يسجّل الطلاب الذين لم يحضروا في هذا اليوم كـ <b>غائب</b> في السجل.</p>
+          <div class="row" style="margin-top:10px"><span class="badge ok" id="rp-p">حاضر: 0</span><span class="badge err" id="rp-a">غائب: 0</span></div>
         </div>
+        <div class="tbl-wrap">
+          <table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الساعة</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>الحالة</th><th>الطريقة</th><th></th></tr></thead><tbody id="rp-body"></tbody></table>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="v-settings">
+        <div class="page-title"><h2>الإعدادات والنسخ الاحتياطي</h2></div>
         <div class="grid g2">
-          <div class="card"><h3>✅ الحاضرون <span class="badge ok" id="ab-pc">0</span></h3><div class="list" id="ab-present"></div></div>
-          <div class="card"><h3>❌ الغائبون <span class="badge err" id="ab-ac">0</span></h3><div class="list" id="ab-absent"></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REPORTS -->
-    <section class="view" id="v-reports">
-      <div class="page-title"><h2>📊 سجل الحضور والغياب</h2><button class="btn ok" id="rp-export">⬇️ تصدير Excel</button></div>
-      <div class="card" style="margin-bottom:14px">
-        <div class="grid g4">
-          <div><label class="f">من تاريخ</label><input type="date" class="inp" id="rp-from"></div>
-          <div><label class="f">إلى تاريخ</label><input type="date" class="inp" id="rp-to"></div>
-          <div><label class="f">الحالة</label><select class="inp" id="rp-status"><option value="">الكل</option><option value="present">حاضر</option><option value="absent">غائب</option></select></div>
-          <div><label class="f">بحث</label><input class="inp" id="rp-search" placeholder="اسم أو كود"></div>
-        </div>
-        <div class="row" style="margin-top:10px"><span class="badge ok" id="rp-p">حاضر: 0</span><span class="badge err" id="rp-a">غائب: 0</span></div>
-      </div>
-      <div class="tbl-wrap">
-        <table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الساعة</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>الحالة</th><th>الطريقة</th><th></th></tr></thead><tbody id="rp-body"></tbody></table>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="view" id="v-settings">
-      <div class="page-title"><h2>⚙️ الإعدادات والنسخ الاحتياطي</h2></div>
-      <div class="grid g2">
-        <div class="card">
-          <h3>🏫 صورة واسم السيستم</h3>
-          <div class="row" style="margin-bottom:14px">
-            <div class="logo-prev clogo">س</div>
-            <div style="flex:1;min-width:160px">
-              <div class="row">
-                <button class="btn sm" id="set-logo-btn" type="button">🖼️ تغيير الصورة</button>
-                <button class="btn sm sec" id="set-logo-del" type="button" style="display:none">🗑 إزالة</button>
-                <input type="file" id="set-logo-file" accept="image/*" style="display:none">
+          <div class="card">
+            <h3>🏫 صورة واسم السيستم</h3>
+            <div class="row" style="margin-bottom:14px">
+              <div class="logo-prev clogo">س</div>
+              <div style="flex:1;min-width:160px">
+                <div class="row">
+                  <button class="btn sm" id="set-logo-btn" type="button">🖼️ تغيير الصورة</button>
+                  <button class="btn sm sec" id="set-logo-del" type="button" style="display:none">🗑 إزالة</button>
+                  <input type="file" id="set-logo-file" accept="image/*" style="display:none">
+                </div>
+                <p class="small muted" style="margin-top:6px">تظهر في شاشة الدخول، القائمة، وكروت الطلاب.</p>
               </div>
-              <p class="small muted" style="margin-top:6px">تظهر في شاشة الدخول، القائمة، وكروت الطلاب.</p>
             </div>
+            <label class="f">اسم السنتر / السيستم</label>
+            <div class="row"><input class="inp" id="set-name" style="flex:1"><button class="btn" id="set-save">حفظ</button></div>
+            <label class="f" style="margin-top:12px">الكود التالي للطلاب</label>
+            <div class="row"><input class="inp code" id="set-next" type="number" style="flex:1"><button class="btn sec" id="set-next-save">تعديل</button></div>
           </div>
-          <label class="f">اسم السنتر / السيستم</label>
-          <div class="row"><input class="inp" id="set-name" style="flex:1"><button class="btn" id="set-save">حفظ</button></div>
-          <label class="f" style="margin-top:12px">الكود التالي للطلاب</label>
-          <div class="row"><input class="inp code" id="set-next" type="number" style="flex:1"><button class="btn sec" id="set-next-save">تعديل</button></div>
-        </div>
-        <div class="card">
-          <h3>🔑 كلمة مرور الدخول</h3>
-          <form id="pw-form" style="display:grid;gap:10px" autocomplete="off">
-            <div><label class="f">كلمة المرور الحالية</label><input class="inp" id="pw-old" type="password" dir="ltr" required placeholder="•••••"></div>
-            <div><label class="f">كلمة المرور الجديدة</label><input class="inp" id="pw-new" type="password" dir="ltr" required placeholder="أدخل كلمة المرور الجديدة"></div>
-            <div><label class="f">تأكيد كلمة المرور الجديدة</label><input class="inp" id="pw-conf" type="password" dir="ltr" required placeholder="أعد كتابة كلمة المرور"></div>
-            <div class="row">
-              <button class="btn ok" type="submit">💾 تغيير كلمة المرور</button>
-              <button class="btn sec" type="button" id="set-lock">🔒 قفل البرنامج الآن</button>
-            </div>
-          </form>
-        </div>
-        <div class="card" style="grid-column:1/-1">
-          <h3>☁️ الربط مع Firebase (مزامنة الكمبيوتر والموبايل)</h3>
-          <div id="fb-status" class="small" style="margin-bottom:10px"></div>
-          <div id="fb-on" style="display:none">
-            <div class="row">
-              <button class="btn" id="fb-upload" style="display:none">⬆️ رفع بيانات الجهاز المحلية إلى Firebase</button>
-              <button class="btn ghost" id="fb-remove" style="color:var(--err)">إلغاء الربط</button>
-            </div>
+          <div class="card">
+            <h3>🔑 كلمة مرور الدخول</h3>
+            <form id="pw-form" style="display:grid;gap:10px" autocomplete="off">
+              <div><label class="f">كلمة المرور الحالية</label><input class="inp" id="pw-old" type="password" dir="ltr" required placeholder="•••••"></div>
+              <div><label class="f">كلمة المرور الجديدة</label><input class="inp" id="pw-new" type="password" dir="ltr" required placeholder="أدخل كلمة المرور الجديدة"></div>
+              <div><label class="f">تأكيد كلمة المرور الجديدة</label><input class="inp" id="pw-conf" type="password" dir="ltr" required placeholder="أعد كتابة كلمة المرور"></div>
+              <div class="row">
+                <button class="btn ok" type="submit">💾 تغيير كلمة المرور</button>
+                <button class="btn sec" type="button" id="set-lock">🔒 قفل البرنامج الآن</button>
+              </div>
+            </form>
           </div>
-          <div id="fb-off">
-            <p class="small muted" style="margin-bottom:8px">الصق هنا كود الإعداد <b>firebaseConfig</b> من مشروعك على Firebase (Project settings ← Your apps ← Web app) ثم اضغط "ربط".</p>
-            <textarea class="inp" id="fb-cfg" dir="ltr" style="font-family:Consolas,monospace;font-size:12px;min-height:130px;text-align:left" placeholder='const firebaseConfig = {
+          <div class="card" style="grid-column:1/-1">
+            <h3>☁️ الربط مع Firebase (مزامنة الكمبيوتر والموبايل)</h3>
+            <div id="fb-status" class="small" style="margin-bottom:10px"></div>
+            <div id="fb-on" style="display:none">
+              <div class="row">
+                <button class="btn" id="fb-upload" style="display:none">⬆️ رفع بيانات الجهاز المحلية إلى Firebase</button>
+                <button class="btn ghost" id="fb-remove" style="color:var(--err)">إلغاء الربط</button>
+              </div>
+            </div>
+            <div id="fb-off">
+              <p class="small muted" style="margin-bottom:8px">الصق هنا كود الإعداد <b>firebaseConfig</b> من مشروعك على Firebase (Project settings ← Your apps ← Web app) ثم اضغط "ربط".</p>
+              <textarea class="inp" id="fb-cfg" dir="ltr" style="font-family:Consolas,monospace;font-size:12px;min-height:130px;text-align:left" placeholder='const firebaseConfig = {
   apiKey: "...",
   authDomain: "....firebaseapp.com",
   projectId: "...",
@@ -399,42 +574,44 @@ tbody tr:hover{background:#fafbff}
   messagingSenderId: "...",
   appId: "..."
 };'></textarea>
-            <button class="btn ok" id="fb-connect" style="margin-top:10px">🔗 ربط مع Firebase</button>
+              <button class="btn ok" id="fb-connect" style="margin-top:10px">🔗 ربط مع Firebase</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>💾 النسخ الاحتياطي ونقل البيانات</h3>
+            <p class="small muted" style="margin-bottom:12px" id="bk-hint">البيانات تُحفظ على هذا الجهاز فقط. لنقل البيانات من الكمبيوتر للموبايل (أو العكس): اعمل "تصدير نسخة" وانقل الملف ثم "استيراد نسخة" على الجهاز الآخر.</p>
+            <div class="row">
+              <button class="btn ok" id="bk-export">⬇️ تصدير نسخة احتياطية</button>
+              <button class="btn sec" id="bk-import">⬆️ استيراد نسخة</button>
+              <input type="file" id="bk-file" accept=".json,application/json" style="display:none">
+            </div>
+            <p class="small muted" style="margin-top:12px" id="bk-last"></p>
+          </div>
+          <div class="card">
+            <h3>📲 تثبيت البرنامج على الموبايل</h3>
+            <p class="small muted">افتح البرنامج من متصفح Chrome على الموبايل ثم من القائمة ⋮ اختر <b>"إضافة إلى الشاشة الرئيسية"</b> ليظهر كتطبيق.</p>
+            <button class="btn" id="installBtn" style="margin-top:10px;display:none">📲 تثبيت الآن</button>
+          </div>
+          <div class="card" style="grid-column:1/-1">
+            <h3 style="color:var(--err)">⚠️ منطقة الخطر</h3>
+            <div class="row">
+              <button class="btn sec" id="dz-att">مسح سجل الحضور فقط</button>
+              <button class="btn err" id="dz-all">مسح كل البيانات</button>
+            </div>
           </div>
         </div>
-        <div class="card">
-          <h3>💾 النسخ الاحتياطي ونقل البيانات</h3>
-          <p class="small muted" style="margin-bottom:12px" id="bk-hint">البيانات تُحفظ على هذا الجهاز فقط. لنقل البيانات من الكمبيوتر للموبايل (أو العكس): اعمل "تصدير نسخة" وانقل الملف ثم "استيراد نسخة" على الجهاز الآخر.</p>
-          <div class="row">
-            <button class="btn ok" id="bk-export">⬇️ تصدير نسخة احتياطية</button>
-            <button class="btn sec" id="bk-import">⬆️ استيراد نسخة</button>
-            <input type="file" id="bk-file" accept=".json,application/json" style="display:none">
-          </div>
-          <p class="small muted" style="margin-top:12px" id="bk-last"></p>
-        </div>
-        <div class="card">
-          <h3>📲 تثبيت البرنامج على الموبايل</h3>
-          <p class="small muted">افتح البرنامج من متصفح Chrome على الموبايل ثم من القائمة ⋮ اختر <b>"إضافة إلى الشاشة الرئيسية"</b> ليظهر كتطبيق.</p>
-          <button class="btn" id="installBtn" style="margin-top:10px;display:none">📲 تثبيت الآن</button>
-        </div>
-        <div class="card">
-          <h3 style="color:var(--err)">⚠️ منطقة الخطر</h3>
-          <div class="row">
-            <button class="btn sec" id="dz-att">مسح سجل الحضور فقط</button>
-            <button class="btn err" id="dz-all">مسح كل البيانات</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
+  <!-- Mobile Bottom Navigation -->
   <nav class="bnav">
-    <button class="active" data-v="dash"><span class="ic">🏠</span>الرئيسية</button>
-    <button data-v="students"><span class="ic">👨‍🎓</span>الطلاب</button>
-    <button data-v="add"><span class="ic">➕</span>إضافة</button>
-    <button data-v="att"><span class="ic">✅</span>الحضور</button>
-    <button data-v="reports"><span class="ic">📊</span>السجل</button>
-    <button data-v="settings"><span class="ic">⚙️</span>المزيد</button>
+    <button class="active" data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
+    <button data-v="students"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>الطلاب</button>
+    <button data-v="add"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>إضافة</button>
+    <button data-v="att"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg>الحضور</button>
+    <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>السجل</button>
+    <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>المزيد</button>
   </nav>
 </div>
 
@@ -3059,7 +3236,7 @@ function qrDataURL(code,cell=8){return qrObj(QR_PREFIX+code).createDataURL(cell,
 function cardCanvas(st){
   const W=900,H=520,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#312e81');g.addColorStop(1,'#6366f1');
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#085763');g.addColorStop(1,'#17a0ab');
   x.fillStyle=g;x.fillRect(0,0,W,100);
   let titleRight=W-40;
   if(logoImg&&logoImg.complete&&logoImg.naturalWidth){
@@ -3070,13 +3247,13 @@ function cardCanvas(st){
   x.font='22px Tahoma, Arial';x.textAlign='left';x.direction='ltr';x.fillText('Student Card',40,62);
   const q=qrObj(QR_PREFIX+st.code),n=q.getModuleCount(),size=340,cs=size/n,ox=40,oy=140;
   x.fillStyle='#000';for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))x.fillRect(ox+col*cs,oy+r*cs,Math.ceil(cs),Math.ceil(cs));
-  x.direction='rtl';x.textAlign='right';x.fillStyle='#0f172a';
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#162936';
   let y=180;x.font='bold 40px Tahoma, Arial';x.fillText(st.name,W-40,y);
-  y+=70;x.font='26px Tahoma, Arial';x.fillStyle='#475569';x.fillText(gradeLabel(st),W-40,y);
+  y+=70;x.font='26px Tahoma, Arial';x.fillStyle='#4a6171';x.fillText(gradeLabel(st),W-40,y);
   y+=60;x.fillText('بداية الاشتراك: '+subLabel(st),W-40,y);
-  y+=90;x.fillStyle='#4338ca';x.font='bold 64px Consolas, monospace';x.fillText(st.code,W-40,y);
-  x.font='20px Tahoma';x.fillStyle='#94a3b8';x.fillText('كود الطالب',W-40,y-62);
-  x.strokeStyle='#e2e8f0';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
+  y+=90;x.fillStyle='#0d7482';x.font='bold 64px Consolas, monospace';x.fillText(st.code,W-40,y);
+  x.font='20px Tahoma';x.fillStyle='#8aa0b0';x.fillText('كود الطالب',W-40,y-62);
+  x.strokeStyle='#d7e5ea';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
   return c;
 }
 function downloadCard(id){const st=getStudent(id);const a=document.createElement('a');a.href=cardCanvas(st).toDataURL('image/png');a.download='كارت_'+st.code+'_'+st.name+'.png';a.click()}
@@ -3088,21 +3265,25 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',add:'إضافة طالب',att:'الحضور والغياب',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
   currentView=v;
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='att')stopCam();
   if(v==='add'&&!$('#f-id').value)resetForm();
   render();window.scrollTo(0,0);
-  if(v==='att'&&window.innerWidth>900)setTimeout(()=>$('#att-input').focus(),100);
+  if(v==='att'&&window.innerWidth>960)setTimeout(()=>$('#att-input').focus(),100);
 }
 $$('[data-v]').forEach(b=>b.onclick=()=>{if(b.dataset.v==='add')$('#f-id').value='';go(b.dataset.v)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='add')$('#f-id').value='';go(g.dataset.go)}});
 
 function render(){
   applyBrand();
+  const t=today(),pc=new Set(DB.attendance.filter(a=>a.date===t&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;
+  if($('#head-att-pill'))$('#head-att-pill').textContent='حضور اليوم: '+pc;
   if(currentView==='dash')renderDash();
   if(currentView==='students')renderStudents();
   if(currentView==='add'&&!$('#f-id').value)$('#f-code').value=String(nextCodePreview());
@@ -3464,6 +3645,15 @@ $('#pw-form').onsubmit=e=>{
 };
 $('#side-lock').onclick=lockApp;
 $('#set-lock').onclick=lockApp;
+if($('#mob-lock'))$('#mob-lock').onclick=lockApp;
+if($('#top-search')){
+  $('#top-search').onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();const q=$('#top-search').value.trim();go('students');$('#st-search').value=q;renderStudents()}
+  };
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#top-search').focus();$('#top-search').select()}
+  });
+}
 
 $('#bk-export').onclick=async()=>{
   try{if(FB.on)toast('جاري تجهيز النسخة...');const d=await Store.allData();localStorage.setItem(LS_BACKUP,Date.now());
@@ -3521,7 +3711,12 @@ $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prom
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* Clock & day change */
-function tickClock(){const d=new Date();const s=DAYS[d.getDay()]+' '+fmtDate(ymd(d))+' — '+timeStr(d);$('#clock').textContent=s;$('#clock2').textContent=s}
+function tickClock(){
+  const d=new Date(),h=d.getHours(),s=DAYS[d.getDay()]+' '+fmtDate(ymd(d))+' — '+timeStr(d);
+  $('#clock').textContent=s;$('#clock2').textContent=s;
+  if($('#hero-clock'))$('#hero-clock').textContent=s;
+  if($('#hero-greet'))$('#hero-greet').textContent=(h>=5&&h<12?'صباح الخير، أهلاً بك ☀️':'مساء الخير، أهلاً بك 🌙');
+}
 setInterval(tickClock,1000);tickClock();
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();$('#ab-date').value=lastDay;if(FB.on)startListeners();render()}},30000);
 window.addEventListener('storage',e=>{if(e.key===LS_KEY&&!FB.on){DB=loadDB();checkGate()}});
