@@ -184,6 +184,12 @@ tbody tr:hover{background:#f4fafb}
 .list .it{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 6px;border-bottom:1px dashed var(--bd)}
 .list .it:last-child{border-bottom:0}
 .clock{font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.today-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:#f4f7fb;border:1px solid #e2e8f0;color:#0f172a;font-size:12.5px;line-height:1.35;white-space:nowrap}
+.today-pill .tp-ic{display:inline-flex;align-items:center;justify-content:center;color:#b08018;flex:none}
+.today-pill .tp-ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.today-pill .tp-lbl{color:#64748b;font-weight:500}
+.today-pill .tp-val{color:#0f172a;font-weight:800}
+.hero .today-pill{margin-top:8px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.35);box-shadow:0 4px 12px rgba(5,45,54,.14)}
 
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(12,35,48,.52);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
@@ -401,7 +407,6 @@ tbody tr:hover{background:#f4fafb}
     <header class="dhead">
       <div class="dhead-title">
         <strong id="head-title">الرئيسية</strong>
-        <span id="clock"></span>
       </div>
       <div class="gsearch">
         <span class="gs-ic"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -409,6 +414,7 @@ tbody tr:hover{background:#f4fafb}
         <kbd>Ctrl K</kbd>
       </div>
       <div class="dhead-pills">
+        <span class="today-pill" id="clock"></span>
         <span class="pill-badge" id="head-att-pill">حضور اليوم: 0</span>
         <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
       </div>
@@ -420,7 +426,8 @@ tbody tr:hover{background:#f4fafb}
         <div class="hero">
           <div class="hero-txt">
             <h2 id="hero-greet">أهلاً بك</h2>
-            <p><span class="cname">إدارة سنتر السنتر</span> • <span id="hero-clock"></span></p>
+            <p><span class="cname">إدارة سنتر السنتر</span></p>
+            <div class="today-pill" id="hero-clock"></div>
           </div>
           <div class="hero-stats">
             <div class="hstat"><b id="s-total">0</b><span>إجمالي الطلاب</span></div>
@@ -640,7 +647,7 @@ tbody tr:hover{background:#f4fafb}
 
       <!-- ATTENDANCE -->
       <section class="view" id="v-att">
-        <div class="page-title"><h2>الحضور والغياب</h2><span class="clock" id="clock2"></span></div>
+        <div class="page-title"><h2>الحضور والغياب</h2><span class="today-pill" id="clock2"></span></div>
         <div class="seg" style="margin-bottom:14px">
           <button class="active" data-tab="mark">تسجيل الحضور</button>
           <button data-tab="absent">متابعة الغياب</button>
@@ -673,7 +680,7 @@ tbody tr:hover{background:#f4fafb}
           <div class="card" style="margin-top:16px">
             <div class="row" style="justify-content:space-between;margin-bottom:8px">
               <h3 style="margin:0">📋 حضور اليوم <span class="badge ok" id="today-count">0</span></h3>
-              <span class="small muted" id="today-label"></span>
+              <span class="today-pill" id="today-label"></span>
             </div>
             <div class="tbl-wrap">
               <table><thead><tr><th>#</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>اليوم</th><th>الساعة</th><th>طريقة التسجيل</th><th></th></tr></thead><tbody id="today-body"></tbody></table>
@@ -3901,7 +3908,7 @@ attInput.onkeydown=e=>{
 };
 
 function renderToday(){
-  const t=today();$('#today-label').textContent=dayNameOf(t)+' '+fmtDate(t);
+  const t=today();$('#today-label').innerHTML=todayPillHTML();
   const list=DB.attendance.filter(a=>a.date===t&&a.status==='present').sort((a,b)=>b.ts-a.ts);
   $('#today-count').textContent=list.length;
   $('#today-body').innerHTML=list.length?list.map((a,i)=>{const s=getStudent(a.studentId)||a;return `<tr><td>${list.length-i}</td><td class="code">${esc(a.code)}</td><td><b>${esc(sName(a))}</b></td><td>${esc(gradeLabel(s))}</td><td>${esc(a.day)}</td><td><span class="badge ok">${esc(a.time)}</span></td><td>${esc(METHODS[a.method]||a.method)}</td>
@@ -4143,10 +4150,15 @@ $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prom
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* Clock & day change */
+const toArDigits=v=>String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function fmtTodayAr(d=new Date()){return `${DAYS[d.getDay()]}، ${toArDigits(d.getDate())} ${MONTHS[d.getMonth()]} ${toArDigits(d.getFullYear())}`}
+function todayPillHTML(d=new Date()){
+  return `<span class="tp-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="tp-lbl">اليوم</span><b class="tp-val">${fmtTodayAr(d)}</b>`;
+}
 function tickClock(){
-  const d=new Date(),h=d.getHours(),s=DAYS[d.getDay()]+' '+fmtDate(ymd(d))+' — '+timeStr(d);
-  $('#clock').textContent=s;$('#clock2').textContent=s;
-  if($('#hero-clock'))$('#hero-clock').textContent=s;
+  const d=new Date(),h=d.getHours(),pill=todayPillHTML(d);
+  $('#clock').innerHTML=pill;$('#clock2').innerHTML=pill;
+  if($('#hero-clock'))$('#hero-clock').innerHTML=pill;
   if($('#hero-greet'))$('#hero-greet').textContent=(h>=5&&h<12?'صباح الخير، أهلاً بك ☀️':'مساء الخير، أهلاً بك 🌙');
 }
 setInterval(tickClock,1000);tickClock();
