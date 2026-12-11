@@ -219,6 +219,29 @@ tbody tr:hover{background:#f4fafb}
 .qs-paybar{background:#f4fbf7;border:1.5px solid #bce8ce;border-radius:14px;padding:14px 16px;margin-bottom:16px}
 @media (max-width:640px){.qs-modes{grid-template-columns:1fr}}
 
+/* Stage Progress Cards (Dashboard) */
+.sp-list{display:grid;gap:12px}
+.sp-card{background:#fbfdff;border:1px solid var(--bd);border-radius:15px;padding:13px 15px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.sp-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,43,58,.07);border-color:var(--sp-bd,var(--pri-b))}
+.sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sp-title{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:14.5px;font-weight:700;color:var(--txt)}
+.sp-ic{width:30px;height:30px;border-radius:50%;background:var(--sp-c,#059669);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 10px var(--sp-sh,rgba(5,150,105,.28))}
+.sp-ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sp-nums{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
+.sp-nums b{font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--sp-c,#059669);line-height:1}
+.sp-nums span{font-size:12px;color:var(--mut);font-weight:500}
+.sp-track{position:relative;height:10px;border-radius:999px;background:#e9eff5;overflow:visible;margin-bottom:10px}
+.sp-fill{position:relative;height:100%;border-radius:999px;background:var(--sp-g,linear-gradient(90deg,#10b981,#059669));transition:width .55s cubic-bezier(.22,1,.36,1);min-width:0}
+.sp-dot{position:absolute;left:-2px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--sp-c,#059669);box-shadow:0 0 0 3px var(--sp-sh,rgba(5,150,105,.22))}
+.sp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sp-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--sp-bg,#e6f7ed);color:var(--sp-c,#059669);border:1px solid var(--sp-bd,#bbf7d0);font-variant-numeric:tabular-nums}
+.sp-grades{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sp-gchip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:500;background:#fef6e7;color:#9a5b13;border:1px solid #f5ddb0}
+.sp-gchip.empty-g{background:#f3f6f9;color:#7a90a0;border-color:#e2e8f0}
+.sp-pri{--sp-c:#059669;--sp-g:linear-gradient(90deg,#34d399,#059669);--sp-bg:#ecfdf5;--sp-bd:#a7f3d0;--sp-sh:rgba(5,150,105,.24)}
+.sp-prep{--sp-c:#2563eb;--sp-g:linear-gradient(90deg,#60a5fa,#2563eb);--sp-bg:#eff6ff;--sp-bd:#bfdbfe;--sp-sh:rgba(37,99,235,.24)}
+.sp-sec{--sp-c:#0d7482;--sp-g:linear-gradient(90deg,#2dd4bf,#0d7482);--sp-bg:#ecfeff;--sp-bd:#a5f3fc;--sp-sh:rgba(13,116,130,.24)}
+
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(12,35,48,.52);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal.show{display:flex}
@@ -3711,9 +3734,25 @@ function renderDash(){
   const pc=[...present].filter(id=>getStudent(id)).length;
   $('#s-total').textContent=total;$('#s-present').textContent=pc;$('#s-absent').textContent=Math.max(total-pc,0);
   $('#s-rate').textContent=total?Math.round(pc/total*100)+'%':'0%';
-  $('#stage-stats').innerHTML=Object.entries(STAGES).map(([k,v])=>{const n=DB.students.filter(s=>s.stage===k).length;
-    const gr=[];for(let i=1;i<=v.grades;i++){const c=DB.students.filter(s=>s.stage===k&&+s.grade===i).length;if(c)gr.push(ORD[i]+': '+c)}
-    return `<div class="it"><div><b>${v.full}</b><div class="small muted">${gr.join(' • ')||'لا يوجد طلاب'}</div></div><span class="badge">${n}</span></div>`}).join('');
+  const stgCls={primary:'sp-pri',prep:'sp-prep',secondary:'sp-sec'};
+  const arN=v=>typeof toArDigits==='function'?toArDigits(v):String(v);
+  $('#stage-stats').innerHTML='<div class="sp-list">'+Object.entries(STAGES).map(([k,v])=>{
+    const n=DB.students.filter(s=>s.stage===k).length;
+    const pct=total?Math.round((n/total)*100):0;
+    const gr=[];for(let i=1;i<=v.grades;i++){const c=DB.students.filter(s=>s.stage===k&&+s.grade===i).length;if(c)gr.push(`<span class="sp-gchip">${ORD[i]}: ${arN(c)}</span>`)}
+    const chips=gr.length?gr.join(''):'<span class="sp-gchip empty-g">لا يوجد طلاب</span>';
+    return `<div class="sp-card ${stgCls[k]||'sp-sec'}" onclick="go('students');$('#st-stage').value='${k}';fillGradeSelect($('#st-grade'),'${k}','كل الصفوف');renderStudents()">
+      <div class="sp-top">
+        <div class="sp-title"><span class="sp-ic"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>${v.full}</div>
+        <div class="sp-nums"><b>${arN(n)}</b><span>/ ${arN(total)} طالب</span></div>
+      </div>
+      <div class="sp-track"><div class="sp-fill" style="width:${pct}%">${pct>0?'<span class="sp-dot"></span>':''}</div></div>
+      <div class="sp-foot">
+        <span class="sp-pill">✔ ${arN(pct)}٪ من الإجمالي</span>
+        <div class="sp-grades">${chips}</div>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
   const rec=DB.attendance.filter(a=>a.date===t&&a.status==='present').sort((a,b)=>b.ts-a.ts).slice(0,8);
   $('#dash-recent').innerHTML=rec.length?rec.map(a=>`<div class="it"><div><b>${esc(sName(a))}</b> <span class="code small">${esc(a.code)}</span></div><span class="badge ok">${esc(a.time)}</span></div>`).join(''):'<div class="empty">لم يتم تسجيل حضور اليوم بعد</div>';
 }
