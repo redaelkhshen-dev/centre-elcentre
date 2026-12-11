@@ -191,6 +191,20 @@ tbody tr:hover{background:#f4fafb}
 .today-pill .tp-val{color:#0f172a;font-weight:800}
 .hero .today-pill{margin-top:8px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.35);box-shadow:0 4px 12px rgba(5,45,54,.14)}
 
+/* Quick Scan Mode Switcher */
+.qs-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.qs-mode{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:15px;border:2px solid var(--bd);background:var(--card);cursor:pointer;text-align:right;transition:all .2s ease;box-shadow:var(--sh)}
+.qs-mode:hover{border-color:var(--pri-b);transform:translateY(-2px)}
+.qs-mode .qmi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.qs-mode b{display:block;font-size:15px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.qs-mode small{display:block;font-size:12px;color:var(--mut)}
+.qs-mode.active.m-att{border-color:var(--pri);background:var(--pri-l);box-shadow:0 6px 18px rgba(13,116,130,.14)}
+.qs-mode.active.m-att .qmi{background:linear-gradient(135deg,var(--pri-d),var(--pri2));color:#fff}
+.qs-mode.active.m-pay{border-color:var(--ok);background:var(--ok-l);box-shadow:0 6px 18px rgba(21,128,61,.14)}
+.qs-mode.active.m-pay .qmi{background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
+.qs-paybar{background:#f4fbf7;border:1.5px solid #bce8ce;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+@media (max-width:640px){.qs-modes{grid-template-columns:1fr}}
+
 /* Modal */
 .modal{position:fixed;inset:0;background:rgba(12,35,48,.52);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal.show{display:flex}
@@ -364,6 +378,10 @@ tbody tr:hover{background:#f4fafb}
     </button>
 
     <div class="nav-sec">المتابعة والمالية</div>
+    <button class="nav-btn" data-v="qscan">
+      <span class="ni t-teal"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M13 7l-3 5h4l-3 5"/></svg></span>
+      مسح سريع
+    </button>
     <button class="nav-btn" data-v="att">
       <span class="ni t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
       الحضور والغياب
@@ -441,6 +459,10 @@ tbody tr:hover{background:#f4fafb}
           <h3><span class="dot-ic"><svg class="ico" style="width:15px;height:15px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>الوصول السريع</h3>
         </div>
         <div class="qgrid">
+          <button class="qcard" data-go="qscan">
+            <span class="qic t-teal"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M13 7l-3 5h4l-3 5"/></svg></span>
+            <div><b>مسح سريع (حضور / دفع)</b><small>دفع الشهر أو الحضور بـ QR • الكود • الاسم</small></div>
+          </button>
           <button class="qcard" data-go="att">
             <span class="qic t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
             <div><b>تسجيل الحضور بـ QR</b><small>كاميرا QR • الكود • اسم الطالب</small></div>
@@ -645,6 +667,74 @@ tbody tr:hover{background:#f4fafb}
         </div>
       </section>
 
+      <!-- QUICK SCAN -->
+      <section class="view" id="v-qscan">
+        <div class="page-title">
+          <h2>⚡ مسح سريع</h2>
+          <span class="today-pill" id="qs-clock"></span>
+        </div>
+
+        <div class="qs-modes">
+          <button type="button" class="qs-mode m-pay active" data-qsmode="pay">
+            <span class="qmi t-green"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+            <div><b>دفع اشتراك الشهر</b><small>امسح QR أو اكتب الكود / الاسم لتسجيل الدفع فوراً</small></div>
+          </button>
+          <button type="button" class="qs-mode m-att" data-qsmode="att">
+            <span class="qmi t-teal"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
+            <div><b>تسجيل الحضور</b><small>امسح QR أو اكتب الكود / الاسم لتسجيل حضور اليوم</small></div>
+          </button>
+        </div>
+
+        <div class="qs-paybar" id="qs-paybar">
+          <div class="grid g4" style="align-items:end">
+            <div><label class="f">الشهر</label><select class="inp" id="qs-month"></select></div>
+            <div><label class="f">السنة</label><input class="inp" type="number" id="qs-year" min="2020" max="2040" dir="ltr" style="text-align:center"></div>
+            <div><label class="f">المبلغ (ج.م)</label><input class="inp" type="number" min="0" step="1" id="qs-amt" placeholder="مثال: 200" dir="ltr" style="text-align:right"></div>
+            <div><label class="f">ملاحظات (اختياري)</label><input class="inp" id="qs-notes" placeholder="كاش / فودافون كاش"></div>
+          </div>
+          <label class="row small" style="margin-top:10px;cursor:pointer;gap:7px;color:#14532d;font-weight:500">
+            <input type="checkbox" id="qs-also-att"> تسجيل حضور اليوم تلقائياً مع الدفع
+          </label>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <h3>📷 المسح بكاميرا QR</h3>
+            <div class="scan-box" id="qs-scanBox">
+              <div class="ph" style="text-align:center;padding:20px">📷<br>اضغط "تشغيل الكاميرا" ثم وجّه كارت الطالب نحو الكاميرا</div>
+              <video id="qs-video" playsinline muted></video>
+              <div class="scan-frame"><div class="scan-line"></div></div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button class="btn" id="qs-camStart">▶️ تشغيل الكاميرا</button>
+              <button class="btn err" id="qs-camStop" style="display:none">⏹ إيقاف</button>
+              <button class="btn sec" id="qs-camFlip" style="display:none">🔄 تبديل الكاميرا</button>
+            </div>
+            <canvas id="qs-canvas" style="display:none"></canvas>
+          </div>
+          <div class="card">
+            <h3 id="qs-inp-title">⌨️ دفع الشهر بالاسم أو الكود أو قارئ QR</h3>
+            <input class="inp" id="qs-input" placeholder="اكتب كود الطالب أو اسمه أو امسح بقارئ QR ثم Enter" style="font-size:16px;padding:14px">
+            <p class="small muted" style="margin-top:6px">💡 يدعم قارئ الباركود/QR الموصل بالكمبيوتر مباشرة — ضع المؤشر هنا وامسح الكارت.</p>
+            <div class="sugg" id="qs-sugg"></div>
+            <div class="result" id="qs-result"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <h3 style="margin:0">⚡ أحدث عمليات المسح السريع <span class="badge ok" id="qs-log-count">0</span></h3>
+            <button class="btn sm sec" id="qs-clear-log">مسح القائمة</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>الوقت</th><th>العملية</th><th>الكود</th><th>اسم الطالب</th><th>الصف</th><th>التفاصيل</th><th>إجراء</th></tr></thead>
+              <tbody id="qs-log-body"><tr><td colspan="7" class="empty">ابدأ المسح بـ QR أو البحث بالكود أو الاسم لعرض العمليات هنا</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- ATTENDANCE -->
       <section class="view" id="v-att">
         <div class="page-title"><h2>الحضور والغياب</h2><span class="today-pill" id="clock2"></span></div>
@@ -809,6 +899,7 @@ tbody tr:hover{background:#f4fafb}
   <nav class="bnav">
     <button class="active" data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
     <button data-v="students"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>الطلاب</button>
+    <button data-v="qscan"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M13 7l-3 5h4l-3 5"/></svg>مسح سريع</button>
     <button data-v="att"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg>الحضور</button>
     <button data-v="payments"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>المدفوعات</button>
     <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>السجل</button>
@@ -3529,7 +3620,7 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
-const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
   if(v==='add'){go('students');showStudentForm(false);return}
@@ -3538,9 +3629,11 @@ function go(v){
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='att')stopCam();
+  if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
   render();window.scrollTo(0,0);
   if(v==='att'&&window.innerWidth>960)setTimeout(()=>$('#att-input').focus(),100);
+  if(v==='qscan'&&window.innerWidth>960)setTimeout(()=>$('#qs-input').focus(),100);
 }
 $$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
@@ -3551,6 +3644,7 @@ function render(){
   if($('#head-att-pill'))$('#head-att-pill').textContent='حضور اليوم: '+pc;
   if(currentView==='dash')renderDash();
   if(currentView==='students'){renderStudents();if($('#st-form-panel').style.display!=='none'&&!$('#f-id').value){const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;updateCardPreview()}}
+  if(currentView==='qscan'&&typeof renderQsLog==='function')renderQsLog();
   if(currentView==='att'){renderToday();renderAbsent()}
   if(currentView==='payments')renderPayments();
   if(currentView==='reports')renderReports();
@@ -3571,10 +3665,16 @@ $('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').va
 (function(){let h='<option value="">اليوم</option>';for(let i=1;i<=31;i++)h+=`<option value="${i}">${i}</option>`;$('#f-day').innerHTML=h;
  $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
  const now=new Date(),y=now.getFullYear();
- $('#pay-month').innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
+ const mOpts=MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
+ $('#pay-month').innerHTML=mOpts;
  $('#pay-month').value=String(now.getMonth()+1);
  $('#pay-year').innerHTML=[y-1,y,y+1].map(yr=>`<option value="${yr}">${yr}</option>`).join('');
  $('#pay-year').value=String(y);
+ $('#qs-month').innerHTML=mOpts;
+ $('#qs-month').value=String(now.getMonth()+1);
+ $('#qs-year').value=String(y);
+ const la=localStorage.getItem('centerSystem_lastAmt')||'';
+ if(la)$('#qs-amt').value=la;
 })();
 
 function setFormStage(stage,grade){
@@ -3987,7 +4087,187 @@ function onScan(text){
 }
 $('#camStart').onclick=startCam;$('#camStop').onclick=stopCam;
 $('#camFlip').onclick=()=>{facing=facing==='environment'?'user':'environment';stopCam();startCam()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopCam();if(typeof stopQsCam==='function')stopQsCam()}});
+
+/* ============ Quick Scan (مسح سريع: دفع الشهر + حضور) ============ */
+let qsMode='pay',qsLog=[],qsStream=null,qsCamOn=false,qsFacing='environment',qsLastScan={t:'',at:0},qsTimer=null;
+const qsVideo=$('#qs-video'),qsCv=$('#qs-canvas'),qsCx=qsCv.getContext('2d',{willReadFrequently:true});
+function qsPayInfo(){
+  const month=Math.max(1,Math.min(12,+$('#qs-month').value||(new Date().getMonth()+1)));
+  const year=+$('#qs-year').value||new Date().getFullYear();
+  return{month,year,mk:year+'-'+pad(month)};
+}
+$$('[data-qsmode]').forEach(b=>b.onclick=()=>{
+  qsMode=b.dataset.qsmode;
+  $$('[data-qsmode]').forEach(x=>x.classList.toggle('active',x.dataset.qsmode===qsMode));
+  $('#qs-paybar').style.display=qsMode==='pay'?'':'none';
+  $('#qs-inp-title').textContent=qsMode==='pay'?'⌨️ دفع الشهر بالاسم أو الكود أو قارئ QR':'⌨️ تسجيل الحضور بالاسم أو الكود أو قارئ QR';
+  $('#qs-result').className='result';
+  if($('#qs-input').value.trim())renderQsSugg();else $('#qs-sugg').innerHTML='';
+  if(window.innerWidth>960)$('#qs-input').focus();
+});
+['#qs-month','#qs-year'].forEach(s=>$(s).onchange=()=>{if($('#qs-input').value.trim())renderQsSugg()});
+
+function showQsResult(type,html){
+  const r=$('#qs-result');r.className='result show '+type;r.innerHTML=html;
+  if(window.innerWidth<=900&&!qsCamOn)r.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function qsUndoPay(id){
+  if(!confirm('التراجع وحذف هذا الدفع؟'))return;
+  Store.delPayment(id);
+  qsLog=qsLog.filter(x=>x.payId!==id);
+  $('#qs-result').className='result';
+  renderQsLog();toast('تم التراجع عن الدفع');
+}
+function qsProcessStudent(st,method){
+  const now=new Date(),date=ymd(now),tm=timeStr(now);
+  if(qsMode==='att'){
+    const ex=DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present');
+    if(ex){
+      beep(false);
+      showQsResult('dup',`<div class="ri">⚠️</div><div style="flex:1;min-width:0"><b>${esc(st.name)}</b> <span class="code">${esc(st.code)}</span>
+        <div class="small">${esc(gradeLabel(st))}</div>
+        <div class="small">مسجّل حضور بالفعل اليوم — الساعة <b>${esc(ex.time)}</b></div></div>
+        <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,presentMsg(st,ex))}">💬 إبلاغ ولي الأمر</a>`);
+      return false;
+    }
+    const rec={id:attId(st.id,date),studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),method,status:'present'};
+    Store.putAtt([rec]);beep(true);
+    qsLog.unshift({time:tm,type:'att',code:st.code,name:st.name,grade:gradeLabel(st),detail:'حضور اليوم ('+(METHODS[method]||method)+')',wa:st.parentWa?waLink(st.parentWa,presentMsg(st,rec)):''});
+    if(qsLog.length>30)qsLog.pop();
+    showQsResult('ok',`<div class="ri">✅</div><div style="flex:1;min-width:0"><b>${esc(st.name)}</b> <span class="code">${esc(st.code)}</span>
+      <div class="small">${esc(gradeLabel(st))}</div>
+      <div class="small">تم تسجيل الحضور بنجاح — الساعة <b>${esc(tm)}</b></div></div>
+      <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,presentMsg(st,rec))}">💬 إبلاغ ولي الأمر</a>`);
+    renderQsLog();
+    if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===date&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
+    return true;
+  }
+  const {month,year,mk}=qsPayInfo();
+  const pid=payId(st.id,mk);
+  const exPay=DB.payments.find(p=>p.id===pid);
+  if(exPay){
+    beep(false);
+    showQsResult('dup',`<div class="ri">⚠️</div><div style="flex:1;min-width:0"><b>${esc(st.name)}</b> <span class="code">${esc(st.code)}</span>
+      <div class="small">${esc(gradeLabel(st))}</div>
+      <div class="small">مدفوع بالفعل لشهر <b>${MONTHS[month-1]} ${year}</b> — بتاريخ ${esc(exPay.day)} ${esc(fmtDate(exPay.date))}${exPay.amount?` (${esc(exPay.amount)} ج.م)`:''}</div></div>
+      <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,payReceiptMsg(st,exPay))}">💬 إرسال الإيصال</a>`);
+    return false;
+  }
+  const amt=+$('#qs-amt').value||0,notes=$('#qs-notes').value.trim();
+  if(amt)localStorage.setItem('centerSystem_lastAmt',String(amt));
+  const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month,year,monthKey:mk,amount:amt,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),notes};
+  Store.putPayment(payRec);
+  let attAdded=false;
+  if($('#qs-also-att').checked&&!DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present')){
+    const attRec={id:attId(st.id,date),studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),method,status:'present'};
+    Store.putAtt([attRec]);attAdded=true;
+  }
+  beep(true);
+  const det=`${MONTHS[month-1]} ${year}`+(amt?` • ${amt} ج.م`:'')+(attAdded?' + حضور':'');
+  qsLog.unshift({time:tm,type:'pay',payId:pid,code:st.code,name:st.name,grade:gradeLabel(st),detail:det,wa:st.parentWa?waLink(st.parentWa,payReceiptMsg(st,payRec)):''});
+  if(qsLog.length>30)qsLog.pop();
+  showQsResult('ok',`<div class="ri">💵</div><div style="flex:1;min-width:0"><b>${esc(st.name)}</b> <span class="code">${esc(st.code)}</span>
+    <div class="small">${esc(gradeLabel(st))}</div>
+    <div class="small">تم تسجيل دفع شهر <b>${MONTHS[month-1]} ${year}</b>${amt?` — المبلغ: <b>${esc(amt)} ج.م</b>`:''}${attAdded?' <span class="badge ok">+ تم تسجيل الحضور</span>':''}</div></div>
+    <div class="row" style="gap:6px"><a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,payReceiptMsg(st,payRec))}">💬 الإيصال</a><button class="btn sec sm" onclick="qsUndoPay('${pid}')">↩️ تراجع</button></div>`);
+  renderQsLog();
+  return true;
+}
+function renderQsLog(){
+  $('#qs-log-count').textContent=qsLog.length;
+  $('#qs-log-body').innerHTML=qsLog.length?qsLog.map(x=>`<tr>
+    <td><span class="badge">${esc(x.time)}</span></td>
+    <td>${x.type==='pay'?'<span class="badge ok">💵 دفع شهر</span>':'<span class="badge">✔ حضور</span>'}</td>
+    <td class="code">${esc(x.code)}</td>
+    <td><b>${esc(x.name)}</b></td>
+    <td>${esc(x.grade)}</td>
+    <td>${esc(x.detail)}</td>
+    <td>${x.wa?`<a class="btn sm wa" target="_blank" href="${x.wa}">💬 واتساب</a>`:'—'}</td>
+  </tr>`).join(''):'<tr><td colspan="7" class="empty">ابدأ المسح بـ QR أو البحث بالكود أو الاسم لعرض العمليات هنا</td></tr>';
+}
+$('#qs-clear-log').onclick=()=>{qsLog=[];renderQsLog()};
+
+const qsInput=$('#qs-input');
+function renderQsSugg(){
+  const v=qsInput.value.trim(),box=$('#qs-sugg');
+  if(!v){box.innerHTML='';return}
+  const q=norm(v),clean=toLatinDigits(v).replace(/^CS:/i,'');
+  const list=DB.students.filter(s=>norm(s.name).includes(q)||s.code.startsWith(clean)).slice(0,8);
+  const t=today(),{mk}=qsPayInfo();
+  box.innerHTML=list.length?list.map(s=>{
+    const done=qsMode==='pay'
+      ?!!DB.payments.find(p=>p.id===payId(s.id,mk))
+      :!!DB.attendance.find(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
+    const stBadge=qsMode==='pay'
+      ?(done?'<span class="badge ok">✅ مدفوع</span>':'<span class="badge err">⏳ غير مدفوع</span>')
+      :(done?'<span class="badge ok">✅ حاضر اليوم</span>':'');
+    const btnLbl=qsMode==='pay'?'💵 دفع الشهر':'✔ حضور';
+    return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">${btnLbl}</button></div>`;
+  }).join(''):'<div class="it muted">لا يوجد طالب بهذا الاسم أو الكود</div>';
+}
+qsInput.oninput=renderQsSugg;
+function pickQsSugg(id){
+  const s=getStudent(id);if(!s)return;
+  const m=/^\d+$/.test(toLatinDigits(qsInput.value.trim()))?'code':'name';
+  qsProcessStudent(s,m);qsInput.value='';$('#qs-sugg').innerHTML='';
+  if(window.innerWidth>900)qsInput.focus();
+}
+qsInput.onkeydown=e=>{
+  if(e.key!=='Enter')return;e.preventDefault();
+  const v=qsInput.value.trim();if(!v)return;
+  const byCode=findByCode(v);
+  if(byCode){qsProcessStudent(byCode,/^cs:/i.test(v)?'qr':'code');qsInput.value='';$('#qs-sugg').innerHTML='';return}
+  const q=norm(v),m=DB.students.filter(s=>norm(s.name).includes(q));
+  if(m.length===1){qsProcessStudent(m[0],'name');qsInput.value='';$('#qs-sugg').innerHTML=''}
+  else if(m.length===0){showQsResult('err',`<div class="ri">⛔</div><div><b>لا يوجد طالب بالكود أو الاسم: ${esc(v)}</b><div class="small">تأكد من الكود أو الكارت</div></div>`);beep(false)}
+  else toast('يوجد أكثر من طالب — اختر من القائمة');
+};
+
+async function startQsCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    alert('الكاميرا غير متاحة في هذا الوضع.\nلتشغيل الكاميرا على الموبايل يجب فتح البرنامج من رابط آمن (https).\nيمكنك استخدام الكود أو الاسم.');return}
+  stopCam();
+  try{
+    qsStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:qsFacing},width:{ideal:1280},height:{ideal:720}},audio:false});
+  }catch(e){alert('تعذر تشغيل الكاميرا: '+(e.name==='NotAllowedError'?'لم يتم السماح باستخدام الكاميرا':e.message));return}
+  qsVideo.srcObject=qsStream;try{await qsVideo.play()}catch(e){}
+  qsCamOn=true;$('#qs-scanBox').classList.add('on');$('#qs-camStart').style.display='none';$('#qs-camStop').style.display='';$('#qs-camFlip').style.display='';
+  if(!detector&&'BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))detector=new BarcodeDetector({formats:['qr_code']})}catch(e){detector=null}}
+  qsScanLoop();
+}
+function stopQsCam(){
+  qsCamOn=false;clearTimeout(qsTimer);
+  if(qsStream){qsStream.getTracks().forEach(t=>t.stop());qsStream=null}
+  if(qsVideo)qsVideo.srcObject=null;
+  if($('#qs-scanBox'))$('#qs-scanBox').classList.remove('on');
+  if($('#qs-camStart'))$('#qs-camStart').style.display='';
+  if($('#qs-camStop'))$('#qs-camStop').style.display='none';
+  if($('#qs-camFlip'))$('#qs-camFlip').style.display='none';
+}
+async function qsScanLoop(){
+  if(!qsCamOn)return;
+  try{
+    if(qsVideo.readyState>=2&&qsVideo.videoWidth){
+      let text=null;
+      if(detector){try{const r=await detector.detect(qsVideo);if(r&&r.length)text=r[0].rawValue}catch(e){detector=null}}
+      if(!text&&!detector&&window.jsQR){
+        const sc=Math.min(1,640/qsVideo.videoWidth),w=Math.round(qsVideo.videoWidth*sc),h=Math.round(qsVideo.videoHeight*sc);
+        qsCv.width=w;qsCv.height=h;qsCx.drawImage(qsVideo,0,0,w,h);const img=qsCx.getImageData(0,0,w,h);
+        const r=jsQR(img.data,w,h,{inversionAttempts:'attemptBoth'});if(r&&r.data)text=r.data;
+      }
+      if(text)onQsScan(text);
+    }
+  }catch(e){}
+  qsTimer=setTimeout(qsScanLoop,180);
+}
+function onQsScan(text){
+  const now=Date.now();if(text===qsLastScan.t&&now-qsLastScan.at<4000)return;qsLastScan={t:text,at:now};
+  const s=findByCode(text);
+  if(s)qsProcessStudent(s,'qr');else{showQsResult('err',`<div class="ri">⛔</div><div><b>كارت غير معروف: ${esc(text)}</b><div class="small">تأكد من الكارت</div></div>`);beep(false)}
+}
+$('#qs-camStart').onclick=startQsCam;$('#qs-camStop').onclick=stopQsCam;
+$('#qs-camFlip').onclick=()=>{qsFacing=qsFacing==='environment'?'user':'environment';stopQsCam();startQsCam()};
 
 /* ============ Reports ============ */
 function allAttForReports(){
@@ -4158,6 +4438,7 @@ function todayPillHTML(d=new Date()){
 function tickClock(){
   const d=new Date(),h=d.getHours(),pill=todayPillHTML(d);
   $('#clock').innerHTML=pill;$('#clock2').innerHTML=pill;
+  if($('#qs-clock'))$('#qs-clock').innerHTML=pill;
   if($('#hero-clock'))$('#hero-clock').innerHTML=pill;
   if($('#hero-greet'))$('#hero-greet').textContent=(h>=5&&h<12?'صباح الخير، أهلاً بك ☀️':'مساء الخير، أهلاً بك 🌙');
 }
