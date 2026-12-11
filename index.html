@@ -256,6 +256,39 @@ tbody tr:hover{background:#f4fafb}
 .kv dt{color:var(--mut)}
 .kv dd{font-weight:700;word-break:break-word}
 
+/* Modern Student Profile Card Modal */
+.st-hero{margin:-22px -22px 16px;padding:20px 22px;background:linear-gradient(135deg,#074d58 0%,#0d7a89 55%,#18a4af 100%);color:#fff;position:relative;overflow:hidden;border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.st-hero::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);left:-60px;top:-90px;pointer-events:none}
+.st-hero-x{position:absolute;top:12px;left:12px;border:0;background:rgba(255,255,255,.18);color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:15px;display:grid;place-items:center;transition:all .18s ease;z-index:2}
+.st-hero-x:hover{background:rgba(255,255,255,.32);transform:rotate(90deg)}
+.st-hero-r{display:flex;align-items:center;gap:13px;min-width:0;flex:1;position:relative;z-index:1}
+.st-av{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-family:var(--font-display);font-size:23px;font-weight:800;flex:none}
+.st-hero-r h3{font-size:18px;font-weight:800;line-height:1.3;margin-bottom:6px;word-break:break-word}
+.st-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.st-gbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);color:#fff}
+.st-cbadge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;background:#fff;color:var(--pri-d);font-variant-numeric:tabular-nums}
+.st-qr-box{background:#fff;padding:7px;border-radius:14px;box-shadow:0 8px 22px rgba(4,34,42,.24);text-align:center;flex:none;position:relative;z-index:1;margin-top:16px}
+.st-qr-box img{width:84px;height:84px;display:block;image-rendering:pixelated;border-radius:6px}
+.st-qr-box span{display:block;font-size:9.5px;color:#526a7a;font-weight:600;margin-top:3px}
+.st-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.st-kpi{background:#f8fbfd;border:1px solid var(--bd);border-radius:13px;padding:10px 12px;display:flex;align-items:center;gap:9px}
+.st-kpi .ki{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.st-kpi .ki svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.st-kpi b{display:block;font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.2;color:var(--txt);font-variant-numeric:tabular-nums}
+.st-kpi small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.st-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.st-tile{background:#f8fbfd;border:1px solid #e6eef4;border-radius:12px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;min-width:0}
+.st-tile.full{grid-column:1/-1}
+.st-tile .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;margin-top:1px}
+.st-tile .ti svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st-tile .tb{min-width:0;flex:1}
+.st-tile .tl{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.st-tile .tv{display:block;font-size:13px;font-weight:700;color:var(--txt);word-break:break-word}
+.st-act-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.st-act-main .btn{width:100%;padding:10px 10px;font-size:12.5px}
+.st-act-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--bd);flex-wrap:wrap}
+@media (max-width:520px){.st-hero{flex-direction:column;align-items:stretch}.st-qr-box{align-self:center;margin-top:4px}.st-kpis,.st-info-grid,.st-act-main{grid-template-columns:1fr}}
+
 /* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b3a;color:#fff;padding:12px 22px;border-radius:13px;z-index:200;transition:.28s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(15,43,58,.3)}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -3958,7 +3991,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function attStatsHTML(att){
   const p=att.filter(a=>a.status==='present'),ab=att.filter(a=>a.status==='absent');
   const last=p.slice().sort((a,b)=>b.ts-a.ts)[0];
-  return{counts:`<span class="badge ok">حضر ${p.length}</span> <span class="badge err">غاب ${ab.length}</span>`,last:last?esc(last.day+' '+fmtDate(last.date)+' - '+last.time):'—'};
+  return{p:p.length,ab:ab.length,last:last?esc(last.day+' '+fmtDate(last.date)+' • '+last.time):'لم يحضر بعد'};
 }
 function showStudent(id,isNew){
   const s=getStudent(id);if(!s)return;
@@ -3966,30 +3999,87 @@ function showStudent(id,isNew){
   const now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1),curMonthName=MONTHS[now.getMonth()]+' '+now.getFullYear();
   const sPays=DB.payments.filter(p=>p.studentId===id).sort((a,b)=>(b.year-a.year)||(b.month-a.month));
   const curPay=sPays.find(p=>p.monthKey===curMk);
-  const payBadge=curPay
-    ?`<span class="badge ok">✅ مدفوع (${esc(curMonthName)}${curPay.amount?' • '+esc(curPay.amount)+' ج.م':''})</span>`
-    :`<span class="badge err">⏳ غير مدفوع (${esc(curMonthName)})</span>`;
-  const paidList=sPays.length?sPays.slice(0,4).map(p=>`<span class="badge">${MONTHS[p.month-1]} ${p.year}</span>`).join(' ')+(sPays.length>4?` <span class="small muted">+${sPays.length-4}</span>`:''):'<span class="muted">لا توجد مدفوعات مسجلة</span>';
-  openModal(`<div class="mh"><h3>${isNew?'🎉 تم إضافة الطالب':'👨‍🎓 بيانات الطالب الكاملة'}</h3><button class="x" onclick="closeModal()">✕</button></div>
-  <div class="qr-big"><img src="${qrDataURL(s.code,8)}" alt="QR"><div class="small muted">كود الطالب</div><div class="code" style="font-size:30px">${esc(s.code)}</div></div>
-  <dl class="kv"><dt>الاسم</dt><dd>${esc(s.name)}</dd><dt>الصف</dt><dd>${esc(gradeLabel(s))}</dd>
-  <dt>واتس ولي الأمر</dt><dd dir="ltr" style="text-align:right">${esc(s.parentWa||'—')}</dd><dt>هاتف الطالب</dt><dd dir="ltr" style="text-align:right">${esc(s.phone||'—')}</dd>
-  <dt>بداية الاشتراك</dt><dd>${esc(subLabel(s))}</dd><dt>حالة الشهر الحالي</dt><dd>${payBadge}</dd>
-  <dt>الشهور المسددة</dt><dd>${paidList}</dd><dt>ملاحظات</dt><dd>${esc(s.notes||'—')}</dd>
-  <dt>الحضور</dt><dd id="md-counts">${st.counts}</dd>
-  <dt>آخر حضور</dt><dd id="md-last">${st.last}</dd></dl>
-  <div class="row" style="margin-top:16px">
-    <button class="btn" onclick="printCards([getStudent('${id}')])">🖨️ طباعة الكارت</button>
-    <button class="btn sec" onclick="downloadCard('${id}')">⬇️ تحميل الكارت صورة</button>
-    <a class="btn wa" target="_blank" href="${waLink(s.parentWa,'')}">💬 واتساب ولي الأمر</a>
+  const init=esc((s.name||'ط').trim()[0]||'ط');
+  const paidList=sPays.length
+    ?sPays.slice(0,5).map(p=>`<span class="badge ok" style="margin:2px 0 2px 4px">${MONTHS[p.month-1]} ${p.year}${p.amount?' • '+esc(p.amount)+' ج.م':''}</span>`).join('')+(sPays.length>5?` <span class="small muted">+${sPays.length-5}</span>`:'')
+    :'<span class="muted small">لا توجد مدفوعات مسجلة</span>';
+
+  openModal(`
+  <div class="st-hero">
+    <button class="st-hero-x" onclick="closeModal()" title="إغلاق">✕</button>
+    <div class="st-hero-r">
+      <div class="st-av">${init}</div>
+      <div style="min-width:0">
+        ${isNew?'<span class="st-gbadge" style="margin-bottom:5px;background:rgba(34,197,94,.28);border-color:rgba(134,239,172,.5)">تم إضافة الطالب بنجاح</span>':''}
+        <h3>${esc(s.name)}</h3>
+        <div class="st-badges">
+          <span class="st-cbadge">#${esc(s.code)}</span>
+          <span class="st-gbadge"><svg style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>${esc(gradeLabel(s))}</span>
+        </div>
+      </div>
+    </div>
+    <div class="st-qr-box">
+      <img src="${qrDataURL(s.code,8)}" alt="QR">
+      <span>كارت QR</span>
+    </div>
   </div>
-  <div class="row" style="margin-top:8px">
-    <button class="btn sm sec" onclick="editStudent('${id}')">✏️ تعديل</button>
-    <button class="btn sm sec" onclick="studentLog('${id}')">📊 سجل حضوره</button>
-    <button class="btn sm ghost" style="color:var(--err)" onclick="delStudent('${id}')">🗑 حذف</button>
+
+  <div class="st-kpis">
+    <div class="st-kpi">
+      <span class="ki t-green"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <div><b id="md-pres">${st.p}</b><small>أيام الحضور</small></div>
+    </div>
+    <div class="st-kpi">
+      <span class="ki t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+      <div><b id="md-abs">${st.ab}</b><small>أيام الغياب</small></div>
+    </div>
+    <div class="st-kpi">
+      <span class="ki ${curPay?'t-teal':'t-amber'}"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+      <div><b style="font-size:13.5px;color:${curPay?'var(--ok)':'var(--err)'}">${curPay?'مدفوع':'غير مدفوع'}</b><small>${esc(curMonthName)}</small></div>
+    </div>
+  </div>
+
+  <div class="st-info-grid">
+    <div class="st-tile">
+      <span class="ti t-green"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+      <div class="tb"><span class="tl">واتساب ولي الأمر</span><span class="tv" dir="ltr" style="text-align:right">${esc(s.parentWa||'—')}</span></div>
+    </div>
+    <div class="st-tile">
+      <span class="ti t-blue"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      <div class="tb"><span class="tl">هاتف الطالب</span><span class="tv" dir="ltr" style="text-align:right">${esc(s.phone||'—')}</span></div>
+    </div>
+    <div class="st-tile">
+      <span class="ti t-amber"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <div class="tb"><span class="tl">بداية الاشتراك</span><span class="tv">${esc(subLabel(s))}</span></div>
+    </div>
+    <div class="st-tile">
+      <span class="ti t-teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+      <div class="tb"><span class="tl">آخر حضور</span><span class="tv" id="md-last">${st.last}</span></div>
+    </div>
+    <div class="st-tile full">
+      <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
+      <div class="tb"><span class="tl">الشهور المسددة</span><div class="tv" style="font-weight:500">${paidList}</div></div>
+    </div>
+    ${s.notes?`<div class="st-tile full">
+      <span class="ti t-amber"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+      <div class="tb"><span class="tl">ملاحظات</span><span class="tv" style="font-weight:500">${esc(s.notes)}</span></div>
+    </div>`:''}
+  </div>
+
+  <div class="st-act-main">
+    <button class="btn" onclick="printCards([getStudent('${id}')])"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة الكارت</button>
+    <button class="btn sec" onclick="downloadCard('${id}')"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تحميل صورة</button>
+    <a class="btn wa" target="_blank" href="${waLink(s.parentWa,'')}"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>واتساب ولي الأمر</a>
+  </div>
+  <div class="st-act-sub">
+    <div class="row" style="gap:6px">
+      <button class="btn sm sec" onclick="editStudent('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>تعديل</button>
+      <button class="btn sm sec" onclick="studentLog('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل حضوره</button>
+    </div>
+    <button class="btn sm ghost" style="color:var(--err)" onclick="delStudent('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>حذف الطالب</button>
   </div>`);
   if(FB.on&&!isNew&&navigator.onLine){ // full history from server (beyond the live window)
-    Store.queryAtt({studentId:id}).then(all=>{if(!$('#md-counts'))return;const r=attStatsHTML(all);$('#md-counts').innerHTML=r.counts;$('#md-last').innerHTML=r.last}).catch(()=>{});
+    Store.queryAtt({studentId:id}).then(all=>{if(!$('#md-pres'))return;const r=attStatsHTML(all);$('#md-pres').textContent=r.p;$('#md-abs').textContent=r.ab;$('#md-last').innerHTML=r.last}).catch(()=>{});
   }
 }
 function studentLog(id){const s=getStudent(id);closeModal();go('reports');$('#rp-from').value='';$('#rp-to').value='';$('#rp-status').value='';$('#rp-search').value=s.code;renderReports()}
