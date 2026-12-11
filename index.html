@@ -221,15 +221,81 @@ tbody tr:hover{background:#f4fafb}
 .spin{width:38px;height:38px;border:4px solid var(--pri-l);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:18px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* Print */
+/* Modern Add Student Form & Live Card Preview */
+.st-form-wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:18px;align-items:start}
+.fsec{background:#f8fbfc;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.fsec-h{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:800;color:var(--pri-d);margin-bottom:13px}
+.fsec-h .fic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.inp-w{position:relative}
+.inp-w .iic{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#7d95a6;pointer-events:none;display:grid;place-items:center}
+.inp-w .inp{padding-right:38px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+#grade-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pill-opt{flex:1;min-width:92px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:11px;background:#fff;cursor:pointer;font-weight:700;font-size:13.5px;color:#3d5464;text-align:center;transition:all .18s ease}
+.pill-opt:hover{border-color:var(--pri-b);background:var(--pri-l);color:var(--pri-d)}
+.pill-opt.active{background:linear-gradient(135deg,var(--pri-d),var(--pri2));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(13,116,130,.24)}
+.live-box{position:sticky;top:84px}
+.id-card{background:#fff;border:1.5px solid #cde4e9;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(9,74,84,.12)}
+.id-card-hd{background:linear-gradient(125deg,#085763 0%,#0f8291 58%,#19a6b0 100%);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.id-card-hd .ilogo{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:800;font-size:18px;overflow:hidden;flex:none}
+.id-card-hd .ilogo img{width:100%;height:100%;object-fit:cover;display:block}
+.id-card-hd b{display:block;font-size:14.5px;line-height:1.25}
+.id-card-hd small{font-size:10.5px;opacity:.85;letter-spacing:.5px}
+.id-card-bd{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:radial-gradient(circle at 0 100%,rgba(20,152,166,.06),transparent 55%)}
+.id-card-info{flex:1;min-width:0}
+.id-card-name{font-size:17px;font-weight:800;color:var(--txt);margin-bottom:6px;word-break:break-word}
+.id-card-grade{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--pri-l);color:var(--pri-d);font-size:12px;font-weight:700;margin-bottom:8px}
+.id-card-meta{font-size:12px;color:var(--mut);margin-bottom:10px}
+.id-card-code{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9px;background:#f4fafb;border:1.5px solid var(--pri-b);font-family:Consolas,monospace;font-size:18px;font-weight:800;color:var(--pri-d)}
+.id-card-qr{flex:none;text-align:center;background:#fff;border:1.5px solid #d7e8ec;border-radius:12px;padding:7px}
+.id-card-qr img{width:96px;height:96px;display:block;image-rendering:pixelated}
+.id-card-qr span{display:block;font-size:10px;color:var(--mut);margin-top:3px;font-weight:700}
+
+/* Payments KPI */
+.pstat{display:flex;align-items:center;gap:12px}
+.pstat .pi{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none}
+.pstat b{display:block;font-size:22px;line-height:1.15;color:var(--txt)}
+.pstat span{font-size:12.5px;color:var(--mut)}
+
+/* Print — Professional ID Cards & Payment Report */
 #printArea{display:none}
-.pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:10mm}
-.pcard{border:1.5px solid #0d7482;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;page-break-inside:avoid;direction:rtl}
-.pcard img{width:32mm;height:32mm;image-rendering:pixelated}
-.pcard h4{font-size:16px;margin-bottom:4px}
-.pcard p{font-size:12px}
-.pcard .cn{font-size:11.5px;color:#0d7482;font-weight:700;border-bottom:1px solid #cce5e9;margin-bottom:6px;padding-bottom:4px}
+.pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:7mm;padding:2mm}
+.pcard-cut{border:1px dashed #b8cad4;border-radius:14px;padding:2.5mm;page-break-inside:avoid;break-inside:avoid}
+.pcard{border:1.5px solid #0d7482;border-radius:12px;overflow:hidden;background:#fff;direction:rtl;box-shadow:none}
+.pcard-hd{background:linear-gradient(125deg,#085763,#1498a6);color:#fff;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard-hd .plg{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-weight:800;font-size:13px;overflow:hidden;flex:none}
+.pcard-hd .plg img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard-hd .pcn{font-size:12px;font-weight:800;flex:1}
+.pcard-hd .ptag{font-size:9px;opacity:.9;border:1px solid rgba(255,255,255,.4);padding:1px 6px;border-radius:99px}
+.pcard-bd{padding:9px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard-info{flex:1;min-width:0}
+.pcard-info h4{font-size:14.5px;font-weight:800;color:#102530;margin-bottom:4px;line-height:1.25}
+.pcard-grade{display:inline-block;padding:2px 8px;border-radius:99px;background:#e6f6f8;color:#095a66;font-size:10.5px;font-weight:700;margin-bottom:5px}
+.pcard-meta{font-size:10px;color:#526a7a;line-height:1.45}
+.pcard-code{margin-top:5px;display:inline-block;padding:2px 9px;border-radius:7px;border:1.5px solid #0d7482;background:#f2fafb;color:#095a66;font-family:Consolas,monospace;font-size:14px;font-weight:800}
+.pcard-qr{flex:none;text-align:center;border:1px solid #d0e4e9;border-radius:9px;padding:4px;background:#fff}
+.pcard-qr img{width:26mm;height:26mm;display:block;image-rendering:pixelated}
+.pcard-qr span{display:block;font-size:8.5px;color:#526a7a;margin-top:2px;font-weight:700}
+
+/* Printed Payments Report */
+.prep-sheet{direction:rtl;color:#162936;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.prep-hd{display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #0d7482;padding-bottom:10px;margin-bottom:12px}
+.prep-hd-r{display:flex;align-items:center;gap:10px}
+.prep-hd-r .plg{width:42px;height:42px;border-radius:10px;background:#0d7482;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;overflow:hidden}
+.prep-hd-r .plg img{width:100%;height:100%;object-fit:cover}
+.prep-hd h2{font-size:18px;color:#095a66;margin-bottom:2px}
+.prep-hd p{font-size:12px;color:#526a7a}
+.prep-meta{display:flex;flex-wrap:wrap;gap:10px;background:#f2f8f9;border:1px solid #cce3e8;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12.5px}
+.prep-meta span b{color:#095a66}
+.prep-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.prep-tbl th,.prep-tbl td{border:1px solid #cbd9e0;padding:6px 8px;text-align:right;white-space:normal}
+.prep-tbl th{background:#0d7482;color:#fff;font-weight:700}
+.prep-tbl tr:nth-child(even) td{background:#f8fbfc}
+.prep-ft{margin-top:12px;display:flex;justify-content:space-between;font-size:12px;color:#526a7a;border-top:1px solid #d5e2e8;padding-top:8px}
+
 @media print{
+  @page{size:A4;margin:8mm}
+  *{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
   body{background:#fff}
   .app,.modal,.toast,.gate{display:none!important}
   #printArea{display:block}
@@ -256,6 +322,8 @@ tbody tr:hover{background:#f4fafb}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
   .hstat b{font-size:22px}
   .qgrid{grid-template-columns:1fr;gap:10px}
+  .st-form-wrap{grid-template-columns:1fr}
+  .live-box{position:static}
   .g2,.g3{grid-template-columns:1fr}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .page-title h2{font-size:18.5px}
@@ -281,15 +349,15 @@ tbody tr:hover{background:#f4fafb}
       <span class="ni t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
       الطلاب
     </button>
-    <button class="nav-btn" data-v="add">
-      <span class="ni t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
-      إضافة طالب
-    </button>
 
-    <div class="nav-sec">المتابعة والتقارير</div>
+    <div class="nav-sec">المتابعة والمالية</div>
     <button class="nav-btn" data-v="att">
       <span class="ni t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
       الحضور والغياب
+    </button>
+    <button class="nav-btn" data-v="payments">
+      <span class="ni t-green"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+      المدفوعات
     </button>
     <button class="nav-btn" data-v="reports">
       <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
@@ -363,13 +431,13 @@ tbody tr:hover{background:#f4fafb}
             <span class="qic t-purple"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg></span>
             <div><b>تسجيل الحضور بـ QR</b><small>كاميرا QR • الكود • اسم الطالب</small></div>
           </button>
-          <button class="qcard" data-go="add">
-            <span class="qic t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
-            <div><b>إضافة طالب جديد</b><small>إنشاء كود وكارت QR تلقائياً</small></div>
+          <button class="qcard" data-go="payments">
+            <span class="qic t-green"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+            <div><b>المدفوعات والاشتراكات</b><small>تسجيل الدفع الشهري وطباعة الكشوف</small></div>
           </button>
           <button class="qcard" data-go="students">
             <span class="qic t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-            <div><b>قائمة الطلاب والكروت</b><small>بحث • فلترة • طباعة الكروت</small></div>
+            <div><b>الطلاب وإضافة طالب</b><small>إضافة • بحث • فلترة • طباعة الكروت</small></div>
           </button>
           <button class="qcard" data-go="reports">
             <span class="qic t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
@@ -397,51 +465,170 @@ tbody tr:hover{background:#f4fafb}
         </div>
       </section>
 
-      <!-- STUDENTS -->
+      <!-- STUDENTS (List + Integrated Modern Add/Edit Form) -->
       <section class="view" id="v-students">
-        <div class="page-title"><h2>الطلاب <span class="badge" id="st-count">0</span></h2>
-          <div class="row"><button class="btn sec" id="printAll">🖨️ طباعة الكروت</button><button class="btn" data-go="add">➕ إضافة طالب</button></div>
-        </div>
-        <div class="card" style="margin-bottom:14px">
-          <div class="grid g3">
-            <input class="inp" id="st-search" placeholder="🔍 بحث بالاسم أو الكود أو الهاتف">
-            <select class="inp" id="st-stage"><option value="">كل المراحل</option></select>
-            <select class="inp" id="st-grade"><option value="">كل الصفوف</option></select>
+        <!-- Students List Panel -->
+        <div id="st-list-panel">
+          <div class="page-title">
+            <h2>الطلاب <span class="badge" id="st-count">0</span></h2>
+            <div class="row">
+              <button class="btn sec" id="printAll">🖨️ طباعة الكروت</button>
+              <button class="btn ok" id="openAddBtn">➕ إضافة طالب جديد</button>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="grid g3">
+              <input class="inp" id="st-search" placeholder="🔍 بحث بالاسم أو الكود أو الهاتف">
+              <select class="inp" id="st-stage"><option value="">كل المراحل</option></select>
+              <select class="inp" id="st-grade"><option value="">كل الصفوف</option></select>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الهاتف</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th><th>إجراءات</th></tr></thead>
+              <tbody id="st-body"></tbody>
+            </table>
           </div>
         </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الهاتف</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th><th>إجراءات</th></tr></thead>
-            <tbody id="st-body"></tbody>
-          </table>
+
+        <!-- Integrated Modern Add / Edit Student Panel -->
+        <div id="st-form-panel" style="display:none">
+          <div class="page-title">
+            <h2 id="form-title">إضافة طالب جديد</h2>
+            <div class="row">
+              <span class="badge" style="font-size:14px;padding:6px 14px">كود الطالب: <b class="code" id="f-code-badge" style="margin-right:4px">1001</b></span>
+              <button class="btn sec" type="button" id="f-back">→ العودة لقائمة الطلاب</button>
+            </div>
+          </div>
+
+          <div class="st-form-wrap">
+            <form class="card" id="st-form" autocomplete="off">
+              <input type="hidden" id="f-id">
+              <input type="hidden" id="f-code">
+
+              <div class="fsec">
+                <div class="fsec-h"><span class="fic t-blue"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>البيانات الشخصية والتواصل</div>
+                <div class="grid g2">
+                  <div style="grid-column:1/-1">
+                    <label class="f">اسم الطالب بالكامل <span class="req">*</span></label>
+                    <div class="inp-w">
+                      <span class="iic"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                      <input class="inp" id="f-name" required placeholder="مثال: أحمد محمد علي">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="f">رقم واتساب ولي الأمر <span class="req">*</span></label>
+                    <div class="inp-w">
+                      <span class="iic" style="color:#16a34a"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                      <input class="inp" id="f-wa" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="f">رقم هاتف الطالب</label>
+                    <div class="inp-w">
+                      <span class="iic"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                      <input class="inp" id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fsec">
+                <div class="fsec-h"><span class="fic t-purple"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>المرحلة والصف الدراسي</div>
+                <label class="f">اختر المرحلة الدراسية <span class="req">*</span></label>
+                <div class="pill-row" id="stage-pills" style="margin-bottom:12px">
+                  <button type="button" class="pill-opt" data-st="primary">ابتدائي</button>
+                  <button type="button" class="pill-opt" data-st="prep">إعدادي</button>
+                  <button type="button" class="pill-opt" data-st="secondary">ثانوي</button>
+                </div>
+                <select id="f-stage" style="display:none"><option value=""></option></select>
+                <label class="f">اختر الصف الدراسي <span class="req">*</span></label>
+                <div class="pill-row" id="grade-pills"><span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span></div>
+                <select id="f-grade" style="display:none"><option value=""></option></select>
+              </div>
+
+              <div class="fsec" style="margin-bottom:0">
+                <div class="fsec-h"><span class="fic t-amber"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>بداية الاشتراك والملاحظات</div>
+                <div class="grid g2">
+                  <div><label class="f">اليوم <span class="req">*</span></label><select class="inp" id="f-day" required></select></div>
+                  <div><label class="f">الشهر <span class="req">*</span></label><select class="inp" id="f-month" required></select></div>
+                  <div style="grid-column:1/-1"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات إضافية عن الطالب..."></textarea></div>
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:16px">
+                <button class="btn lg ok" type="submit" id="f-submit" style="flex:1">💾 حفظ الطالب وإنشاء QR</button>
+                <button class="btn lg sec" type="button" id="f-cancel">إلغاء</button>
+              </div>
+            </form>
+
+            <!-- Live Student ID Card Preview -->
+            <div class="live-box">
+              <div class="card">
+                <h3 style="margin-bottom:10px">🪪 معاينة كارت الطالب المباشرة</h3>
+                <div class="id-card">
+                  <div class="id-card-hd">
+                    <div class="row" style="gap:9px;flex-wrap:nowrap">
+                      <div class="ilogo clogo">س</div>
+                      <div><b class="cname">إدارة سنتر السنتر</b><small>بطاقة طالب • STUDENT ID</small></div>
+                    </div>
+                  </div>
+                  <div class="id-card-bd">
+                    <div class="id-card-info">
+                      <div class="id-card-name" id="pv-name">اسم الطالب</div>
+                      <div class="id-card-grade" id="pv-grade">المرحلة والصف</div>
+                      <div class="id-card-meta" id="pv-sub">بداية الاشتراك: —</div>
+                      <div class="id-card-code" id="pv-code">1001</div>
+                    </div>
+                    <div class="id-card-qr">
+                      <img id="pv-qr" alt="QR">
+                      <span>امسح للحضور</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="small muted" style="margin-top:10px;text-align:center">يتم تحديث الكارت والـ QR تلقائياً أثناء الكتابة.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- ADD / EDIT -->
-      <section class="view" id="v-add">
-        <div class="page-title"><h2 id="form-title">➕ إضافة طالب جديد</h2></div>
-        <form class="card" id="st-form" autocomplete="off">
-          <input type="hidden" id="f-id">
-          <div class="grid g2">
-            <div><label class="f">اسم الطالب <span class="req">*</span></label><input class="inp" id="f-name" required placeholder="الاسم بالكامل"></div>
-            <div><label class="f">كود الطالب (تلقائي)</label><input class="inp code" id="f-code" readonly></div>
-            <div><label class="f">رقم واتساب ولي الأمر <span class="req">*</span></label><input class="inp" id="f-wa" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
-            <div><label class="f">رقم هاتف الطالب</label><input class="inp" id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
-            <div><label class="f">المرحلة الدراسية <span class="req">*</span></label>
-              <select class="inp" id="f-stage" required><option value="">— اختر المرحلة —</option></select></div>
-            <div><label class="f">الصف الدراسي <span class="req">*</span></label>
-              <select class="inp" id="f-grade" required><option value="">— اختر المرحلة أولاً —</option></select></div>
-            <div><label class="f">بداية الاشتراك (اليوم) <span class="req">*</span></label>
-              <select class="inp" id="f-day" required></select></div>
-            <div><label class="f">بداية الاشتراك (الشهر) <span class="req">*</span></label>
-              <select class="inp" id="f-month" required></select></div>
+      <!-- PAYMENTS -->
+      <section class="view" id="v-payments">
+        <div class="page-title">
+          <h2>المدفوعات والاشتراكات</h2>
+          <div class="row">
+            <button class="btn" id="pay-print">🖨️ طباعة كشف الدافعين</button>
+            <button class="btn ok" id="pay-export">⬇️ تصدير Excel</button>
           </div>
-          <div style="margin-top:16px"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات عن الطالب..."></textarea></div>
-          <div class="row" style="margin-top:18px">
-            <button class="btn lg ok" type="submit" id="f-submit">💾 حفظ الطالب وإنشاء QR</button>
-            <button class="btn lg sec" type="button" id="f-cancel">إلغاء</button>
+        </div>
+
+        <div class="grid g4" style="margin-bottom:16px">
+          <div class="card pstat"><div class="pi t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><b id="pay-s-total">0</b><span>إجمالي الطلاب</span></div></div>
+          <div class="card pstat"><div class="pi t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><b id="pay-s-paid">0</b><span>دفعوا الشهر</span></div></div>
+          <div class="card pstat"><div class="pi t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><b id="pay-s-unpaid">0</b><span>لم يدفعوا بعد</span></div></div>
+          <div class="card pstat"><div class="pi t-amber"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b id="pay-s-sum">0</b><span>إجمالي المحصّل (ج.م)</span></div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="grid g3" style="margin-bottom:10px">
+            <div><label class="f">الشهر</label><select class="inp" id="pay-month"></select></div>
+            <div><label class="f">السنة</label><select class="inp" id="pay-year"></select></div>
+            <div><label class="f">الحالة</label><select class="inp" id="pay-status"><option value="">الكل</option><option value="paid">دفعوا فقط</option><option value="unpaid">لم يدفعوا</option></select></div>
           </div>
-        </form>
+          <div class="grid g3">
+            <select class="inp" id="pay-stage"><option value="">كل المراحل</option></select>
+            <select class="inp" id="pay-grade"><option value="">كل الصفوف</option></select>
+            <input class="inp" id="pay-search" placeholder="🔍 بحث بالاسم أو الكود">
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>بداية الاشتراك</th><th>حالة الشهر</th><th>يوم وتاريخ الدفع</th><th>المبلغ</th><th>إجراءات</th></tr></thead>
+            <tbody id="pay-body"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- ATTENDANCE -->
@@ -608,8 +795,8 @@ tbody tr:hover{background:#f4fafb}
   <nav class="bnav">
     <button class="active" data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
     <button data-v="students"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>الطلاب</button>
-    <button data-v="add"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>إضافة</button>
     <button data-v="att"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg>الحضور</button>
+    <button data-v="payments"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>المدفوعات</button>
     <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>السجل</button>
     <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>المزيد</button>
   </nav>
@@ -2953,8 +3140,8 @@ const FB_VER='10.14.1';
 const ATT_WINDOW=60; // days of attendance kept live-synced from Firebase
 
 /* ============ Local storage ============ */
-function defaultDB(){return{students:[],attendance:[],settings:{centerName:'إدارة سنتر السنتر',centerLogo:'',password:'12345',nextCode:1001}}}
-function loadDB(){try{const d=JSON.parse(localStorage.getItem(LS_KEY));if(d&&Array.isArray(d.students)){d.settings=Object.assign(defaultDB().settings,d.settings||{});d.attendance=d.attendance||[];return d}}catch(e){}return defaultDB()}
+function defaultDB(){return{students:[],attendance:[],payments:[],settings:{centerName:'إدارة سنتر السنتر',centerLogo:'',password:'12345',nextCode:1001}}}
+function loadDB(){try{const d=JSON.parse(localStorage.getItem(LS_KEY));if(d&&Array.isArray(d.students)){d.settings=Object.assign(defaultDB().settings,d.settings||{});d.attendance=d.attendance||[];d.payments=d.payments||[];return d}}catch(e){}return defaultDB()}
 let DB=defaultDB();
 function save(){if(FB.on)return;try{localStorage.setItem(LS_KEY,JSON.stringify(DB))}catch(e){alert('تعذر حفظ البيانات! قد تكون مساحة التخزين ممتلئة.')}}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
@@ -3081,13 +3268,15 @@ function startListeners(){
   const done=k=>{
     FB.got[k]=true;
     if(k==='c'){applyBrand();if(FB.ready&&!isUnlocked())gate('login')}
-    if(FB.got.s&&FB.got.a&&FB.got.c&&!FB.ready){FB.ready=true;checkGate()}
+    if(FB.got.s&&FB.got.a&&FB.got.p&&FB.got.c&&!FB.ready){FB.ready=true;checkGate()}
     queueRender();renderSync();
   };
   FB.unsub.push(onSnapshot(collection(FB.db,'students'),{includeMetadataChanges:true},snap=>{
     DB.students=snap.docs.map(d=>d.data());FB.pS=snap.metadata.hasPendingWrites;FB.cache=snap.metadata.fromCache;done('s')},fbErr));
   FB.unsub.push(onSnapshot(query(collection(FB.db,'attendance'),where('date','>=',FB.winStart)),{includeMetadataChanges:true},snap=>{
     DB.attendance=snap.docs.map(d=>d.data());FB.pA=snap.metadata.hasPendingWrites;done('a')},fbErr));
+  FB.unsub.push(onSnapshot(collection(FB.db,'payments'),{includeMetadataChanges:true},snap=>{
+    DB.payments=snap.docs.map(d=>d.data());FB.pP=snap.metadata.hasPendingWrites;done('p')},fbErr));
   FB.unsub.push(onSnapshot(doc(FB.db,'meta','settings'),snap=>{
     DB.settings=Object.assign(defaultDB().settings,snap.exists()?snap.data():{});done('c')},fbErr));
 }
@@ -3095,7 +3284,7 @@ function renderSync(){
   let cls='',txt='وضع محلي (هذا الجهاز فقط)';
   if(FB.on){
     if(!navigator.onLine){cls='off';txt='بدون إنترنت — هيتم الرفع تلقائياً'}
-    else if(FB.pS||FB.pA){cls='pend';txt='جاري المزامنة...'}
+    else if(FB.pS||FB.pA||FB.pP){cls='pend';txt='جاري المزامنة...'}
     else {cls='ok';txt='متصل ومتزامن ☁️'}
   }
   $$('.sync').forEach(e=>{e.className='sync '+cls;e.querySelector('.sync-t').textContent=txt});
@@ -3167,6 +3356,16 @@ const Store={
     if(!FB.on){save();return}
     FB.m.deleteDoc(FB.m.doc(FB.db,'attendance',id)).catch(fbErr);
   },
+  putPayment(rec){
+    DB.payments=DB.payments.filter(p=>p.id!==rec.id);DB.payments.push(rec);
+    if(!FB.on){save();return}
+    FB.m.setDoc(FB.m.doc(FB.db,'payments',rec.id),rec).catch(fbErr);
+  },
+  delPayment(id){
+    DB.payments=DB.payments.filter(p=>p.id!==id);
+    if(!FB.on){save();return}
+    FB.m.deleteDoc(FB.m.doc(FB.db,'payments',id)).catch(fbErr);
+  },
   saveSettings(p){
     Object.assign(DB.settings,p);
     if(!FB.on){save();return}
@@ -3175,8 +3374,8 @@ const Store={
   async allData(){ // full data (for backup)
     if(!FB.on)return JSON.parse(JSON.stringify(DB));
     const {getDocs,collection}=FB.m;
-    const [s,a]=await Promise.all([getDocs(collection(FB.db,'students')),getDocs(collection(FB.db,'attendance'))]);
-    return{students:s.docs.map(d=>d.data()),attendance:a.docs.map(d=>d.data()),settings:Object.assign({},DB.settings)};
+    const [s,a,p]=await Promise.all([getDocs(collection(FB.db,'students')),getDocs(collection(FB.db,'attendance')),getDocs(collection(FB.db,'payments'))]);
+    return{students:s.docs.map(d=>d.data()),attendance:a.docs.map(d=>d.data()),payments:p.docs.map(d=>d.data()),settings:Object.assign({},DB.settings)};
   },
   async clearAtt(){
     DB.attendance=[];FB.older=null;
@@ -3187,21 +3386,24 @@ const Store={
   async clearAll(){
     if(!FB.on){DB=defaultDB();save();return}
     await this.clearAtt();
-    const snap=await FB.m.getDocs(FB.m.collection(FB.db,'students'));
-    await batchWrite(snap.docs.map(d=>({type:'del',path:['students',d.id]})).concat([{type:'set',path:['meta','settings'],data:defaultDB().settings}]));
+    const [snap,psnap]=await Promise.all([FB.m.getDocs(FB.m.collection(FB.db,'students')),FB.m.getDocs(FB.m.collection(FB.db,'payments'))]);
+    await batchWrite(snap.docs.map(d=>({type:'del',path:['students',d.id]}))
+      .concat(psnap.docs.map(d=>({type:'del',path:['payments',d.id]})))
+      .concat([{type:'set',path:['meta','settings'],data:defaultDB().settings}]));
   },
   async importData(d,mode){ // mode '1' replace, '2' merge
     const inStudents=(d.students||[]).filter(s=>s&&s.id&&s.code);
-    // normalize attendance: one record per student per day (present wins)
     const map=new Map();
     (d.attendance||[]).forEach(a=>{if(!a||!a.studentId||!a.date)return;const k=attId(a.studentId,a.date);const ex=map.get(k);
       if(!ex||(ex.status!=='present'&&a.status==='present'))map.set(k,Object.assign({},a,{id:k}))});
     const inAtt=[...map.values()];
+    const inPay=(d.payments||[]).filter(p=>p&&p.id&&p.studentId);
     if(mode==='1'){
-      if(!FB.on){DB={students:inStudents,attendance:inAtt,settings:Object.assign(defaultDB().settings,d.settings||{})};save();return}
+      if(!FB.on){DB={students:inStudents,attendance:inAtt,payments:inPay,settings:Object.assign(defaultDB().settings,d.settings||{})};save();return}
       await this.clearAll();
       await batchWrite(inStudents.map(s=>({type:'set',path:['students',s.id],data:s}))
         .concat(inAtt.map(a=>({type:'set',path:['attendance',a.id],data:a})))
+        .concat(inPay.map(p=>({type:'set',path:['payments',p.id],data:p})))
         .concat([{type:'set',path:['meta','settings'],data:Object.assign(defaultDB().settings,{centerName:(d.settings||{}).centerName||centerName(),nextCode:Math.max(+(d.settings||{}).nextCode||1001,...inStudents.map(s=>+s.code+1||0))})}]));
       return;
     }
@@ -3212,13 +3414,16 @@ const Store={
     if(FB.on){const snap=await FB.m.getDocs(FB.m.collection(FB.db,'attendance'));existingAtt=snap.docs.map(x=>x.data())}
     const keys=new Set(existingAtt.map(a=>attId(a.studentId,a.date)));
     const newA=inAtt.filter(a=>!keys.has(a.id));
+    const pkeys=new Set(DB.payments.map(p=>p.id));
+    const newP=inPay.filter(p=>!pkeys.has(p.id));
     const nextCode=Math.max(+DB.settings.nextCode||1001,+(d.settings||{}).nextCode||0,...DB.students.concat(newS).map(s=>+s.code+1||0));
     if(!FB.on){
       newS.forEach(s=>{const ex=getStudent(s.id);ex?Object.assign(ex,s):DB.students.push(s)});
-      DB.attendance=DB.attendance.concat(newA);DB.settings.nextCode=nextCode;save();return;
+      DB.attendance=DB.attendance.concat(newA);DB.payments=DB.payments.concat(newP);DB.settings.nextCode=nextCode;save();return;
     }
     await batchWrite(newS.map(s=>({type:'set',path:['students',s.id],data:s}))
       .concat(newA.map(a=>({type:'set',path:['attendance',a.id],data:a})))
+      .concat(newP.map(p=>({type:'set',path:['payments',p.id],data:p})))
       .concat([{type:'set',path:['meta','settings'],data:Object.assign({},DB.settings,{nextCode})}]));
   },
   async queryAtt(filter){ // older records (Firebase only)
@@ -3234,76 +3439,163 @@ const Store={
 function qrObj(text){const q=qrcode(0,'M');q.addData(text);q.make();return q}
 function qrDataURL(code,cell=8){return qrObj(QR_PREFIX+code).createDataURL(cell,2)}
 function cardCanvas(st){
-  const W=900,H=520,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#085763');g.addColorStop(1,'#17a0ab');
-  x.fillStyle=g;x.fillRect(0,0,W,100);
+  const W=960,H=560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  // White rounded card background
+  x.fillStyle='#fff';x.beginPath();x.roundRect(0,0,W,H,28);x.fill();
+  x.save();x.beginPath();x.roundRect(0,0,W,H,28);x.clip();
+  // Header gradient band
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#085763');g.addColorStop(.6,'#0f8291');g.addColorStop(1,'#19a6b0');
+  x.fillStyle=g;x.fillRect(0,0,W,120);
   let titleRight=W-40;
   if(logoImg&&logoImg.complete&&logoImg.naturalWidth){
-    x.save();x.beginPath();x.roundRect(W-100,18,64,64,12);x.clip();x.drawImage(logoImg,W-100,18,64,64);x.restore();
-    titleRight=W-116;
+    x.save();x.beginPath();x.roundRect(W-108,24,72,72,16);x.clip();x.drawImage(logoImg,W-108,24,72,72);x.restore();
+    titleRight=W-126;
   }
-  x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='bold 40px Tahoma, Arial';x.fillText(centerName(),titleRight,64);
-  x.font='22px Tahoma, Arial';x.textAlign='left';x.direction='ltr';x.fillText('Student Card',40,62);
-  const q=qrObj(QR_PREFIX+st.code),n=q.getModuleCount(),size=340,cs=size/n,ox=40,oy=140;
-  x.fillStyle='#000';for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))x.fillRect(ox+col*cs,oy+r*cs,Math.ceil(cs),Math.ceil(cs));
-  x.direction='rtl';x.textAlign='right';x.fillStyle='#162936';
-  let y=180;x.font='bold 40px Tahoma, Arial';x.fillText(st.name,W-40,y);
-  y+=70;x.font='26px Tahoma, Arial';x.fillStyle='#4a6171';x.fillText(gradeLabel(st),W-40,y);
-  y+=60;x.fillText('بداية الاشتراك: '+subLabel(st),W-40,y);
-  y+=90;x.fillStyle='#0d7482';x.font='bold 64px Consolas, monospace';x.fillText(st.code,W-40,y);
-  x.font='20px Tahoma';x.fillStyle='#8aa0b0';x.fillText('كود الطالب',W-40,y-62);
-  x.strokeStyle='#d7e5ea';x.lineWidth=4;x.strokeRect(2,2,W-4,H-4);
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#fff';x.font='bold 40px Tahoma, Arial';x.fillText(centerName(),titleRight,74);
+  x.font='bold 18px Tahoma, Arial';x.textAlign='left';x.direction='ltr';
+  x.fillStyle='rgba(255,255,255,0.2)';x.beginPath();x.roundRect(36,42,166,38,19);x.fill();
+  x.fillStyle='#fff';x.fillText('STUDENT ID',62,67);
+  // Subtle decorative glow
+  const rg=x.createRadialGradient(180,500,10,180,500,340);rg.addColorStop(0,'rgba(20,152,166,0.08)');rg.addColorStop(1,'rgba(20,152,166,0)');
+  x.fillStyle=rg;x.fillRect(0,120,W,H-120);
+  // Framed QR Box on left
+  x.fillStyle='#fff';x.strokeStyle='#cbe2e7';x.lineWidth=3;
+  x.beginPath();x.roundRect(42,154,320,360,22);x.fill();x.stroke();
+  const q=qrObj(QR_PREFIX+st.code),n=q.getModuleCount(),size=276,cs=size/n,ox=64,oy=176;
+  x.fillStyle='#0d222d';for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(q.isDark(r,col))x.fillRect(ox+col*cs,oy+r*cs,Math.ceil(cs),Math.ceil(cs));
+  x.direction='rtl';x.textAlign='center';x.fillStyle='#526a7a';x.font='bold 21px Tahoma, Arial';x.fillText('امسح الكود للحضور',202,494);
+  // Student Info on right
+  x.direction='rtl';x.textAlign='right';x.fillStyle='#102530';
+  x.font='bold 42px Tahoma, Arial';x.fillText(st.name,W-44,210);
+  // Grade pill
+  const gl=gradeLabel(st);
+  x.font='bold 24px Tahoma, Arial';const gw=Math.min(480,x.measureText(gl).width+48);
+  x.fillStyle='#e6f6f8';x.beginPath();x.roundRect(W-44-gw,236,gw,46,23);x.fill();
+  x.fillStyle='#095a66';x.fillText(gl,W-68,267);
+  // Subscription meta
+  x.fillStyle='#526a7a';x.font='24px Tahoma, Arial';x.fillText('بداية الاشتراك: '+subLabel(st),W-44,332);
+  if(st.parentWa)x.fillText('ولي الأمر: '+st.parentWa,W-44,372);
+  // Student code badge
+  x.fillStyle='#f2fafb';x.strokeStyle='#0d7482';x.lineWidth=3;
+  x.beginPath();x.roundRect(W-44-240,418,240,86,16);x.fill();x.stroke();
+  x.fillStyle='#526a7a';x.font='18px Tahoma, Arial';x.fillText('كود الطالب',W-64,444);
+  x.fillStyle='#095a66';x.font='bold 48px Consolas, monospace';x.fillText(st.code,W-64,492);
+  x.restore();
+  x.strokeStyle='#0d7482';x.lineWidth=5;x.beginPath();x.roundRect(2.5,2.5,W-5,H-5,26);x.stroke();
   return c;
 }
 function downloadCard(id){const st=getStudent(id);const a=document.createElement('a');a.href=cardCanvas(st).toDataURL('image/png');a.download='كارت_'+st.code+'_'+st.name+'.png';a.click()}
 function printCards(list){
   if(!list.length){toast('لا يوجد طلاب للطباعة');return}
-  const lg=centerLogo()?`<img src="${centerLogo()}" style="width:20px;height:20px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-left:5px">`:'';
-  $('#printArea').innerHTML='<div class="pcards">'+list.map(st=>`<div class="pcard"><img src="${qrDataURL(st.code,6)}"><div><div class="cn">${lg}${esc(centerName())}</div><h4>${esc(st.name)}</h4><p>${esc(gradeLabel(st))}</p><p>الكود: <b style="font-size:16px">${esc(st.code)}</b></p><p>بداية الاشتراك: ${esc(subLabel(st))}</p></div></div>`).join('')+'</div>';
-  setTimeout(()=>window.print(),150);
+  const logo=centerLogo(),initial=esc(centerName().trim().charAt(0)||'س');
+  const lgHtml=logo?`<img src="${logo}" alt="">`:initial;
+  $('#printArea').innerHTML='<div class="pcards">'+list.map(st=>`
+    <div class="pcard-cut">
+      <div class="pcard">
+        <div class="pcard-hd">
+          <div class="plg">${lgHtml}</div>
+          <div class="pcn">${esc(centerName())}</div>
+          <span class="ptag">بطاقة طالب</span>
+        </div>
+        <div class="pcard-bd">
+          <div class="pcard-info">
+            <h4>${esc(st.name)}</h4>
+            <div class="pcard-grade">${esc(gradeLabel(st))}</div>
+            <div class="pcard-meta">بداية الاشتراك: ${esc(subLabel(st))}</div>
+            <div class="pcard-code">${esc(st.code)}</div>
+          </div>
+          <div class="pcard-qr">
+            <img src="${qrDataURL(st.code,6)}" alt="QR">
+            <span>امسح للحضور</span>
+          </div>
+        </div>
+      </div>
+    </div>`).join('')+'</div>';
+  setTimeout(()=>window.print(),180);
 }
 
 /* ============ Navigation ============ */
-const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',add:'إضافة طالب',att:'الحضور والغياب',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
+  if(v==='add'){go('students');showStudentForm(false);return}
   currentView=v;
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='att')stopCam();
-  if(v==='add'&&!$('#f-id').value)resetForm();
+  if(v==='students')hideStudentForm();
   render();window.scrollTo(0,0);
   if(v==='att'&&window.innerWidth>960)setTimeout(()=>$('#att-input').focus(),100);
 }
-$$('[data-v]').forEach(b=>b.onclick=()=>{if(b.dataset.v==='add')$('#f-id').value='';go(b.dataset.v)});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='add')$('#f-id').value='';go(g.dataset.go)}});
+$$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 
 function render(){
   applyBrand();
   const t=today(),pc=new Set(DB.attendance.filter(a=>a.date===t&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;
   if($('#head-att-pill'))$('#head-att-pill').textContent='حضور اليوم: '+pc;
   if(currentView==='dash')renderDash();
-  if(currentView==='students')renderStudents();
-  if(currentView==='add'&&!$('#f-id').value)$('#f-code').value=String(nextCodePreview());
+  if(currentView==='students'){renderStudents();if($('#st-form-panel').style.display!=='none'&&!$('#f-id').value){const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;updateCardPreview()}}
   if(currentView==='att'){renderToday();renderAbsent()}
+  if(currentView==='payments')renderPayments();
   if(currentView==='reports')renderReports();
   if(currentView==='settings')renderSettings();
 }
 function nextCodePreview(){const used=new Set(DB.students.map(s=>s.code));let c=Math.max(+DB.settings.nextCode||1001);while(used.has(String(c)))c++;return c}
 
-/* ============ Selects ============ */
+/* ============ Selects & Stage/Grade Pills ============ */
 function fillStageSelect(sel,first){sel.innerHTML=`<option value="">${first}</option>`+Object.entries(STAGES).map(([k,v])=>`<option value="${k}">${v.full}</option>`).join('')}
 function fillGradeSelect(sel,stage,first){if(!stage){sel.innerHTML=`<option value="">${first}</option>`;return}const s=STAGES[stage];let h=`<option value="">${first}</option>`;for(let i=1;i<=s.grades;i++)h+=`<option value="${i}">الصف ${ORD[i]} ${s.suffix}</option>`;sel.innerHTML=h}
 fillStageSelect($('#f-stage'),'— اختر المرحلة —');
 fillStageSelect($('#st-stage'),'كل المراحل');
 fillStageSelect($('#ab-stage'),'كل المراحل');
-$('#f-stage').onchange=()=>fillGradeSelect($('#f-grade'),$('#f-stage').value,'— اختر الصف —');
+fillStageSelect($('#pay-stage'),'كل المراحل');
 $('#st-stage').onchange=()=>{fillGradeSelect($('#st-grade'),$('#st-stage').value,'كل الصفوف');renderStudents()};
 $('#ab-stage').onchange=()=>{fillGradeSelect($('#ab-grade'),$('#ab-stage').value,'كل الصفوف');renderAbsent()};
+$('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').value,'كل الصفوف');renderPayments()};
 (function(){let h='<option value="">اليوم</option>';for(let i=1;i<=31;i++)h+=`<option value="${i}">${i}</option>`;$('#f-day').innerHTML=h;
- $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('')})();
+ $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
+ const now=new Date(),y=now.getFullYear();
+ $('#pay-month').innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
+ $('#pay-month').value=String(now.getMonth()+1);
+ $('#pay-year').innerHTML=[y-1,y,y+1].map(yr=>`<option value="${yr}">${yr}</option>`).join('');
+ $('#pay-year').value=String(y);
+})();
+
+function setFormStage(stage,grade){
+  $('#f-stage').value=stage||'';
+  $$('#stage-pills .pill-opt').forEach(b=>b.classList.toggle('active',b.dataset.st===stage));
+  fillGradeSelect($('#f-grade'),stage,'— اختر الصف —');
+  const box=$('#grade-pills');
+  if(!stage||!STAGES[stage]){box.innerHTML='<span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span>';$('#f-grade').value='';updateCardPreview();return}
+  const s=STAGES[stage];let h='';
+  for(let i=1;i<=s.grades;i++)h+=`<button type="button" class="pill-opt" data-gr="${i}">${ORD[i]}</button>`;
+  box.innerHTML=h;
+  box.querySelectorAll('.pill-opt').forEach(b=>b.onclick=()=>setFormGrade(b.dataset.gr));
+  if(grade)setFormGrade(String(grade));else{$('#f-grade').value='';updateCardPreview()}
+}
+function setFormGrade(grade){
+  $('#f-grade').value=grade||'';
+  $$('#grade-pills .pill-opt').forEach(b=>b.classList.toggle('active',b.dataset.gr===String(grade)));
+  updateCardPreview();
+}
+$$('#stage-pills .pill-opt').forEach(b=>b.onclick=()=>setFormStage(b.dataset.st,''));
+
+function updateCardPreview(){
+  if(!$('#pv-name'))return;
+  const code=$('#f-code').value||String(nextCodePreview());
+  const name=$('#f-name').value.trim()||'اسم الطالب';
+  const stage=$('#f-stage').value,grade=+$('#f-grade').value;
+  const day=+$('#f-day').value,month=+$('#f-month').value;
+  $('#pv-name').textContent=name;
+  $('#pv-grade').textContent=stage&&grade?gradeLabel({stage,grade}):(stage?STAGES[stage].full:'المرحلة والصف');
+  $('#pv-sub').textContent='بداية الاشتراك: '+(day&&month?day+' '+MONTHS[month-1]:'—');
+  $('#pv-code').textContent=code;
+  $('#pv-qr').src=qrDataURL(code,5);
+}
+['#f-name','#f-day','#f-month'].forEach(s=>$(s).addEventListener('input',updateCardPreview));
+['#f-day','#f-month'].forEach(s=>$(s).addEventListener('change',updateCardPreview));
 
 /* ============ Dashboard ============ */
 function renderDash(){
@@ -3319,7 +3611,7 @@ function renderDash(){
   $('#dash-recent').innerHTML=rec.length?rec.map(a=>`<div class="it"><div><b>${esc(sName(a))}</b> <span class="code small">${esc(a.code)}</span></div><span class="badge ok">${esc(a.time)}</span></div>`).join(''):'<div class="empty">لم يتم تسجيل حضور اليوم بعد</div>';
 }
 
-/* ============ Students ============ */
+/* ============ Students (List + Integrated Modern Form) ============ */
 function filteredStudents(q,stage,grade){
   q=norm(q);
   return DB.students.filter(s=>(!stage||s.stage===stage)&&(!grade||+s.grade===+grade)&&(!q||norm(s.name).includes(q)||norm(s.code).includes(q)||toLatinDigits(s.phone).includes(q)||toLatinDigits(s.parentWa).includes(q)));
@@ -3333,25 +3625,47 @@ function renderStudents(){
     <td><a href="${waLink(s.parentWa,'')}" target="_blank" style="color:var(--ok);text-decoration:none" dir="ltr">🟢 ${esc(s.parentWa)}</a></td>
     <td>${esc(subLabel(s))}</td>
     <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm sec" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`).join('')
-    :`<tr><td colspan="7" class="empty">${DB.students.length?'لا توجد نتائج':'لا يوجد طلاب بعد — ابدأ بإضافة أول طالب'}</td></tr>`;
+    :`<tr><td colspan="7" class="empty">${DB.students.length?'لا توجد نتائج':'لا يوجد طلاب بعد — اضغط "➕ إضافة طالب جديد" للبدء'}</td></tr>`;
 }
 $('#st-search').oninput=renderStudents;$('#st-grade').onchange=renderStudents;
 $('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value).sort((a,b)=>+a.code-+b.code));
 
+function showStudentForm(isEdit){
+  $('#st-list-panel').style.display='none';
+  $('#st-form-panel').style.display='';
+  if(!isEdit)resetForm();
+  applyBrand();updateCardPreview();
+  window.scrollTo(0,0);
+  setTimeout(()=>$('#f-name').focus(),60);
+}
+function hideStudentForm(){
+  $('#st-form-panel').style.display='none';
+  $('#st-list-panel').style.display='';
+  $('#f-id').value='';
+}
+$('#openAddBtn').onclick=()=>showStudentForm(false);
+$('#f-back').onclick=hideStudentForm;
+$('#f-cancel').onclick=hideStudentForm;
+
 function resetForm(){
-  $('#st-form').reset();$('#f-id').value='';$('#f-code').value=String(nextCodePreview());
-  fillGradeSelect($('#f-grade'),'','— اختر المرحلة أولاً —');
+  $('#st-form').reset();$('#f-id').value='';
+  const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;
+  setFormStage('','');
   const d=new Date();$('#f-day').value=d.getDate();$('#f-month').value=d.getMonth()+1;
-  $('#form-title').textContent='➕ إضافة طالب جديد';$('#f-submit').textContent='💾 حفظ الطالب وإنشاء QR';$('#f-submit').disabled=false;
+  $('#form-title').textContent='إضافة طالب جديد';$('#f-submit').textContent='💾 حفظ الطالب وإنشاء QR';$('#f-submit').disabled=false;
+  updateCardPreview();
 }
 function editStudent(id){
   const s=getStudent(id);if(!s)return;
-  go('add');$('#f-id').value=s.id;$('#f-name').value=s.name;$('#f-code').value=s.code;$('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
-  $('#f-stage').value=s.stage;fillGradeSelect($('#f-grade'),s.stage,'— اختر الصف —');$('#f-grade').value=s.grade;
+  if(currentView!=='students')go('students');
+  showStudentForm(true);
+  $('#f-id').value=s.id;$('#f-name').value=s.name;$('#f-code').value=s.code;$('#f-code-badge').textContent=s.code;
+  $('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
+  setFormStage(s.stage,s.grade);
   $('#f-day').value=s.subDay||'';$('#f-month').value=s.subMonth||'';$('#f-notes').value=s.notes||'';
-  $('#form-title').textContent='✏️ تعديل بيانات الطالب';$('#f-submit').textContent='💾 حفظ التعديلات';closeModal();
+  $('#form-title').textContent='تعديل بيانات الطالب';$('#f-submit').textContent='💾 حفظ التعديلات';
+  updateCardPreview();closeModal();
 }
-$('#f-cancel').onclick=()=>{$('#f-id').value='';go('students')};
 $('#st-form').onsubmit=async e=>{
   e.preventDefault();
   const id=$('#f-id').value,name=$('#f-name').value.trim().replace(/\s+/g,' ');
@@ -3359,7 +3673,7 @@ $('#st-form').onsubmit=async e=>{
   if(!name)return toast('اكتب اسم الطالب');
   if(wa.replace(/\D/g,'').length<8)return toast('رقم واتساب ولي الأمر غير صحيح');
   const data={name,parentWa:wa,phone,stage:$('#f-stage').value,grade:+$('#f-grade').value,subDay:+$('#f-day').value,subMonth:+$('#f-month').value,notes:$('#f-notes').value.trim()};
-  if(!data.stage||!data.grade)return toast('اختر المرحلة والصف');
+  if(!data.stage||!data.grade)return toast('اختر المرحلة والصف الدراسي');
   const dup=DB.students.find(s=>s.id!==id&&norm(s.name)===norm(name)&&waNumber(s.parentWa)===waNumber(wa));
   if(dup&&!confirm('يوجد طالب بنفس الاسم ورقم ولي الأمر (كود '+dup.code+'). هل تريد الحفظ على أي حال؟'))return;
   let st;
@@ -3368,8 +3682,7 @@ $('#st-form').onsubmit=async e=>{
     if(id){st=getStudent(id);Object.assign(st,data);Store.updateStudent(st);toast('✅ تم حفظ التعديلات')}
     else{st=await Store.addStudent(data);toast('✅ تم إضافة الطالب بنجاح')}
   }finally{btn.disabled=false}
-  $('#f-id').value='';
-  if(id){go('students')}else{resetForm();renderDash();}
+  hideStudentForm();render();
   showStudent(st.id,!id);
 };
 async function delStudent(id){
@@ -3378,6 +3691,118 @@ async function delStudent(id){
   const withAtt=confirm('هل تريد حذف سجل حضوره أيضاً؟\n(موافق = حذف السجل، إلغاء = الاحتفاظ بالسجل)');
   closeModal();await Store.deleteStudent(id,withAtt);render();toast('تم حذف الطالب');
 }
+
+/* ============ Payments ============ */
+function payMonthKey(){return $('#pay-year').value+'-'+pad(+$('#pay-month').value)}
+function payId(studentId,mk){return studentId+'_'+mk}
+function payReceiptMsg(s,p){return `${centerName()}\nإيصال سداد اشتراك شهري ✅\nالطالب/ة: ${s.name} (كود ${s.code})\nالصف: ${gradeLabel(s)}\nالشهر: ${MONTHS[p.month-1]} ${p.year}\nتاريخ الدفع: ${p.day} ${fmtDate(p.date)}${p.amount?'\nالمبلغ: '+p.amount+' ج.م':''}\nشكراً لكم 🌹`}
+function paymentViewData(){
+  const mk=payMonthKey(),stage=$('#pay-stage').value,grade=$('#pay-grade').value,status=$('#pay-status').value,q=$('#pay-search').value;
+  const sts=filteredStudents(q,stage,grade).sort((a,b)=>+a.code-+b.code);
+  const pmap=new Map(DB.payments.filter(p=>p.monthKey===mk).map(p=>[p.studentId,p]));
+  const allRows=sts.map(s=>({s,p:pmap.get(s.id)||null}));
+  const paidRows=allRows.filter(x=>x.p);
+  const rows=status==='paid'?paidRows:(status==='unpaid'?allRows.filter(x=>!x.p):allRows);
+  const sum=paidRows.reduce((acc,x)=>acc+(+x.p.amount||0),0);
+  return{mk,month:+$('#pay-month').value,year:+$('#pay-year').value,stage,grade,allRows,paidRows,rows,sum};
+}
+function renderPayments(){
+  const d=paymentViewData();
+  $('#pay-s-total').textContent=d.allRows.length;
+  $('#pay-s-paid').textContent=d.paidRows.length;
+  $('#pay-s-unpaid').textContent=d.allRows.length-d.paidRows.length;
+  $('#pay-s-sum').textContent=d.sum.toLocaleString('ar-EG');
+  $('#pay-body').innerHTML=d.rows.length?d.rows.map(({s,p})=>`<tr>
+    <td class="code">${esc(s.code)}</td>
+    <td><b>${esc(s.name)}</b></td>
+    <td>${esc(gradeLabel(s))}</td>
+    <td>${esc(subLabel(s))}</td>
+    <td>${p?'<span class="badge ok">✅ مدفوع</span>':'<span class="badge err">⏳ لم يدفع</span>'}</td>
+    <td>${p?`<b>${esc(p.day)}</b> ${esc(fmtDate(p.date))}`:'—'}</td>
+    <td>${p&&p.amount?`<b>${esc(p.amount)} ج.م</b>`:'—'}</td>
+    <td><div class="row" style="flex-wrap:nowrap;gap:4px">
+      ${p
+        ?`<a class="btn sm wa" target="_blank" href="${waLink(s.parentWa,payReceiptMsg(s,p))}">💬 إيصال</a><button class="btn sm sec" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm sec" onclick="delPayment('${p.id}')">🗑</button>`
+        :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`}
+    </div></td></tr>`).join('')
+    :`<tr><td colspan="8" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
+}
+['#pay-month','#pay-year','#pay-status','#pay-grade'].forEach(s=>$(s).onchange=renderPayments);
+$('#pay-search').oninput=renderPayments;
+
+function openPayModal(studentId){
+  const s=getStudent(studentId);if(!s)return;
+  const month=+$('#pay-month').value,year=+$('#pay-year').value,mk=payMonthKey();
+  const ex=DB.payments.find(p=>p.id===payId(studentId,mk));
+  const defDate=ex?ex.date:today();
+  const defAmt=ex?ex.amount:(localStorage.getItem('centerSystem_lastAmt')||'');
+  openModal(`<div class="mh"><h3>💵 ${ex?'تعديل دفع':'تسجيل دفع'} شهر ${MONTHS[month-1]} ${year}</h3><button class="x" onclick="closeModal()">✕</button></div>
+  <div class="fsec" style="margin-bottom:14px">
+    <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span>
+    <div class="small muted">${esc(gradeLabel(s))} • بداية الاشتراك: ${esc(subLabel(s))}</div>
+  </div>
+  <form id="pay-form" style="display:grid;gap:12px" autocomplete="off">
+    <div class="grid g2">
+      <div><label class="f">تاريخ الدفع <span class="req">*</span></label><input class="inp" type="date" id="pm-date" value="${esc(defDate)}" required></div>
+      <div><label class="f">اليوم</label><input class="inp" id="pm-day" readonly value="${esc(dayNameOf(defDate))}"></div>
+    </div>
+    <div><label class="f">المبلغ (ج.م)</label><input class="inp" type="number" min="0" step="1" id="pm-amt" value="${esc(defAmt)}" placeholder="مثال: 200" dir="ltr" style="text-align:right"></div>
+    <div><label class="f">ملاحظات</label><input class="inp" id="pm-notes" value="${esc(ex?ex.notes||'':'')}" placeholder="مثال: كاش / فودافون كاش"></div>
+    <div class="row" style="margin-top:4px">
+      <button class="btn lg ok" type="submit" style="flex:1">✅ تأكيد الدفع</button>
+      <button class="btn lg sec" type="button" onclick="closeModal()">إلغاء</button>
+    </div>
+  </form>`);
+  $('#pm-date').onchange=()=>$('#pm-day').value=$('#pm-date').value?dayNameOf($('#pm-date').value):'';
+  $('#pay-form').onsubmit=e=>{
+    e.preventDefault();
+    const date=$('#pm-date').value||today(),day=dayNameOf(date),amt=+$('#pm-amt').value||0,notes=$('#pm-notes').value.trim();
+    if(amt)localStorage.setItem('centerSystem_lastAmt',String(amt));
+    const now=new Date();
+    Store.putPayment({id:payId(s.id,mk),studentId:s.id,code:s.code,name:s.name,stage:s.stage,grade:s.grade,month,year,monthKey:mk,amount:amt,date,day,time:timeStr(now),ts:now.getTime(),notes});
+    closeModal();renderPayments();toast('✅ تم تسجيل دفع '+s.name);
+  };
+}
+function delPayment(id){
+  if(!confirm('إلغاء تسجيل دفع هذا الشهر؟'))return;
+  Store.delPayment(id);renderPayments();toast('تم إلغاء الدفع');
+}
+$('#pay-print').onclick=()=>{
+  const d=paymentViewData();
+  const paid=d.paidRows.slice().sort((a,b)=>a.p.date.localeCompare(b.p.date)||+a.s.code-+b.s.code);
+  if(!paid.length)return toast('لا يوجد طلاب دافعون لهذا الفلتر للطباعة');
+  const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
+  const gradeTxt=d.stage&&d.grade?gradeLabel({stage:d.stage,grade:d.grade}):'كل الصفوف';
+  const logo=centerLogo(),initial=esc(centerName().trim().charAt(0)||'س');
+  const lgHtml=logo?`<img src="${logo}" alt="">`:initial;
+  const now=new Date();
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r"><div class="plg">${lgHtml}</div><div><h2>${esc(centerName())}</h2><p>كشف الطلاب المسددين لاشتراك شهر <b>${MONTHS[d.month-1]} ${d.year}</b></p></div></div>
+      <div style="text-align:left;font-size:11.5px;color:#526a7a">تاريخ الطباعة<br><b>${DAYS[now.getDay()]} ${fmtDate(ymd(now))}</b></div>
+    </div>
+    <div class="prep-meta">
+      <span>المرحلة: <b>${esc(stageTxt)}</b></span>
+      <span>• الصف: <b>${esc(gradeTxt)}</b></span>
+      <span>• عدد الدافعين: <b>${paid.length} طالب</b></span>
+      <span>• إجمالي المحصّل: <b>${d.sum.toLocaleString('ar-EG')} ج.م</b></span>
+    </div>
+    <table class="prep-tbl">
+      <thead><tr><th>#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الشهر</th><th>يوم الدفع</th><th>تاريخ الدفع</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
+      <tbody>${paid.map(({s,p},i)=>`<tr><td>${i+1}</td><td style="font-family:Consolas,monospace;font-weight:700">${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(gradeLabel(s))}</td><td>${MONTHS[p.month-1]} ${p.year}</td><td>${esc(p.day)}</td><td>${esc(fmtDate(p.date))}</td><td>${p.amount?esc(p.amount)+' ج.م':'—'}</td><td>${esc(p.notes||'')}</td></tr>`).join('')}</tbody>
+    </table>
+    <div class="prep-ft"><span>إجمالي المسددين: <b>${paid.length}</b></span><span>الإجمالي: <b>${d.sum.toLocaleString('ar-EG')} ج.م</b></span></div>
+  </div>`;
+  setTimeout(()=>window.print(),180);
+};
+$('#pay-export').onclick=()=>{
+  const d=paymentViewData();
+  if(!d.paidRows.length)return toast('لا يوجد طلاب دافعون للتصدير');
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['الكود','اسم الطالب','الصف','الشهر','السنة','يوم الدفع','تاريخ الدفع','المبلغ','ملاحظات'].map(q).join(',')];
+  d.paidRows.forEach(({s,p})=>lines.push([s.code,s.name,gradeLabel(s),MONTHS[p.month-1],p.year,p.day,p.date,p.amount||'',p.notes||''].map(q).join(',')));
+  download(`مدفوعات_${MONTHS[d.month-1]}_${d.year}.csv`,'\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+};
 
 /* ============ Modal ============ */
 function openModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('show')}
