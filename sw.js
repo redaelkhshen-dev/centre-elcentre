@@ -1,6 +1,6 @@
 // Offline cache for the installed app (Full Offline PWA + Firebase SDK Cache)
-const CACHE = 'center-system-v39';
-const FILES = ['./', './index.html', './firebase-config.js', './manifest.json', './logo.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'center-system-v40';
+const FILES = ['./', './index.html', './firebase-config.js', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
 self.addEventListener('install', e => {
