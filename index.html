@@ -582,6 +582,28 @@ tbody tr:hover{background:#f4fafb}
 .prep-ft-bar{display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid #d5e4e9;padding-top:8px;font-size:10.5px;color:#627886}
 .prep-ft-bar b{color:#095a66}
 
+/* Groups Section */
+.grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.grp-card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--pri);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 14px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
+.grp-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,35,50,.09)}
+.grp-card.st-primary{border-top-color:#16a34a}
+.grp-card.st-prep{border-top-color:#2563eb}
+.grp-card.st-secondary{border-top-color:#0d7482}
+.grp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.grp-hd h4{font-size:16px;font-weight:800;color:#0e2230;line-height:1.35;margin:0}
+.grp-meta{display:flex;flex-direction:column;gap:7px;background:#f7fbfc;border:1px solid #e1edf1;border-radius:12px;padding:10px 12px;font-size:12.5px}
+.grp-row{display:flex;align-items:center;gap:8px;color:#274050}
+.grp-row .gi{width:24px;height:24px;flex:none;border-radius:7px;background:#fff;border:1px solid #d6e6ec;display:grid;place-items:center;font-size:13px}
+.grp-row b{color:#0b2a36;font-weight:700}
+.grp-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #ebf2f5;margin-top:auto}
+.day-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.day-chip{border:1px solid var(--bd);background:#f6fafb;color:#2c4656;border-radius:999px;padding:5px 11px;font-family:var(--font-sans);font-size:12px;font-weight:700;cursor:pointer;transition:.14s}
+.day-chip:hover{border-color:var(--pri);color:var(--pri)}
+.day-chip.on{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 3px 8px rgba(13,116,130,.22)}
+.grp-pick-info{margin-top:8px;background:linear-gradient(120deg,#f2fafb,#ffffff);border:1px solid #c5e1e7;border-right:3.5px solid var(--pri);border-radius:11px;padding:9px 12px;font-size:12px;color:#244050;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.grp-pick-info span{display:inline-flex;align-items:center;gap:4px}
+.grp-pick-info b{color:#084e59}
+
 @media print{
   @page{size:A4;margin:8mm}
   *{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
@@ -662,6 +684,10 @@ tbody tr:hover{background:#f4fafb}
     <button class="nav-btn" data-v="students">
       <span class="ni t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
       الطلاب
+    </button>
+    <button class="nav-btn" data-v="groups">
+      <span class="ni t-purple"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+      المجاميع
     </button>
 
     <div class="nav-sec">المتابعة والمالية</div>
@@ -868,6 +894,14 @@ tbody tr:hover{background:#f4fafb}
                 <label class="f">اختر الصف الدراسي <span class="req">*</span></label>
                 <div class="pill-row" id="grade-pills"><span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span></div>
                 <select id="f-grade" style="display:none"><option value=""></option></select>
+                <div style="margin-top:12px" id="f-group-wrap">
+                  <div class="row" style="justify-content:space-between;margin-bottom:5px">
+                    <label class="f" style="margin:0">المجموعة الدراسية</label>
+                    <span class="badge" id="f-group-cnt" style="display:none"></span>
+                  </div>
+                  <select class="inp" id="f-group"><option value="">— اختر المرحلة والصف أولاً لعرض المجاميع —</option></select>
+                  <div class="grp-pick-info" id="f-group-info" style="display:none"></div>
+                </div>
               </div>
 
               <div class="fsec" style="margin-bottom:0">
@@ -977,6 +1011,27 @@ tbody tr:hover{background:#f4fafb}
           <p class="small" style="color:#2b4757">حدّد سعر الاشتراك الشهري لكل مرحلة وصف دراسي. يتم تطبيق السعر تلقائياً عند <b>إضافة طالب جديد</b> وعند تسجيل الدفع في <b>المدفوعات</b> و<b>المسح السريع</b>، مع إمكانية تعديل سعر أي طالب بشكل فردي.</p>
         </div>
         <div class="grid g3" id="prices-grid"></div>
+      </section>
+
+      <!-- GROUPS -->
+      <section class="view" id="v-groups">
+        <div class="page-title">
+          <h2>📚 المجاميع <span class="badge" id="grp-count">0</span></h2>
+          <button class="btn ok" id="grp-add-btn">➕ إضافة مجموعة جديدة</button>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="grid g3">
+            <input class="inp" id="grp-search" placeholder="🔍 بحث باسم المجموعة أو المدرس أو المادة...">
+            <select class="inp" id="grp-stage"><option value="">كل المراحل</option></select>
+            <select class="inp" id="grp-grade"><option value="">كل الصفوف</option></select>
+          </div>
+          <div class="row" style="gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
+            <span class="badge">إجمالي المجاميع: <b id="grp-st-total">0</b></span>
+            <span class="badge ok">الطلاب المسجلون بمجاميع: <b id="grp-st-students">0</b></span>
+            <span class="badge warn">عدد المدرسين: <b id="grp-st-teachers">0</b></span>
+          </div>
+        </div>
+        <div class="grp-grid" id="grp-grid"></div>
       </section>
 
       <!-- QUICK SCAN -->
@@ -1202,6 +1257,7 @@ tbody tr:hover{background:#f4fafb}
   <!-- Mobile More Sheet -->
   <div class="mob-more" id="mob-more">
     <button data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
+    <button data-v="groups"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>المجاميع</button>
     <button data-v="prices"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>أسعار الشهور</button>
     <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل الحضور</button>
     <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات والنسخ</button>
@@ -4061,7 +4117,7 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
-const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
   if(v==='add'){go('students');showStudentForm(false);return}
@@ -4069,7 +4125,7 @@ function go(v){
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#mob-more'))$('#mob-more').classList.remove('show');
-  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','prices','reports','settings'].includes(v));
+  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','reports','settings'].includes(v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
@@ -4138,6 +4194,234 @@ $('#prices-save').onclick=()=>{
   toast('✅ تم حفظ أسعار الشهور بنجاح');
 };
 
+/* ============ Groups (المجاميع) ============ */
+const GRP_DAYS=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+function getGroups(){return Array.isArray(DB.settings&&DB.settings.groups)?DB.settings.groups:[]}
+function getGroup(id){if(!id)return null;return getGroups().find(g=>g.id===id)||null}
+function fmtTime12Ar(t){
+  if(!t)return '';
+  const m=String(t).match(/^(\d{1,2}):(\d{2})$/);
+  if(!m)return toArDigits(t);
+  let h=+m[1];const min=m[2],ap=h>=12?'م':'ص';h=h%12||12;
+  return toArDigits(h+':'+min)+' '+ap;
+}
+function groupOptionLabel(g){
+  const parts=[g.name];
+  if(g.subject)parts.push(g.subject);
+  if(g.teacher)parts.push(g.teacher);
+  const sch=[g.days,fmtTime12Ar(g.time)].filter(Boolean).join(' • ');
+  if(sch)parts.push(sch);
+  return parts.join(' — ');
+}
+function renderGroups(){
+  const grid=$('#grp-grid');if(!grid)return;
+  const all=getGroups();
+  const q=norm($('#grp-search').value),stage=$('#grp-stage').value,grade=$('#grp-grade').value;
+  const list=all.filter(g=>{
+    if(stage&&g.stage!==stage)return false;
+    if(grade&&+g.grade!==+grade)return false;
+    if(q&&!(norm(g.name).includes(q)||norm(g.teacher||'').includes(q)||norm(g.subject||'').includes(q)||norm(g.days||'').includes(q)))return false;
+    return true;
+  }).sort((a,b)=>(a.stage||'').localeCompare(b.stage||'')||(+a.grade-+b.grade)||(a.name||'').localeCompare(b.name||'','ar'));
+
+  const assignedCount=DB.students.filter(s=>s.groupId&&getGroup(s.groupId)).length;
+  const teachersCount=new Set(all.map(g=>norm(g.teacher||'')).filter(Boolean)).size;
+  $('#grp-count').textContent=all.length;
+  $('#grp-st-total').textContent=all.length;
+  $('#grp-st-students').textContent=assignedCount;
+  $('#grp-st-teachers').textContent=teachersCount;
+
+  if(!list.length){
+    grid.innerHTML=`<div class="card" style="grid-column:1/-1;text-align:center;padding:34px 16px">
+      <div style="font-size:38px;margin-bottom:8px">📚</div>
+      <div style="font-weight:800;font-size:15px;color:#0e2230;margin-bottom:4px">${all.length?'لا توجد مجاميع مطابقة للبحث':'لا توجد مجاميع مضافة بعد'}</div>
+      <div class="small muted" style="margin-bottom:14px">${all.length?'جرّب تغيير الفلتر أو كلمة البحث':'أضف مجموعتك الأولى وحدد الصف الدراسي والمادة والمدرس والميعاد'}</div>
+      ${!all.length?'<button class="btn ok" onclick="openGroupModal()">➕ إضافة مجموعة جديدة</button>':''}
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML=list.map(g=>{
+    const cnt=DB.students.filter(s=>s.groupId===g.id).length;
+    const tStr=fmtTime12Ar(g.time);
+    return `<div class="grp-card st-${esc(g.stage||'secondary')}">
+      <div class="grp-hd">
+        <div>
+          <h4>${esc(g.name)}</h4>
+          <span class="badge" style="margin-top:5px">🎓 ${esc(gradeLabel(g))}</span>
+        </div>
+        <span class="badge ok" style="white-space:nowrap">👥 ${toArDigits(cnt)} طالب</span>
+      </div>
+      <div class="grp-meta">
+        ${g.subject?`<div class="grp-row"><span class="gi">📘</span><span>المادة: <b>${esc(g.subject)}</b></span></div>`:''}
+        ${g.teacher?`<div class="grp-row"><span class="gi">👨‍🏫</span><span>المدرس: <b>${esc(g.teacher)}</b></span></div>`:''}
+        <div class="grp-row"><span class="gi">📅</span><span>الميعاد: <b>${esc(g.days||'غير محدد')}</b></span></div>
+        <div class="grp-row"><span class="gi">🕒</span><span>الساعة: <b>${esc(tStr||'غير محددة')}</b></span></div>
+        ${g.notes?`<div class="grp-row"><span class="gi">📝</span><span>${esc(g.notes)}</span></div>`:''}
+      </div>
+      <div class="grp-ft">
+        <button class="btn sm sec" onclick="filterStudentsByGroup('${g.id}')">👁 عرض الطلاب (${toArDigits(cnt)})</button>
+        <div class="row" style="gap:5px;flex-wrap:nowrap">
+          <button class="btn sm sec" title="تعديل المجموعة" onclick="openGroupModal('${g.id}')">✏️ تعديل</button>
+          <button class="btn sm ghost" style="color:var(--err)" title="حذف المجموعة" onclick="delGroup('${g.id}')">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterStudentsByGroup(gid){
+  const g=getGroup(gid);if(!g)return;
+  go('students');
+  $('#st-stage').value=g.stage||'';
+  fillGradeSelect($('#st-grade'),g.stage||'','كل الصفوف');
+  $('#st-grade').value=String(g.grade||'');
+  $('#st-search').value=g.name;
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  renderStudents();
+}
+function openGroupModal(id){
+  const g=id?getGroup(id):null;
+  const stgOpts='<option value="">— اختر المرحلة —</option>'+Object.entries(STAGES).map(([k,v])=>`<option value="${k}"${g&&g.stage===k?' selected':''}>${v.full}</option>`).join('');
+  const activeDays=new Set(String(g&&g.days||'').split(/[،,و\-\/]+/).map(x=>x.trim()).filter(Boolean));
+  openModal(`
+    <div class="mh"><h3>${g?'✏️ تعديل المجموعة':'➕ إضافة مجموعة جديدة'}</h3><button class="x" onclick="closeModal()">✕</button></div>
+    <form id="gm-form" autocomplete="off">
+      <input type="hidden" id="gm-id" value="${esc(g?g.id:'')}">
+      <div class="grid g2">
+        <div style="grid-column:1/-1">
+          <label class="f">اسم المجموعة <span class="req">*</span></label>
+          <input class="inp" id="gm-name" required value="${esc(g?g.name:'')}" placeholder="مثال: مجموعة أ — صباحي">
+        </div>
+        <div>
+          <label class="f">المرحلة الدراسية <span class="req">*</span></label>
+          <select class="inp" id="gm-stage" required>${stgOpts}</select>
+        </div>
+        <div>
+          <label class="f">الصف الدراسي <span class="req">*</span></label>
+          <select class="inp" id="gm-grade" required><option value="">— اختر الصف —</option></select>
+        </div>
+        <div>
+          <label class="f">المادة الدراسية</label>
+          <input class="inp" id="gm-subject" value="${esc(g?g.subject||'':'')}" placeholder="مثال: الرياضيات / الفيزياء">
+        </div>
+        <div>
+          <label class="f">اسم المدرس</label>
+          <input class="inp" id="gm-teacher" value="${esc(g?g.teacher||'':'')}" placeholder="مثال: أ/ أحمد محمد">
+        </div>
+        <div style="grid-column:1/-1">
+          <label class="f">ميعاد المجموعة (الأيام) <span class="req">*</span></label>
+          <input class="inp" id="gm-days" required value="${esc(g?g.days||'':'')}" placeholder="اختر الأيام من الأزرار أو اكتبها (مثال: السبت والثلاثاء)">
+          <div class="day-chips" id="gm-day-chips">${GRP_DAYS.map(d=>`<button type="button" class="day-chip${activeDays.has(d)?' on':''}" data-day="${d}">${d}</button>`).join('')}</div>
+        </div>
+        <div>
+          <label class="f">الساعة <span class="req">*</span></label>
+          <input class="inp" id="gm-time" type="time" required value="${esc(g?g.time||'':'')}">
+        </div>
+        <div>
+          <label class="f">ملاحظات</label>
+          <input class="inp" id="gm-notes" value="${esc(g?g.notes||'':'')}" placeholder="مثال: قاعة 2 (اختياري)">
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn ok" type="submit" style="flex:1">💾 ${g?'حفظ التعديلات':'إضافة المجموعة'}</button>
+        <button class="btn sec" type="button" onclick="closeModal()">إلغاء</button>
+      </div>
+    </form>
+  `);
+  const stSel=$('#gm-stage'),grSel=$('#gm-grade');
+  const syncGr=(selGr)=>{
+    fillGradeSelect(grSel,stSel.value,'— اختر الصف —');
+    if(selGr)grSel.value=String(selGr);
+    if(typeof syncAllArSelects==='function')syncAllArSelects();
+  };
+  syncGr(g?g.grade:'');
+  stSel.onchange=()=>syncGr('');
+  $$('#gm-day-chips .day-chip').forEach(btn=>{
+    btn.onclick=()=>{
+      btn.classList.toggle('on');
+      const chosen=$$('#gm-day-chips .day-chip.on').map(b=>b.dataset.day);
+      $('#gm-days').value=chosen.join(' و ');
+    };
+  });
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  $('#gm-form').onsubmit=e=>{
+    e.preventDefault();
+    const gid=$('#gm-id').value;
+    const rec={
+      id:gid||uid(),
+      name:$('#gm-name').value.trim().replace(/\s+/g,' '),
+      stage:$('#gm-stage').value,
+      grade:+$('#gm-grade').value,
+      subject:$('#gm-subject').value.trim(),
+      teacher:$('#gm-teacher').value.trim(),
+      days:$('#gm-days').value.trim(),
+      time:$('#gm-time').value,
+      notes:$('#gm-notes').value.trim(),
+      createdAt:(g&&g.createdAt)||Date.now()
+    };
+    if(!rec.name||!rec.stage||!rec.grade)return toast('أكمل اسم المجموعة والمرحلة والصف الدراسي');
+    const groups=getGroups().slice();
+    const idx=groups.findIndex(x=>x.id===rec.id);
+    if(idx>=0)groups[idx]=rec;else groups.push(rec);
+    Store.saveSettings({groups});
+    closeModal();
+    render();
+    toast(gid?'✅ تم تحديث المجموعة':'✅ تم إضافة المجموعة بنجاح');
+  };
+}
+function delGroup(id){
+  const g=getGroup(id);if(!g)return;
+  const cnt=DB.students.filter(s=>s.groupId===id).length;
+  const msg=cnt?`حذف المجموعة "${g.name}"؟\n(يوجد ${cnt} طالب مرتبط بها — سيبقى الطلاب بدون مجموعة)`:`حذف المجموعة "${g.name}" نهائياً؟`;
+  if(!confirm(msg))return;
+  const groups=getGroups().filter(x=>x.id!==id);
+  Store.saveSettings({groups});
+  render();
+  toast('🗑 تم حذف المجموعة');
+}
+function populateFormGroups(stage,grade,selectedId){
+  const sel=$('#f-group'),cntEl=$('#f-group-cnt');
+  if(!sel)return;
+  if(!stage||!grade){
+    sel.innerHTML='<option value="">— اختر المرحلة والصف أولاً لعرض المجاميع —</option>';
+    sel.value='';
+    if(cntEl)cntEl.style.display='none';
+    renderFormGroupInfo();
+    if(typeof syncAllArSelects==='function')syncAllArSelects();
+    return;
+  }
+  const matches=getGroups().filter(g=>g.stage===stage&&+g.grade===+grade);
+  if(matches.length){
+    sel.innerHTML='<option value="">— بدون مجموعة —</option>'+matches.map(g=>`<option value="${esc(g.id)}">${esc(groupOptionLabel(g))}</option>`).join('');
+    if(selectedId&&matches.some(g=>g.id===selectedId))sel.value=selectedId;
+    else sel.value='';
+    if(cntEl){cntEl.textContent=toArDigits(matches.length)+' مجموعة متاحة';cntEl.style.display=''}
+  }else{
+    sel.innerHTML='<option value="">— لا توجد مجاميع مضافة لهذا الصف بعد —</option>';
+    sel.value='';
+    if(cntEl){cntEl.textContent='لا توجد مجاميع';cntEl.style.display=''}
+  }
+  renderFormGroupInfo();
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+}
+function renderFormGroupInfo(){
+  const box=$('#f-group-info'),sel=$('#f-group');
+  if(!box||!sel)return;
+  const g=getGroup(sel.value);
+  if(!g){box.style.display='none';box.innerHTML='';return}
+  const tStr=fmtTime12Ar(g.time);
+  box.innerHTML=`
+    ${g.subject?`<span>📘 المادة: <b>${esc(g.subject)}</b></span>`:''}
+    ${g.teacher?`<span>👨‍🏫 المدرس: <b>${esc(g.teacher)}</b></span>`:''}
+    ${g.days?`<span>📅 الميعاد: <b>${esc(g.days)}</b></span>`:''}
+    ${tStr?`<span>🕒 الساعة: <b>${esc(tStr)}</b></span>`:''}`;
+  box.style.display='flex';
+}
+if($('#f-group'))$('#f-group').onchange=()=>{renderFormGroupInfo();updateCardPreview()};
+if($('#grp-add-btn'))$('#grp-add-btn').onclick=()=>openGroupModal();
+if($('#grp-search'))$('#grp-search').oninput=renderGroups;
+if($('#grp-grade'))$('#grp-grade').onchange=renderGroups;
+
 function render(){
   applyBrand();
   if(typeof syncAllArDates==='function')syncAllArDates();
@@ -4146,6 +4430,7 @@ function render(){
   if($('#head-att-pill'))$('#head-att-pill').textContent='حضور اليوم: '+pc;
   if(currentView==='dash')renderDash();
   if(currentView==='students'){renderStudents();if($('#st-form-panel').style.display!=='none'&&!$('#f-id').value){const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;updateCardPreview()}}
+  if(currentView==='groups')renderGroups();
   if(currentView==='qscan'&&typeof renderQsLog==='function')renderQsLog();
   if(currentView==='att')renderAbsent();
   if(currentView==='payments')renderPayments();
@@ -4162,9 +4447,11 @@ fillStageSelect($('#f-stage'),'— اختر المرحلة —');
 fillStageSelect($('#st-stage'),'كل المراحل');
 fillStageSelect($('#ab-stage'),'كل المراحل');
 fillStageSelect($('#pay-stage'),'كل المراحل');
+if($('#grp-stage'))fillStageSelect($('#grp-stage'),'كل المراحل');
 $('#st-stage').onchange=()=>{fillGradeSelect($('#st-grade'),$('#st-stage').value,'كل الصفوف');renderStudents()};
 $('#ab-stage').onchange=()=>{fillGradeSelect($('#ab-grade'),$('#ab-stage').value,'كل الصفوف');renderAbsent()};
 $('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').value,'كل الصفوف');renderPayments()};
+if($('#grp-stage'))$('#grp-stage').onchange=()=>{fillGradeSelect($('#grp-grade'),$('#grp-stage').value,'كل الصفوف');renderGroups()};
 (function(){let h='<option value="">اليوم</option>';for(let i=1;i<=31;i++)h+=`<option value="${i}">${i}</option>`;$('#f-day').innerHTML=h;
  $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
  const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1;
@@ -4187,12 +4474,12 @@ function updateFeeHint(stage,grade,autoFill){
     if(autoFill&&!$('#f-id').value)feeInp.value='';
   }
 }
-function setFormStage(stage,grade){
+function setFormStage(stage,grade,groupId){
   $('#f-stage').value=stage||'';
   $$('#stage-pills .pill-opt').forEach(b=>b.classList.toggle('active',b.dataset.st===stage));
   fillGradeSelect($('#f-grade'),stage,'— اختر الصف —');
   const box=$('#grade-pills');
-  if(!stage||!STAGES[stage]){box.innerHTML='<span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span>';$('#f-grade').value='';updateFeeHint('','',false);updateCardPreview();return}
+  if(!stage||!STAGES[stage]){box.innerHTML='<span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span>';$('#f-grade').value='';updateFeeHint('','',false);populateFormGroups('','','');updateCardPreview();return}
   const s=STAGES[stage];let h='';
   for(let i=1;i<=s.grades;i++){
     const gp=gradePrice(stage,i);
@@ -4200,12 +4487,13 @@ function setFormStage(stage,grade){
   }
   box.innerHTML=h;
   box.querySelectorAll('.pill-opt').forEach(b=>b.onclick=()=>setFormGrade(b.dataset.gr,true));
-  if(grade)setFormGrade(String(grade),false);else{$('#f-grade').value='';updateFeeHint(stage,'',false);updateCardPreview()}
+  if(grade)setFormGrade(String(grade),false,groupId);else{$('#f-grade').value='';updateFeeHint(stage,'',false);populateFormGroups(stage,'','');updateCardPreview()}
 }
-function setFormGrade(grade,autoFill){
+function setFormGrade(grade,autoFill,groupId){
   $('#f-grade').value=grade||'';
   $$('#grade-pills .pill-opt').forEach(b=>b.classList.toggle('active',b.dataset.gr===String(grade)));
   updateFeeHint($('#f-stage').value,grade,!!autoFill);
+  populateFormGroups($('#f-stage').value,grade,groupId!==undefined?groupId:$('#f-group').value);
   updateCardPreview();
 }
 $$('#stage-pills .pill-opt').forEach(b=>b.onclick=()=>setFormStage(b.dataset.st,''));
@@ -4216,8 +4504,9 @@ function updateCardPreview(){
   const name=$('#f-name').value.trim()||'اسم الطالب';
   const stage=$('#f-stage').value,grade=+$('#f-grade').value;
   const day=+$('#f-day').value,month=+$('#f-month').value;
+  const grp=getGroup($('#f-group')?$('#f-group').value:'');
   $('#pv-name').textContent=name;
-  $('#pv-grade').textContent=stage&&grade?gradeLabel({stage,grade}):(stage?STAGES[stage].full:'المرحلة والصف');
+  $('#pv-grade').textContent=(stage&&grade?gradeLabel({stage,grade}):(stage?STAGES[stage].full:'المرحلة والصف'))+(grp?' • '+grp.name:'');
   $('#pv-sub').textContent='بداية الاشتراك: '+(day&&month?day+' '+MONTHS[month-1]:'—');
   $('#pv-code').textContent=code;
   $('#pv-qr').src=qrDataURL(code,5);
@@ -4258,17 +4547,27 @@ function renderDash(){
 /* ============ Students (List + Integrated Modern Form) ============ */
 function filteredStudents(q,stage,grade){
   q=norm(q);
-  return DB.students.filter(s=>(!stage||s.stage===stage)&&(!grade||+s.grade===+grade)&&(!q||norm(s.name).includes(q)||norm(s.code).includes(q)||toLatinDigits(s.phone).includes(q)||toLatinDigits(s.parentWa).includes(q)));
+  return DB.students.filter(s=>{
+    if(stage&&s.stage!==stage)return false;
+    if(grade&&+s.grade!==+grade)return false;
+    if(!q)return true;
+    const g=getGroup(s.groupId);
+    return norm(s.name).includes(q)||norm(s.code).includes(q)||toLatinDigits(s.phone).includes(q)||toLatinDigits(s.parentWa).includes(q)||(g&&(norm(g.name).includes(q)||norm(g.teacher||'').includes(q)||norm(g.subject||'').includes(q)));
+  });
 }
 function renderStudents(){
   const list=filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value).sort((a,b)=>+a.code-+b.code);
   $('#st-count').textContent=DB.students.length;
-  $('#st-body').innerHTML=list.length?list.map(s=>`<tr>
+  $('#st-body').innerHTML=list.length?list.map(s=>{
+    const g=getGroup(s.groupId);
+    const grpTag=g?`<div class="small" style="margin-top:3px"><span class="badge" style="font-size:11px;padding:2px 8px">📚 ${esc(g.name)}${g.teacher?' • '+esc(g.teacher):''}</span></div>`:'';
+    return `<tr>
     <td class="code">${esc(s.code)}</td><td><b>${esc(s.name)}</b>${s.notes?' <span title="'+esc(s.notes)+'">📝</span>':''}</td>
-    <td>${esc(gradeLabel(s))}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'—')}</td>
+    <td>${esc(gradeLabel(s))}${grpTag}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'—')}</td>
     <td><a href="${waLink(s.parentWa,'')}" target="_blank" style="color:var(--ok);text-decoration:none" dir="ltr">🟢 ${esc(s.parentWa)}</a></td>
     <td>${esc(subLabel(s))}</td>
-    <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm sec" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`).join('')
+    <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm sec" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`;
+  }).join('')
     :`<tr><td colspan="7" class="empty">${DB.students.length?'لا توجد نتائج':'لا يوجد طلاب بعد — اضغط "➕ إضافة طالب جديد" للبدء'}</td></tr>`;
 }
 $('#st-search').oninput=renderStudents;$('#st-grade').onchange=renderStudents;
@@ -4295,7 +4594,7 @@ $('#f-cancel').onclick=hideStudentForm;
 function resetForm(){
   $('#st-form').reset();$('#f-id').value='';$('#f-fee').value='';
   const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;
-  setFormStage('','');
+  setFormStage('','','');
   const d=new Date();$('#f-day').value=d.getDate();$('#f-month').value=d.getMonth()+1;
   $('#form-title').textContent='إضافة طالب جديد';$('#f-submit').textContent='💾 حفظ الطالب وإنشاء QR';$('#f-submit').disabled=false;
   updateCardPreview();
@@ -4306,7 +4605,7 @@ function editStudent(id){
   showStudentForm(true);
   $('#f-id').value=s.id;$('#f-name').value=s.name;$('#f-code').value=s.code;$('#f-code-badge').textContent=s.code;
   $('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
-  setFormStage(s.stage,s.grade);
+  setFormStage(s.stage,s.grade,s.groupId||'');
   $('#f-fee').value=studentFee(s)||'';
   $('#f-day').value=s.subDay||'';$('#f-month').value=s.subMonth||'';$('#f-notes').value=s.notes||'';
   $('#form-title').textContent='تعديل بيانات الطالب';$('#f-submit').textContent='💾 حفظ التعديلات';
@@ -4320,7 +4619,8 @@ $('#st-form').onsubmit=async e=>{
   if(wa.replace(/\D/g,'').length<8)return toast('رقم واتساب ولي الأمر غير صحيح');
   const stage=$('#f-stage').value,grade=+$('#f-grade').value;
   const feeVal=+$('#f-fee').value||gradePrice(stage,grade)||0;
-  const data={name,parentWa:wa,phone,stage,grade,subDay:+$('#f-day').value,subMonth:+$('#f-month').value,monthlyFee:feeVal,notes:$('#f-notes').value.trim()};
+  const groupId=$('#f-group')?$('#f-group').value:'';
+  const data={name,parentWa:wa,phone,stage,grade,groupId,subDay:+$('#f-day').value,subMonth:+$('#f-month').value,monthlyFee:feeVal,notes:$('#f-notes').value.trim()};
   if(!data.stage||!data.grade)return toast('اختر المرحلة والصف الدراسي');
   const dup=DB.students.find(s=>s.id!==id&&norm(s.name)===norm(name)&&waNumber(s.parentWa)===waNumber(wa));
   if(dup&&!confirm('يوجد طالب بنفس الاسم ورقم ولي الأمر (كود '+dup.code+'). هل تريد الحفظ على أي حال؟'))return;
@@ -4760,6 +5060,10 @@ function showStudent(id,isNew){
       <span class="ti t-teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
       <div class="tb"><span class="tl">آخر حضور</span><span class="tv" id="md-last">${st.last}</span></div>
     </div>
+    ${(()=>{const g=getGroup(s.groupId);if(!g)return '';const tStr=fmtTime12Ar(g.time);return `<div class="st-tile full">
+      <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <div class="tb"><span class="tl">المجموعة الدراسية</span><span class="tv">${esc(g.name)}${g.subject?' • '+esc(g.subject):''}${g.teacher?' • '+esc(g.teacher):''}${(g.days||tStr)?` <span class="small muted">(${esc([g.days,tStr].filter(Boolean).join(' — '))})</span>`:''}</span></div>
+    </div>`})()}
     <div class="st-tile full">
       <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
       <div class="tb"><span class="tl">الشهور المسددة</span><div class="tv" style="font-weight:500">${paidList}</div></div>
