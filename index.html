@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0d7482">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6885,7 +6887,7 @@ function enhanceArSelects(root=document){
       if(act)act.scrollIntoView({block:'nearest'});
     };
     sel.addEventListener('change',()=>syncCsel(sel));
-    new MutationObserver(()=>syncCsel(sel)).observe(sel,{childList:true,subtree:true});
+    new MutationObserver(()=>syncCsel(sel)).observe(sel,{childList:true});
     syncCsel(sel);
   });
 }
