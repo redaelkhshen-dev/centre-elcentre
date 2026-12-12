@@ -656,6 +656,39 @@ tbody tr:hover{background:#f4fafb}
 .prep-total-box span{font-size:13px;font-weight:700;color:#166534}
 .prep-total-box b{font-family:var(--font-display);font-size:18px;font-weight:800;color:#15803d}
 
+/* Teachers Accounting (حساب المدرسين) */
+.ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
+.ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
+.ta-card.paid{border-top-color:#15803d}
+.ta-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ta-hd h4{margin:0 0 4px;font-size:16.5px;font-weight:800;color:#0e2230}
+.ta-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#f8fbfc;border:1px solid #e2edf1;border-radius:12px;padding:10px;text-align:center;font-variant-numeric:tabular-nums}
+.ta-nums div span{display:block;font-size:10.5px;color:#5e7584;font-weight:600;margin-bottom:2px}
+.ta-nums div b{font-family:var(--font-display);font-size:13.5px;font-weight:800;color:#0e2230}
+.ta-nums div.net b{color:#b45309}
+.ta-nums div.ded b{color:#dc2626}
+.ta-card.paid .ta-nums div.net b{color:#15803d}
+
+.tc-hero{background:linear-gradient(135deg,#9a6700 0%,#b47b08 55%,#c88e14 100%);color:#fff;border-radius:18px;padding:18px 20px;text-align:center;box-shadow:0 10px 26px rgba(154,103,0,.28);margin-bottom:14px}
+.tc-hero span{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.92);margin-bottom:4px}
+.tc-hero b{display:block;font-family:var(--font-display);font-size:32px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:#fff}
+.tc-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.tc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6f9fb;border:1px solid #e3ecf2;border-radius:12px;padding:10px 14px;font-size:13px;font-variant-numeric:tabular-nums}
+.tc-row span{color:#526a7a;font-weight:600}
+.tc-row b{font-family:var(--font-display);font-weight:800;color:#0e2230;font-size:14px}
+.tc-row.ded b{color:#dc2626}
+.tc-sec-lbl{font-family:var(--font-display);font-size:13.5px;font-weight:800;color:#9a6700;margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tc-tier{background:#f7fafc;border:1px solid #dde8ee;border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:9px;margin-bottom:9px}
+.tc-tier-r{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px}
+.tc-tier-x{font-weight:800;color:#64798a;font-size:14px;text-align:center}
+.tc-ded-row{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:center;gap:8px;margin-bottom:8px}
+.tc-pct-w{position:relative;display:flex;align-items:center}
+.tc-pct-w .inp{padding-left:38px;text-align:left;direction:ltr;font-weight:800}
+.tc-pct-w .pct-s{position:absolute;left:13px;font-weight:800;color:#9a6700;font-size:14px;pointer-events:none}
+.btn.gold{background:linear-gradient(135deg,#d4a12a 0%,#e5bc54 100%);color:#1b1505;border:1px solid #c69119;font-weight:800;box-shadow:0 8px 20px rgba(180,123,8,.25)}
+.btn.gold:hover{filter:brightness(1.04);transform:translateY(-1px)}
+
 @media print{
   @page{size:A4;margin:8mm}
   *{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
@@ -794,6 +827,10 @@ tbody tr:hover{background:#f4fafb}
     <button class="nav-btn" data-v="prices">
       <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
       أسعار الشهور
+    </button>
+    <button class="nav-btn" data-v="tacc">
+      <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg></span>
+      حساب المدرسين
     </button>
     <button class="nav-btn" data-v="reports">
       <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
@@ -1278,6 +1315,39 @@ tbody tr:hover{background:#f4fafb}
         </div>
       </section>
 
+      <!-- TEACHERS ACCOUNTING -->
+      <section class="view" id="v-tacc">
+        <div class="page-title">
+          <h2>💰 حساب المدرسين</h2>
+          <div class="row" style="gap:8px">
+            <select class="inp" id="ta-month" style="width:auto">
+              <option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option>
+              <option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option>
+              <option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option>
+              <option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option>
+            </select>
+            <input class="inp" id="ta-year" type="number" min="2020" max="2040" dir="ltr" style="width:92px;text-align:center">
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px">
+          <div class="grid g4">
+            <div class="pstat"><span class="small muted">إجمالي المحصّل</span><b id="ta-sum-gross">0 ج.م</b></div>
+            <div class="pstat"><span class="small muted">إجمالي حصة السنتر</span><b id="ta-sum-center" style="color:var(--err)">0 ج.م</b></div>
+            <div class="pstat"><span class="small muted">صافي مستحقات المدرسين</span><b id="ta-sum-net" style="color:var(--ok)">0 ج.م</b></div>
+            <div>
+              <label class="f">نسبة السنتر الافتراضية (%)</label>
+              <div class="row" style="gap:6px;flex-wrap:nowrap">
+                <input class="inp" id="ta-def-pct" type="number" min="0" max="100" step="0.5" placeholder="20" dir="ltr" style="text-align:center;font-weight:700">
+                <button type="button" class="btn sm sec" id="ta-save-pct">حفظ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ta-grid" id="ta-grid"></div>
+      </section>
+
       <!-- PRINT REPORTS -->
       <section class="view" id="v-printrep">
         <div class="page-title">
@@ -1435,6 +1505,7 @@ tbody tr:hover{background:#f4fafb}
     <button data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
     <button data-v="groups"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>المجاميع</button>
     <button data-v="prices"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>أسعار الشهور</button>
+    <button data-v="tacc"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/></svg>حساب المدرسين</button>
     <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل الحضور</button>
     <button data-v="printrep"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة تقرير</button>
     <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات والنسخ</button>
@@ -4318,7 +4389,7 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
-const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',reports:'سجل الحضور والغياب',printrep:'طباعة تقرير',settings:'الإعدادات والنسخ'};
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',tacc:'حساب المدرسين',reports:'سجل الحضور والغياب',printrep:'طباعة تقرير',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
   if(v==='add'){go('students');showStudentForm(false);return}
@@ -4326,7 +4397,7 @@ function go(v){
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#mob-more'))$('#mob-more').classList.remove('show');
-  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','reports','printrep','settings'].includes(v));
+  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','tacc','reports','printrep','settings'].includes(v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
@@ -4699,6 +4770,7 @@ function render(){
   if(currentView==='att')renderAbsent();
   if(currentView==='payments')renderPayments();
   if(currentView==='prices')renderPrices();
+  if(currentView==='tacc'&&typeof renderTeacherAcc==='function')renderTeacherAcc();
   if(currentView==='reports')renderReports();
   if(currentView==='printrep'&&typeof renderPrintRep==='function')renderPrintRep();
   if(currentView==='settings')renderSettings();
@@ -4727,6 +4799,8 @@ if($('#grp-stage'))$('#grp-stage').onchange=()=>{fillGradeSelect($('#grp-grade')
  if($('#pr-st-year'))$('#pr-st-year').value=String(y);
  if($('#pr-tch-month'))$('#pr-tch-month').value=String(m);
  if($('#pr-tch-year'))$('#pr-tch-year').value=String(y);
+ if($('#ta-month'))$('#ta-month').value=String(m);
+ if($('#ta-year'))$('#ta-year').value=String(y);
 })();
 
 function updateFeeHint(stage,grade,autoFill){
@@ -6729,6 +6803,363 @@ if($('#pr-tch-month'))$('#pr-tch-month').onchange=updatePrintRepPreviews;
 if($('#pr-tch-year'))$('#pr-tch-year').onchange=updatePrintRepPreviews;
 if($('#pr-st-btn'))$('#pr-st-btn').onclick=()=>printStudentReport($('#pr-st-sel').value,+$('#pr-st-year').value||new Date().getFullYear());
 if($('#pr-tch-btn'))$('#pr-tch-btn').onclick=()=>printTeacherReport($('#pr-tch-sel').value,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear());
+
+/* ============ Teachers Accounting (حساب المدرسين) ============ */
+function defaultCenterPct(){const v=DB.settings&&DB.settings.centerPct;return (v!==undefined&&v!==''&&!isNaN(+v))?+v:20}
+function getTeacherPayouts(){return (DB.settings&&DB.settings.teacherPayouts&&typeof DB.settings.teacherPayouts==='object')?DB.settings.teacherPayouts:{}}
+function teacherPayoutKey(teacherName,month,year){return year+'-'+pad(month)+'__'+norm(teacherName)}
+function allGradeList(){
+  const out=[];
+  Object.entries(STAGES).forEach(([sk,sv])=>{
+    for(let g=1;g<=sv.grades;g++)out.push({key:sk+'_'+g,stage:sk,grade:g,label:`الصف ${ORD[g]} ${sv.suffix}`,price:gradePrice(sk,g)});
+  });
+  return out;
+}
+function fmtMoneyAr(n){
+  const v=Math.round((+n||0)*100)/100;
+  return v.toLocaleString('ar-EG',{maximumFractionDigits:2});
+}
+function buildAutoTiers(teacherName,month,year){
+  const td=teacherMonthlyData(teacherName,month,year);
+  const byKey=new Map();
+  td.rows.filter(r=>r.isPaid).forEach(r=>{
+    const gk=(r.s.stage||'')+'_'+r.s.grade;
+    const price=r.paidForTeacher||studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0;
+    const k=gk+'_'+price;
+    if(!byKey.has(k))byKey.set(k,{gradeKey:gk,count:0,price});
+    byKey.get(k).count++;
+  });
+  const tiers=[...byKey.values()];
+  if(!tiers.length){
+    const fg=td.tGroups[0];
+    const gk=fg?(fg.stage+'_'+fg.grade):'';
+    const pr=fg?gradePrice(fg.stage,fg.grade):0;
+    tiers.push({gradeKey:gk,count:'',price:pr||''});
+  }
+  return{tiers,totalStudents:td.students.length};
+}
+function renderTeacherAcc(){
+  const grid=$('#ta-grid');if(!grid)return;
+  const month=+$('#ta-month').value||(new Date().getMonth()+1);
+  const year=+$('#ta-year').value||new Date().getFullYear();
+  const defPct=defaultCenterPct();
+  if($('#ta-def-pct')&&document.activeElement!==$('#ta-def-pct'))$('#ta-def-pct').value=String(defPct);
+
+  const tMap=new Map();
+  getGroups().forEach(g=>{const t=(g.teacher||'').trim();if(t&&!tMap.has(norm(t)))tMap.set(norm(t),t)});
+  const payouts=getTeacherPayouts();
+  Object.values(payouts).forEach(p=>{if(p&&p.teacher&&p.month===month&&p.year===year&&!tMap.has(norm(p.teacher)))tMap.set(norm(p.teacher),p.teacher)});
+  const teachers=[...tMap.values()].sort((a,b)=>a.localeCompare(b,'ar'));
+
+  let sumGross=0,sumCenter=0,sumNet=0;
+  if(!teachers.length){
+    $('#ta-sum-gross').textContent='٠ ج.م';
+    $('#ta-sum-center').textContent='٠ ج.م';
+    $('#ta-sum-net').textContent='٠ ج.م';
+    grid.innerHTML=`<div class="card" style="grid-column:1/-1;text-align:center;padding:34px 16px">
+      <div style="font-size:38px;margin-bottom:8px">💰</div>
+      <div style="font-weight:800;font-size:15px;color:#0e2230;margin-bottom:4px">لا يوجد مدرسون مسجلون بعد</div>
+      <div class="small muted" style="margin-bottom:14px">أضف المجاميع وأسماء المدرسين في قسم المجاميع أولاً ليتم حساب مستحقاتهم تلقائياً</div>
+      <button class="btn ok" onclick="go('groups')">📚 الذهاب لقسم المجاميع</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML=teachers.map(tName=>{
+    const td=teacherMonthlyData(tName,month,year);
+    const key=teacherPayoutKey(tName,month,year);
+    const saved=payouts[key]||null;
+    const pct=saved?+saved.centerPct:defPct;
+    const gross=saved?+saved.gross:td.totalCollected;
+    const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
+    const extraDed=saved?+saved.extraDed:0;
+    const net=saved?+saved.net:Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
+    sumGross+=gross;sumCenter+=centerCut;sumNet+=net;
+    const safeT=esc(tName).replace(/'/g,"\\'");
+    return `<div class="ta-card${saved?' paid':''}">
+      <div class="ta-hd">
+        <div>
+          <h4>👨‍🏫 ${esc(tName)}</h4>
+          <div class="small muted">${td.subjects.length?esc(td.subjects.join('، ')):'—'} • ${toArDigits(td.students.length)} طالب</div>
+        </div>
+        ${saved?'<span class="badge ok">✅ تم الاعتماد</span>':'<span class="badge warn">⏳ لم يُعتمد</span>'}
+      </div>
+      <div class="ta-nums">
+        <div><span>المحصّل</span><b>${fmtMoneyAr(gross)} ج</b></div>
+        <div class="ded"><span>السنتر (${toArDigits(pct)}%)</span><b>- ${fmtMoneyAr(centerCut)} ج</b></div>
+        <div class="net"><span>صافي المدرس</span><b>${fmtMoneyAr(net)} ج</b></div>
+      </div>
+      ${saved&&saved.paidDate?`<div class="small muted">🗓️ تم الاعتماد بتاريخ ${esc(toArDigits(fmtDate(saved.paidDate)))}${extraDed?` • خصومات إضافية: ${fmtMoneyAr(extraDed)} ج`:''}</div>`:''}
+      <div class="row" style="gap:7px;margin-top:auto">
+        <button class="btn sm gold" style="flex:1" onclick="openTeacherCalcModal('${safeT}',${month},${year})">🧮 ${saved?'تعديل الحساب':'حاسبة المستحقات'}</button>
+        <button class="btn sm sec" title="طباعة كشف الحساب" onclick="printTeacherSettlement('${safeT}',${month},${year})">🖨️ طباعة</button>
+        ${saved?`<button class="btn sm ghost" style="color:var(--err)" title="إلغاء الاعتماد" onclick="delTeacherPayout('${safeT}',${month},${year})">🗑</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  $('#ta-sum-gross').textContent=fmtMoneyAr(sumGross)+' ج.م';
+  $('#ta-sum-center').textContent=fmtMoneyAr(sumCenter)+' ج.م';
+  $('#ta-sum-net').textContent=fmtMoneyAr(sumNet)+' ج.م';
+}
+function delTeacherPayout(teacherName,month,year){
+  if(!confirm(`إلغاء اعتماد حساب "${teacherName}" لشهر ${MONTHS[month-1]} ${year}؟`))return;
+  const payouts=Object.assign({},getTeacherPayouts());
+  delete payouts[teacherPayoutKey(teacherName,month,year)];
+  Store.saveSettings({teacherPayouts:payouts});
+  renderTeacherAcc();
+  toast('تم إلغاء اعتماد الحساب');
+}
+function openTeacherCalcModal(teacherName,month,year){
+  const key=teacherPayoutKey(teacherName,month,year);
+  const saved=getTeacherPayouts()[key]||null;
+  const auto=buildAutoTiers(teacherName,month,year);
+  const tiers=(saved&&Array.isArray(saved.tiers)&&saved.tiers.length)?saved.tiers.map(x=>Object.assign({},x)):auto.tiers;
+  const deds=(saved&&Array.isArray(saved.deductions))?saved.deductions.map(x=>Object.assign({},x)):[];
+  const initTotalSts=(saved&&saved.totalStudents!==undefined)?saved.totalStudents:(auto.totalStudents||'');
+  const initPct=saved?saved.centerPct:defaultCenterPct();
+  const grades=allGradeList();
+  const gradeOptsHtml=(selKey)=>'<option value="">اختر الصف الدراسي</option>'+grades.map(g=>`<option value="${esc(g.key)}"${selKey===g.key?' selected':''}>${esc(g.label)}${g.price?' ('+g.price+' ج)':''}</option>`).join('');
+
+  openModal(`
+    <div class="mh"><h3 style="color:#9a6700">📊 حاسبة مستحقات ${esc(teacherName)} — ${esc(MONTHS[month-1])} ${toArDigits(year)}</h3><button class="x" onclick="closeModal()">✕</button></div>
+    <div class="tc-hero">
+      <span>صافي نصيب المدرس</span>
+      <b id="tc-net">٠ ج</b>
+    </div>
+    <div class="tc-rows">
+      <div class="tc-row"><span>عدد الطلاب</span><b id="tc-st-cnt">٠</b></div>
+      <div class="tc-row"><span>إجمالي المبلغ المحصّل</span><b id="tc-gross">٠ ج</b></div>
+      <div class="tc-row ded"><span id="tc-pct-lbl">خصم السنتر (${toArDigits(initPct)}%)</span><b id="tc-center-cut">- ٠ ج</b></div>
+      <div class="tc-row"><span>نصيب المدرس قبل الخصومات</span><b id="tc-before-ded">٠ ج</b></div>
+      <div class="tc-row ded" id="tc-extra-row" style="display:none"><span>خصومات إضافية</span><b id="tc-extra-ded">- ٠ ج</b></div>
+    </div>
+
+    <div class="tc-sec-lbl">
+      <span>فئات الدفع (عدد الطلاب × السعر)</span>
+      <button type="button" class="btn sm sec" id="tc-autofill">⚡ تعبئة تلقائية من النظام</button>
+    </div>
+    <div id="tc-tiers"></div>
+    <div style="margin-bottom:8px"><button type="button" class="btn sm sec" id="tc-add-tier">+ إضافة فئة</button></div>
+
+    <div class="tc-sec-lbl"><span>إجمالي طلاب المدرس (اختياري — لحساب من لم يدفع)</span></div>
+    <input class="inp" type="number" min="0" step="1" id="tc-total-sts" value="${esc(initTotalSts)}" placeholder="العدد الكلي للطلاب" dir="ltr" style="text-align:right">
+
+    <div class="tc-sec-lbl"><span>نسبة السنتر</span></div>
+    <div class="tc-pct-w">
+      <input class="inp" type="number" min="0" max="100" step="0.1" id="tc-pct" value="${esc(initPct)}" placeholder="20">
+      <span class="pct-s">%</span>
+    </div>
+
+    <div class="tc-sec-lbl">
+      <span>خصومات إضافية من نصيب المدرس</span>
+      <button type="button" class="btn sm sec" id="tc-add-ded">+ إضافة خصم</button>
+    </div>
+    <div id="tc-deds"></div>
+
+    <div class="row" style="margin-top:16px;gap:8px">
+      <button type="button" class="btn lg gold" id="tc-approve" style="flex:1">✓ اعتماد كمبلغ مدفوع للمدرس</button>
+      <button type="button" class="btn lg sec" onclick="closeModal()">إغلاق</button>
+    </div>
+  `);
+
+  const tiersBox=$('#tc-tiers'),dedsBox=$('#tc-deds');
+
+  function calcNow(){
+    let stCount=0,gross=0;
+    const curTiers=[];
+    tiersBox.querySelectorAll('.tc-tier').forEach(el=>{
+      const gk=el.querySelector('.t-gr').value;
+      const cnt=+el.querySelector('.t-cnt').value||0;
+      const pr=+el.querySelector('.t-pr').value||0;
+      stCount+=cnt;gross+=cnt*pr;
+      curTiers.push({gradeKey:gk,count:cnt,price:pr});
+    });
+    const pct=Math.max(0,Math.min(100,+$('#tc-pct').value||0));
+    const centerCut=Math.round((gross*pct/100)*100)/100;
+    const beforeDed=Math.round((gross-centerCut)*100)/100;
+    let extraDed=0;
+    const curDeds=[];
+    dedsBox.querySelectorAll('.tc-ded-row').forEach(el=>{
+      const reason=el.querySelector('.d-rsn').value.trim();
+      const amt=+el.querySelector('.d-amt').value||0;
+      extraDed+=amt;
+      if(reason||amt)curDeds.push({reason,amount:amt});
+    });
+    const net=Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
+    const totalSts=+$('#tc-total-sts').value||0;
+    const unpaid=totalSts>stCount?totalSts-stCount:0;
+
+    $('#tc-net').textContent=fmtMoneyAr(net)+' ج';
+    $('#tc-st-cnt').innerHTML=toArDigits(stCount)+(unpaid?` <span class="badge err" style="font-size:10.5px;margin-right:6px">لم يدفع: ${toArDigits(unpaid)}</span>`:'');
+    $('#tc-gross').textContent=fmtMoneyAr(gross)+' ج';
+    $('#tc-pct-lbl').textContent=`خصم السنتر (${toArDigits(pct)}%)`;
+    $('#tc-center-cut').textContent=`- ${fmtMoneyAr(centerCut)} ج`;
+    $('#tc-before-ded').textContent=fmtMoneyAr(beforeDed)+' ج';
+    if(extraDed>0){$('#tc-extra-row').style.display='';$('#tc-extra-ded').textContent=`- ${fmtMoneyAr(extraDed)} ج`}
+    else{$('#tc-extra-row').style.display='none'}
+    return{stCount,totalStudents:totalSts,gross,centerPct:pct,centerCut,beforeDed,extraDed,net,tiers:curTiers,deductions:curDeds};
+  }
+
+  function addTierRow(t){
+    const div=document.createElement('div');
+    div.className='tc-tier';
+    div.innerHTML=`
+      <select class="inp t-gr">${gradeOptsHtml(t&&t.gradeKey||'')}</select>
+      <div class="tc-tier-r">
+        <input class="inp t-cnt" type="number" min="0" step="1" value="${esc(t&&t.count!==undefined?t.count:'')}" placeholder="عدد الطلاب" dir="ltr" style="text-align:right">
+        <span class="tc-tier-x">×</span>
+        <input class="inp t-pr" type="number" min="0" step="1" value="${esc(t&&t.price!==undefined?t.price:'')}" placeholder="السعر (ج)" dir="ltr" style="text-align:right">
+        <button type="button" class="btn sm sec t-del" title="حذف الفئة">🗑</button>
+      </div>`;
+    tiersBox.appendChild(div);
+    const grSel=div.querySelector('.t-gr'),cntInp=div.querySelector('.t-cnt'),prInp=div.querySelector('.t-pr');
+    grSel.onchange=()=>{
+      const g=grades.find(x=>x.key===grSel.value);
+      if(g&&g.price&&!+prInp.value)prInp.value=String(g.price);
+      calcNow();
+    };
+    cntInp.oninput=calcNow;prInp.oninput=calcNow;
+    div.querySelector('.t-del').onclick=()=>{div.remove();if(!tiersBox.children.length)addTierRow({});calcNow()};
+    if(typeof enhanceArSelects==='function')enhanceArSelects(div);
+  }
+  function addDedRow(d){
+    const div=document.createElement('div');
+    div.className='tc-ded-row';
+    div.innerHTML=`
+      <input class="inp d-rsn" value="${esc(d&&d.reason||'')}" placeholder="سبب الخصم (مثال: تصوير / سلفة)">
+      <input class="inp d-amt" type="number" min="0" step="1" value="${esc(d&&d.amount!==undefined?d.amount:'')}" placeholder="المبلغ (ج)" dir="ltr" style="text-align:right">
+      <button type="button" class="btn sm sec d-del" title="حذف">🗑</button>`;
+    dedsBox.appendChild(div);
+    div.querySelector('.d-rsn').oninput=calcNow;
+    div.querySelector('.d-amt').oninput=calcNow;
+    div.querySelector('.d-del').onclick=()=>{div.remove();calcNow()};
+  }
+
+  tiers.forEach(addTierRow);
+  deds.forEach(addDedRow);
+  $('#tc-add-tier').onclick=()=>{addTierRow({});calcNow()};
+  $('#tc-add-ded').onclick=()=>{addDedRow({});calcNow()};
+  $('#tc-total-sts').oninput=calcNow;
+  $('#tc-pct').oninput=calcNow;
+  $('#tc-autofill').onclick=()=>{
+    const a=buildAutoTiers(teacherName,month,year);
+    tiersBox.innerHTML='';
+    a.tiers.forEach(addTierRow);
+    $('#tc-total-sts').value=String(a.totalStudents||'');
+    calcNow();
+    toast('⚡ تم تعبئة البيانات من مدفوعات النظام');
+  };
+  $('#tc-approve').onclick=()=>{
+    const res=calcNow();
+    const payouts=Object.assign({},getTeacherPayouts());
+    payouts[key]=Object.assign({
+      id:key,teacher:teacherName,month,year,monthKey:year+'-'+pad(month),
+      paidDate:today(),ts:Date.now()
+    },res);
+    Store.saveSettings({teacherPayouts:payouts});
+    closeModal();
+    renderTeacherAcc();
+    toast(`✅ تم اعتماد حساب ${teacherName} (${fmtMoneyAr(res.net)} ج.م)`);
+  };
+  calcNow();
+}
+function printTeacherSettlement(teacherName,month,year){
+  const key=teacherPayoutKey(teacherName,month,year);
+  const saved=getTeacherPayouts()[key]||null;
+  const td=teacherMonthlyData(teacherName,month,year);
+  const pct=saved?+saved.centerPct:defaultCenterPct();
+  const gross=saved?+saved.gross:td.totalCollected;
+  const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
+  const beforeDed=saved?+saved.beforeDed:Math.round((gross-centerCut)*100)/100;
+  const extraDed=saved?+saved.extraDed:0;
+  const net=saved?+saved.net:Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
+  const tiers=(saved&&saved.tiers&&saved.tiers.length)?saved.tiers:buildAutoTiers(teacherName,month,year).tiers;
+  const deds=(saved&&saved.deductions)?saved.deductions:[];
+  const grades=allGradeList();
+  const gradeName=k=>{const g=grades.find(x=>x.key===k);return g?g.label:'فئة عامة'};
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+  const monthLabel=toArDigits(`${MONTHS[month-1]} ${year}`);
+
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">كشف حساب ومستحقات المدرس • <b>${esc(teacherName)}</b> (${esc(monthLabel)})</div>
+        </div>
+      </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+    </div>
+    <div class="prep-kpis">
+      <div class="prep-kpi">
+        <span class="k-lbl">المدرس / المادة</span>
+        <span class="k-val">${esc(teacherName)}</span>
+        <span class="k-sub">${esc(td.subjects.join('، ')||'—')}</span>
+      </div>
+      <div class="prep-kpi sl">
+        <span class="k-lbl">إجمالي المحصّل</span>
+        <span class="k-val">${fmtMoneyAr(gross)} ج.م</span>
+        <span class="k-sub">عدد الطلاب: ${toArDigits(saved?saved.stCount:td.paidStudentsCount)}</span>
+      </div>
+      <div class="prep-kpi rd">
+        <span class="k-lbl">حصة السنتر (${toArDigits(pct)}%)</span>
+        <span class="k-val">- ${fmtMoneyAr(centerCut)} ج.م</span>
+        <span class="k-sub">${extraDed?`خصومات إضافية: - ${fmtMoneyAr(extraDed)} ج.م`:'بدون خصومات إضافية'}</span>
+      </div>
+      <div class="prep-kpi em">
+        <span class="k-lbl">صافي نصيب المدرس</span>
+        <span class="k-val">${fmtMoneyAr(net)} ج.م</span>
+        <span class="k-sub">${saved?'معتمد للصرف ✅':'تقديري قبل الاعتماد'}</span>
+      </div>
+    </div>
+    <div class="prep-sec-hd ok"><span>📊 تفاصيل فئات الدفع</span><span>${toArDigits(tiers.length)} فئة</span></div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>الصف الدراسي</th><th>عدد الطلاب</th><th>سعر الشهر</th><th>الإجمالي</th></tr></thead>
+      <tbody>${tiers.map((t,i)=>`<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td><span class="prep-name">${esc(gradeName(t.gradeKey))}</span></td>
+        <td class="c-nw">${toArDigits(+t.count||0)} طالب</td>
+        <td class="c-nw">${fmtMoneyAr(+t.price||0)} ج.م</td>
+        <td class="c-nw"><span class="prep-amt">${fmtMoneyAr((+t.count||0)*(+t.price||0))} ج.م</span></td>
+      </tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="4">إجمالي المبلغ المحصّل</td><td class="c-nw">${fmtMoneyAr(gross)} ج.م</td></tr></tfoot>
+    </table></div>
+    ${deds.length?`<div class="prep-sec-hd bad"><span>➖ خصومات إضافية من نصيب المدرس</span><span>- ${fmtMoneyAr(extraDed)} ج.م</span></div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>سبب الخصم</th><th>المبلغ</th></tr></thead>
+      <tbody>${deds.map((d,i)=>`<tr><td class="c-num">${toArDigits(i+1)}</td><td>${esc(d.reason||'خصم')}</td><td class="c-nw" style="color:#b91c1c;font-weight:700">- ${fmtMoneyAr(d.amount)} ج.م</td></tr>`).join('')}</tbody>
+    </table></div>`:''}
+    <div class="prep-total-box">
+      <span>💰 صافي المستحق صرفه للمدرس ${esc(teacherName)} عن شهر ${esc(monthLabel)}</span>
+      <b>${fmtMoneyAr(net)} ج.م</b>
+    </div>
+    <div class="prep-ft">
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>توقيع المدرس بالاستلام</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد إدارة السنتر</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>حصة السنتر (${toArDigits(pct)}%): <b>${fmtMoneyAr(centerCut)} ج.م</b> • صافي المدرس: <b>${fmtMoneyAr(net)} ج.م</b></span>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(()=>window.print(),180);
+}
+if($('#ta-month'))$('#ta-month').onchange=renderTeacherAcc;
+if($('#ta-year'))$('#ta-year').onchange=renderTeacherAcc;
+if($('#ta-save-pct'))$('#ta-save-pct').onclick=()=>{
+  const v=Math.max(0,Math.min(100,+$('#ta-def-pct').value||0));
+  Store.saveSettings({centerPct:v});
+  renderTeacherAcc();
+  toast(`✅ تم حفظ نسبة السنتر الافتراضية (${toArDigits(v)}%)`);
+};
 
 /* ============ Custom Arabic Date & Month Picker ============ */
 const ADP_CAL_SVG='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
