@@ -727,8 +727,38 @@ tbody tr:hover{background:#f4fafb}
 .ta-pct-inp .inp{min-height:38px;padding:6px 10px 6px 28px;border-radius:10px;font-weight:800;text-align:center;font-size:14px;background:#fff}
 .ta-pct-inp span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:800;color:#b45309;font-size:13px;pointer-events:none}
 .ta-pct-row .btn{min-height:38px;padding:6px 14px;border-radius:10px}
-@media (max-width:1100px){.ta-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.ta-controls{width:100%}.ta-controls .csel{flex:1;width:auto}.ta-controls #ta-open-calc{width:100%;justify-content:center}.ta-kpis{grid-template-columns:1fr}}
+@media (max-width:1100px){.ta-kpis,.rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ta-controls{width:100%}.ta-controls .csel{flex:1;width:auto}.ta-controls #ta-open-calc{width:100%;justify-content:center}.ta-kpis,.rp-kpis{grid-template-columns:1fr}}
+
+/* Attendance Log Reports (سجل الحضور والغياب) */
+.rp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
+.rp-prog{height:6px;background:#e5eff3;border-radius:999px;overflow:hidden;margin-top:7px}
+.rp-prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#16a34a,#22c55e);transition:width .35s cubic-bezier(.22,1,.36,1)}
+.rp-filter-card{background:#fff;border:1px solid #dfebf0;border-radius:18px;padding:15px 16px;margin-bottom:16px;box-shadow:0 6px 20px rgba(10,36,50,.05)}
+.rp-presets{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed #dde9ee}
+.rp-preset-list{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rp-pre{border:1px solid #d5e4ea;background:#f7fbfc;color:#274454;border-radius:999px;padding:5px 12px;font-family:var(--font-sans);font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.rp-pre:hover{border-color:var(--pri);color:var(--pri);background:#eef8fa}
+.rp-pre.active{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 4px 10px rgba(13,116,130,.22)}
+.rp-tbl-card{background:#fff;border:1px solid #dfebf0;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(10,36,50,.05)}
+.rp-tbl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(120deg,#f6fbfc,#ffffff);border-bottom:1px solid #e4eff3}
+.rp-tbl-hd b{font-family:var(--font-display);font-size:14px;color:#0e2230}
+.rp-tbl-wrap{overflow-x:auto}
+.rp-tbl-wrap table{border-radius:0;border:0;box-shadow:none}
+.rp-st-cell{display:flex;align-items:center;gap:9px;min-width:165px}
+.rp-av{width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;font-family:var(--font-display);font-size:13px;font-weight:800;display:grid;place-items:center}
+.rp-av.abs{background:linear-gradient(135deg,#e11d48,#f43f5e)}
+.rp-st-btn{background:none;border:0;padding:0;text-align:right;cursor:pointer;font-family:var(--font-sans)}
+.rp-st-btn b{display:block;font-size:13px;color:#0e2230;font-weight:800;line-height:1.25}
+.rp-st-btn:hover b{color:var(--pri)}
+.rp-st-btn small{display:inline-block;font-family:var(--font-mono);font-size:11px;color:#5a7482;font-weight:700;margin-top:1px}
+.rp-dt{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.rp-dt b{font-size:12.5px;color:#0e2230;font-weight:800}
+.rp-dt small{font-size:11px;color:#5f7887;font-weight:600}
+.rp-time-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#eef8fa;border:1px solid #cce5ea;color:#085763;font-size:11.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rp-mth{display:inline-block;padding:3px 9px;border-radius:8px;background:#f3f7f9;border:1px solid #e1ebf0;color:#47606e;font-size:11.5px;font-weight:700;white-space:nowrap}
+.rp-del{width:32px;height:32px;padding:0;justify-content:center;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#dc2626}
+.rp-del:hover{background:#dc2626;border-color:#dc2626;color:#fff}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1386,18 +1416,74 @@ tbody tr:hover{background:#f4fafb}
 
       <!-- REPORTS -->
       <section class="view" id="v-reports">
-        <div class="page-title"><h2>سجل الحضور والغياب</h2><button class="btn ok" id="rp-export">⬇️ تصدير Excel</button></div>
-        <div class="card" style="margin-bottom:14px">
+        <div class="ta-top">
+          <div class="ta-top-r">
+            <div class="ta-top-ic" style="background:linear-gradient(135deg,#e6f7f9 0%,#cff0f4 100%);border-color:#b5e3ea;color:#085763;box-shadow:0 6px 16px rgba(13,116,130,.14)">
+              <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h2>سجل الحضور والغياب</h2>
+              <p>متابعة وتصفية سجل حضور وغياب الطلاب خلال أي فترة زمنية مع التصدير والطباعة</p>
+            </div>
+          </div>
+          <div class="row" style="gap:8px">
+            <button class="btn sec" id="rp-print" type="button">🖨️ طباعة السجل</button>
+            <button class="btn ok" id="rp-export" type="button">⬇️ تصدير Excel</button>
+          </div>
+        </div>
+
+        <div class="rp-kpis">
+          <div class="ta-kpi k-gross">
+            <div class="tk-ic t-teal"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">إجمالي السجلات</span><b class="tk-val" id="rp-s-total">٠</b></div>
+          </div>
+          <div class="ta-kpi k-net">
+            <div class="tk-ic t-green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">مرات الحضور</span><b class="tk-val" id="rp-p">٠</b></div>
+          </div>
+          <div class="ta-kpi k-center">
+            <div class="tk-ic t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">مرات الغياب</span><b class="tk-val" id="rp-a">٠</b></div>
+          </div>
+          <div class="ta-kpi" style="border-top-color:#7c3aed;background:linear-gradient(180deg,#ffffff 0%,#faf8ff 100%)">
+            <div class="tk-ic t-purple"><svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></div>
+            <div class="tk-b">
+              <span class="tk-lbl">نسبة الحضور</span>
+              <b class="tk-val" id="rp-s-rate" style="color:#6d28d9">٠%</b>
+              <div class="rp-prog"><i id="rp-s-bar" style="width:0%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rp-filter-card">
+          <div class="rp-presets">
+            <div class="rp-preset-list" id="rp-presets">
+              <button type="button" class="rp-pre active" data-rpre="all">الكل</button>
+              <button type="button" class="rp-pre" data-rpre="today">اليوم</button>
+              <button type="button" class="rp-pre" data-rpre="7d">آخر ٧ أيام</button>
+              <button type="button" class="rp-pre" data-rpre="month">هذا الشهر</button>
+            </div>
+            <button type="button" class="btn sm ghost" id="rp-reset" style="color:var(--mut)">🔄 مسح الفلاتر</button>
+          </div>
           <div class="grid g4">
             <div><label class="f">من تاريخ</label><input type="date" class="inp" id="rp-from"></div>
             <div><label class="f">إلى تاريخ</label><input type="date" class="inp" id="rp-to"></div>
-            <div><label class="f">الحالة</label><select class="inp" id="rp-status"><option value="">الكل</option><option value="present">حاضر</option><option value="absent">غائب</option></select></div>
-            <div><label class="f">بحث</label><input class="inp" id="rp-search" placeholder="اسم أو كود"></div>
+            <div><label class="f">الحالة</label><select class="inp" id="rp-status"><option value="">الكل</option><option value="present">حاضر فقط</option><option value="absent">غائب فقط</option></select></div>
+            <div><label class="f">بحث سريع</label><input class="inp" id="rp-search" placeholder="🔍 اسم الطالب أو الكود..."></div>
           </div>
-          <div class="row" style="margin-top:10px"><span class="badge ok" id="rp-p">حاضر: 0</span><span class="badge err" id="rp-a">غائب: 0</span></div>
         </div>
-        <div class="tbl-wrap">
-          <table><thead><tr><th>التاريخ</th><th>اليوم</th><th>الساعة</th><th>الكود</th><th>الاسم</th><th>الصف</th><th>الحالة</th><th>الطريقة</th><th></th></tr></thead><tbody id="rp-body"></tbody></table>
+
+        <div class="rp-tbl-card">
+          <div class="rp-tbl-hd">
+            <b>📋 سجل الحركات</b>
+            <span class="badge" id="rp-shown-badge">٠ سجل</span>
+          </div>
+          <div class="rp-tbl-wrap">
+            <table>
+              <thead><tr><th>الطالب</th><th>اليوم والتاريخ</th><th>الساعة</th><th>الصف الدراسي</th><th>الحالة</th><th>الطريقة</th><th style="width:52px"></th></tr></thead>
+              <tbody id="rp-body"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -6360,21 +6446,100 @@ function reportRows(){
 }
 function renderReports(){
   const rows=reportRows();
-  $('#rp-p').textContent='حاضر: '+rows.filter(r=>r.status==='present').length;$('#rp-a').textContent='غائب: '+rows.filter(r=>r.status==='absent').length;
+  const presCnt=rows.filter(r=>r.status==='present').length;
+  const absCnt=rows.filter(r=>r.status==='absent').length;
+  const totCnt=rows.length;
+  const rate=totCnt?Math.round((presCnt/totCnt)*100):0;
+  if($('#rp-s-total'))$('#rp-s-total').textContent=toArDigits(totCnt);
+  if($('#rp-p'))$('#rp-p').textContent=toArDigits(presCnt);
+  if($('#rp-a'))$('#rp-a').textContent=toArDigits(absCnt);
+  if($('#rp-s-rate'))$('#rp-s-rate').textContent=toArDigits(rate)+'%';
+  if($('#rp-s-bar'))$('#rp-s-bar').style.width=rate+'%';
+  if($('#rp-shown-badge'))$('#rp-shown-badge').textContent=`${toArDigits(totCnt)} سجل`;
   const f=$('#rp-from').value;
   let note='';
-  if(FB.on&&!FB.older&&(!f||f<FB.winStart))note=`<tr><td colspan="9" class="empty">📅 يتم عرض آخر ${ATT_WINDOW} يوم فقط. <button class="btn sm" onclick="loadOlder()">📥 تحميل السجلات الأقدم</button></td></tr>`;
+  if(FB.on&&!FB.older&&(!f||f<FB.winStart))note=`<tr><td colspan="7" class="empty">📅 يتم عرض آخر ${toArDigits(ATT_WINDOW)} يوم فقط. <button class="btn sm" onclick="loadOlder()">📥 تحميل السجلات الأقدم</button></td></tr>`;
   const shown=rows.slice(0,500);
-  $('#rp-body').innerHTML=(shown.length?shown.map(a=>{const s=getStudent(a.studentId)||a;return `<tr><td>${esc(fmtDate(a.date))}</td><td>${esc(a.day)}</td><td>${a.status==='present'?esc(a.time):'—'}</td><td class="code">${esc(a.code)}</td><td><b>${esc(sName(a))}</b></td><td>${esc(gradeLabel(s))}</td>
-    <td>${a.status==='present'?'<span class="badge ok">حاضر</span>':'<span class="badge err">غائب</span>'}</td><td>${esc(METHODS[a.method]||'')}</td><td><button class="btn sm sec" onclick="delAtt('${a.id}')">🗑</button></td></tr>`}).join('')+(rows.length>500?`<tr><td colspan="9" class="empty">يتم عرض أول 500 سجل — صدّر Excel لرؤية الكل (${rows.length})</td></tr>`:'')
-    :'<tr><td colspan="9" class="empty">لا توجد سجلات</td></tr>')+note;
+  $('#rp-body').innerHTML=(shown.length?shown.map(a=>{
+    const s=getStudent(a.studentId)||a;
+    const nm=sName(a),av=esc((nm||'ط').trim()[0]||'ط');
+    const isP=a.status==='present';
+    const hasSt=!!getStudent(a.studentId);
+    return `<tr>
+      <td><div class="rp-st-cell">
+        <span class="rp-av${isP?'':' abs'}">${av}</span>
+        ${hasSt?`<button type="button" class="rp-st-btn" onclick="showStudent('${a.studentId}')" title="عرض ملف الطالب"><b>${esc(nm)}</b><small>#${toArDigits(a.code)}</small></button>`
+          :`<div class="rp-st-btn" style="cursor:default"><b>${esc(nm)}</b><small>#${toArDigits(a.code)}</small></div>`}
+      </div></td>
+      <td><div class="rp-dt"><b>${esc(a.day||'')}</b><small>${esc(toArDigits(fmtDate(a.date)))}</small></div></td>
+      <td>${isP?`<span class="rp-time-pill">🕒 ${esc(toArDigits(a.time))}</span>`:'<span class="muted">—</span>'}</td>
+      <td><span class="badge" style="white-space:nowrap">${esc(gradeLabel(s)||'—')}</span></td>
+      <td>${isP?'<span class="badge ok">✔ حاضر</span>':'<span class="badge err">✖ غائب</span>'}</td>
+      <td><span class="rp-mth">${esc(METHODS[a.method]||'—')}</span></td>
+      <td><button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></td>
+    </tr>`;
+  }).join('')+(rows.length>500?`<tr><td colspan="7" class="empty">يتم عرض أول ٥٠٠ سجل — صدّر Excel لرؤية الكل (${toArDigits(rows.length)})</td></tr>`:'')
+    :'<tr><td colspan="7" class="empty">لا توجد سجلات مطابقة للفلاتر الحالية</td></tr>')+note;
 }
 async function loadOlder(){
   if(!navigator.onLine)return toast('تحميل السجلات الأقدم يحتاج اتصال بالإنترنت');
   toast('جاري التحميل...');
   try{FB.older=await Store.queryAtt({from:$('#rp-from').value||'',to:FB.winStart});renderReports();toast('✅ تم تحميل '+FB.older.length+' سجل')}catch(e){fbErr(e)}
 }
-['#rp-from','#rp-to','#rp-status'].forEach(s=>$(s).onchange=()=>{if(s==='#rp-from')FB.older=null;renderReports()});$('#rp-search').oninput=renderReports;
+function setRpPresetActive(k){$$('#rp-presets .rp-pre').forEach(b=>b.classList.toggle('active',b.dataset.rpre===k))}
+$$('#rp-presets .rp-pre').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.rpre,now=new Date(),t=today();
+  if(k==='all'){$('#rp-from').value='';$('#rp-to').value=''}
+  else if(k==='today'){$('#rp-from').value=t;$('#rp-to').value=t}
+  else if(k==='7d'){$('#rp-from').value=ymd(new Date(Date.now()-6*864e5));$('#rp-to').value=t}
+  else if(k==='month'){$('#rp-from').value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-01';$('#rp-to').value=t}
+  setRpPresetActive(k);
+  if(typeof syncAllArDates==='function')syncAllArDates();
+  FB.older=null;renderReports();
+});
+if($('#rp-reset'))$('#rp-reset').onclick=()=>{
+  $('#rp-from').value='';$('#rp-to').value='';$('#rp-status').value='';$('#rp-search').value='';
+  setRpPresetActive('all');
+  if(typeof syncAllArDates==='function')syncAllArDates();
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  FB.older=null;renderReports();
+};
+['#rp-from','#rp-to','#rp-status'].forEach(s=>$(s).onchange=()=>{if(s==='#rp-from'||s==='#rp-to')setRpPresetActive('');if(s==='#rp-from')FB.older=null;renderReports()});$('#rp-search').oninput=renderReports;
+if($('#rp-print'))$('#rp-print').onclick=()=>{
+  const rows=reportRows();if(!rows.length)return toast('لا توجد سجلات للطباعة');
+  const pres=rows.filter(r=>r.status==='present').length,abs=rows.filter(r=>r.status==='absent').length;
+  const rate=rows.length?Math.round((pres/rows.length)*100):0;
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date(),printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`),printTime=toArDigits(timeStr(now));
+  const f=$('#rp-from').value,t=$('#rp-to').value;
+  const periodTxt=f&&t?`من ${toArDigits(fmtDate(f))} إلى ${toArDigits(fmtDate(t))}`:(f?`من ${toArDigits(fmtDate(f))}`:(t?`حتى ${toArDigits(fmtDate(t))}`:'كل التواريخ'));
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r"><div class="plg">${lgHtml}</div><div class="prep-hd-txt"><h2>${esc(centerName())}</h2><div class="prep-hd-sub">سجل الحضور والغياب • <b>${esc(periodTxt)}</b></div></div></div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+    </div>
+    <div class="prep-kpis">
+      <div class="prep-kpi sl"><span class="k-lbl">إجمالي السجلات</span><span class="k-val">${toArDigits(rows.length)} سجل</span><span class="k-sub">${esc(periodTxt)}</span></div>
+      <div class="prep-kpi em"><span class="k-lbl">مرات الحضور</span><span class="k-val">${toArDigits(pres)}</span><span class="k-sub">نسبة الحضور ${toArDigits(rate)}%</span></div>
+      <div class="prep-kpi rd"><span class="k-lbl">مرات الغياب</span><span class="k-val">${toArDigits(abs)}</span><span class="k-sub">نسبة الغياب ${toArDigits(100-rate)}%</span></div>
+      <div class="prep-kpi gd"><span class="k-lbl">الالتزام العام</span><span class="k-val">${toArDigits(rate)}%</span><span class="k-sub">حسب الفلتر المحدد</span></div>
+    </div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>الصف</th><th>اليوم والتاريخ</th><th>الساعة</th><th>الحالة</th></tr></thead>
+      <tbody>${rows.slice(0,500).map((a,i)=>{const s=getStudent(a.studentId)||a;return `<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td class="c-nw"><span class="prep-code">${esc(a.code)}</span></td>
+        <td><span class="prep-name">${esc(sName(a))}</span></td>
+        <td class="c-nw">${esc(gradeLabel(s)||'—')}</td>
+        <td class="c-nw"><b>${esc(a.day||'')}</b> ${esc(toArDigits(fmtDate(a.date)))}</td>
+        <td class="c-nw">${a.status==='present'?esc(toArDigits(a.time)):'—'}</td>
+        <td class="c-nw"><span class="prep-st ${a.status==='present'?'ok':'bad'}">${a.status==='present'?'✔ حاضر':'✖ غائب'}</span></td>
+      </tr>`}).join('')}</tbody>
+    </table></div>
+    <div class="prep-ft"><div class="prep-ft-bar"><span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span><span>إجمالي السجلات: <b>${toArDigits(rows.length)}</b></span></div></div>
+  </div>`;
+  setTimeout(()=>window.print(),180);
+};
 function download(name,content,type){const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 $('#rp-export').onclick=()=>{
   const rows=reportRows();if(!rows.length)return toast('لا توجد سجلات للتصدير');
