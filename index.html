@@ -493,21 +493,63 @@ tbody tr:hover{background:#f4fafb}
 .pcard-qr img{width:26mm;height:26mm;display:block;image-rendering:pixelated}
 .pcard-qr span{display:block;font-size:8.5px;color:#526a7a;margin-top:2px;font-weight:600}
 
-/* Printed Payments Report */
-.prep-sheet{direction:rtl;color:#162936;font-family:var(--font-sans)}
-.prep-hd{display:flex;align-items:center;justify-content:space-between;border-bottom:2.5px solid #0d7482;padding-bottom:10px;margin-bottom:12px}
-.prep-hd-r{display:flex;align-items:center;gap:10px}
-.prep-hd-r .plg{width:42px;height:42px;border-radius:10px;background:#0d7482;color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;overflow:hidden}
+/* Printed Reports (Payments & Attendance) */
+.prep-sheet{direction:rtl;color:#122533;font-family:var(--font-sans);background:#fff}
+.prep-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#074d58 0%,#0b6b7a 58%,#108594 100%);color:#fff;padding:15px 18px;border-radius:14px;border-bottom:3.5px solid #e0a62e;margin-bottom:14px;break-inside:avoid}
+.prep-hd-r{display:flex;align-items:center;gap:13px;min-width:0}
+.prep-hd-r .plg{width:52px;height:52px;flex:none;border-radius:13px;background:#fff;color:#085763;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:22px;overflow:hidden;border:2px solid rgba(255,255,255,.85);box-shadow:0 4px 12px rgba(0,0,0,.16)}
 .prep-hd-r .plg img{width:100%;height:100%;object-fit:cover}
-.prep-hd h2{font-size:19px;color:#095a66;margin-bottom:2px}
-.prep-hd p{font-size:12px;color:#526a7a}
-.prep-meta{display:flex;flex-wrap:wrap;gap:10px;background:#f2f8f9;border:1px solid #cce3e8;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12.5px;font-variant-numeric:tabular-nums}
-.prep-meta span b{color:#095a66}
-.prep-tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-.prep-tbl th,.prep-tbl td{border:1px solid #cbd9e0;padding:6px 8px;text-align:right;white-space:normal}
-.prep-tbl th{background:#0d7482;color:#fff;font-family:var(--font-display);font-weight:700}
-.prep-tbl tr:nth-child(even) td{background:#f8fbfc}
-.prep-ft{margin-top:12px;display:flex;justify-content:space-between;font-size:12px;color:#526a7a;border-top:1px solid #d5e2e8;padding-top:8px}
+.prep-hd-txt h2{font-size:19px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-.1px}
+.prep-hd-sub{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#e6f6f8;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:3px 10px;border-radius:999px;font-weight:500}
+.prep-hd-sub b{color:#fde68a;font-weight:800}
+.prep-hd-l{flex:none;text-align:left;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:7px 12px;font-size:11px;color:#dff3f6;line-height:1.55;font-variant-numeric:tabular-nums}
+.prep-hd-l b{display:block;font-size:12px;color:#fff;font-weight:700}
+
+.prep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px;break-inside:avoid}
+.prep-kpi{background:#f7fbfc;border:1px solid #d5e6eb;border-top:3px solid #0d7482;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
+.prep-kpi.em{background:#f2fcf7;border-color:#c6ecd9;border-top-color:#15803d}
+.prep-kpi.gd{background:#fffbf0;border-color:#f3dfb0;border-top-color:#d97706}
+.prep-kpi.rd{background:#fff5f5;border-color:#f5caca;border-top-color:#dc2626}
+.prep-kpi.sl{background:#f5f7fa;border-color:#d6dfe8;border-top-color:#475569}
+.prep-kpi .k-lbl{font-size:10.5px;color:#5a707e;font-weight:600}
+.prep-kpi .k-val{font-family:var(--font-display);font-size:14.5px;font-weight:800;color:#0b2a36;line-height:1.3}
+.prep-kpi.em .k-val{color:#15803d}
+.prep-kpi.gd .k-val{color:#b45309}
+.prep-kpi.rd .k-val{color:#b91c1c}
+.prep-kpi .k-sub{font-size:10px;color:#687f8d;font-weight:500}
+
+.prep-sec-hd{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-radius:9px;margin:12px 0 7px;font-family:var(--font-display);font-size:13px;font-weight:800;break-after:avoid}
+.prep-sec-hd.ok{background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;border-right:4px solid #16a34a}
+.prep-sec-hd.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-right:4px solid #dc2626}
+
+.prep-tbl-wrap{border:1px solid #cde0e6;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.prep-tbl{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.prep-tbl thead{display:table-header-group}
+.prep-tbl tr{break-inside:avoid;page-break-inside:avoid}
+.prep-tbl th{background:#0b5d6a;color:#fff;font-family:var(--font-display);font-weight:700;font-size:11px;padding:9px 7px;text-align:right;white-space:nowrap;border-left:1px solid rgba(255,255,255,.14)}
+.prep-tbl th:last-child{border-left:none}
+.prep-tbl td{padding:8px 7px;text-align:right;vertical-align:middle;border-bottom:1px solid #e4eef2;border-left:1px solid #edf3f6;color:#1b3140;line-height:1.45}
+.prep-tbl td:last-child{border-left:none}
+.prep-tbl tbody tr:nth-child(even) td{background:#f8fbfc}
+.prep-tbl tbody tr:last-child td{border-bottom:none}
+.prep-tbl tfoot td{background:#eef7f9;color:#084e59;font-family:var(--font-display);font-weight:800;font-size:12px;padding:9px 8px;border-top:2px solid #0d7482;border-bottom:none}
+.prep-tbl .c-num{text-align:center;color:#647a87;font-weight:700;width:30px;white-space:nowrap}
+.prep-tbl .c-nw{white-space:nowrap}
+.prep-code{display:inline-block;padding:2px 7px;border-radius:6px;background:#eef7f9;border:1px solid #c5e1e7;color:#085763;font-family:var(--font-mono);font-size:11.5px;font-weight:700;white-space:nowrap}
+.prep-name{font-weight:700;color:#0e2230;font-size:12px}
+.prep-amt{display:inline-block;padding:2px 8px;border-radius:6px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-weight:800;white-space:nowrap}
+.prep-st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.prep-st.ok{background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0}
+.prep-st.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.prep-st.warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+
+.prep-ft{margin-top:14px;break-inside:avoid;page-break-inside:avoid}
+.prep-sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}
+.prep-sig{border:1px dashed #bdd3db;border-radius:10px;background:#fafdfe;padding:10px 12px 18px;text-align:center}
+.prep-sig span{display:block;font-size:11px;font-weight:700;color:#47606e;margin-bottom:18px}
+.prep-sig i{display:block;border-bottom:1px solid #9ab4be;width:72%;margin:0 auto}
+.prep-ft-bar{display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid #d5e4e9;padding-top:8px;font-size:10.5px;color:#627886}
+.prep-ft-bar b{color:#095a66}
 
 @media print{
   @page{size:A4;margin:8mm}
@@ -4522,25 +4564,81 @@ $('#pay-print').onclick=()=>{
   if(!paid.length)return toast('لا يوجد طلاب دافعون لهذا الفلتر للطباعة');
   const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
   const gradeTxt=d.stage&&d.grade?gradeLabel({stage:d.stage,grade:d.grade}):'كل الصفوف';
+  const totalInScope=d.paidRows.length+(d.unpaidRows?d.unpaidRows.length:0);
+  const payPct=totalInScope?Math.round((paid.length/totalInScope)*100):100;
   const logo=centerLogo(),initial=esc(centerName().trim().charAt(0)||'س');
   const lgHtml=logo?`<img src="${logo}" alt="">`:initial;
   const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+  const monthLabel=toArDigits(`${MONTHS[d.month-1]} ${d.year}`);
   $('#printArea').innerHTML=`<div class="prep-sheet">
     <div class="prep-hd">
-      <div class="prep-hd-r"><div class="plg">${lgHtml}</div><div><h2>${esc(centerName())}</h2><p>كشف الطلاب المسددين لاشتراك شهر <b>${MONTHS[d.month-1]} ${d.year}</b></p></div></div>
-      <div style="text-align:left;font-size:11.5px;color:#526a7a">تاريخ الطباعة<br><b>${DAYS[now.getDay()]} ${fmtDate(ymd(now))}</b></div>
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">كشف الطلاب المسددين لاشتراك شهر <b>${esc(monthLabel)}</b></div>
+        </div>
+      </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
     </div>
-    <div class="prep-meta">
-      <span>المرحلة: <b>${esc(stageTxt)}</b></span>
-      <span>• الصف: <b>${esc(gradeTxt)}</b></span>
-      <span>• عدد الدافعين: <b>${paid.length} طالب</b></span>
-      <span>• إجمالي المحصّل: <b>${d.sum.toLocaleString('ar-EG')} ج.م</b></span>
+    <div class="prep-kpis">
+      <div class="prep-kpi">
+        <span class="k-lbl">المرحلة / الصف</span>
+        <span class="k-val">${esc(stageTxt)}</span>
+        <span class="k-sub">${esc(gradeTxt)}</span>
+      </div>
+      <div class="prep-kpi em">
+        <span class="k-lbl">عدد الطلاب المسددين</span>
+        <span class="k-val">${toArDigits(paid.length)} طالب</span>
+        <span class="k-sub">من أصل ${toArDigits(totalInScope)} (${toArDigits(payPct)}%)</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">إجمالي المحصّل</span>
+        <span class="k-val">${d.sum.toLocaleString('ar-EG')} ج.م</span>
+        <span class="k-sub">متوسط ${paid.length?Math.round(d.sum/paid.length).toLocaleString('ar-EG'):'٠'} ج.م / طالب</span>
+      </div>
+      <div class="prep-kpi sl">
+        <span class="k-lbl">شهر الاشتراك</span>
+        <span class="k-val">${esc(MONTHS[d.month-1])}</span>
+        <span class="k-sub">عام ${toArDigits(d.year)}</span>
+      </div>
     </div>
-    <table class="prep-tbl">
-      <thead><tr><th>#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الشهر</th><th>يوم الدفع</th><th>تاريخ الدفع</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
-      <tbody>${paid.map(({s,p},i)=>`<tr><td>${i+1}</td><td style="font-family:var(--font-mono);font-weight:700">${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(gradeLabel(s))}</td><td>${MONTHS[p.month-1]} ${p.year}</td><td>${esc(p.day)}</td><td>${esc(fmtDate(p.date))}</td><td>${p.amount?esc(p.amount)+' ج.م':'—'}</td><td>${esc(p.notes||'')}</td></tr>`).join('')}</tbody>
-    </table>
-    <div class="prep-ft"><span>إجمالي المسددين: <b>${paid.length}</b></span><span>الإجمالي: <b>${d.sum.toLocaleString('ar-EG')} ج.م</b></span></div>
+    <div class="prep-tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الشهر</th><th>يوم الدفع</th><th>تاريخ الدفع</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
+        <tbody>${paid.map(({s,p},i)=>`<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td class="c-nw"><span class="prep-code">${esc(s.code)}</span></td>
+          <td><span class="prep-name">${esc(s.name)}</span></td>
+          <td class="c-nw">${esc(gradeLabel(s))}</td>
+          <td class="c-nw">${esc(toArDigits(`${MONTHS[p.month-1]} ${p.year}`))}</td>
+          <td class="c-nw">${esc(p.day||'—')}</td>
+          <td class="c-nw">${esc(toArDigits(fmtDate(p.date)))}</td>
+          <td class="c-nw">${p.amount?`<span class="prep-amt">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>`:'—'}</td>
+          <td>${esc(p.notes||'—')}</td>
+        </tr>`).join('')}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="7">الإجمالي الكلي للطلاب المسددين (${toArDigits(paid.length)} طالب)</td>
+            <td class="c-nw">${d.sum.toLocaleString('ar-EG')} ج.م</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="prep-ft">
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>مسؤول التحصيل</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد الإدارة</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>إجمالي المسددين: <b>${toArDigits(paid.length)}</b> • المحصّل: <b>${d.sum.toLocaleString('ar-EG')} ج.م</b></span>
+      </div>
+    </div>
   </div>`;
   setTimeout(()=>window.print(),180);
 };
@@ -4745,44 +4843,95 @@ function printAttendanceReport(mode){
   const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
   const gradeTxt=d.stage&&d.grade?('الصف '+ORD[+d.grade]+' '+STAGES[d.stage].suffix):'كل الصفوف';
   const title=mode==='present'?'كشف الطلاب الحاضرين':(mode==='absent'?'كشف الطلاب الغائبين':'كشف الحضور والغياب الشامل');
-  const lg=DB.settings.logo,lgHtml=lg?`<img src="${lg}">`:esc(centerName().trim()[0]||'س');
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
   const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+  const reportDate=toArDigits(`${dayNameOf(d.date)}، ${fmtDate(d.date)}`);
   const rate=d.total?Math.round((d.present.length/d.total)*100):0;
   const sortByGrade=(a,b)=>(a.s.stage||'').localeCompare(b.s.stage||'')||(+a.s.grade-+b.s.grade)||(+a.s.code-+b.s.code);
   const presList=d.present.slice().sort(sortByGrade);
   const absList=d.absent.slice().sort(sortByGrade);
 
   const presTable=presList.length?`
-    ${mode==='all'?`<h3 style="font-size:14px;color:#15803d;margin:10px 0 6px">✅ الحاضرون (${presList.length})</h3>`:''}
-    <table class="prep-tbl">
-      <thead><tr><th>#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>وقت الحضور</th><th>الطريقة</th><th>ولي الأمر</th></tr></thead>
-      <tbody>${presList.map(({s,a},i)=>`<tr><td>${i+1}</td><td style="font-family:var(--font-sans);font-weight:700">${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(gradeLabel(s))}</td><td>${esc(a.time)}</td><td>${esc(METHODS[a.method]||a.method)}</td><td dir="ltr">${esc(s.parentWa||'—')}</td></tr>`).join('')}</tbody>
-    </table>`:'';
+    ${mode==='all'?`<div class="prep-sec-hd ok"><span>✅ الطلاب الحاضرون</span><span>${toArDigits(presList.length)} طالب</span></div>`:''}
+    <div class="prep-tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>وقت الحضور</th><th>الطريقة</th><th>ولي الأمر</th></tr></thead>
+        <tbody>${presList.map(({s,a},i)=>`<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td class="c-nw"><span class="prep-code">${esc(s.code)}</span></td>
+          <td><span class="prep-name">${esc(s.name)}</span></td>
+          <td class="c-nw">${esc(gradeLabel(s))}</td>
+          <td class="c-nw">${esc(toArDigits(a.time||'—'))}</td>
+          <td class="c-nw"><span class="prep-st ok">${esc(METHODS[a.method]||a.method)}</span></td>
+          <td class="c-nw" dir="ltr">${esc(s.parentWa||'—')}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`:'';
 
   const absTable=absList.length?`
-    ${mode==='all'?`<h3 style="font-size:14px;color:#dc2626;margin:14px 0 6px">❌ الغائبون (${absList.length})</h3>`:''}
-    <table class="prep-tbl">
-      <thead><tr><th>#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الحالة</th><th>ولي الأمر</th><th>ملاحظات</th></tr></thead>
-      <tbody>${absList.map(({s,rec},i)=>`<tr><td>${i+1}</td><td style="font-family:var(--font-sans);font-weight:700">${esc(s.code)}</td><td><b>${esc(s.name)}</b></td><td>${esc(gradeLabel(s))}</td><td style="color:#dc2626;font-weight:700">${rec?'غائب (معتمد)':'لم يحضر'}</td><td dir="ltr">${esc(s.parentWa||'—')}</td><td>${esc(s.notes||'')}</td></tr>`).join('')}</tbody>
-    </table>`:'';
+    ${mode==='all'?`<div class="prep-sec-hd bad"><span>❌ الطلاب الغائبون</span><span>${toArDigits(absList.length)} طالب</span></div>`:''}
+    <div class="prep-tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الحالة</th><th>ولي الأمر</th><th>ملاحظات</th></tr></thead>
+        <tbody>${absList.map(({s,rec},i)=>`<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td class="c-nw"><span class="prep-code">${esc(s.code)}</span></td>
+          <td><span class="prep-name">${esc(s.name)}</span></td>
+          <td class="c-nw">${esc(gradeLabel(s))}</td>
+          <td class="c-nw"><span class="prep-st ${rec?'bad':'warn'}">${rec?'غائب (معتمد)':'لم يحضر'}</span></td>
+          <td class="c-nw" dir="ltr">${esc(s.parentWa||'—')}</td>
+          <td>${esc(s.notes||'—')}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>`:'';
 
+  const shownCount=mode==='present'?presList.length:(mode==='absent'?absList.length:d.total);
   $('#printArea').innerHTML=`<div class="prep-sheet">
     <div class="prep-hd">
-      <div class="prep-hd-r"><div class="plg">${lgHtml}</div><div><h2>${esc(centerName())}</h2><p>${title} — <b>${esc(dayNameOf(d.date))} ${esc(fmtDate(d.date))}</b></p></div></div>
-      <div style="text-align:left;font-size:11.5px;color:#526a7a">تاريخ الطباعة<br><b>${DAYS[now.getDay()]} ${fmtDate(ymd(now))}</b></div>
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">${title} — <b>${esc(reportDate)}</b></div>
+        </div>
+      </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
     </div>
-    <div class="prep-meta">
-      <span>المرحلة: <b>${esc(stageTxt)}</b></span>
-      <span>الصف: <b>${esc(gradeTxt)}</b></span>
-      <span>الإجمالي: <b>${d.total}</b></span>
-      <span>الحاضرون: <b style="color:#15803d">${d.present.length}</b></span>
-      <span>الغائبون: <b style="color:#dc2626">${d.absent.length}</b></span>
-      <span>نسبة الحضور: <b>${rate}%</b></span>
+    <div class="prep-kpis">
+      <div class="prep-kpi">
+        <span class="k-lbl">المرحلة / الصف</span>
+        <span class="k-val">${esc(stageTxt)}</span>
+        <span class="k-sub">${esc(gradeTxt)}</span>
+      </div>
+      <div class="prep-kpi em">
+        <span class="k-lbl">الحاضرون</span>
+        <span class="k-val">${toArDigits(d.present.length)} طالب</span>
+        <span class="k-sub">من أصل ${toArDigits(d.total)} طالب</span>
+      </div>
+      <div class="prep-kpi rd">
+        <span class="k-lbl">الغائبون</span>
+        <span class="k-val">${toArDigits(d.absent.length)} طالب</span>
+        <span class="k-sub">${d.total?toArDigits(100-rate):'٠'}% من الإجمالي</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">نسبة الحضور</span>
+        <span class="k-val">${toArDigits(rate)}%</span>
+        <span class="k-sub">إجمالي الكشف: ${toArDigits(shownCount)} طالب</span>
+      </div>
     </div>
     ${mode==='present'?presTable:(mode==='absent'?absTable:presTable+absTable)}
     <div class="prep-ft">
-      <span>إجمالي الكشف: <b>${mode==='present'?presList.length:(mode==='absent'?absList.length:d.total)}</b> طالب</span>
-      <span>توقيع الإدارة: ____________________</span>
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>مسؤول المتابعة</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد الإدارة</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>إجمالي الكشف: <b>${toArDigits(shownCount)}</b> طالب • نسبة الحضور: <b>${toArDigits(rate)}%</b></span>
+      </div>
     </div>
   </div>`;
   setTimeout(()=>window.print(),150);
