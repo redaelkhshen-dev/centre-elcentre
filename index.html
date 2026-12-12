@@ -5836,6 +5836,14 @@ function qsUndoPay(id){
 function qsProcessStudent(st,method){
   const now=new Date(),date=ymd(now),tm=timeStr(now);
   if(qsMode==='att'){
+    const curY=now.getFullYear(),curM=now.getMonth()+1,curMk=curY+'-'+pad(curM);
+    const curPay=DB.payments.find(p=>p.id===payId(st.id,curMk));
+    const pInfo=paymentStatusInfo(st,curPay);
+    const payWarnPill=!curPay
+      ?`<span class="res-pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c">⏳ <b>أخر شهر غير مدفوع (${esc(MONTHS[curM-1])})</b></span>`
+      :(pInfo.isPartial?`<span class="res-pill" style="background:#fffbeb;border-color:#fde68a;color:#b45309">🟡 <b>مدفوع جزئياً (${toArDigits(pInfo.paidCount)}/${toArDigits(pInfo.grps.length)})</b></span>`:'');
+    const payNowBtn=!curPay||pInfo.isPartial
+      ?`<button class="btn sm ok" onclick="openPayModal('${st.id}',{month:${curM},year:${curY},mk:'${curMk}',fromQs:true})">${pInfo.isPartial?'➕ استكمال الدفع':'💵 دفع الشهر'}</button>`:'';
     const ex=DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present');
     if(ex){
       beep(false);
@@ -5847,17 +5855,19 @@ function qsProcessStudent(st,method){
             <div class="res-pills">
               <span class="res-pill">🕒 الساعة <b>${esc(toArDigits(ex.time))}</b></span>
               <span class="res-pill">📅 ${esc(DAYS[now.getDay()])} ${esc(toArDigits(fmtDate(date)))}</span>
+              ${payWarnPill}
             </div>
           </div>
         </div>
         <div class="res-actions">
-          <a class="btn wa sm span2" target="_blank" href="${waLink(st.parentWa,presentMsg(st,ex))}">💬 إبلاغ ولي الأمر</a>
+          ${payNowBtn}
+          <a class="btn wa sm${payNowBtn?'':' span2'}" target="_blank" href="${waLink(st.parentWa,presentMsg(st,ex))}">💬 إبلاغ ولي الأمر</a>
         </div>`);
       return false;
     }
     const rec={id:attId(st.id,date),studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),method,status:'present'};
     Store.putAtt([rec]);beep(true);
-    qsLog.unshift({time:tm,type:'att',code:st.code,name:st.name,grade:gradeLabel(st),detail:'حضور اليوم ('+(METHODS[method]||method)+')',wa:st.parentWa?waLink(st.parentWa,presentMsg(st,rec)):''});
+    qsLog.unshift({time:tm,type:'att',code:st.code,name:st.name,grade:gradeLabel(st),detail:'حضور اليوم ('+(METHODS[method]||method)+')'+(!curPay?' • أخر شهر غير مدفوع':''),wa:st.parentWa?waLink(st.parentWa,presentMsg(st,rec)):''});
     if(qsLog.length>30)qsLog.pop();
     showQsResult('ok',`<div class="res-top">
         <div class="ri">✅</div>
@@ -5867,11 +5877,13 @@ function qsProcessStudent(st,method){
           <div class="res-pills">
             <span class="res-pill">🕒 الساعة <b>${esc(toArDigits(tm))}</b></span>
             <span class="res-pill att">📅 ${esc(DAYS[now.getDay()])} ${esc(toArDigits(fmtDate(date)))}</span>
+            ${payWarnPill}
           </div>
         </div>
       </div>
       <div class="res-actions">
-        <a class="btn wa sm span2" target="_blank" href="${waLink(st.parentWa,presentMsg(st,rec))}">💬 إبلاغ ولي الأمر</a>
+        ${payNowBtn}
+        <a class="btn wa sm${payNowBtn?'':' span2'}" target="_blank" href="${waLink(st.parentWa,presentMsg(st,rec))}">💬 إبلاغ ولي الأمر</a>
       </div>`);
     renderQsLog();
     if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===date&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
@@ -5966,15 +5978,24 @@ function renderQsSugg(){
   const q=norm(v),clean=toLatinDigits(v).replace(/^CS:/i,'');
   const list=DB.students.filter(s=>norm(s.name).includes(q)||s.code.startsWith(clean)).slice(0,8);
   const t=today(),{mk}=qsPayInfo();
+  const now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1);
   box.innerHTML=list.length?list.map(s=>{
-    const done=qsMode==='pay'
-      ?!!DB.payments.find(p=>p.id===payId(s.id,mk))
-      :!!DB.attendance.find(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
-    const stBadge=qsMode==='pay'
-      ?(done?'<span class="badge ok">✅ مدفوع</span>':'<span class="badge err">⏳ غير مدفوع</span>')
-      :(done?'<span class="badge ok">✅ حاضر اليوم</span>':'');
-    const btnLbl=qsMode==='pay'?'💵 دفع الشهر':'✔ حضور';
-    return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">${btnLbl}</button></div>`;
+    if(qsMode==='pay'){
+      const pRec=DB.payments.find(p=>p.id===payId(s.id,mk));
+      const pInfo=paymentStatusInfo(s,pRec);
+      const stBadge=pRec
+        ?(pInfo.isPartial?`<span class="badge warn">🟡 جزئي (${toArDigits(pInfo.paidCount)}/${toArDigits(pInfo.grps.length)})</span>`:'<span class="badge ok">✅ مدفوع</span>')
+        :'<span class="badge err">⏳ أخر شهر غير مدفوع</span>';
+      return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">💵 دفع الشهر</button></div>`;
+    }
+    const done=!!DB.attendance.find(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
+    const curPay=DB.payments.find(p=>p.id===payId(s.id,curMk));
+    const pInfo=paymentStatusInfo(s,curPay);
+    const attBadge=done?'<span class="badge ok">✅ حاضر اليوم</span>':'';
+    const payBadge=!curPay
+      ?'<span class="badge err">⏳ أخر شهر غير مدفوع</span>'
+      :(pInfo.isPartial?`<span class="badge warn">🟡 مدفوع جزئياً (${toArDigits(pInfo.paidCount)}/${toArDigits(pInfo.grps.length)})</span>`:'');
+    return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${attBadge} ${payBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">✔ حضور</button></div>`;
   }).join(''):'<div class="it muted">لا يوجد طالب بهذا الاسم أو الكود</div>';
 }
 qsInput.oninput=renderQsSugg;
