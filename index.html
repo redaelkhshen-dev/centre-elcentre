@@ -6553,6 +6553,16 @@ function qsUndoPay(id){
   $('#qs-result').className='result';
   renderQsLog();toast('تم التراجع عن الدفع');
 }
+function qsUndoAtt(id){
+  if(!confirm('التراجع وحذف تسجيل حضور اليوم؟'))return;
+  Store.delAtt(id);
+  qsLog=qsLog.filter(x=>x.attId!==id);
+  $('#qs-result').className='result';
+  renderQsLog();
+  if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===today()&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
+  if($('#qs-input')&&$('#qs-input').value.trim())renderQsSugg();
+  toast('↩️ تم التراجع عن تسجيل الحضور');
+}
 function qsProcessStudent(st,method){
   const now=new Date(),date=ymd(now),tm=timeStr(now);
   if(qsMode==='att'){
@@ -6581,13 +6591,14 @@ function qsProcessStudent(st,method){
         </div>
         <div class="res-actions">
           ${payNowBtn}
-          <a class="btn wa sm${payNowBtn?'':' span2'}" target="_blank" href="${waLink(st.parentWa,presentMsg(st,ex))}">💬 إبلاغ ولي الأمر</a>
+          <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,presentMsg(st,ex))}">💬 إبلاغ ولي الأمر</a>
+          <button class="btn sm res-undo${payNowBtn?' span2':''}" onclick="qsUndoAtt('${ex.id}')">↩️ تراجع عن التسجيل</button>
         </div>`);
       return false;
     }
     const rec={id:attId(st.id,date),studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),method,status:'present'};
     Store.putAtt([rec]);beep(true);
-    qsLog.unshift({time:tm,type:'att',code:st.code,name:st.name,grade:gradeLabel(st),detail:'حضور اليوم ('+(METHODS[method]||method)+')'+(!curPay?' • أخر شهر غير مدفوع':''),wa:st.parentWa?waLink(st.parentWa,presentMsg(st,rec)):''});
+    qsLog.unshift({time:tm,type:'att',attId:rec.id,code:st.code,name:st.name,grade:gradeLabel(st),detail:'حضور اليوم ('+(METHODS[method]||method)+')'+(!curPay?' • أخر شهر غير مدفوع':''),wa:st.parentWa?waLink(st.parentWa,presentMsg(st,rec)):''});
     if(qsLog.length>30)qsLog.pop();
     showQsResult('ok',`<div class="res-top">
         <div class="ri">✅</div>
@@ -6603,7 +6614,8 @@ function qsProcessStudent(st,method){
       </div>
       <div class="res-actions">
         ${payNowBtn}
-        <a class="btn wa sm${payNowBtn?'':' span2'}" target="_blank" href="${waLink(st.parentWa,presentMsg(st,rec))}">💬 إبلاغ ولي الأمر</a>
+        <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,presentMsg(st,rec))}">💬 إبلاغ ولي الأمر</a>
+        <button class="btn sm res-undo${payNowBtn?' span2':''}" onclick="qsUndoAtt('${rec.id}')">↩️ تراجع عن التسجيل</button>
       </div>`);
     renderQsLog();
     if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===date&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
@@ -6688,7 +6700,7 @@ function renderQsLog(){
     <td>${esc(x.detail)}</td>
     <td><div class="row" style="flex-wrap:nowrap;gap:4px">${x.type==='pay'&&x.payId
       ?`<button class="btn sm" title="إظهار الوصل" onclick="showReceipt('${x.payId}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${x.payId}')">🖨️</button><button class="btn sm wa" title="إرسال PDF واتساب" onclick="sendReceiptPdfWa('${x.payId}')">📄 PDF</button>`
-      :(x.wa?`<a class="btn sm wa" target="_blank" href="${x.wa}">💬 واتساب</a>`:'—')}</div></td>
+      :`${x.wa?`<a class="btn sm wa" target="_blank" href="${x.wa}">💬 واتساب</a>`:''}${x.attId?`<button class="btn sm res-undo" title="تراجع عن تسجيل الحضور" onclick="qsUndoAtt('${x.attId}')">↩️ تراجع</button>`:''}`}</div></td>
   </tr>`).join(''):'<tr><td colspan="7" class="empty">ابدأ المسح بـ QR أو البحث بالكود أو الاسم لعرض العمليات هنا</td></tr>';
 }
 $('#qs-clear-log').onclick=()=>{qsLog=[];renderQsLog()};
