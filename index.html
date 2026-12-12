@@ -6653,7 +6653,8 @@ function qsProcessStudent(st,method){
       <div class="res-actions">
         <button class="btn sm" onclick="showReceipt('${pid}')">🧾 إظهار الوصل</button>
         <button class="btn sm sec" onclick="printReceipt('${pid}')">🖨️ طباعة</button>
-        <button class="btn sm wa span2" onclick="sendReceiptPdfWa('${pid}')">📄 واتساب PDF</button>
+        <button class="btn sm wa" onclick="sendReceiptPdfWa('${pid}')">📄 واتساب PDF</button>
+        <button class="btn sm res-undo" onclick="qsUndoPay('${pid}')">↩️ تراجع عن الدفع</button>
       </div>`);
     return false;
   }
@@ -6693,7 +6694,7 @@ function qsProcessStudent(st,method){
       <button class="btn sm" onclick="showReceipt('${pid}')">🧾 إظهار الوصل</button>
       <button class="btn sm sec" onclick="printReceipt('${pid}')">🖨️ طباعة</button>
       <button class="btn sm wa" onclick="sendReceiptPdfWa('${pid}')">📄 واتساب PDF</button>
-      <button class="btn sm res-undo" onclick="qsUndoPay('${pid}')">↩️ تراجع</button>
+      <button class="btn sm res-undo" onclick="qsUndoPay('${pid}')">↩️ تراجع عن الدفع</button>
     </div>`);
   renderQsLog();
   return true;
@@ -6708,7 +6709,7 @@ function renderQsLog(){
     <td>${esc(x.grade)}</td>
     <td>${esc(x.detail)}</td>
     <td><div class="row" style="flex-wrap:nowrap;gap:4px">${x.type==='pay'&&x.payId
-      ?`<button class="btn sm" title="إظهار الوصل" onclick="showReceipt('${x.payId}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${x.payId}')">🖨️</button><button class="btn sm wa" title="إرسال PDF واتساب" onclick="sendReceiptPdfWa('${x.payId}')">📄 PDF</button>`
+      ?`<button class="btn sm" title="إظهار الوصل" onclick="showReceipt('${x.payId}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${x.payId}')">🖨️</button><button class="btn sm wa" title="إرسال PDF واتساب" onclick="sendReceiptPdfWa('${x.payId}')">📄 PDF</button><button class="btn sm res-undo" title="تراجع عن الدفع" onclick="qsUndoPay('${x.payId}')">↩️</button>`
       :`${x.wa?`<a class="btn sm wa" target="_blank" href="${x.wa}">💬 واتساب</a>`:''}${x.attId?`<button class="btn sm res-undo" title="تراجع عن تسجيل الحضور" onclick="qsUndoAtt('${x.attId}')">↩️ تراجع</button>`:''}`}</div></td>
   </tr>`).join(''):'<tr><td colspan="7" class="empty">ابدأ المسح بـ QR أو البحث بالكود أو الاسم لعرض العمليات هنا</td></tr>';
 }
