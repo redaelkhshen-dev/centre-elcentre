@@ -6693,10 +6693,10 @@ function updatePrintRepPreviews(){
       const td=teacherMonthlyData(tch,m,y);
       const saved=getTeacherPayouts()[teacherPayoutKey(tch,m,y)]||null;
       const pct=saved?+saved.centerPct:defaultCenterPct();
-      const gross=saved?+saved.gross:td.totalCollected;
-      const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
-      const extraDed=saved?+saved.extraDed:0;
-      const net=saved?+saved.net:Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
+      const gross=td.totalCollected;
+      const centerCut=Math.round((gross*pct/100)*100)/100;
+      const extraDed=saved?(+saved.extraDed||0):0;
+      const net=Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
       tchBox.innerHTML=`
         ${td.subjects.length?`<span>📘 المادة: <b>${esc(td.subjects.join('، '))}</b></span>`:''}
         <span>👥 الطلاب: <b>${toArDigits(td.students.length)}</b></span>
@@ -6856,11 +6856,11 @@ function printTeacherReport(teacherName,month,year){
   const td=teacherMonthlyData(teacherName,month,year);
   const saved=getTeacherPayouts()[teacherPayoutKey(teacherName,month,year)]||null;
   const pct=saved?+saved.centerPct:defaultCenterPct();
-  const gross=saved?+saved.gross:td.totalCollected;
-  const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
-  const beforeDed=saved?+saved.beforeDed:Math.round((gross-centerCut)*100)/100;
-  const extraDed=saved?+saved.extraDed:0;
-  const net=saved?+saved.net:Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
+  const gross=td.totalCollected;
+  const centerCut=Math.round((gross*pct/100)*100)/100;
+  const beforeDed=Math.round((gross-centerCut)*100)/100;
+  const extraDed=saved?(+saved.extraDed||0):0;
+  const net=Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
   const deds=(saved&&Array.isArray(saved.deductions))?saved.deductions:[];
 
   const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
@@ -6908,7 +6908,7 @@ function printTeacherReport(teacherName,month,year){
     <div class="prep-tbl-wrap"><table class="prep-tbl">
       <thead><tr><th>البند</th><th class="c-nw">القيمة</th></tr></thead>
       <tbody>
-        <tr><td><b>إجمالي المبلغ المحصّل من الطلاب</b> (${toArDigits(saved?saved.stCount:td.paidStudentsCount)} طالب مسدّد)</td><td class="c-nw"><b>${fmtMoneyAr(gross)} ج.م</b></td></tr>
+        <tr><td><b>إجمالي المبلغ المحصّل من الطلاب</b> (${toArDigits(td.paidStudentsCount)} طالب مسدّد من أصل ${toArDigits(td.students.length)})</td><td class="c-nw"><b>${fmtMoneyAr(gross)} ج.م</b></td></tr>
         <tr><td>خصم نسبة السنتر (<b>${toArDigits(pct)}%</b>)</td><td class="c-nw" style="color:#b91c1c;font-weight:800">- ${fmtMoneyAr(centerCut)} ج.م</td></tr>
         <tr><td>نصيب المدرس بعد نسبة السنتر</td><td class="c-nw"><b>${fmtMoneyAr(beforeDed)} ج.م</b></td></tr>
         ${deds.map(d=>`<tr><td>خصم إضافي: ${esc(d.reason||'خصم')}</td><td class="c-nw" style="color:#b91c1c;font-weight:700">- ${fmtMoneyAr(d.amount)} ج.م</td></tr>`).join('')}
@@ -6999,8 +6999,7 @@ function fmtMoneyAr(n){
 function buildAutoTiers(teacherName,month,year,mode){
   const td=teacherMonthlyData(teacherName,month,year);
   const byKey=new Map();
-  const hasPaid=td.rows.some(r=>r.isPaid);
-  const useAll=mode==='all'||(mode!=='paid'&&!hasPaid&&td.rows.length>0);
+  const useAll=mode==='all';
   if(useAll){
     td.rows.forEach(r=>{
       const gk=(r.s.stage||'')+'_'+r.s.grade;
@@ -7024,7 +7023,7 @@ function buildAutoTiers(teacherName,month,year,mode){
     const fg=td.tGroups[0];
     const gk=fg?(fg.stage+'_'+fg.grade):'';
     const pr=fg?gradePrice(fg.stage,fg.grade):0;
-    tiers.push({gradeKey:gk,count:'',price:pr||''});
+    tiers.push({gradeKey:gk,count:0,price:pr||''});
   }
   return{tiers,totalStudents:td.students.length,paidStudents:td.paidStudentsCount,usedMode:useAll?'all':'paid'};
 }
@@ -7061,10 +7060,10 @@ function renderTeacherAcc(){
     const key=teacherPayoutKey(tName,month,year);
     const saved=payouts[key]||null;
     const pct=saved?+saved.centerPct:defPct;
-    const gross=saved?+saved.gross:td.totalCollected;
-    const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
-    const extraDed=saved?+saved.extraDed:0;
-    const net=saved?+saved.net:Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
+    const gross=td.totalCollected;
+    const centerCut=Math.round((gross*pct/100)*100)/100;
+    const extraDed=saved?(+saved.extraDed||0):0;
+    const net=Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
     sumGross+=gross;sumCenter+=centerCut;sumNet+=net;
     const safeT=esc(tName).replace(/'/g,"\\'");
     const expectedTotal=td.rows.reduce((sum,r)=>sum+((studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0)*Math.max(1,r.groups.length)),0);
@@ -7153,10 +7152,10 @@ function delTeacherPayout(teacherName,month,year){
 function openTeacherCalcModal(teacherName,month,year){
   const key=teacherPayoutKey(teacherName,month,year);
   const saved=getTeacherPayouts()[key]||null;
-  const auto=buildAutoTiers(teacherName,month,year,'auto');
-  const tiers=(saved&&Array.isArray(saved.tiers)&&saved.tiers.length)?saved.tiers.map(x=>Object.assign({},x)):auto.tiers;
+  const auto=buildAutoTiers(teacherName,month,year,'paid');
+  const tiers=auto.tiers;
   const deds=(saved&&Array.isArray(saved.deductions))?saved.deductions.map(x=>Object.assign({},x)):[];
-  const initTotalSts=(saved&&saved.totalStudents!==undefined)?saved.totalStudents:(auto.totalStudents||'');
+  const initTotalSts=auto.totalStudents||'';
   const initPct=saved?saved.centerPct:defaultCenterPct();
   const grades=allGradeList();
   const gradeOptsHtml=(selKey)=>'<option value="">اختر الصف الدراسي</option>'+grades.map(g=>`<option value="${esc(g.key)}"${selKey===g.key?' selected':''}>${esc(g.label)}${g.price?' ('+g.price+' ج)':''}</option>`).join('');
@@ -7321,12 +7320,12 @@ function printTeacherSettlement(teacherName,month,year){
   const saved=getTeacherPayouts()[key]||null;
   const td=teacherMonthlyData(teacherName,month,year);
   const pct=saved?+saved.centerPct:defaultCenterPct();
-  const gross=saved?+saved.gross:td.totalCollected;
-  const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
-  const beforeDed=saved?+saved.beforeDed:Math.round((gross-centerCut)*100)/100;
-  const extraDed=saved?+saved.extraDed:0;
-  const net=saved?+saved.net:Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
-  const tiers=(saved&&saved.tiers&&saved.tiers.length)?saved.tiers:buildAutoTiers(teacherName,month,year).tiers;
+  const gross=td.totalCollected;
+  const centerCut=Math.round((gross*pct/100)*100)/100;
+  const beforeDed=Math.round((gross-centerCut)*100)/100;
+  const extraDed=saved?(+saved.extraDed||0):0;
+  const net=Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
+  const tiers=buildAutoTiers(teacherName,month,year,'paid').tiers;
   const deds=(saved&&saved.deductions)?saved.deductions:[];
   const grades=allGradeList();
   const gradeName=k=>{const g=grades.find(x=>x.key===k);return g?g.label:'فئة عامة'};
@@ -7356,7 +7355,7 @@ function printTeacherSettlement(teacherName,month,year){
       <div class="prep-kpi sl">
         <span class="k-lbl">إجمالي المحصّل</span>
         <span class="k-val">${fmtMoneyAr(gross)} ج.م</span>
-        <span class="k-sub">عدد الطلاب: ${toArDigits(saved?saved.stCount:td.paidStudentsCount)}</span>
+        <span class="k-sub">الطلاب المسدّدون: ${toArDigits(td.paidStudentsCount)} من ${toArDigits(td.students.length)}</span>
       </div>
       <div class="prep-kpi rd">
         <span class="k-lbl">حصة السنتر (${toArDigits(pct)}%)</span>
