@@ -789,6 +789,29 @@ tbody tr:hover{background:#f4fafb}
   .rp-tbl-card{border-radius:16px}
   .rp-tbl-hd{padding:10px 13px}
 }
+/* Students Directory (Desktop Table + Mobile Cards) */
+.st-stg-primary{background:#ecfdf5!important;color:#15803d!important;border-color:#bbf7d0!important}
+.st-stg-prep{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
+.st-stg-secondary{background:#eef8fa!important;color:#085763!important;border-color:#bfe0e6!important}
+.rp-av.st-primary{background:linear-gradient(135deg,#15803d,#22c55e)}
+.rp-av.st-prep{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.rp-av.st-secondary{background:linear-gradient(135deg,#085763,#1498a6)}
+.st-wa-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;font-family:var(--font-mono);font-size:11.5px;font-weight:700;text-decoration:none;transition:.15s;white-space:nowrap}
+.st-wa-pill:hover{background:#16a34a;border-color:#16a34a;color:#fff}
+.st-mcards{display:none}
+@media (max-width:760px){
+  #st-tbl-desktop{display:none}
+  .st-mcards{display:grid;grid-template-columns:1fr;gap:11px}
+  .st-mcard{background:#fff;border:1px solid #dfebf0;border-right:4px solid var(--pri);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 16px rgba(10,36,50,.05)}
+  .st-mcard.st-primary{border-right-color:#16a34a}
+  .st-mcard.st-prep{border-right-color:#2563eb}
+  .st-mcard.st-secondary{border-right-color:#0d7482}
+  .st-mc-top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+  .st-mc-r{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .st-mc-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 10px;background:#f7fbfc;border:1px solid #e4eff3;border-radius:11px;font-size:11.5px;color:#47606e}
+  .st-mc-acts{display:flex;align-items:center;gap:7px}
+  .st-mc-acts .st-mc-view{flex:1;justify-content:center;background:#eef8fa;border:1px solid #c5e1e7;color:#085763;font-weight:800}
+}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1100,27 +1123,73 @@ tbody tr:hover{background:#f4fafb}
       <section class="view" id="v-students">
         <!-- Students List Panel -->
         <div id="st-list-panel">
-          <div class="page-title">
-            <h2>الطلاب <span class="badge" id="st-count">0</span></h2>
-            <div class="row">
-              <button class="btn sec" id="printAll">🖨️ طباعة الكروت</button>
-              <button class="btn ok" id="openAddBtn">➕ إضافة طالب جديد</button>
+          <div class="ta-top">
+            <div class="ta-top-r">
+              <div class="ta-top-ic" style="background:linear-gradient(135deg,#e6f7f9 0%,#cff0f4 100%);border-color:#b5e3ea;color:#085763;box-shadow:0 6px 16px rgba(13,116,130,.15)">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h2>الطلاب <span class="badge" id="st-count" style="vertical-align:middle;margin-right:4px">0</span></h2>
+                <p>استعراض وبحث بيانات الطلاب حسب المرحلة والصف والمدرس وطباعة كروت الـ QR</p>
+              </div>
+            </div>
+            <div class="row" style="gap:8px">
+              <button class="btn sec" id="printAll" type="button">🖨️ طباعة الكروت</button>
+              <button class="btn ok" id="openAddBtn" type="button">➕ إضافة طالب جديد</button>
             </div>
           </div>
-          <div class="card" style="margin-bottom:14px">
+
+          <div class="rp-kpis">
+            <div class="ta-kpi k-gross" style="cursor:pointer" data-stkpi="">
+              <div class="tk-ic t-teal"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <div class="tk-b"><span class="tk-lbl">إجمالي الطلاب</span><b class="tk-val" id="st-k-total">٠</b></div>
+            </div>
+            <div class="ta-kpi k-net" style="cursor:pointer" data-stkpi="primary">
+              <div class="tk-ic t-green"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <div class="tk-b"><span class="tk-lbl">الابتدائي</span><b class="tk-val" id="st-k-pri">٠</b></div>
+            </div>
+            <div class="ta-kpi" style="border-top-color:#2563eb;background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%);cursor:pointer" data-stkpi="prep">
+              <div class="tk-ic t-blue"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <div class="tk-b"><span class="tk-lbl">الإعدادي</span><b class="tk-val" id="st-k-prep" style="color:#1d4ed8">٠</b></div>
+            </div>
+            <div class="ta-kpi" style="border-top-color:#7c3aed;background:linear-gradient(180deg,#ffffff 0%,#faf8ff 100%);cursor:pointer" data-stkpi="secondary">
+              <div class="tk-ic t-purple"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <div class="tk-b"><span class="tk-lbl">الثانوي</span><b class="tk-val" id="st-k-sec" style="color:#6d28d9">٠</b></div>
+            </div>
+          </div>
+
+          <div class="rp-filter-card">
+            <div class="rp-presets">
+              <div class="rp-preset-list" id="st-stg-tabs">
+                <button type="button" class="rp-pre active" data-sttab="">الكل</button>
+                <button type="button" class="rp-pre" data-sttab="primary">ابتدائي</button>
+                <button type="button" class="rp-pre" data-sttab="prep">إعدادي</button>
+                <button type="button" class="rp-pre" data-sttab="secondary">ثانوي</button>
+              </div>
+              <button type="button" class="btn sm ghost" id="st-reset" style="color:var(--mut)">🔄 مسح الفلاتر</button>
+            </div>
             <div class="grid g4">
-              <input class="inp" id="st-search" placeholder="🔍 بحث بالاسم أو الكود أو المادة أو المدرس">
-              <select class="inp" id="st-stage"><option value="">كل المراحل</option></select>
-              <select class="inp" id="st-grade"><option value="">كل الصفوف</option></select>
-              <select class="inp" id="st-teacher"><option value="">كل المدرسين</option></select>
+              <div><label class="f">بحث سريع</label><input class="inp" id="st-search" placeholder="🔍 الاسم، الكود، الهاتف، المدرس..."></div>
+              <div><label class="f">المرحلة</label><select class="inp" id="st-stage"><option value="">كل المراحل</option></select></div>
+              <div><label class="f">الصف الدراسي</label><select class="inp" id="st-grade"><option value="">كل الصفوف</option></select></div>
+              <div><label class="f">المدرس</label><select class="inp" id="st-teacher"><option value="">كل المدرسين</option></select></div>
             </div>
           </div>
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الهاتف</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th><th>إجراءات</th></tr></thead>
-              <tbody id="st-body"></tbody>
-            </table>
+
+          <div class="rp-tbl-card" id="st-tbl-desktop">
+            <div class="rp-tbl-hd">
+              <b>🎓 قائمة الطلاب</b>
+              <span class="badge" id="st-shown-badge">٠ طالب</span>
+            </div>
+            <div class="rp-tbl-wrap">
+              <table>
+                <thead><tr><th>الطالب</th><th>المرحلة / الصف</th><th>هاتف الطالب</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th><th>إجراءات</th></tr></thead>
+                <tbody id="st-body"></tbody>
+              </table>
+            </div>
           </div>
+
+          <div class="st-mcards" id="st-mcards"></div>
         </div>
 
         <!-- Integrated Modern Add / Edit Student Panel -->
@@ -5213,17 +5282,82 @@ function filteredStudents(q,stage,grade,teacher){
   });
 }
 function renderStudents(){
+  const stageVal=$('#st-stage').value,gradeVal=$('#st-grade').value,qVal=$('#st-search').value;
   const teacher=$('#st-teacher')?$('#st-teacher').value:'';
-  const list=filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,teacher).sort((a,b)=>+a.code-+b.code);
-  $('#st-count').textContent=teacher||$('#st-search').value||$('#st-stage').value||$('#st-grade').value?`${list.length} / ${DB.students.length}`:DB.students.length;
-  $('#st-body').innerHTML=list.length?list.map(s=>`<tr>
-    <td class="code">${esc(s.code)}</td><td><b>${esc(s.name)}</b>${s.notes?' <span title="'+esc(s.notes)+'">📝</span>':''}</td>
-    <td>${esc(gradeLabel(s))}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'—')}</td>
-    <td><a href="${waLink(s.parentWa,'')}" target="_blank" style="color:var(--ok);text-decoration:none" dir="ltr">🟢 ${esc(s.parentWa)}</a></td>
-    <td>${esc(subLabel(s))}</td>
-    <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm sec" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`).join('')
-    :`<tr><td colspan="7" class="empty">${DB.students.length?'لا توجد نتائج':'لا يوجد طلاب بعد — اضغط "➕ إضافة طالب جديد" للبدء'}</td></tr>`;
+  const list=filteredStudents(qVal,stageVal,gradeVal,teacher).sort((a,b)=>+a.code-+b.code);
+  const filtered=!!(teacher||qVal||stageVal||gradeVal);
+  $('#st-count').textContent=filtered?`${toArDigits(list.length)} / ${toArDigits(DB.students.length)}`:toArDigits(DB.students.length);
+  if($('#st-shown-badge'))$('#st-shown-badge').textContent=`${toArDigits(list.length)} طالب`;
+  if($('#st-k-total'))$('#st-k-total').textContent=toArDigits(DB.students.length);
+  if($('#st-k-pri'))$('#st-k-pri').textContent=toArDigits(DB.students.filter(s=>s.stage==='primary').length);
+  if($('#st-k-prep'))$('#st-k-prep').textContent=toArDigits(DB.students.filter(s=>s.stage==='prep').length);
+  if($('#st-k-sec'))$('#st-k-sec').textContent=toArDigits(DB.students.filter(s=>s.stage==='secondary').length);
+  $$('#st-stg-tabs .rp-pre').forEach(b=>b.classList.toggle('active',b.dataset.sttab===stageVal));
+
+  $('#st-body').innerHTML=list.length?list.map(s=>{
+    const av=esc((s.name||'ط').trim()[0]||'ط');
+    const stCls=s.stage||'secondary';
+    return `<tr>
+    <td><div class="rp-st-cell">
+      <span class="rp-av st-${esc(stCls)}">${av}</span>
+      <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
+        <b>${esc(s.name)}${s.notes?' <span title="'+esc(s.notes)+'">📝</span>':''}</b>
+        <small>#${toArDigits(s.code)}</small>
+      </button>
+    </div></td>
+    <td><span class="badge st-stg-${esc(stCls)}" style="white-space:nowrap">${esc(gradeLabel(s))}</span></td>
+    <td dir="ltr" style="text-align:right;font-family:var(--font-mono);font-size:12.5px;color:#334e5e">${esc(s.phone||'—')}</td>
+    <td>${s.parentWa?`<a class="st-wa-pill" href="${waLink(s.parentWa,'')}" target="_blank" dir="ltr">💬 ${esc(s.parentWa)}</a>`:'<span class="muted">—</span>'}</td>
+    <td><span class="small muted" style="white-space:nowrap">📅 ${esc(toArDigits(subLabel(s)))}</span></td>
+    <td><div class="row" style="flex-wrap:nowrap;gap:5px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" title="تعديل" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`;
+  }).join('')
+    :`<tr><td colspan="6" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للبحث':'لا يوجد طلاب بعد — اضغط "➕ إضافة طالب جديد" للبدء'}</td></tr>`;
+
+  const mbox=$('#st-mcards');
+  if(mbox){
+    mbox.innerHTML=list.length?list.map(s=>{
+      const av=esc((s.name||'ط').trim()[0]||'ط');
+      const stCls=s.stage||'secondary';
+      return `<div class="st-mcard st-${esc(stCls)}">
+        <div class="st-mc-top">
+          <div class="st-mc-r">
+            <span class="rp-av st-${esc(stCls)}">${av}</span>
+            <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')">
+              <b>${esc(s.name)}${s.notes?' 📝':''}</b>
+              <small>#${toArDigits(s.code)}</small>
+            </button>
+          </div>
+          <span class="badge st-stg-${esc(stCls)}" style="white-space:nowrap;font-size:11px">${esc(gradeLabel(s))}</span>
+        </div>
+        <div class="st-mc-meta">
+          ${s.parentWa?`<a class="st-wa-pill" href="${waLink(s.parentWa,'')}" target="_blank" dir="ltr">💬 ${esc(s.parentWa)}</a>`:''}
+          ${s.phone?`<span dir="ltr" style="font-family:var(--font-mono);font-weight:700">📞 ${esc(s.phone)}</span>`:''}
+          <span>📅 ${esc(toArDigits(subLabel(s)))}</span>
+        </div>
+        <div class="st-mc-acts">
+          <button class="btn sm st-mc-view" onclick="showStudent('${s.id}')">👁 عرض الملف</button>
+          <button class="btn sm sec" onclick="editStudent('${s.id}')">✏️ تعديل</button>
+          <button class="btn sm rp-del" title="حذف" onclick="delStudent('${s.id}')">🗑</button>
+        </div>
+      </div>`;
+    }).join(''):`<div class="card" style="text-align:center;padding:28px 14px"><div class="muted">${DB.students.length?'لا توجد نتائج مطابقة للبحث':'لا يوجد طلاب بعد — اضغط "➕ إضافة طالب جديد" للبدء'}</div></div>`;
+  }
 }
+function pickStudentsStage(st){
+  $('#st-stage').value=st;
+  fillGradeSelect($('#st-grade'),st,'كل الصفوف');
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  renderStudents();
+}
+$$('#st-stg-tabs .rp-pre').forEach(b=>b.onclick=()=>pickStudentsStage(b.dataset.sttab));
+$$('[data-stkpi]').forEach(c=>c.onclick=()=>pickStudentsStage(c.dataset.stkpi));
+if($('#st-reset'))$('#st-reset').onclick=()=>{
+  $('#st-search').value='';$('#st-stage').value='';
+  fillGradeSelect($('#st-grade'),'','كل الصفوف');
+  if($('#st-teacher'))$('#st-teacher').value='';
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  renderStudents();
+};
 $('#st-search').oninput=renderStudents;$('#st-grade').onchange=renderStudents;
 $('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,$('#st-teacher')?$('#st-teacher').value:'').sort((a,b)=>+a.code-+b.code));
 
