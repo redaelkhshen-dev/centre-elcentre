@@ -781,10 +781,14 @@ tbody tr:hover{background:#f4fafb}
 .rp-st-cell{display:flex;align-items:center;gap:9px;min-width:165px}
 .rp-av{width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;font-family:var(--font-display);font-size:13px;font-weight:800;display:grid;place-items:center}
 .rp-av.abs{background:linear-gradient(135deg,#e11d48,#f43f5e)}
-.rp-st-btn{background:none;border:0;padding:0;text-align:right;cursor:pointer;font-family:var(--font-sans)}
-.rp-st-btn b{display:block;font-size:13px;color:#0e2230;font-weight:800;line-height:1.25}
+.rp-st-btn{background:none;border:0;padding:0;text-align:right;cursor:pointer;font-family:var(--font-sans);min-width:0}
+.rp-st-btn b{display:block;font-size:13.5px;color:#0e2230;font-weight:800;line-height:1.3}
 .rp-st-btn:hover b{color:var(--pri)}
-.rp-st-btn small{display:inline-block;font-family:var(--font-mono);font-size:11px;color:#5a7482;font-weight:700;margin-top:1px}
+.rp-st-btn small{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-family:var(--font-sans);font-size:11.5px;color:#526c7b;font-weight:600;margin-top:3px;line-height:1.35;font-variant-numeric:tabular-nums}
+.rp-sub-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;margin-top:4px}
+.rp-code-tag{display:inline-flex;align-items:center;padding:1.5px 7px;border-radius:6px;background:#eef8fa;border:1px solid #cce5ea;color:#085763;font-family:var(--font-sans);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rp-grade-tag{display:inline-flex;align-items:center;padding:1.5px 7px;border-radius:6px;background:#f3f6f9;border:1px solid #e0e8ef;color:#334e5e;font-family:var(--font-sans);font-size:11px;font-weight:700;white-space:nowrap}
+.rp-time-tag{display:inline-flex;align-items:center;gap:3px;padding:1.5px 7px;border-radius:6px;background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;font-family:var(--font-sans);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rp-dt{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
 .rp-dt b{font-size:12.5px;color:#0e2230;font-weight:800}
 .rp-dt small{font-size:11px;color:#5f7887;font-weight:600}
@@ -6288,14 +6292,19 @@ function renderAbsent(){
   $('#ab-rate').textContent=toArDigits(rate)+'%';
   if($('#ab-rate-bar'))$('#ab-rate-bar').style.width=rate+'%';
 
-  const rowHtml=(s,avCls,metaHtml,actsHtml)=>{
+  const rowHtml=(s,avCls,timeHtml,actsHtml)=>{
     const av=esc((s.name||'ط').trim()[0]||'ط');
+    const stCls=s.stage||'secondary';
     return `<div class="att-item">
       <div class="att-item-r">
         <span class="rp-av${avCls}">${av}</span>
         <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
           <b>${esc(s.name)}</b>
-          <small>#${toArDigits(s.code)} • ${esc(gradeLabel(s))}${metaHtml}</small>
+          <div class="rp-sub-row">
+            <span class="rp-code-tag">#${toArDigits(s.code)}</span>
+            <span class="rp-grade-tag st-stg-${esc(stCls)}">${esc(gradeLabel(s))}</span>
+            ${timeHtml}
+          </div>
         </button>
       </div>
       <div class="att-item-acts">${actsHtml}</div>
@@ -6303,7 +6312,7 @@ function renderAbsent(){
   };
 
   $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>rowHtml(
-    s,' st-primary',` • 🕒 ${esc(toArDigits(a.time))}`,
+    s,' st-primary',`<span class="rp-time-tag">🕒 ${esc(toArDigits(a.time))}</span>`,
     `<button class="btn sm err" title="تحويل إلى غائب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالحضور" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
   )).join(''):'<div class="empty">لا يوجد طلاب حاضرون مطابقون للبحث</div>';
 
