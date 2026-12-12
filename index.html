@@ -847,6 +847,31 @@ tbody tr:hover{background:#f4fafb}
   .st-mc-acts{display:flex;align-items:center;gap:7px}
   .st-mc-acts .st-mc-view{flex:1;justify-content:center;background:#eef8fa;border:1px solid #c5e1e7;color:#085763;font-weight:800}
 }
+/* Attendance & Absence Section (#v-att) */
+.att-print-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.att-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.att-col{background:#fff;border:1px solid #dfebf0;border-top:4px solid var(--pri);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(10,36,50,.05)}
+.att-col.c-pres{border-top-color:#16a34a}
+.att-col.c-abs{border-top-color:#e11d48}
+.att-col.c-unrec{border-top-color:#d97706}
+.att-col-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #e7f0f4}
+.att-col.c-pres .att-col-hd{background:linear-gradient(120deg,#f0fdf4,#ffffff)}
+.att-col.c-abs .att-col-hd{background:linear-gradient(120deg,#fff1f2,#ffffff)}
+.att-col.c-unrec .att-col-hd{background:linear-gradient(120deg,#fffbeb,#ffffff)}
+.att-col-hd h3{margin:0;font-size:14.5px;font-weight:800;color:#0e2230;display:flex;align-items:center;gap:7px}
+.att-col-bd{padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-height:560px;overflow-y:auto}
+.att-item{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 11px;border-radius:13px;background:#f8fbfc;border:1px solid #e4eff3;transition:.15s}
+.att-item:hover{background:#fff;border-color:#c6dfe6;box-shadow:0 4px 12px rgba(10,36,50,.06)}
+.att-item-r{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.att-item-acts{display:flex;align-items:center;gap:5px;flex:none}
+.att-item-acts .btn{padding:6px 9px;font-size:11.5px;border-radius:9px}
+@media (max-width:1080px){.att-cols{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .att-print-bar{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .att-print-bar .btn{width:100%;justify-content:center;padding:9px 6px;font-size:11.5px}
+  .att-col-bd{max-height:none;padding:9px 10px}
+  .att-item{padding:9px 10px}
+}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1538,49 +1563,88 @@ tbody tr:hover{background:#f4fafb}
 
       <!-- ATTENDANCE -->
       <section class="view" id="v-att">
-        <div class="page-title">
-          <div class="row" style="gap:10px">
-            <h2>الحضور والغياب</h2>
-            <span class="today-pill" id="clock2"></span>
+        <div class="ta-top">
+          <div class="ta-top-r">
+            <div class="ta-top-ic" style="background:linear-gradient(135deg,#f3e8ff 0%,#e9d5ff 100%);border-color:#d8b4fe;color:#7c3aed;box-shadow:0 6px 16px rgba(124,58,237,.15)">
+              <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div>
+              <h2>الحضور والغياب</h2>
+              <p>متابعة حضور وغياب الطلاب يومياً وتعديل الحالة وطباعة الكشوف</p>
+            </div>
           </div>
-          <div class="row" style="gap:8px">
-            <button class="btn ok sm" id="att-print-present">🖨 طباعة الحاضرين</button>
-            <button class="btn err sm" id="att-print-absent">🖨 طباعة الغائبين</button>
-            <button class="btn sm" id="att-print-all">🖨 طباعة الكل (حضور وغياب)</button>
+          <div class="att-print-bar">
+            <button class="btn ok sm" id="att-print-present" type="button">🖨️ الحاضرون</button>
+            <button class="btn err sm" id="att-print-absent" type="button">🖨️ الغائبون</button>
+            <button class="btn sm" id="att-print-all" type="button">🖨️ الكل</button>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:14px">
+        <div class="rp-kpis">
+          <div class="ta-kpi k-gross">
+            <div class="tk-ic t-teal"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">إجمالي الطلاب</span><b class="tk-val" id="ab-tc">٠</b></div>
+          </div>
+          <div class="ta-kpi k-net">
+            <div class="tk-ic t-green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="tk-b">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="tk-lbl" style="margin:0">الحاضرون</span><span class="small" id="ab-rate" style="font-weight:800;color:#15803d">٠%</span></div>
+              <b class="tk-val" id="ab-pc-s">٠</b>
+              <div class="rp-prog"><i id="ab-rate-bar" style="width:0%"></i></div>
+            </div>
+          </div>
+          <div class="ta-kpi k-center">
+            <div class="tk-ic t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">الغائبون</span><b class="tk-val" id="ab-ac-s">٠</b></div>
+          </div>
+          <div class="ta-kpi" style="border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)">
+            <div class="tk-ic t-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">لم يسجل بعد</span><b class="tk-val" id="ab-uc-s" style="color:#b45309">٠</b></div>
+          </div>
+        </div>
+
+        <div class="rp-filter-card">
+          <div class="rp-presets">
+            <div class="rp-preset-list" id="ab-col-tabs">
+              <button type="button" class="rp-pre active" data-abtab="all">الكل</button>
+              <button type="button" class="rp-pre" data-abtab="pres">✅ حاضر</button>
+              <button type="button" class="rp-pre" data-abtab="abs">❌ غائب</button>
+              <button type="button" class="rp-pre" data-abtab="unrec">⏳ لم يسجل</button>
+            </div>
+            <div class="row" style="gap:8px;align-items:center">
+              <span class="today-pill" id="clock2" style="display:none"></span>
+              <button class="btn err sm" id="ab-commit" type="button">📝 اعتماد غياب الباقين</button>
+            </div>
+          </div>
           <div class="grid g4">
             <div><label class="f">التاريخ</label><input type="date" class="inp" id="ab-date"></div>
             <div><label class="f">المرحلة</label><select class="inp" id="ab-stage"><option value="">كل المراحل</option></select></div>
-            <div><label class="f">الصف</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
-            <div><label class="f">بحث بالاسم أو الكود</label><input class="inp" id="ab-search" placeholder="ابحث باسم الطالب أو الكود..."></div>
-          </div>
-          <div class="row" style="justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
-            <div class="row" style="gap:8px">
-              <span class="badge">الإجمالي: <b id="ab-tc">0</b></span>
-              <span class="badge ok">حضر: <b id="ab-pc-s">0</b></span>
-              <span class="badge err">غاب: <b id="ab-ac-s">0</b></span>
-              <span class="badge warn">لم يسجل: <b id="ab-uc-s">0</b></span>
-              <span class="badge">النسبة: <b id="ab-rate">0%</b></span>
-            </div>
-            <button class="btn err sm" id="ab-commit">📝 اعتماد غياب الباقين</button>
+            <div><label class="f">الصف الدراسي</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
+            <div><label class="f">بحث سريع</label><input class="inp" id="ab-search" placeholder="🔍 اسم الطالب أو الكود..."></div>
           </div>
         </div>
 
-        <div class="grid g3">
-          <div class="card">
-            <h3>✅ الحاضرون <span class="badge ok" id="ab-pc">0</span></h3>
-            <div class="list" id="ab-present"></div>
+        <div class="att-cols" id="ab-cols">
+          <div class="att-col c-pres" data-abcol="pres">
+            <div class="att-col-hd">
+              <h3>✅ الحاضرون</h3>
+              <span class="badge ok" id="ab-pc">٠</span>
+            </div>
+            <div class="att-col-bd" id="ab-present"></div>
           </div>
-          <div class="card">
-            <h3>❌ الغائبون <span class="badge err" id="ab-ac">0</span></h3>
-            <div class="list" id="ab-absent"></div>
+          <div class="att-col c-abs" data-abcol="abs">
+            <div class="att-col-hd">
+              <h3>❌ الغائبون</h3>
+              <span class="badge err" id="ab-ac">٠</span>
+            </div>
+            <div class="att-col-bd" id="ab-absent"></div>
           </div>
-          <div class="card">
-            <h3>⏳ لم يسجل <span class="badge warn" id="ab-uc">0</span></h3>
-            <div class="list" id="ab-unrec"></div>
+          <div class="att-col c-unrec" data-abcol="unrec">
+            <div class="att-col-hd">
+              <h3>⏳ لم يسجل</h3>
+              <span class="badge warn" id="ab-uc">٠</span>
+            </div>
+            <div class="att-col-bd" id="ab-unrec"></div>
           </div>
         </div>
       </section>
@@ -6214,42 +6278,54 @@ function renderAbsent(){
   $('#ab-date').min=FB.on?FB.winStart:'';$('#ab-date').max=today();
   const d=absentData();
   const rate=d.total?Math.round((d.present.length/d.total)*100):0;
-  $('#ab-pc').textContent=d.present.length;$('#ab-ac').textContent=d.absent.length;$('#ab-uc').textContent=d.unrecorded.length;
-  $('#ab-tc').textContent=d.total;$('#ab-pc-s').textContent=d.present.length;$('#ab-ac-s').textContent=d.absent.length;$('#ab-uc-s').textContent=d.unrecorded.length;$('#ab-rate').textContent=rate+'%';
+  $('#ab-pc').textContent=toArDigits(d.present.length);
+  $('#ab-ac').textContent=toArDigits(d.absent.length);
+  $('#ab-uc').textContent=toArDigits(d.unrecorded.length);
+  $('#ab-tc').textContent=toArDigits(d.total);
+  $('#ab-pc-s').textContent=toArDigits(d.present.length);
+  $('#ab-ac-s').textContent=toArDigits(d.absent.length);
+  $('#ab-uc-s').textContent=toArDigits(d.unrecorded.length);
+  $('#ab-rate').textContent=toArDigits(rate)+'%';
+  if($('#ab-rate-bar'))$('#ab-rate-bar').style.width=rate+'%';
 
-  $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>`<div class="it">
-    <div>
-      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> <span class="badge ok">${esc(a.time)}</span>
-      <div class="small muted">${esc(gradeLabel(s))}</div>
-    </div>
-    <div class="row" style="flex-wrap:nowrap;gap:5px">
-      <button class="btn sm err" title="تحويل إلى غائب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>
-      ${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالحضور" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}
-    </div>
-  </div>`).join(''):'<div class="empty">لا يوجد طلاب حاضرون مطابقون للبحث</div>';
+  const rowHtml=(s,avCls,metaHtml,actsHtml)=>{
+    const av=esc((s.name||'ط').trim()[0]||'ط');
+    return `<div class="att-item">
+      <div class="att-item-r">
+        <span class="rp-av${avCls}">${av}</span>
+        <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
+          <b>${esc(s.name)}</b>
+          <small>#${toArDigits(s.code)} • ${esc(gradeLabel(s))}${metaHtml}</small>
+        </button>
+      </div>
+      <div class="att-item-acts">${actsHtml}</div>
+    </div>`;
+  };
 
-  $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s})=>`<div class="it">
-    <div>
-      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> <span class="badge err">غائب</span>
-      <div class="small muted">${esc(gradeLabel(s))}</div>
-    </div>
-    <div class="row" style="flex-wrap:nowrap;gap:5px">
-      <button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>
-      ${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالغياب" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}
-    </div>
-  </div>`).join(''):'<div class="empty">🎉 لا يوجد طلاب غائبون</div>';
+  $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>rowHtml(
+    s,' st-primary',` • 🕒 ${esc(toArDigits(a.time))}`,
+    `<button class="btn sm err" title="تحويل إلى غائب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالحضور" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
+  )).join(''):'<div class="empty">لا يوجد طلاب حاضرون مطابقون للبحث</div>';
 
-  $('#ab-unrec').innerHTML=d.unrecorded.length?d.unrecorded.map(({s})=>`<div class="it">
-    <div>
-      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> <span class="badge warn">لم يسجل</span>
-      <div class="small muted">${esc(gradeLabel(s))}</div>
-    </div>
-    <div class="row" style="flex-wrap:nowrap;gap:5px">
-      <button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>
-      <button class="btn sm err" title="تسجيل غياب" onclick="setStudentStatus('${s.id}','absent')">✖ غائب</button>
-    </div>
-  </div>`).join(''):'<div class="empty">✅ تم تسجيل حالة جميع الطلاب</div>';
+  $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s})=>rowHtml(
+    s,' abs','',
+    `<button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالغياب" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}`
+  )).join(''):'<div class="empty">🎉 لا يوجد طلاب غائبون</div>';
+
+  $('#ab-unrec').innerHTML=d.unrecorded.length?d.unrecorded.map(({s})=>rowHtml(
+    s,' part','',
+    `<button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button><button class="btn sm err" title="تسجيل غياب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>`
+  )).join(''):'<div class="empty">✅ تم تسجيل حالة جميع الطلاب</div>';
 }
+$$('#ab-col-tabs .rp-pre').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.abtab;
+  $$('#ab-col-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+  $$('#ab-cols [data-abcol]').forEach(col=>{
+    col.style.display=(k==='all'||col.dataset.abcol===k)?'':'none';
+  });
+  const grid=$('#ab-cols');
+  if(grid)grid.style.gridTemplateColumns=(k==='all'?'':'1fr');
+});
 
 function setStudentStatus(id,status){
   const s=getStudent(id);if(!s)return;
