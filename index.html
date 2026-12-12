@@ -477,6 +477,12 @@ tbody tr:hover{background:#f4fafb}
 .gate-btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-22deg);transition:left .65s ease}
 .gate-btn:hover::after{left:130%}
 .gate-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(9,90,102,.36)!important}
+.gate-inst-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 16px;border-radius:13px;border:1.5px solid #bce4ea;background:linear-gradient(135deg,#eef9fa 0%,#ffffff 100%);color:#085763;font-family:var(--font-display);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .18s ease;box-shadow:0 4px 12px rgba(13,116,130,.08)}
+.gate-inst-btn:hover{border-color:var(--pri);background:linear-gradient(135deg,#e2f5f7 0%,#ffffff 100%);transform:translateY(-1px);box-shadow:0 8px 18px rgba(13,116,130,.14)}
+.gate-inst-btn:active{transform:scale(.98)}
+.gate-inst-btn svg.ico{width:18px;height:18px;color:var(--pri)}
+.gate-inst-tip{display:none;background:#f4fafb;border:1px solid #cce6ec;border-radius:11px;padding:9px 12px;font-size:11.5px;color:#274a5a;line-height:1.55;text-align:center}
+.gate-inst-tip.show{display:block;animation:fade .18s ease}
 .gate-foot{margin-top:16px;padding-top:13px;border-top:1px solid #edf2f6;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:#7f96a6;font-weight:500}
 .gate-foot svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 .spin{width:38px;height:38px;border:4px solid var(--pri-l);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:18px auto}
@@ -1474,6 +1480,11 @@ tbody tr:hover{background:#f4fafb}
         <svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
         تسجيل الدخول
       </button>
+      <button type="button" class="gate-inst-btn" id="gate-install">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>تثبيت النظام على الجهاز</span>
+      </button>
+      <div class="gate-inst-tip" id="gate-inst-tip"></div>
     </form>
     <div class="gate-foot">
       <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -6288,8 +6299,33 @@ $('#gate-login').onsubmit=e=>{
 
 /* PWA install */
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').style.display=''});
-$('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('#installBtn').style.display='none'};
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+function syncInstallUI(){
+  const inst=isStandalone();
+  if($('#gate-install'))$('#gate-install').style.display=inst?'none':'';
+  if($('#installBtn'))$('#installBtn').style.display=(!inst&&deferredPrompt)?'':'none';
+}
+async function triggerPwaInstall(tipEl){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const res=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(res&&res.outcome==='accepted')toast('✅ جاري تثبيت النظام على جهازك...');
+    syncInstallUI();
+    return;
+  }
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const msg=isIOS
+    ?'للتثبيت على آيفون: اضغط زر <b>المشاركة ⬆️</b> أسفل المتصفح ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.'
+    :'للتثبيت: اضغط أيقونة <b>التثبيت ⊕</b> في شريط العنوان أعلى المتصفح، أو من قائمة المتصفح (⋮) اختر <b>تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</b>.';
+  if(tipEl){tipEl.innerHTML=msg;tipEl.classList.toggle('show')}
+  else toast(msg.replace(/<[^>]+>/g,''),5000);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;syncInstallUI()});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;if($('#gate-install'))$('#gate-install').style.display='none';if($('#gate-inst-tip'))$('#gate-inst-tip').classList.remove('show');if($('#installBtn'))$('#installBtn').style.display='none';toast('✅ تم تثبيت النظام بنجاح')});
+if($('#installBtn'))$('#installBtn').onclick=()=>triggerPwaInstall(null);
+if($('#gate-install'))$('#gate-install').onclick=()=>triggerPwaInstall($('#gate-inst-tip'));
+syncInstallUI();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* Clock & day change */
