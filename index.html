@@ -93,6 +93,11 @@ svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stro
 .gs-go{font-size:11.5px;font-weight:600;color:var(--pri);white-space:nowrap;opacity:.85}
 .gs-empty{padding:22px 16px;text-align:center;color:var(--mut);font-size:13px}
 .dhead-pills{display:flex;align-items:center;gap:8px;margin-right:auto}
+.hd-ic-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--bd);background:#f7fbfd;color:#385364;display:grid;place-items:center;cursor:pointer;flex:none;transition:all .18s ease}
+.hd-ic-btn svg.ico{width:18px;height:18px}
+.hd-ic-btn:hover{background:var(--pri-l);border-color:var(--pri-b);color:var(--pri-d);transform:translateY(-1px);box-shadow:0 4px 12px rgba(13,116,130,.12)}
+.hd-ic-btn.out{color:#b91c1c;background:#fff7f7;border-color:#f9d2d2}
+.hd-ic-btn.out:hover{background:#fee2e2;border-color:#fca5a5;color:#991b1b;box-shadow:0 4px 12px rgba(220,38,38,.14)}
 .pill-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;font-size:12.5px;font-weight:700;background:var(--pri);color:#fff;box-shadow:0 2px 8px rgba(13,116,130,.2)}
 .pill-badge.green{background:var(--ok-l);color:var(--ok);box-shadow:none;border:1px solid #bce8ce}
 .content{padding:22px 26px 32px;flex:1}
@@ -833,6 +838,12 @@ tbody tr:hover{background:#f4fafb}
       <div class="dhead-pills">
         <span class="today-pill" id="clock"></span>
         <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
+        <button type="button" class="hd-ic-btn" data-go="settings" title="إعدادات السيستم" aria-label="إعدادات السيستم">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="hd-ic-btn out" onclick="lockApp()" title="خروج من السيستم" aria-label="خروج من السيستم">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
     </header>
 
