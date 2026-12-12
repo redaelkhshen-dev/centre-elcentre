@@ -689,6 +689,11 @@ tbody tr:hover{background:#f4fafb}
 .pr-hd p{margin:0;font-size:12px;color:var(--mut);line-height:1.45}
 .pr-prev{background:#f7fbfc;border:1px solid #dce9ee;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#244050;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:48px}
 .pr-prev b{color:#084e59}
+.pr-acts{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:8px;margin-top:auto}
+.pr-acts .btn{width:100%;justify-content:center;padding:11px 10px;font-size:13px;white-space:nowrap}
+.btn.pdf{background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%);color:#fff;border:1px solid #b91c1c;box-shadow:0 6px 16px rgba(220,38,38,.2)}
+.btn.pdf:hover{filter:brightness(1.05);transform:translateY(-1px)}
+@media (max-width:520px){.pr-acts{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-acts .pr-act-wa{grid-column:1/-1}}
 .prep-info-box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f7fbfc;border:1px solid #d5e6eb;border-radius:11px;padding:10px 12px;margin-bottom:13px;font-size:11.5px;break-inside:avoid}
 .prep-info-box div span{display:block;font-size:10px;color:#5e7584;font-weight:600}
 .prep-info-box div b{color:#0e2230;font-weight:700}
@@ -1705,7 +1710,11 @@ tbody tr:hover{background:#f4fafb}
               <select class="inp" id="pr-st-sel"><option value="">— اختر الطالب —</option></select>
             </div>
             <div class="pr-prev" id="pr-st-prev"><span class="muted">اختر طالباً لعرض ملخص بياناته قبل الطباعة</span></div>
-            <button class="btn lg" id="pr-st-btn" style="width:100%;margin-top:auto">🖨️ طباعة تقرير الطالب الشامل (A4)</button>
+            <div class="pr-acts">
+              <button class="btn" id="pr-st-btn" type="button">🖨️ طباعة (A4)</button>
+              <button class="btn pdf" id="pr-st-pdf" type="button">📥 تنزيل PDF</button>
+              <button class="btn wa pr-act-wa" id="pr-st-wa" type="button">💬 واتساب PDF</button>
+            </div>
           </div>
 
           <!-- Teacher Report Card -->
@@ -1737,7 +1746,11 @@ tbody tr:hover{background:#f4fafb}
               </div>
             </div>
             <div class="pr-prev" id="pr-tch-prev"><span class="muted">اختر مدرساً لعرض ملخص طلابه وحسابه بعد نسبة السنتر</span></div>
-            <button class="btn lg ok" id="pr-tch-btn" type="button" style="width:100%;margin-top:auto">🖨️ طباعة تقرير المدرس (A4)</button>
+            <div class="pr-acts">
+              <button class="btn ok" id="pr-tch-btn" type="button">🖨️ طباعة (A4)</button>
+              <button class="btn pdf" id="pr-tch-pdf" type="button">📥 تنزيل PDF</button>
+              <button class="btn wa pr-act-wa" id="pr-tch-wa" type="button">💬 واتساب PDF</button>
+            </div>
           </div>
         </div>
       </section>
@@ -5881,11 +5894,11 @@ function receiptCanvas(s,p){
   x.strokeStyle='#0d7482';x.lineWidth=4;x.beginPath();x.roundRect(24,24,W-48,H-48,28);x.stroke();
   return c;
 }
-function canvasToPdfBlob(canvas){
+function canvasToPdfBlob(canvas,pw){
   const b64=canvas.toDataURL('image/jpeg',0.93).split(',')[1];
   const bin=atob(b64),jpg=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)jpg[i]=bin.charCodeAt(i);
-  const pw=420,ph=Math.round(pw*canvas.height/canvas.width);
+  const pageW=pw||420,ph=Math.round(pageW*canvas.height/canvas.width);
   const enc=s=>new TextEncoder().encode(s);
   const parts=[],offs=[0];let len=0;
   const push=u=>{parts.push(u);len+=u.length};
@@ -5893,9 +5906,9 @@ function canvasToPdfBlob(canvas){
   const obj=(n,body)=>{offs[n]=len;push(enc(`${n} 0 obj\n`));if(typeof body==='string')push(enc(body));else body();push(enc('\nendobj\n'))};
   obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
   obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
   obj(4,()=>{push(enc(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`));push(jpg);push(enc('\nendstream'))});
-  const stream=`q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ`;
+  const stream=`q\n${pageW} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ`;
   obj(5,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
   const xref=len;
   let xr=`xref\n0 6\n0000000000 65535 f \n`;
@@ -7420,8 +7433,227 @@ if($('#pr-st-year'))$('#pr-st-year').onchange=updatePrintRepPreviews;
 if($('#pr-tch-sel'))$('#pr-tch-sel').onchange=updatePrintRepPreviews;
 if($('#pr-tch-month'))$('#pr-tch-month').onchange=updatePrintRepPreviews;
 if($('#pr-tch-year'))$('#pr-tch-year').onchange=updatePrintRepPreviews;
+function _pdfTrunc(ctx,txt,maxW){
+  let s=String(txt??'');
+  if(ctx.measureText(s).width<=maxW)return s;
+  while(s.length>1&&ctx.measureText(s+'…').width>maxW)s=s.slice(0,-1);
+  return s+'…';
+}
+function _pdfDrawHeader(ctx,W,title,sub,dateStr){
+  const g=ctx.createLinearGradient(0,0,W,160);
+  g.addColorStop(0,'#074d58');g.addColorStop(.6,'#0b6b7a');g.addColorStop(1,'#108594');
+  ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(36,36,W-72,148,22);ctx.fill();
+  ctx.fillStyle='#e0a62e';ctx.fillRect(36,178,W-72,6);
+  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#fff';
+  ctx.font='800 32px "Alexandria", Tahoma, Arial';
+  ctx.fillText(centerName(),W-68,94);
+  ctx.fillStyle='#fde68a';ctx.font='700 22px "Alexandria", Tahoma, Arial';
+  ctx.fillText(title,W-68,132);
+  ctx.fillStyle='#dff3f6';ctx.font='500 18px "Alexandria", Tahoma, Arial';
+  ctx.fillText(sub,W-68,162);
+  ctx.textAlign='left';ctx.fillStyle='#e6f6f8';ctx.font='600 17px "Alexandria", Tahoma, Arial';
+  ctx.fillText('تاريخ الإصدار:',68,98);
+  ctx.fillStyle='#fff';ctx.font='700 18px "Alexandria", Tahoma, Arial';
+  ctx.fillText(dateStr,68,128);
+}
+function _pdfDrawKpis(ctx,W,y,items){
+  const gap=16,cw=(W-72-gap*(items.length-1))/items.length;
+  items.forEach((it,i)=>{
+    const bx=W-36-(i+1)*cw-i*gap;
+    ctx.fillStyle=it.bg||'#f7fbfc';ctx.strokeStyle=it.bd||'#d5e6eb';ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(bx,y,cw,102,16);ctx.fill();ctx.stroke();
+    ctx.fillStyle=it.top||'#0d7482';ctx.fillRect(bx+14,y,cw-28,5);
+    ctx.direction='rtl';ctx.textAlign='right';
+    ctx.fillStyle='#5a707e';ctx.font='600 16px "Alexandria", Tahoma, Arial';
+    ctx.fillText(it.lbl,bx+cw-16,y+34);
+    ctx.fillStyle=it.col||'#0b2a36';ctx.font='800 24px "Alexandria", Tahoma, Arial';
+    ctx.fillText(_pdfTrunc(ctx,it.val,cw-30),bx+cw-16,y+68);
+    if(it.sub){ctx.fillStyle='#687f8d';ctx.font='500 14px "Alexandria", Tahoma, Arial';ctx.fillText(_pdfTrunc(ctx,it.sub,cw-30),bx+cw-16,y+92)}
+  });
+  return y+122;
+}
+function _pdfDrawSec(ctx,W,y,title,badge,tone){
+  const pal=tone==='bad'?{bg:'#fef2f2',bd:'#fecaca',bar:'#dc2626',txt:'#b91c1c'}:(tone==='warn'?{bg:'#fffbeb',bd:'#fde68a',bar:'#d97706',txt:'#b45309'}:{bg:'#ecfdf5',bd:'#bbf7d0',bar:'#16a34a',txt:'#15803d'});
+  ctx.fillStyle=pal.bg;ctx.strokeStyle=pal.bd;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.roundRect(36,y,W-72,44,12);ctx.fill();ctx.stroke();
+  ctx.fillStyle=pal.bar;ctx.fillRect(W-44,y+4,8,36);
+  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle=pal.txt;ctx.font='800 19px "Alexandria", Tahoma, Arial';
+  ctx.fillText(title,W-58,y+29);
+  if(badge){ctx.textAlign='left';ctx.font='700 16px "Alexandria", Tahoma, Arial';ctx.fillText(badge,56,y+29)}
+  return y+56;
+}
+function _pdfDrawTable(ctx,W,y,cols,rows){
+  const tx=36,tw=W-72,rh=42,hh=44;
+  ctx.fillStyle='#0b5d6a';ctx.beginPath();ctx.roundRect(tx,y,tw,hh,[12,12,0,0]);ctx.fill();
+  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='700 16px "Alexandria", Tahoma, Arial';
+  let cx=W-36;
+  cols.forEach(c=>{const cw=tw*c.w;ctx.fillText(_pdfTrunc(ctx,c.h,cw-16),cx-12,y+28);cx-=cw});
+  y+=hh;
+  rows.forEach((r,idx)=>{
+    ctx.fillStyle=idx%2?'#f8fbfc':'#ffffff';ctx.fillRect(tx,y,tw,rh);
+    ctx.strokeStyle='#e4eef2';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(tx,y+rh);ctx.lineTo(tx+tw,y+rh);ctx.stroke();
+    let rx=W-36;
+    cols.forEach((c,ci)=>{
+      const cw=tw*c.w,cell=r[ci];
+      const txt=typeof cell==='object'?cell.t:cell;
+      ctx.fillStyle=(typeof cell==='object'&&cell.c)||'#1b3140';
+      ctx.font=(typeof cell==='object'&&cell.b?'800 ':'600 ')+'16px "Alexandria", Tahoma, Arial';
+      ctx.fillText(_pdfTrunc(ctx,txt,cw-16),rx-12,y+27);
+      rx-=cw;
+    });
+    y+=rh;
+  });
+  ctx.strokeStyle='#cde0e6';ctx.lineWidth=1.5;ctx.strokeRect(tx,y-rows.length*rh-hh,tw,rows.length*rh+hh);
+  return y+18;
+}
+function _pdfDrawFooter(ctx,W,y,leftTxt){
+  ctx.strokeStyle='#d5e4e9';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(W-36,y);ctx.stroke();
+  ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#526a7a';ctx.font='600 16px "Alexandria", Tahoma, Arial';
+  ctx.fillText('تم إصدار هذا التقرير آلياً من نظام إدارة '+centerName(),W-42,y+30);
+  ctx.textAlign='left';ctx.fillStyle='#095a66';ctx.font='700 16px "Alexandria", Tahoma, Arial';
+  ctx.fillText(leftTxt,42,y+30);
+}
+function studentReportCanvas(s,year){
+  const grps=studentGroups(s);
+  const pays=DB.payments.filter(p=>p.studentId===s.id).sort((a,b)=>(b.year-a.year)||(b.month-a.month)).slice(0,12);
+  const totalPaid=pays.reduce((a,p)=>a+(+p.amount||0),0);
+  const dues=studentDuesForYear(s,year);
+  const totalDues=dues.reduce((a,d)=>a+d.remaining,0);
+  const att=DB.attendance.filter(a=>a.studentId===s.id).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+  const pres=att.filter(a=>a.status==='present').length,abs=att.filter(a=>a.status==='absent').length;
+  const attShown=att.slice(0,15);
+  const W=1240;
+  const H=Math.max(1200,520+(grps.length?90+grps.length*42:0)+(pays.length?90+pays.length*42:0)+(dues.length?90+dues.length*42:0)+(attShown.length?90+attShown.length*42:0)+110);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const now=new Date();
+  _pdfDrawHeader(ctx,W,`تقرير الطالب الشامل — ${s.name}`,`كود: ${toArDigits(s.code)} • ${gradeLabel(s)} • سنة ${toArDigits(year)}`,toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`));
+  let y=206;
+  const rate=att.length?Math.round((pres/att.length)*100):0;
+  y=_pdfDrawKpis(ctx,W,y,[
+    {lbl:'أيام الحضور',val:`${toArDigits(pres)} يوم`,sub:`نسبة الحضور ${toArDigits(rate)}%`,bg:'#f2fcf7',bd:'#c6ecd9',top:'#15803d',col:'#15803d'},
+    {lbl:'أيام الغياب',val:`${toArDigits(abs)} يوم`,sub:`من أصل ${toArDigits(att.length)} يوم`,bg:'#fff5f5',bd:'#f5caca',top:'#dc2626',col:'#b91c1c'},
+    {lbl:'إجمالي المدفوعات',val:`${totalPaid.toLocaleString('ar-EG')} ج.م`,sub:`${toArDigits(pays.length)} شهر مسدّد`,bg:'#fffbf0',bd:'#f3dfb0',top:'#d97706',col:'#b45309'},
+    {lbl:`المستحقات (${toArDigits(year)})`,val:`${totalDues.toLocaleString('ar-EG')} ج.م`,sub:dues.length?`${toArDigits(dues.length)} شهر متبقي`:'خالص بالكامل',bg:totalDues?'#fff5f5':'#f2fcf7',bd:totalDues?'#f5caca':'#c6ecd9',top:totalDues?'#dc2626':'#15803d',col:totalDues?'#b91c1c':'#15803d'}
+  ]);
+  if(grps.length){
+    y=_pdfDrawSec(ctx,W,y,'المواد والمدرسون والمجاميع',`${toArDigits(grps.length)} مجموعة`,'ok');
+    y=_pdfDrawTable(ctx,W,y,[{h:'المجموعة',w:.30},{h:'المادة',w:.22},{h:'المدرس',w:.24},{h:'الميعاد',w:.24}],
+      grps.map(g=>[{t:g.name,b:1},g.subject||'—',g.teacher||'—',[g.days,fmtTime12Ar(g.time)].filter(Boolean).join(' • ')||'—']));
+  }
+  if(pays.length){
+    y=_pdfDrawSec(ctx,W,y,'سجل المدفوعات',`${toArDigits(pays.length)} شهر`,'ok');
+    y=_pdfDrawTable(ctx,W,y,[{h:'الشهر',w:.22},{h:'تاريخ الدفع',w:.22},{h:'المبلغ',w:.18},{h:'المواد / المدرسين',w:.38}],
+      pays.map(p=>[{t:`${MONTHS[p.month-1]} ${toArDigits(p.year)}`,b:1},toArDigits(fmtDate(p.date)),{t:`${(+p.amount||0).toLocaleString('ar-EG')} ج.م`,c:'#15803d',b:1},paidItemsSummary(p)||'—']));
+  }
+  if(dues.length){
+    y=_pdfDrawSec(ctx,W,y,`المستحقات المتبقية لسنة ${toArDigits(year)}`,`${totalDues.toLocaleString('ar-EG')} ج.م`,'bad');
+    y=_pdfDrawTable(ctx,W,y,[{h:'الشهر',w:.24},{h:'الحالة',w:.20},{h:'المتبقي',w:.20},{h:'التفاصيل',w:.36}],
+      dues.map(d=>[{t:`${MONTHS[d.month-1]} ${toArDigits(d.year)}`,b:1},{t:d.status==='partial'?'جزئي':'غير مدفوع',c:'#b91c1c',b:1},{t:`${d.remaining.toLocaleString('ar-EG')} ج.م`,c:'#b91c1c',b:1},d.unpaidLabels.join('، ')||'—']));
+  }
+  if(attShown.length){
+    y=_pdfDrawSec(ctx,W,y,'آخر سجل الحضور والغياب',`أحدث ${toArDigits(attShown.length)} حركة`,'warn');
+    y=_pdfDrawTable(ctx,W,y,[{h:'التاريخ',w:.26},{h:'اليوم',w:.24},{h:'الساعة',w:.24},{h:'الحالة',w:.26}],
+      attShown.map(a=>[toArDigits(fmtDate(a.date)),a.day||'—',a.status==='present'?toArDigits(a.time):'—',{t:a.status==='present'?'✔ حاضر':'✖ غائب',c:a.status==='present'?'#15803d':'#b91c1c',b:1}]));
+  }
+  _pdfDrawFooter(ctx,W,y+12,`الطالب: ${s.name} (#${toArDigits(s.code)})`);
+  const out=document.createElement('canvas');out.width=W;out.height=Math.min(H,y+76);
+  out.getContext('2d').drawImage(c,0,0);return out;
+}
+function teacherReportCanvas(teacherName,month,year){
+  const td=teacherMonthlyData(teacherName,month,year);
+  const saved=getTeacherPayouts()[teacherPayoutKey(teacherName,month,year)]||null;
+  const pct=saved?+saved.centerPct:defaultCenterPct();
+  const gross=td.totalCollected;
+  const centerCut=Math.round((gross*pct/100)*100)/100;
+  const beforeDed=Math.round((gross-centerCut)*100)/100;
+  const extraDed=saved?(+saved.extraDed||0):0;
+  const net=Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
+  const monthLabel=`${MONTHS[month-1]} ${toArDigits(year)}`;
+  const rowsShown=td.rows.slice(0,40);
+  const W=1240;
+  const H=Math.max(1100,560+td.tGroups.length*42+rowsShown.length*42+300);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const now=new Date();
+  _pdfDrawHeader(ctx,W,`تقرير وحساب المدرس — ${teacherName}`,`${td.subjects.join('، ')||'—'} • شهر ${monthLabel}`,toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`));
+  let y=206;
+  const payPct=td.students.length?Math.round((td.paidStudentsCount/td.students.length)*100):0;
+  y=_pdfDrawKpis(ctx,W,y,[
+    {lbl:'الطلاب المسجلون',val:`${toArDigits(td.students.length)} طالب`,sub:`مسدّد: ${toArDigits(td.paidStudentsCount)} (${toArDigits(payPct)}%)`,bg:'#f5f7fa',bd:'#d6dfe8',top:'#475569',col:'#0b2a36'},
+    {lbl:'إجمالي المحصّل',val:`${fmtMoneyAr(gross)} ج.م`,sub:`عن شهر ${MONTHS[month-1]}`,bg:'#f7fbfc',bd:'#d5e6eb',top:'#0d7482',col:'#085763'},
+    {lbl:`نسبة السنتر (${toArDigits(pct)}%)`,val:`- ${fmtMoneyAr(centerCut)} ج.م`,sub:extraDed?`خصم إضافي: ${fmtMoneyAr(extraDed)} ج`:'حصة السنتر',bg:'#fff5f5',bd:'#f5caca',top:'#dc2626',col:'#b91c1c'},
+    {lbl:'صافي نصيب المدرس',val:`${fmtMoneyAr(net)} ج.م`,sub:'المستحق صرفه للمدرس',bg:'#f2fcf7',bd:'#c6ecd9',top:'#15803d',col:'#15803d'}
+  ]);
+  if(td.tGroups.length){
+    y=_pdfDrawSec(ctx,W,y,'مجاميع المدرس',`${toArDigits(td.tGroups.length)} مجموعة`,'ok');
+    y=_pdfDrawTable(ctx,W,y,[{h:'المجموعة',w:.30},{h:'الصف الدراسي',w:.26},{h:'الميعاد والساعة',w:.28},{h:'الطلاب',w:.16}],
+      td.tGroups.map(g=>{const cnt=DB.students.filter(s=>studentGroupIds(s).includes(g.id)).length;return [{t:g.name,b:1},gradeLabel(g),[g.days,fmtTime12Ar(g.time)].filter(Boolean).join(' • ')||'—',{t:`${toArDigits(cnt)} طالب`,b:1}]}));
+  }
+  if(rowsShown.length){
+    y=_pdfDrawSec(ctx,W,y,`طلاب المدرس وسداد شهر ${MONTHS[month-1]}`,`${toArDigits(td.paidStudentsCount)} مسدّد من ${toArDigits(td.students.length)}`,'ok');
+    y=_pdfDrawTable(ctx,W,y,[{h:'الكود',w:.12},{h:'اسم الطالب',w:.30},{h:'الصف الدراسي',w:.24},{h:'الحالة',w:.16},{h:'المحصّل',w:.18}],
+      rowsShown.map(r=>[toArDigits(r.s.code),{t:r.s.name,b:1},gradeLabel(r.s),{t:r.isPaid?'✔ مدفوع':'⏳ لم يدفع',c:r.isPaid?'#15803d':'#b91c1c',b:1},{t:r.isPaid?`${r.paidForTeacher.toLocaleString('ar-EG')} ج.م`:'—',c:r.isPaid?'#15803d':'#64748b',b:r.isPaid}]));
+  }
+  y=_pdfDrawSec(ctx,W,y,'ملخص الحساب الشهري بعد نسبة السنتر',`${toArDigits(pct)}% نسبة السنتر`,'warn');
+  const finRows=[
+    ['إجمالي المبلغ المحصّل من الطلاب المسدّدين',{t:`${fmtMoneyAr(gross)} ج.م`,b:1}],
+    [`خصم نسبة السنتر (${toArDigits(pct)}%)`,{t:`- ${fmtMoneyAr(centerCut)} ج.م`,c:'#b91c1c',b:1}],
+    ['نصيب المدرس بعد نسبة السنتر',{t:`${fmtMoneyAr(beforeDed)} ج.م`,b:1}]
+  ];
+  if(extraDed)finRows.push(['خصومات إضافية',{t:`- ${fmtMoneyAr(extraDed)} ج.م`,c:'#b91c1c',b:1}]);
+  finRows.push([{t:`صافي المبلغ المستحق صرفه للمدرس (${monthLabel})`,b:1,c:'#15803d'},{t:`${fmtMoneyAr(net)} ج.م`,c:'#15803d',b:1}]);
+  y=_pdfDrawTable(ctx,W,y,[{h:'البند',w:.72},{h:'القيمة',w:.28}],finRows);
+  _pdfDrawFooter(ctx,W,y+10,`المدرس: ${teacherName} • صافي المستحق: ${fmtMoneyAr(net)} ج.م`);
+  const out=document.createElement('canvas');out.width=W;out.height=Math.min(H,y+74);
+  out.getContext('2d').drawImage(c,0,0);return out;
+}
+async function deliverReportPdf(canvas,fname,title,waText,waPhone,viaWa){
+  const pdfBlob=canvasToPdfBlob(canvas,595);
+  if(!viaWa){
+    const u=URL.createObjectURL(pdfBlob);
+    const a=document.createElement('a');a.href=u;a.download=fname;a.click();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+    toast('📥 تم تنزيل التقرير بصيغة PDF بنجاح');
+    return;
+  }
+  const pdfFile=new File([pdfBlob],fname,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){
+    try{await navigator.share({files:[pdfFile],title,text:waText});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const u=URL.createObjectURL(pdfBlob);
+  const a=document.createElement('a');a.href=u;a.download=fname;a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+  const url=waPhone?waLink(waPhone,waText):`https://wa.me/?text=${encodeURIComponent(waText)}`;
+  window.open(url,'_blank');
+  toast('💬 تم تنزيل التقرير PDF وفتح واتساب — أرفق الملف واضغط إرسال',4500);
+}
+async function exportStudentReportPdf(studentId,year,viaWa){
+  const s=getStudent(studentId);if(!s)return toast('اختر طالباً أولاً');
+  const dues=studentDuesForYear(s,year),totalDues=dues.reduce((a,d)=>a+d.remaining,0);
+  const fname=`تقرير_طالب_${s.code}_${year}.pdf`;
+  const msg=`${centerName()}\n📄 تقرير الطالب الشامل\nالطالب/ة: ${s.name} (كود ${s.code})\nالصف: ${gradeLabel(s)}\nالمستحقات (${year}): ${totalDues?totalDues.toLocaleString('ar-EG')+' ج.م':'خالص بالكامل ✅'}\nمرفق التقرير الكامل بصيغة PDF.`;
+  await deliverReportPdf(studentReportCanvas(s,year),fname,`تقرير الطالب ${s.name}`,msg,s.parentWa||'',viaWa);
+}
+async function exportTeacherReportPdf(teacherName,month,year,viaWa){
+  if(!teacherName)return toast('اختر مدرساً أولاً');
+  const td=teacherMonthlyData(teacherName,month,year);
+  const saved=getTeacherPayouts()[teacherPayoutKey(teacherName,month,year)]||null;
+  const pct=saved?+saved.centerPct:defaultCenterPct();
+  const gross=td.totalCollected,centerCut=Math.round((gross*pct/100)*100)/100;
+  const extraDed=saved?(+saved.extraDed||0):0;
+  const net=Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
+  const fname=`تقرير_مدرس_${teacherName}_${MONTHS[month-1]}_${year}.pdf`;
+  const msg=`${centerName()}\n📄 تقرير وحساب المدرس الشهري\nالمدرس: ${teacherName}\nالشهر: ${MONTHS[month-1]} ${year}\nالطلاب المسدّدون: ${td.paidStudentsCount} من ${td.students.length}\nإجمالي المحصّل: ${fmtMoneyAr(gross)} ج.م\nنسبة السنتر (${pct}%): - ${fmtMoneyAr(centerCut)} ج.م\nصافي نصيب المدرس: ${fmtMoneyAr(net)} ج.م ✅\nمرفق التقرير الكامل بصيغة PDF.`;
+  await deliverReportPdf(teacherReportCanvas(teacherName,month,year),fname,`تقرير ${teacherName}`,msg,'',viaWa);
+}
 if($('#pr-st-btn'))$('#pr-st-btn').onclick=()=>printStudentReport($('#pr-st-sel').value,+$('#pr-st-year').value||new Date().getFullYear());
+if($('#pr-st-pdf'))$('#pr-st-pdf').onclick=()=>exportStudentReportPdf($('#pr-st-sel').value,+$('#pr-st-year').value||new Date().getFullYear(),false);
+if($('#pr-st-wa'))$('#pr-st-wa').onclick=()=>exportStudentReportPdf($('#pr-st-sel').value,+$('#pr-st-year').value||new Date().getFullYear(),true);
 if($('#pr-tch-btn'))$('#pr-tch-btn').onclick=()=>printTeacherReport($('#pr-tch-sel').value,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear());
+if($('#pr-tch-pdf'))$('#pr-tch-pdf').onclick=()=>exportTeacherReportPdf($('#pr-tch-sel').value,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear(),false);
+if($('#pr-tch-wa'))$('#pr-tch-wa').onclick=()=>exportTeacherReportPdf($('#pr-tch-sel').value,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear(),true);
 
 /* ============ Teachers Accounting (حساب المدرسين) ============ */
 function defaultCenterPct(){const v=DB.settings&&DB.settings.centerPct;return (v!==undefined&&v!==''&&!isNaN(+v))?+v:20}
