@@ -491,21 +491,36 @@ tbody tr:hover{background:#f4fafb}
 }
 
 /* Mobile */
+.mob-more{display:none}
 @media (max-width:960px){
   .side,.dhead{display:none}
   .main{margin-right:0}
-  .content{padding:14px 12px 92px}
+  .content{padding:14px 12px 112px}
   .topbar{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#085763,#0f8694);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:30;box-shadow:0 4px 14px rgba(8,87,99,.2)}
   .topbar .logo{width:38px;height:38px;font-size:19px;border-radius:11px;background:rgba(255,255,255,.18);box-shadow:none}
   .topbar h1{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .topbar .sync{margin-right:auto;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.25);font-size:11px;padding:4px 8px;max-width:115px;overflow:hidden;text-overflow:ellipsis}
   .topbar .sync.ok i{background:#4ade80;box-shadow:none}
   .topbar .mlock{border:0;background:rgba(255,255,255,.16);color:#fff;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
-  .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);z-index:30;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,43,58,.06)}
-  .bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut);padding:6px 2px;cursor:pointer;border-radius:11px;transition:all .2s ease}
-  .bnav button svg.ico{width:20px;height:20px}
-  .bnav button.active{color:var(--pri-d);font-weight:800;background:var(--pri-l)}
-  .bnav button.active svg.ico{transform:scale(1.12) translateY(-1px)}
+  .bnav{display:flex;align-items:flex-end;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:480px;margin:0 auto;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(215,230,238,.95);border-radius:999px;z-index:45;padding:7px 10px 8px;box-shadow:0 12px 34px rgba(9,45,58,.14),0 2px 6px rgba(9,45,58,.05);overflow:visible}
+  .bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;color:#64748b;padding:5px 2px;cursor:pointer;border-radius:16px;transition:all .2s ease;position:relative;-webkit-tap-highlight-color:transparent}
+  .bnav button svg.ico{width:22px;height:22px;stroke-width:1.9}
+  .bnav button.active{color:var(--pri-d);font-weight:700;background:transparent}
+  .bnav button.active svg.ico{color:var(--pri);transform:scale(1.1) translateY(-1px)}
+  .bnav button.bnav-scan{flex:1.15;padding-top:0;color:var(--pri-d);font-weight:800}
+  .bnav-orb{width:56px;height:56px;margin-top:-32px;margin-bottom:2px;border-radius:50%;background:linear-gradient(135deg,#085763 0%,#0f8291 55%,#18b4bf 100%);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 10px 26px rgba(13,116,130,.38),0 0 0 5px rgba(255,255,255,.95);transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+  .bnav-orb::before,.bnav-orb::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(20,152,166,.38);animation:scanHalo 2.6s cubic-bezier(.22,1,.36,1) infinite;pointer-events:none}
+  .bnav-orb::after{animation-delay:1.3s;border-color:rgba(245,158,11,.32)}
+  @keyframes scanHalo{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.52);opacity:0}}
+  .bnav-orb svg.ico{width:26px;height:26px;stroke:#fff;stroke-width:2.2}
+  .bnav-scan:active .bnav-orb{transform:scale(.92)}
+  .bnav-scan.active .bnav-orb{background:linear-gradient(135deg,#064852 0%,#0d7482 45%,#f59e0b 100%);box-shadow:0 12px 30px rgba(13,116,130,.46),0 0 0 5px rgba(255,255,255,.98);transform:translateY(-2px) scale(1.04)}
+  .bnav-scan.active{color:var(--pri-d)}
+  .mob-more{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:16px;width:210px;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:18px;box-shadow:0 18px 46px rgba(9,45,58,.18);padding:7px;z-index:44;display:none;flex-direction:column;gap:4px;animation:cselIn .18s cubic-bezier(.22,1,.36,1)}
+  .mob-more.show{display:flex}
+  .mob-more button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:600;color:#273f4e;cursor:pointer;text-align:right;transition:background .15s ease}
+  .mob-more button:hover,.mob-more button.active{background:var(--pri-l);color:var(--pri-d);font-weight:700}
+  .mob-more button svg.ico{width:19px;height:19px}
   .hero{padding:18px 16px;border-radius:18px}
   .hero-txt h2{font-size:19px}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
@@ -1043,15 +1058,20 @@ tbody tr:hover{background:#f4fafb}
     </div>
   </main>
 
+  <!-- Mobile More Sheet -->
+  <div class="mob-more" id="mob-more">
+    <button data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
+    <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل الحضور</button>
+    <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات والنسخ</button>
+  </div>
+
   <!-- Mobile Bottom Navigation -->
   <nav class="bnav">
-    <button class="active" data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
     <button data-v="students"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>الطلاب</button>
-    <button data-v="qscan"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M13 7l-3 5h4l-3 5"/></svg>مسح سريع</button>
-    <button data-v="att"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3"/></svg>الحضور</button>
-    <button data-v="payments"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>المدفوعات</button>
-    <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>السجل</button>
-    <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>المزيد</button>
+    <button data-v="att"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>الحضور</button>
+    <button class="bnav-scan" data-v="qscan"><span class="bnav-orb"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>المسح</button>
+    <button data-v="payments"><svg class="ico" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M19 7H5a2 2 0 0 1 0-4"/><rect x="15" y="10" width="6" height="4" rx="1"/></svg>الدفع</button>
+    <button type="button" id="bnav-more-btn"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>المزيد</button>
   </nav>
 </div>
 
@@ -3792,6 +3812,8 @@ function go(v){
   currentView=v;
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if($('#mob-more'))$('#mob-more').classList.remove('show');
+  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','reports','settings'].includes(v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
@@ -3799,7 +3821,11 @@ function go(v){
   if(v==='qscan'&&window.innerWidth>960)setTimeout(()=>$('#qs-input').focus(),100);
 }
 $$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+if($('#bnav-more-btn'))$('#bnav-more-btn').onclick=e=>{e.stopPropagation();$('#mob-more').classList.toggle('show')};
+document.addEventListener('click',e=>{
+  if($('#mob-more')&&!e.target.closest('#mob-more')&&!e.target.closest('#bnav-more-btn'))$('#mob-more').classList.remove('show');
+  const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
+});
 
 function render(){
   applyBrand();
