@@ -306,14 +306,20 @@ tbody tr:hover{background:#f4fafb}
 .st-kpi .ki svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .st-kpi b{display:block;font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.2;color:var(--txt);font-variant-numeric:tabular-nums}
 .st-kpi small{display:block;font-size:11px;color:var(--mut);font-weight:500}
-.st-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:16px}
-.st-tile{background:#f8fbfd;border:1px solid #e6eef4;border-radius:12px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;min-width:0}
-.st-tile.full{grid-column:1/-1}
-.st-tile .ti{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;margin-top:1px}
-.st-tile .ti svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.st-tile{background:linear-gradient(180deg,#ffffff 0%,#f7fbfd 100%);border:1px solid #dfe9f0;border-radius:13px;padding:11px 13px;display:flex;align-items:center;gap:11px;min-width:0;box-shadow:0 2px 6px rgba(15,35,50,.03)}
+.st-tile.full{grid-column:1/-1;align-items:flex-start}
+.st-tile .ti{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.st-tile .ti svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .st-tile .tb{min-width:0;flex:1}
-.st-tile .tl{display:block;font-size:11px;color:var(--mut);font-weight:500;margin-bottom:2px}
-.st-tile .tv{display:block;font-size:13px;font-weight:700;color:var(--txt);word-break:break-word}
+.st-tile .tl{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-bottom:3px}
+.st-tile .tv{display:block;font-size:13px;font-weight:700;color:var(--txt);line-height:1.45;font-variant-numeric:tabular-nums;word-break:break-word}
+.st-last-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+.st-last-date{white-space:nowrap}
+.st-last-time{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:6px;background:#eaf6f8;border:1px solid #c5e1e7;color:#085763;font-size:11.5px;font-weight:700;white-space:nowrap}
+.st-grp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.st-grp-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:7px;background:#f3f8fa;border:1px solid #dce8ee;font-size:11.5px;font-weight:600;color:#274050;white-space:nowrap}
+.st-grp-chip b{color:#084e59}
 .st-act-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .st-act-main .btn{width:100%;padding:10px 10px;font-size:12.5px}
 .st-act-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--bd);flex-wrap:wrap}
@@ -4995,7 +5001,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#adpOverlay')
 function attStatsHTML(att){
   const p=att.filter(a=>a.status==='present'),ab=att.filter(a=>a.status==='absent');
   const last=p.slice().sort((a,b)=>b.ts-a.ts)[0];
-  return{p:p.length,ab:ab.length,last:last?esc(last.day+' '+fmtDate(last.date)+' • '+last.time):'لم يحضر بعد'};
+  return{p:p.length,ab:ab.length,last:last?`<span class="st-last-wrap"><span class="st-last-date">${esc(toArDigits(last.day+' '+fmtDate(last.date)))}</span><span class="st-last-time">🕒 ${esc(toArDigits(last.time))}</span></span>`:'لم يحضر بعد'};
 }
 function showStudent(id,isNew){
   const s=getStudent(id);if(!s)return;
@@ -5054,15 +5060,24 @@ function showStudent(id,isNew){
     </div>
     <div class="st-tile">
       <span class="ti t-amber"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-      <div class="tb"><span class="tl">بداية الاشتراك</span><span class="tv">${esc(subLabel(s))}</span></div>
+      <div class="tb"><span class="tl">بداية الاشتراك</span><span class="tv">${esc(toArDigits(subLabel(s)))}</span></div>
     </div>
     <div class="st-tile">
       <span class="ti t-teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
-      <div class="tb"><span class="tl">آخر حضور</span><span class="tv" id="md-last">${st.last}</span></div>
+      <div class="tb"><span class="tl">آخر حضور</span><div class="tv" id="md-last">${st.last}</div></div>
     </div>
     ${(()=>{const g=getGroup(s.groupId);if(!g)return '';const tStr=fmtTime12Ar(g.time);return `<div class="st-tile full">
       <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-      <div class="tb"><span class="tl">المجموعة الدراسية</span><span class="tv">${esc(g.name)}${g.subject?' • '+esc(g.subject):''}${g.teacher?' • '+esc(g.teacher):''}${(g.days||tStr)?` <span class="small muted">(${esc([g.days,tStr].filter(Boolean).join(' — '))})</span>`:''}</span></div>
+      <div class="tb">
+        <span class="tl">المجموعة الدراسية</span>
+        <span class="tv">${esc(g.name)}</span>
+        <div class="st-grp-chips">
+          ${g.subject?`<span class="st-grp-chip">📘 المادة: <b>${esc(g.subject)}</b></span>`:''}
+          ${g.teacher?`<span class="st-grp-chip">👨‍🏫 المدرس: <b>${esc(g.teacher)}</b></span>`:''}
+          ${g.days?`<span class="st-grp-chip">📅 <b>${esc(g.days)}</b></span>`:''}
+          ${tStr?`<span class="st-grp-chip">🕒 <b>${esc(tStr)}</b></span>`:''}
+        </div>
+      </div>
     </div>`})()}
     <div class="st-tile full">
       <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
