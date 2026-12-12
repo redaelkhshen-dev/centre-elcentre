@@ -617,6 +617,20 @@ tbody tr:hover{background:#f4fafb}
 .grp-row .gi{width:24px;height:24px;flex:none;border-radius:7px;background:#fff;border:1px solid #d6e6ec;display:grid;place-items:center;font-size:13px}
 .grp-row b{color:#0b2a36;font-weight:700}
 .grp-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #ebf2f5;margin-top:auto}
+.grp-sts{background:#fbfdfe;border:1px solid #e2edf1;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+.grp-sts-hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#0e5a66}
+.grp-st-chips{display:flex;flex-wrap:wrap;gap:5px}
+.grp-st-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#eef8fa;border:1px solid #cce5ea;color:#0b3e47;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font-sans);transition:.14s}
+.grp-st-chip:hover{background:#dff2f6;border-color:var(--pri);transform:translateY(-1px)}
+.grp-st-chip small{font-family:var(--font-mono);font-size:10px;color:#527482;font-weight:700}
+.grp-st-chip.more{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.grp-st-chip.paid{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
+.grp-st-chip.unpaid{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.f-paynow-box{margin-top:10px;background:linear-gradient(135deg,#ecfdf5 0%,#f7fcf9 100%);border:1.5px solid #a7f3d0;border-radius:13px;padding:10px 13px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:.15s}
+.f-paynow-box:hover{border-color:#16a34a;box-shadow:0 4px 12px rgba(22,163,74,.1)}
+.f-paynow-box input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:#15803d;cursor:pointer;flex:none}
+.f-paynow-box b{display:block;font-size:13px;color:#14532d;font-weight:800;line-height:1.35}
+.f-paynow-box small{display:block;font-size:11.5px;color:#3f6250;margin-top:2px;line-height:1.45}
 .day-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .day-chip{border:1px solid var(--bd);background:#f6fafb;color:#2c4656;border-radius:999px;padding:5px 11px;font-family:var(--font-sans);font-size:12px;font-weight:700;cursor:pointer;transition:.14s}
 .day-chip:hover{border-color:var(--pri);color:var(--pri)}
@@ -657,7 +671,7 @@ tbody tr:hover{background:#f4fafb}
 .prep-total-box b{font-family:var(--font-display);font-size:18px;font-weight:800;color:#15803d}
 
 /* Teachers Accounting (حساب المدرسين) */
-.ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
 .ta-card.paid{border-top-color:#15803d}
@@ -669,6 +683,13 @@ tbody tr:hover{background:#f4fafb}
 .ta-nums div.net b{color:#b45309}
 .ta-nums div.ded b{color:#dc2626}
 .ta-card.paid .ta-nums div.net b{color:#15803d}
+.ta-grps{display:flex;flex-direction:column;gap:8px;background:#fbfdfe;border:1px solid #e3edf1;border-radius:12px;padding:10px 11px}
+.ta-grps-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:#0e5a66;padding-bottom:6px;border-bottom:1px dashed #d6e6ec}
+.ta-grp-item{background:#fff;border:1px solid #e5eff3;border-right:3px solid #d97706;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.ta-grp-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ta-grp-top b{font-size:12.5px;color:#0e2230}
+.ta-grp-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;color:#4f6877;font-variant-numeric:tabular-nums}
+.ta-grp-meta strong{color:#0e2230}
 
 .tc-hero{background:linear-gradient(135deg,#9a6700 0%,#b47b08 55%,#c88e14 100%);color:#fff;border-radius:18px;padding:18px 20px;text-align:center;box-shadow:0 10px 26px rgba(154,103,0,.28);margin-bottom:14px}
 .tc-hero span{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.92);margin-bottom:4px}
@@ -1062,6 +1083,13 @@ tbody tr:hover{background:#f4fafb}
                       <span class="iic" style="color:#d97706"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
                       <input class="inp" id="f-fee" type="number" min="0" step="1" placeholder="يتم تعبئته تلقائياً من أسعار الشهور أو اكتب سعراً مخصصاً" dir="ltr" style="text-align:right">
                     </div>
+                    <label class="f-paynow-box" id="f-pay-now-wrap">
+                      <input type="checkbox" id="f-pay-now" checked>
+                      <div>
+                        <b id="f-pay-now-title">✅ تسجيل دفع الشهر تلقائياً وإضافته لحساب المدرس</b>
+                        <small id="f-pay-now-desc">يتم إضافة الطالب للمجموعة وتسجيل قيمة الشهر مباشرة في المدفوعات وحساب المدرس</small>
+                      </div>
+                    </label>
                   </div>
                   <div style="grid-column:1/-1"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات إضافية عن الطالب..."></textarea></div>
                 </div>
@@ -4535,9 +4563,19 @@ function renderGroups(){
   }
 
   grid.innerHTML=list.map(g=>{
-    const cnt=DB.students.filter(s=>studentGroupIds(s).includes(g.id)).length;
+    const grpStudents=DB.students.filter(s=>studentGroupIds(s).includes(g.id)).sort((a,b)=>+a.code-+b.code);
+    const cnt=grpStudents.length;
     const tCnt=g.teacher?DB.students.filter(s=>studentGroups(s).some(x=>norm(x.teacher||'')===norm(g.teacher))).length:0;
     const tStr=fmtTime12Ar(g.time);
+    const shown=grpStudents.slice(0,10);
+    const moreCnt=grpStudents.length-shown.length;
+    const stsHtml=cnt?`<div class="grp-sts">
+      <div class="grp-sts-hd"><span>👥 أسماء الطلاب المسجلين</span><span>${toArDigits(cnt)} طالب</span></div>
+      <div class="grp-st-chips">
+        ${shown.map(s=>`<button type="button" class="grp-st-chip" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">${esc(s.name)}<small>#${esc(s.code)}</small></button>`).join('')}
+        ${moreCnt>0?`<button type="button" class="grp-st-chip more" onclick="filterStudentsByGroup('${g.id}')">+${toArDigits(moreCnt)} آخرين</button>`:''}
+      </div>
+    </div>`:`<div class="grp-sts"><div class="small muted" style="text-align:center">لا يوجد طلاب مسجلون في هذه المجموعة بعد</div></div>`;
     return `<div class="grp-card st-${esc(g.stage||'secondary')}">
       <div class="grp-hd">
         <div>
@@ -4553,6 +4591,7 @@ function renderGroups(){
         <div class="grp-row"><span class="gi">🕒</span><span>الساعة: <b>${esc(tStr||'غير محددة')}</b></span></div>
         ${g.notes?`<div class="grp-row"><span class="gi">📝</span><span>${esc(g.notes)}</span></div>`:''}
       </div>
+      ${stsHtml}
       <div class="grp-ft">
         <button class="btn sm sec" onclick="filterStudentsByGroup('${g.id}')">👁 طلاب المجموعة (${toArDigits(cnt)})</button>
         <div class="row" style="gap:5px;flex-wrap:nowrap">
@@ -4843,6 +4882,30 @@ function setFormGrade(grade,autoFill,groupIds){
 }
 $$('#stage-pills .pill-opt').forEach(b=>b.onclick=()=>setFormStage(b.dataset.st,''));
 
+function updateFormPayNowSummary(){
+  const wrap=$('#f-pay-now-wrap');if(!wrap)return;
+  const isEdit=!!$('#f-id').value;
+  wrap.style.display=isEdit?'none':'';
+  if(isEdit)return;
+  const m=+$('#f-month').value||(new Date().getMonth()+1);
+  const y=new Date().getFullYear();
+  const stage=$('#f-stage').value,grade=+$('#f-grade').value;
+  const feeVal=+$('#f-fee').value||(stage&&grade?gradePrice(stage,grade):0)||0;
+  const grps=getSelectedFormGroupIds().map(getGroup).filter(Boolean);
+  const mult=Math.max(1,grps.length);
+  const total=feeVal*mult;
+  const ttl=$('#f-pay-now-title'),desc=$('#f-pay-now-desc');
+  if(ttl)ttl.textContent=`✅ تسجيل دفع شهر ${MONTHS[m-1]} ${toArDigits(y)} تلقائياً وإضافته لحساب المدرس`;
+  if(desc){
+    if(total>0){
+      const tNames=[...new Set(grps.map(g=>g.teacher).filter(Boolean))];
+      const grpTxt=grps.length?` • ${toArDigits(grps.length)} ${grps.length===1?'مجموعة':'مجاميع'}${tNames.length?' ('+tNames.join('، ')+')':''}`:'';
+      desc.innerHTML=`الإجمالي المسجّل للشهر: <b style="display:inline;color:#15803d">${total.toLocaleString('ar-EG')} ج.م</b>${esc(grpTxt)}`;
+    }else{
+      desc.textContent='أدخل قيمة الشهر ليتم تسجيله تلقائياً في المدفوعات وحساب المدرس عند الحفظ';
+    }
+  }
+}
 function updateCardPreview(){
   if(!$('#pv-name'))return;
   const code=$('#f-code').value||String(nextCodePreview());
@@ -4856,8 +4919,10 @@ function updateCardPreview(){
   $('#pv-sub').textContent='بداية الاشتراك: '+(day&&month?day+' '+MONTHS[month-1]:'—');
   $('#pv-code').textContent=code;
   $('#pv-qr').src=qrDataURL(code,5);
+  updateFormPayNowSummary();
 }
-['#f-name','#f-day','#f-month'].forEach(s=>$(s).addEventListener('input',updateCardPreview));
+['#f-name','#f-day','#f-month','#f-fee'].forEach(s=>{if($(s))$(s).addEventListener('input',updateCardPreview)});
+if($('#f-month'))$('#f-month').addEventListener('change',updateCardPreview);
 ['#f-day','#f-month'].forEach(s=>$(s).addEventListener('change',updateCardPreview));
 
 /* ============ Dashboard ============ */
@@ -4938,6 +5003,8 @@ $('#f-cancel').onclick=hideStudentForm;
 
 function resetForm(){
   $('#st-form').reset();$('#f-id').value='';$('#f-fee').value='';
+  if($('#f-pay-now'))$('#f-pay-now').checked=true;
+  if($('#f-pay-now-wrap'))$('#f-pay-now-wrap').style.display='';
   const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;
   setFormStage('','',[]);
   const d=new Date();$('#f-day').value=d.getDate();$('#f-month').value=d.getMonth()+1;
@@ -4949,6 +5016,8 @@ function editStudent(id){
   if(currentView!=='students')go('students');
   showStudentForm(true);
   $('#f-id').value=s.id;$('#f-name').value=s.name;$('#f-code').value=s.code;$('#f-code-badge').textContent=s.code;
+  if($('#f-pay-now'))$('#f-pay-now').checked=false;
+  if($('#f-pay-now-wrap'))$('#f-pay-now-wrap').style.display='none';
   $('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
   setFormStage(s.stage,s.grade,studentGroupIds(s));
   $('#f-fee').value=studentFee(s)||'';
@@ -4970,11 +5039,24 @@ $('#st-form').onsubmit=async e=>{
   if(!data.stage||!data.grade)return toast('اختر المرحلة والصف الدراسي');
   const dup=DB.students.find(s=>s.id!==id&&norm(s.name)===norm(name)&&waNumber(s.parentWa)===waNumber(wa));
   if(dup&&!confirm('يوجد طالب بنفس الاسم ورقم ولي الأمر (كود '+dup.code+'). هل تريد الحفظ على أي حال؟'))return;
-  let st;
+  let st,autoPaid=false;
   const btn=$('#f-submit');btn.disabled=true;
   try{
     if(id){st=getStudent(id);Object.assign(st,data);Store.updateStudent(st);toast('✅ تم حفظ التعديلات')}
-    else{st=await Store.addStudent(data);toast('✅ تم إضافة الطالب بنجاح')}
+    else{
+      st=await Store.addStudent(data);
+      if($('#f-pay-now')&&$('#f-pay-now').checked&&feeVal>0){
+        const now=new Date(),month=data.subMonth||(now.getMonth()+1),year=now.getFullYear();
+        const mk=year+'-'+pad(month),pid=payId(st.id,mk),date=ymd(now),day=DAYS[now.getDay()],tm=timeStr(now);
+        const grps=studentGroups(st);
+        const paidItems=grps.map(g=>({groupId:g.id,groupName:g.name,subject:g.subject||'',teacher:g.teacher||'',amount:feeVal,date,day,time:tm}));
+        const finalAmt=grps.length?feeVal*grps.length:feeVal;
+        const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month,year,monthKey:mk,amount:finalAmt,date,day,time:tm,ts:now.getTime(),notes:'دفع تلقائي عند تسجيل الطالب',paidItems,paidGroupIds:paidItems.map(x=>x.groupId)};
+        Store.putPayment(payRec);
+        autoPaid=true;
+      }
+      toast(autoPaid?'✅ تم إضافة الطالب للمجموعة وتسجيل دفع الشهر في حساب المدرس':'✅ تم إضافة الطالب بنجاح');
+    }
   }finally{btn.disabled=false}
   hideStudentForm();render();
   showStudent(st.id,!id);
@@ -6858,16 +6940,29 @@ function fmtMoneyAr(n){
   const v=Math.round((+n||0)*100)/100;
   return v.toLocaleString('ar-EG',{maximumFractionDigits:2});
 }
-function buildAutoTiers(teacherName,month,year){
+function buildAutoTiers(teacherName,month,year,mode){
   const td=teacherMonthlyData(teacherName,month,year);
   const byKey=new Map();
-  td.rows.filter(r=>r.isPaid).forEach(r=>{
-    const gk=(r.s.stage||'')+'_'+r.s.grade;
-    const price=r.paidForTeacher||studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0;
-    const k=gk+'_'+price;
-    if(!byKey.has(k))byKey.set(k,{gradeKey:gk,count:0,price});
-    byKey.get(k).count++;
-  });
+  const hasPaid=td.rows.some(r=>r.isPaid);
+  const useAll=mode==='all'||(mode!=='paid'&&!hasPaid&&td.rows.length>0);
+  if(useAll){
+    td.rows.forEach(r=>{
+      const gk=(r.s.stage||'')+'_'+r.s.grade;
+      const unitPrice=studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0;
+      const gCount=Math.max(1,r.groups.length);
+      const k=gk+'_'+unitPrice;
+      if(!byKey.has(k))byKey.set(k,{gradeKey:gk,count:0,price:unitPrice});
+      byKey.get(k).count+=gCount;
+    });
+  }else{
+    td.rows.filter(r=>r.isPaid).forEach(r=>{
+      const gk=(r.s.stage||'')+'_'+r.s.grade;
+      const price=r.paidForTeacher||studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0;
+      const k=gk+'_'+price;
+      if(!byKey.has(k))byKey.set(k,{gradeKey:gk,count:0,price});
+      byKey.get(k).count++;
+    });
+  }
   const tiers=[...byKey.values()];
   if(!tiers.length){
     const fg=td.tGroups[0];
@@ -6875,7 +6970,7 @@ function buildAutoTiers(teacherName,month,year){
     const pr=fg?gradePrice(fg.stage,fg.grade):0;
     tiers.push({gradeKey:gk,count:'',price:pr||''});
   }
-  return{tiers,totalStudents:td.students.length};
+  return{tiers,totalStudents:td.students.length,paidStudents:td.paidStudentsCount,usedMode:useAll?'all':'paid'};
 }
 function renderTeacherAcc(){
   const grid=$('#ta-grid');if(!grid)return;
@@ -6904,6 +6999,7 @@ function renderTeacherAcc(){
     return;
   }
 
+  const monthTitle=`${MONTHS[month-1]} ${toArDigits(year)}`;
   grid.innerHTML=teachers.map(tName=>{
     const td=teacherMonthlyData(tName,month,year);
     const key=teacherPayoutKey(tName,month,year);
@@ -6915,11 +7011,56 @@ function renderTeacherAcc(){
     const net=saved?+saved.net:Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
     sumGross+=gross;sumCenter+=centerCut;sumNet+=net;
     const safeT=esc(tName).replace(/'/g,"\\'");
+    const expectedTotal=td.rows.reduce((sum,r)=>sum+((studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0)*Math.max(1,r.groups.length)),0);
+
+    const groupsHtml=td.tGroups.length?`<div class="ta-grps">
+      <div class="ta-grps-hd">
+        <span>📚 مجاميع المدرس (${toArDigits(td.tGroups.length)})</span>
+        <span>📅 ${esc(monthTitle)}</span>
+      </div>
+      ${td.tGroups.map(g=>{
+        const gRows=td.rows.filter(r=>r.groups.some(x=>x.id===g.id));
+        let gPaidCnt=0,gCollected=0,gExpected=0;
+        const chipsData=gRows.map(r=>{
+          const fee=studentFee(r.s)||gradePrice(g.stage,g.grade)||0;
+          gExpected+=fee;
+          const items=paymentPaidItems(r.p);
+          let gIsPaid=false,gPaidAmt=0;
+          if(items.length){
+            const hit=items.find(it=>it.groupId===g.id);
+            if(hit){gIsPaid=true;gPaidAmt=+hit.amount||0}
+          }else if(r.isPaid){
+            gIsPaid=true;
+            gPaidAmt=Math.round((r.paidForTeacher/Math.max(1,r.groups.length))*100)/100;
+          }
+          if(gIsPaid){gPaidCnt++;gCollected+=gPaidAmt}
+          return{s:r.s,isPaid:gIsPaid,amt:gIsPaid?gPaidAmt:fee};
+        });
+        const shown=chipsData.slice(0,8);
+        const moreCnt=chipsData.length-shown.length;
+        return `<div class="ta-grp-item">
+          <div class="ta-grp-top">
+            <b>${esc(g.name)} <span class="small muted" style="font-weight:600">• ${esc(gradeLabel(g))}</span></b>
+            <span class="badge ok" style="font-size:11px;padding:2px 8px">👥 ${toArDigits(gRows.length)} طالب</span>
+          </div>
+          <div class="ta-grp-meta">
+            <span>مسدّد: <strong>${toArDigits(gPaidCnt)}/${toArDigits(gRows.length)}</strong></span>
+            <span>المحصّل: <strong style="color:#15803d">${fmtMoneyAr(gCollected)} ج</strong></span>
+            ${gExpected>gCollected?`<span>المتوقع: <strong style="color:#b45309">${fmtMoneyAr(gExpected)} ج</strong></span>`:''}
+          </div>
+          ${gRows.length?`<div class="grp-st-chips">
+            ${shown.map(x=>`<button type="button" class="grp-st-chip ${x.isPaid?'paid':'unpaid'}" onclick="showStudent('${x.s.id}')" title="${x.isPaid?'مسدّد للشهر':'لم يسدد بعد'}">${x.isPaid?'✓':'⏳'} ${esc(x.s.name)}</button>`).join('')}
+            ${moreCnt>0?`<button type="button" class="grp-st-chip more" onclick="filterStudentsByGroup('${g.id}')">+${toArDigits(moreCnt)} آخرين</button>`:''}
+          </div>`:'<div class="small muted">لا يوجد طلاب في هذه المجموعة بعد</div>'}
+        </div>`;
+      }).join('')}
+    </div>`:'';
+
     return `<div class="ta-card${saved?' paid':''}">
       <div class="ta-hd">
         <div>
           <h4>👨‍🏫 ${esc(tName)}</h4>
-          <div class="small muted">${td.subjects.length?esc(td.subjects.join('، ')):'—'} • ${toArDigits(td.students.length)} طالب</div>
+          <div class="small muted">${td.subjects.length?esc(td.subjects.join('، ')):'—'} • ${toArDigits(td.students.length)} طالب (مسدّد: ${toArDigits(td.paidStudentsCount)})</div>
         </div>
         ${saved?'<span class="badge ok">✅ تم الاعتماد</span>':'<span class="badge warn">⏳ لم يُعتمد</span>'}
       </div>
@@ -6928,6 +7069,8 @@ function renderTeacherAcc(){
         <div class="ded"><span>السنتر (${toArDigits(pct)}%)</span><b>- ${fmtMoneyAr(centerCut)} ج</b></div>
         <div class="net"><span>صافي المدرس</span><b>${fmtMoneyAr(net)} ج</b></div>
       </div>
+      ${expectedTotal>gross?`<div class="small muted" style="display:flex;justify-content:space-between;gap:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:6px 10px;color:#92400e"><span>إجمالي الشهر المتوقع (${toArDigits(td.students.length)} طالب):</span><b>${fmtMoneyAr(expectedTotal)} ج.م</b></div>`:''}
+      ${groupsHtml}
       ${saved&&saved.paidDate?`<div class="small muted">🗓️ تم الاعتماد بتاريخ ${esc(toArDigits(fmtDate(saved.paidDate)))}${extraDed?` • خصومات إضافية: ${fmtMoneyAr(extraDed)} ج`:''}</div>`:''}
       <div class="row" style="gap:7px;margin-top:auto">
         <button class="btn sm gold" style="flex:1" onclick="openTeacherCalcModal('${safeT}',${month},${year})">🧮 ${saved?'تعديل الحساب':'حاسبة المستحقات'}</button>
@@ -6952,7 +7095,7 @@ function delTeacherPayout(teacherName,month,year){
 function openTeacherCalcModal(teacherName,month,year){
   const key=teacherPayoutKey(teacherName,month,year);
   const saved=getTeacherPayouts()[key]||null;
-  const auto=buildAutoTiers(teacherName,month,year);
+  const auto=buildAutoTiers(teacherName,month,year,'auto');
   const tiers=(saved&&Array.isArray(saved.tiers)&&saved.tiers.length)?saved.tiers.map(x=>Object.assign({},x)):auto.tiers;
   const deds=(saved&&Array.isArray(saved.deductions))?saved.deductions.map(x=>Object.assign({},x)):[];
   const initTotalSts=(saved&&saved.totalStudents!==undefined)?saved.totalStudents:(auto.totalStudents||'');
@@ -6974,9 +7117,12 @@ function openTeacherCalcModal(teacherName,month,year){
       <div class="tc-row ded" id="tc-extra-row" style="display:none"><span>خصومات إضافية</span><b id="tc-extra-ded">- ٠ ج</b></div>
     </div>
 
-    <div class="tc-sec-lbl">
+    <div class="tc-sec-lbl" style="flex-wrap:wrap">
       <span>فئات الدفع (عدد الطلاب × السعر)</span>
-      <button type="button" class="btn sm sec" id="tc-autofill">⚡ تعبئة تلقائية من النظام</button>
+      <div class="row" style="gap:5px">
+        <button type="button" class="btn sm sec" id="tc-autofill-paid">⚡ من المدفوعات</button>
+        <button type="button" class="btn sm sec" id="tc-autofill-all">👥 كل طلاب المدرس</button>
+      </div>
     </div>
     <div id="tc-tiers"></div>
     <div style="margin-bottom:8px"><button type="button" class="btn sm sec" id="tc-add-tier">+ إضافة فئة</button></div>
@@ -7081,13 +7227,21 @@ function openTeacherCalcModal(teacherName,month,year){
   $('#tc-add-ded').onclick=()=>{addDedRow({});calcNow()};
   $('#tc-total-sts').oninput=calcNow;
   $('#tc-pct').oninput=calcNow;
-  $('#tc-autofill').onclick=()=>{
-    const a=buildAutoTiers(teacherName,month,year);
+  $('#tc-autofill-paid').onclick=()=>{
+    const a=buildAutoTiers(teacherName,month,year,'paid');
     tiersBox.innerHTML='';
     a.tiers.forEach(addTierRow);
     $('#tc-total-sts').value=String(a.totalStudents||'');
     calcNow();
-    toast('⚡ تم تعبئة البيانات من مدفوعات النظام');
+    toast('⚡ تم تعبئة البيانات من المدفوعات المسجّلة للشهر');
+  };
+  $('#tc-autofill-all').onclick=()=>{
+    const a=buildAutoTiers(teacherName,month,year,'all');
+    tiersBox.innerHTML='';
+    a.tiers.forEach(addTierRow);
+    $('#tc-total-sts').value=String(a.totalStudents||'');
+    calcNow();
+    toast('👥 تم تعبئة كل طلاب المدرس وقيمة اشتراكهم الشهري');
   };
   $('#tc-approve').onclick=()=>{
     const res=calcNow();
