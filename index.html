@@ -727,8 +727,6 @@ tbody tr:hover{background:#f4fafb}
 .ta-pct-inp .inp{min-height:38px;padding:6px 10px 6px 28px;border-radius:10px;font-weight:800;text-align:center;font-size:14px;background:#fff}
 .ta-pct-inp span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:800;color:#b45309;font-size:13px;pointer-events:none}
 .ta-pct-row .btn{min-height:38px;padding:6px 14px;border-radius:10px}
-@media (max-width:1100px){.ta-kpis,.rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.ta-controls{width:100%}.ta-controls .csel{flex:1;width:auto}.ta-controls #ta-open-calc{width:100%;justify-content:center}.ta-kpis,.rp-kpis{grid-template-columns:1fr}}
 
 /* Attendance Log Reports (سجل الحضور والغياب) */
 .rp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}
@@ -762,6 +760,35 @@ tbody tr:hover{background:#f4fafb}
 .rp-av.part{background:linear-gradient(135deg,#d97706,#f59e0b)}
 .pay-amt-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;font-family:var(--font-display);font-size:12.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pay-amt-exp{display:inline-block;padding:3px 9px;border-radius:999px;background:#f4f8fa;border:1px solid #dde8ee;color:#526d7c;font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.ta-kpis,.rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+@media (max-width:640px){
+  .ta-top{gap:11px;margin-bottom:13px}
+  .ta-top-r{gap:10px}
+  .ta-top-ic{width:40px;height:40px;border-radius:12px}
+  .ta-top-ic svg{width:20px;height:20px}
+  .ta-top-r h2{font-size:18px}
+  .ta-top-r p{font-size:11.5px;line-height:1.45}
+  .ta-top > .row{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ta-top > .row .btn{width:100%;justify-content:center;padding:10px 10px;font-size:12.5px}
+  .ta-controls{width:100%}.ta-controls .csel{flex:1;width:auto}.ta-controls #ta-open-calc{width:100%;justify-content:center}
+  .ta-kpis,.rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:13px}
+  .ta-kpi{padding:12px 11px;border-radius:15px;gap:9px;min-width:0}
+  .ta-kpi .tk-ic{width:36px;height:36px;border-radius:10px}
+  .ta-kpi .tk-ic svg{width:18px;height:18px}
+  .ta-kpi .tk-lbl{font-size:11px;margin-bottom:2px}
+  .ta-kpi .tk-val{font-size:18px}
+  .ta-kpi.k-pct{grid-column:1/-1}
+  .rp-filter-card{padding:12px;border-radius:16px;margin-bottom:13px}
+  .rp-presets{flex-direction:column;align-items:stretch;gap:8px;padding-bottom:10px;margin-bottom:10px}
+  .rp-preset-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .rp-pre{padding:6px 4px;font-size:11.5px;text-align:center}
+  #v-payments .rp-preset-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rp-presets > .btn,#pay-reset{align-self:flex-start;padding:4px 8px;font-size:11.5px}
+  .rp-filter-card .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .rp-filter-card .g4 > div{min-width:0}
+  .rp-tbl-card{border-radius:16px}
+  .rp-tbl-hd{padding:10px 13px}
+}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
