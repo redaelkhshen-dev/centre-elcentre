@@ -1388,8 +1388,8 @@ tbody tr:hover{background:#f4fafb}
             <div class="pr-hd">
               <div class="pr-ic tc">👨‍🏫</div>
               <div>
-                <h3>طباعة تقرير مدرس</h3>
-                <p>اسم المدرس والمادة، عدد وأسماء طلابه مرتّبين حسب المرحلة والصف الدراسي، والمبلغ الشهري المستلم من السنتر</p>
+                <h3>طباعة تقرير وحساب مدرس</h3>
+                <p>اسم المدرس والمادة، عدد وأسماء طلابه مرتّبين حسب المرحلة والصف الدراسي، وحسابه الشهري بعد خصم نسبة السنتر</p>
               </div>
             </div>
             <div>
@@ -1411,8 +1411,11 @@ tbody tr:hover{background:#f4fafb}
                 <input class="inp" id="pr-tch-year" type="number" min="2020" max="2040" dir="ltr" style="text-align:center">
               </div>
             </div>
-            <div class="pr-prev" id="pr-tch-prev"><span class="muted">اختر مدرساً لعرض ملخص طلابه وإجمالي المبلغ الشهري</span></div>
-            <button class="btn lg ok" id="pr-tch-btn" style="width:100%;margin-top:auto">🖨️ طباعة تقرير المدرس الشهري (A4)</button>
+            <div class="pr-prev" id="pr-tch-prev"><span class="muted">اختر مدرساً لعرض ملخص طلابه وحسابه بعد نسبة السنتر</span></div>
+            <div class="row" style="gap:8px;margin-top:auto">
+              <button class="btn lg gold" id="pr-tch-calc" type="button" style="flex:1">🧮 حاسبة النسبة</button>
+              <button class="btn lg ok" id="pr-tch-btn" type="button" style="flex:1.4">🖨️ طباعة التقرير (A4)</button>
+            </div>
           </div>
         </div>
       </section>
@@ -6543,14 +6546,21 @@ function updatePrintRepPreviews(){
   }
   if(tchBox){
     const tch=$('#pr-tch-sel').value,m=+$('#pr-tch-month').value||(new Date().getMonth()+1),y=+$('#pr-tch-year').value||new Date().getFullYear();
-    if(!tch){tchBox.innerHTML='<span class="muted">اختر مدرساً لعرض ملخص طلابه وإجمالي المبلغ الشهري</span>'}
+    if(!tch){tchBox.innerHTML='<span class="muted">اختر مدرساً لعرض ملخص طلابه وحسابه بعد نسبة السنتر</span>'}
     else{
       const td=teacherMonthlyData(tch,m,y);
+      const saved=getTeacherPayouts()[teacherPayoutKey(tch,m,y)]||null;
+      const pct=saved?+saved.centerPct:defaultCenterPct();
+      const gross=saved?+saved.gross:td.totalCollected;
+      const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
+      const extraDed=saved?+saved.extraDed:0;
+      const net=saved?+saved.net:Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
       tchBox.innerHTML=`
         ${td.subjects.length?`<span>📘 المادة: <b>${esc(td.subjects.join('، '))}</b></span>`:''}
         <span>👥 الطلاب: <b>${toArDigits(td.students.length)}</b></span>
-        <span>📚 المجاميع: <b>${toArDigits(td.tGroups.length)}</b></span>
-        <span>💰 المستلم (${esc(MONTHS[m-1])}): <b style="color:var(--ok)">${td.totalCollected.toLocaleString('ar-EG')} ج.م</b></span>`;
+        <span>💰 المحصّل: <b>${fmtMoneyAr(gross)} ج.م</b></span>
+        <span>➖ السنتر (${toArDigits(pct)}%): <b style="color:var(--err)">${fmtMoneyAr(centerCut)} ج.م</b></span>
+        <span>✅ صافي المدرس: <b style="color:var(--ok)">${fmtMoneyAr(net)} ج.م</b></span>`;
     }
   }
 }
@@ -6702,6 +6712,15 @@ async function printStudentReport(studentId,year){
 function printTeacherReport(teacherName,month,year){
   if(!teacherName)return toast('اختر مدرساً أولاً');
   const td=teacherMonthlyData(teacherName,month,year);
+  const saved=getTeacherPayouts()[teacherPayoutKey(teacherName,month,year)]||null;
+  const pct=saved?+saved.centerPct:defaultCenterPct();
+  const gross=saved?+saved.gross:td.totalCollected;
+  const centerCut=saved?+saved.centerCut:Math.round((gross*pct/100)*100)/100;
+  const beforeDed=saved?+saved.beforeDed:Math.round((gross-centerCut)*100)/100;
+  const extraDed=saved?+saved.extraDed:0;
+  const net=saved?+saved.net:Math.max(0,Math.round((beforeDed-extraDed)*100)/100);
+  const deds=(saved&&Array.isArray(saved.deductions))?saved.deductions:[];
+
   const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
   const now=new Date();
   const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
@@ -6730,7 +6749,7 @@ function printTeacherReport(teacherName,month,year){
   const studentsByGrade=td.buckets.length?td.buckets.map(b=>`
     <div class="prep-sec-hd ok"><span>🎓 ${esc(b.label)}</span><span>${toArDigits(b.rows.length)} طالب</span></div>
     <div class="prep-tbl-wrap"><table class="prep-tbl">
-      <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المجموعة</th><th>سداد ${esc(MONTHS[month-1])}</th><th>المبلغ للمدرس</th></tr></thead>
+      <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المجموعة</th><th>سداد ${esc(MONTHS[month-1])}</th><th>المبلغ المحصّل</th></tr></thead>
       <tbody>${b.rows.map((r,i)=>`<tr>
         <td class="c-num">${toArDigits(i+1)}</td>
         <td class="c-nw"><span class="prep-code">${esc(r.s.code)}</span></td>
@@ -6742,13 +6761,28 @@ function printTeacherReport(teacherName,month,year){
     </table></div>`).join('')
     :'<div class="prep-info-box" style="grid-template-columns:1fr;text-align:center;color:#627886">لا يوجد طلاب مسجلون مع هذا المدرس حتى الآن</div>';
 
+  const accountSummary=`
+    <div class="prep-sec-hd warn"><span>🧮 حساب المدرس الشهري بعد خصم نسبة السنتر</span><span>${saved?'معتمد للصرف ✅':'حسب نسبة السنتر ('+toArDigits(pct)+'%)'}</span></div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th>البند</th><th class="c-nw">القيمة</th></tr></thead>
+      <tbody>
+        <tr><td><b>إجمالي المبلغ المحصّل من الطلاب</b> (${toArDigits(saved?saved.stCount:td.paidStudentsCount)} طالب مسدّد)</td><td class="c-nw"><b>${fmtMoneyAr(gross)} ج.م</b></td></tr>
+        <tr><td>خصم نسبة السنتر (<b>${toArDigits(pct)}%</b>)</td><td class="c-nw" style="color:#b91c1c;font-weight:800">- ${fmtMoneyAr(centerCut)} ج.م</td></tr>
+        <tr><td>نصيب المدرس بعد نسبة السنتر</td><td class="c-nw"><b>${fmtMoneyAr(beforeDed)} ج.م</b></td></tr>
+        ${deds.map(d=>`<tr><td>خصم إضافي: ${esc(d.reason||'خصم')}</td><td class="c-nw" style="color:#b91c1c;font-weight:700">- ${fmtMoneyAr(d.amount)} ج.م</td></tr>`).join('')}
+      </tbody>
+      <tfoot>
+        <tr><td>صافي المبلغ المستحق صرفه للمدرس عن شهر ${esc(monthLabel)}</td><td class="c-nw" style="color:#15803d;font-size:13.5px">${fmtMoneyAr(net)} ج.م</td></tr>
+      </tfoot>
+    </table></div>`;
+
   $('#printArea').innerHTML=`<div class="prep-sheet">
     <div class="prep-hd">
       <div class="prep-hd-r">
         <div class="plg">${lgHtml}</div>
         <div class="prep-hd-txt">
           <h2>${esc(centerName())}</h2>
-          <div class="prep-hd-sub">تقرير المدرس الشهري • <b>${esc(teacherName)}</b> (${esc(monthLabel)})</div>
+          <div class="prep-hd-sub">تقرير وحساب المدرس الشهري • <b>${esc(teacherName)}</b> (${esc(monthLabel)})</div>
         </div>
       </div>
       <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
@@ -6760,26 +6794,27 @@ function printTeacherReport(teacherName,month,year){
         <span class="k-sub">${esc(td.subjects.join('، ')||'—')}</span>
       </div>
       <div class="prep-kpi sl">
-        <span class="k-lbl">عدد الطلاب المسجلين</span>
+        <span class="k-lbl">الطلاب المسجلون</span>
         <span class="k-val">${toArDigits(td.students.length)} طالب</span>
-        <span class="k-sub">في ${toArDigits(td.tGroups.length)} مجموعة</span>
+        <span class="k-sub">مسدّد: ${toArDigits(td.paidStudentsCount)} (${toArDigits(payPct)}%)</span>
+      </div>
+      <div class="prep-kpi rd">
+        <span class="k-lbl">المحصّل / خصم السنتر (${toArDigits(pct)}%)</span>
+        <span class="k-val">- ${fmtMoneyAr(centerCut)} ج.م</span>
+        <span class="k-sub">من إجمالي ${fmtMoneyAr(gross)} ج.م</span>
       </div>
       <div class="prep-kpi em">
-        <span class="k-lbl">المسدّدون (${esc(MONTHS[month-1])})</span>
-        <span class="k-val">${toArDigits(td.paidStudentsCount)} طالب</span>
-        <span class="k-sub">نسبة السداد: ${toArDigits(payPct)}%</span>
-      </div>
-      <div class="prep-kpi gd">
-        <span class="k-lbl">المبلغ الشهري المستلم</span>
-        <span class="k-val">${td.totalCollected.toLocaleString('ar-EG')} ج.م</span>
-        <span class="k-sub">عن شهر ${esc(monthLabel)}</span>
+        <span class="k-lbl">صافي نصيب المدرس</span>
+        <span class="k-val">${fmtMoneyAr(net)} ج.م</span>
+        <span class="k-sub">${extraDed?`بعد خصم إضافي ${fmtMoneyAr(extraDed)} ج.م`:'بعد خصم نسبة السنتر'}</span>
       </div>
     </div>
     ${groupsTable}
     ${studentsByGrade}
+    ${accountSummary}
     <div class="prep-total-box">
-      <span>💰 إجمالي المبلغ الشهري المستلم من السنتر عن شهر ${esc(monthLabel)}</span>
-      <b>${td.totalCollected.toLocaleString('ar-EG')} ج.م</b>
+      <span>💰 صافي المبلغ الشهري المستلم للمدرس ${esc(teacherName)} بعد نسبة السنتر (${toArDigits(pct)}%)</span>
+      <b>${fmtMoneyAr(net)} ج.م</b>
     </div>
     <div class="prep-ft">
       <div class="prep-sigs">
@@ -6789,7 +6824,7 @@ function printTeacherReport(teacherName,month,year){
       </div>
       <div class="prep-ft-bar">
         <span>تم إصدار هذا التقرير آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
-        <span>المدرس: <b>${esc(teacherName)}</b> • الطلاب: <b>${toArDigits(td.students.length)}</b> • المبلغ: <b>${td.totalCollected.toLocaleString('ar-EG')} ج.م</b></span>
+        <span>المحصّل: <b>${fmtMoneyAr(gross)} ج.م</b> • السنتر (${toArDigits(pct)}%): <b>${fmtMoneyAr(centerCut)} ج.م</b> • صافي المدرس: <b>${fmtMoneyAr(net)} ج.م</b></span>
       </div>
     </div>
   </div>`;
@@ -6803,6 +6838,10 @@ if($('#pr-tch-month'))$('#pr-tch-month').onchange=updatePrintRepPreviews;
 if($('#pr-tch-year'))$('#pr-tch-year').onchange=updatePrintRepPreviews;
 if($('#pr-st-btn'))$('#pr-st-btn').onclick=()=>printStudentReport($('#pr-st-sel').value,+$('#pr-st-year').value||new Date().getFullYear());
 if($('#pr-tch-btn'))$('#pr-tch-btn').onclick=()=>printTeacherReport($('#pr-tch-sel').value,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear());
+if($('#pr-tch-calc'))$('#pr-tch-calc').onclick=()=>{
+  const tch=$('#pr-tch-sel').value;if(!tch)return toast('اختر مدرساً أولاً');
+  openTeacherCalcModal(tch,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear());
+};
 
 /* ============ Teachers Accounting (حساب المدرسين) ============ */
 function defaultCenterPct(){const v=DB.settings&&DB.settings.centerPct;return (v!==undefined&&v!==''&&!isNaN(+v))?+v:20}
@@ -6892,7 +6931,7 @@ function renderTeacherAcc(){
       ${saved&&saved.paidDate?`<div class="small muted">🗓️ تم الاعتماد بتاريخ ${esc(toArDigits(fmtDate(saved.paidDate)))}${extraDed?` • خصومات إضافية: ${fmtMoneyAr(extraDed)} ج`:''}</div>`:''}
       <div class="row" style="gap:7px;margin-top:auto">
         <button class="btn sm gold" style="flex:1" onclick="openTeacherCalcModal('${safeT}',${month},${year})">🧮 ${saved?'تعديل الحساب':'حاسبة المستحقات'}</button>
-        <button class="btn sm sec" title="طباعة كشف الحساب" onclick="printTeacherSettlement('${safeT}',${month},${year})">🖨️ طباعة</button>
+        <button class="btn sm sec" title="طباعة التقرير والحساب" onclick="printTeacherReport('${safeT}',${month},${year})">🖨️ التقرير</button>
         ${saved?`<button class="btn sm ghost" style="color:var(--err)" title="إلغاء الاعتماد" onclick="delTeacherPayout('${safeT}',${month},${year})">🗑</button>`:''}
       </div>
     </div>`;
@@ -7060,6 +7099,7 @@ function openTeacherCalcModal(teacherName,month,year){
     Store.saveSettings({teacherPayouts:payouts});
     closeModal();
     renderTeacherAcc();
+    if(typeof updatePrintRepPreviews==='function')updatePrintRepPreviews();
     toast(`✅ تم اعتماد حساب ${teacherName} (${fmtMoneyAr(res.net)} ج.م)`);
   };
   calcNow();
