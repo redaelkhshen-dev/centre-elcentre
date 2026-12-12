@@ -604,28 +604,54 @@ tbody tr:hover{background:#f4fafb}
 .prep-ft-bar b{color:#095a66}
 
 /* Groups Section */
-.grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.grp-card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--pri);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 14px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
-.grp-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,35,50,.09)}
-.grp-card.st-primary{border-top-color:#16a34a}
-.grp-card.st-prep{border-top-color:#2563eb}
-.grp-card.st-secondary{border-top-color:#0d7482}
-.grp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.grp-hd h4{font-size:16px;font-weight:800;color:#0e2230;line-height:1.35;margin:0}
-.grp-meta{display:flex;flex-direction:column;gap:7px;background:#f7fbfc;border:1px solid #e1edf1;border-radius:12px;padding:10px 12px;font-size:12.5px}
-.grp-row{display:flex;align-items:center;gap:8px;color:#274050}
-.grp-row .gi{width:24px;height:24px;flex:none;border-radius:7px;background:#fff;border:1px solid #d6e6ec;display:grid;place-items:center;font-size:13px}
-.grp-row b{color:#0b2a36;font-weight:700}
-.grp-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #ebf2f5;margin-top:auto}
-.grp-sts{background:#fbfdfe;border:1px solid #e2edf1;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:7px}
-.grp-sts-hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#0e5a66}
-.grp-st-chips{display:flex;flex-wrap:wrap;gap:5px}
-.grp-st-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#eef8fa;border:1px solid #cce5ea;color:#0b3e47;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font-sans);transition:.14s}
-.grp-st-chip:hover{background:#dff2f6;border-color:var(--pri);transform:translateY(-1px)}
-.grp-st-chip small{font-family:var(--font-mono);font-size:10px;color:#527482;font-weight:700}
-.grp-st-chip.more{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
+.grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.grp-card{background:#fff;border:1px solid #dbe7ec;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(10,36,50,.06);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease}
+.grp-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(10,36,50,.11)}
+.grp-banner{padding:15px 16px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;color:#fff;background:linear-gradient(135deg,#075460 0%,#0f8290 60%,#159eac 100%)}
+.grp-card.st-primary .grp-banner{background:linear-gradient(135deg,#146c43 0%,#198754 58%,#22a06b 100%)}
+.grp-card.st-prep .grp-banner{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 58%,#3b82f6 100%)}
+.grp-card.st-secondary .grp-banner{background:linear-gradient(135deg,#085763 0%,#0d7482 58%,#1498a6 100%)}
+.grp-banner::after{content:"";position:absolute;left:-24px;bottom:-30px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.grp-b-r{display:flex;align-items:flex-start;gap:11px;min-width:0;position:relative;z-index:1}
+.grp-b-ic{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;color:#fff}
+.grp-b-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.grp-b-txt{min-width:0}
+.grp-b-txt h4{font-family:var(--font-display);font-size:16px;font-weight:800;color:#fff;line-height:1.3;margin:0 0 5px;word-break:break-word}
+.grp-grade-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.grp-cnt-pill{flex:none;position:relative;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff;color:#0e2230;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.grp-cnt-pill svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2}
+.grp-card.st-primary .grp-cnt-pill{color:#15803d}
+.grp-card.st-prep .grp-cnt-pill{color:#1d4ed8}
+.grp-card.st-secondary .grp-cnt-pill{color:#085763}
+.grp-body{padding:14px 15px;display:flex;flex-direction:column;gap:12px;flex:1}
+.grp-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grp-tile{background:#f7fbfc;border:1px solid #e3eef2;border-radius:12px;padding:9px 10px;display:flex;align-items:center;gap:8px;min-width:0}
+.grp-tile.full{grid-column:1/-1}
+.grp-tile .gti{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center}
+.grp-tile .gti svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1}
+.grp-tile .gtb{min-width:0;flex:1}
+.grp-tile .gtl{display:block;font-size:10.5px;font-weight:600;color:#627b8a;line-height:1.2;margin-bottom:2px}
+.grp-tile .gtv{display:block;font-size:12.5px;font-weight:800;color:#0e2230;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-tch-btn{flex:none;border:1px solid #c5e1e7;background:#eef8fa;color:#085763;border-radius:8px;padding:4px 8px;font-family:var(--font-sans);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.14s}
+.grp-tch-btn:hover{background:var(--pri);border-color:var(--pri);color:#fff}
+.grp-sts{background:#f9fcfd;border:1px solid #e2edf1;border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:8px}
+.grp-sts-hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#0e5a66;padding-bottom:6px;border-bottom:1px dashed #d8e7ec}
+.grp-sts-hd span:last-child{background:#e6f6f8;color:#085763;padding:1px 8px;border-radius:999px;font-size:11px}
+.grp-st-chips{display:flex;flex-wrap:wrap;gap:6px}
+.grp-st-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 8px;border-radius:999px;background:#fff;border:1px solid #d4e6ec;color:#0e2230;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font-sans);transition:all .15s ease;box-shadow:0 1px 3px rgba(10,36,50,.04)}
+.grp-st-chip:hover{background:#eef8fa;border-color:var(--pri);transform:translateY(-1px);box-shadow:0 4px 10px rgba(13,116,130,.12)}
+.grp-st-av{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;flex:none}
+.grp-card.st-primary .grp-st-av{background:linear-gradient(135deg,#15803d,#22c55e)}
+.grp-card.st-prep .grp-st-av{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.grp-st-chip small{font-family:var(--font-mono);font-size:10px;color:#5a7886;background:#f1f7f9;padding:1px 5px;border-radius:999px;font-weight:700}
+.grp-st-chip.more{background:#f1f5f9;border-color:#cbd5e1;color:#334155;padding:4px 10px}
 .grp-st-chip.paid{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
 .grp-st-chip.unpaid{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.grp-ft{display:flex;align-items:center;gap:7px;padding:11px 15px;background:#f8fbfc;border-top:1px solid #e6eff3;margin-top:auto}
+.grp-ft .grp-act-main{flex:1;justify-content:center;background:#eef8fa;border:1px solid #c5e1e7;color:#085763;font-weight:800}
+.grp-ft .grp-act-main:hover{background:var(--pri);border-color:var(--pri);color:#fff}
+.grp-ft .grp-act-del{width:34px;height:34px;padding:0;justify-content:center;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#dc2626;flex:none}
+.grp-ft .grp-act-del:hover{background:#dc2626;border-color:#dc2626;color:#fff}
 .f-paynow-box{margin-top:10px;background:linear-gradient(135deg,#ecfdf5 0%,#f7fcf9 100%);border:1.5px solid #a7f3d0;border-radius:13px;padding:10px 13px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:.15s}
 .f-paynow-box:hover{border-color:#16a34a;box-shadow:0 4px 12px rgba(22,163,74,.1)}
 .f-paynow-box input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:#15803d;cursor:pointer;flex:none}
@@ -4568,34 +4594,53 @@ function renderGroups(){
     const shown=grpStudents.slice(0,10);
     const moreCnt=grpStudents.length-shown.length;
     const stsHtml=cnt?`<div class="grp-sts">
-      <div class="grp-sts-hd"><span>👥 أسماء الطلاب المسجلين</span><span>${toArDigits(cnt)} طالب</span></div>
+      <div class="grp-sts-hd"><span>الطلاب المسجلون</span><span>${toArDigits(cnt)} ${cnt>=3&&cnt<=10?'طلاب':'طالب'}</span></div>
       <div class="grp-st-chips">
-        ${shown.map(s=>`<button type="button" class="grp-st-chip" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">${esc(s.name)}<small>#${esc(s.code)}</small></button>`).join('')}
+        ${shown.map(s=>{const av=esc((s.name||'ط').trim()[0]||'ط');return `<button type="button" class="grp-st-chip" onclick="showStudent('${s.id}')" title="عرض ملف الطالب"><span class="grp-st-av">${av}</span><span>${esc(s.name)}</span><small>${toArDigits(s.code)}</small></button>`}).join('')}
         ${moreCnt>0?`<button type="button" class="grp-st-chip more" onclick="filterStudentsByGroup('${g.id}')">+${toArDigits(moreCnt)} آخرين</button>`:''}
       </div>
-    </div>`:`<div class="grp-sts"><div class="small muted" style="text-align:center">لا يوجد طلاب مسجلون في هذه المجموعة بعد</div></div>`;
+    </div>`:`<div class="grp-sts"><div class="small muted" style="text-align:center;padding:4px 0">لا يوجد طلاب مسجلون في هذه المجموعة بعد</div></div>`;
     return `<div class="grp-card st-${esc(g.stage||'secondary')}">
-      <div class="grp-hd">
-        <div>
-          <h4>${esc(g.name)}</h4>
-          <span class="badge" style="margin-top:5px">🎓 ${esc(gradeLabel(g))}</span>
+      <div class="grp-banner">
+        <div class="grp-b-r">
+          <div class="grp-b-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="grp-b-txt">
+            <h4>${esc(g.name)}</h4>
+            <span class="grp-grade-pill">${esc(gradeLabel(g))}</span>
+          </div>
         </div>
-        <span class="badge ok" style="white-space:nowrap">👥 ${toArDigits(cnt)} طالب</span>
+        <span class="grp-cnt-pill"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>${toArDigits(cnt)} ${cnt>=3&&cnt<=10?'طلاب':'طالب'}</span>
       </div>
-      <div class="grp-meta">
-        ${g.subject?`<div class="grp-row"><span class="gi">📘</span><span>المادة: <b>${esc(g.subject)}</b></span></div>`:''}
-        ${g.teacher?`<div class="grp-row"><span class="gi">👨‍🏫</span><span>المدرس: <b>${esc(g.teacher)}</b></span><button type="button" class="btn sm ghost" style="margin-right:auto;padding:2px 7px;font-size:11px;color:var(--pri)" onclick="filterStudentsByTeacher('${esc(g.teacher).replace(/'/g,"\\'")}')">طلابه (${toArDigits(tCnt)})</button></div>`:''}
-        <div class="grp-row"><span class="gi">📅</span><span>الميعاد: <b>${esc(g.days||'غير محدد')}</b></span></div>
-        <div class="grp-row"><span class="gi">🕒</span><span>الساعة: <b>${esc(tStr||'غير محددة')}</b></span></div>
-        ${g.notes?`<div class="grp-row"><span class="gi">📝</span><span>${esc(g.notes)}</span></div>`:''}
+      <div class="grp-body">
+        <div class="grp-tiles">
+          ${g.teacher?`<div class="grp-tile full">
+            <span class="gti t-teal"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <div class="gtb"><span class="gtl">المدرس</span><span class="gtv">${esc(g.teacher)}</span></div>
+            <button type="button" class="grp-tch-btn" onclick="filterStudentsByTeacher('${esc(g.teacher).replace(/'/g,"\\'")}')">طلابه (${toArDigits(tCnt)})</button>
+          </div>`:''}
+          ${g.subject?`<div class="grp-tile full">
+            <span class="gti t-blue"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <div class="gtb"><span class="gtl">المادة الدراسية</span><span class="gtv">${esc(g.subject)}</span></div>
+          </div>`:''}
+          <div class="grp-tile">
+            <span class="gti t-green"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div class="gtb"><span class="gtl">الميعاد</span><span class="gtv">${esc(g.days||'غير محدد')}</span></div>
+          </div>
+          <div class="grp-tile">
+            <span class="gti t-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+            <div class="gtb"><span class="gtl">الساعة</span><span class="gtv">${esc(tStr||'غير محددة')}</span></div>
+          </div>
+          ${g.notes?`<div class="grp-tile full">
+            <span class="gti t-purple"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <div class="gtb"><span class="gtl">ملاحظات</span><span class="gtv" style="white-space:normal">${esc(g.notes)}</span></div>
+          </div>`:''}
+        </div>
+        ${stsHtml}
       </div>
-      ${stsHtml}
       <div class="grp-ft">
-        <button class="btn sm sec" onclick="filterStudentsByGroup('${g.id}')">👁 طلاب المجموعة (${toArDigits(cnt)})</button>
-        <div class="row" style="gap:5px;flex-wrap:nowrap">
-          <button class="btn sm sec" title="تعديل المجموعة" onclick="openGroupModal('${g.id}')">✏️ تعديل</button>
-          <button class="btn sm ghost" style="color:var(--err)" title="حذف المجموعة" onclick="delGroup('${g.id}')">🗑</button>
-        </div>
+        <button class="btn sm grp-act-main" onclick="filterStudentsByGroup('${g.id}')">👁 عرض الطلاب (${toArDigits(cnt)})</button>
+        <button class="btn sm sec" title="تعديل المجموعة" onclick="openGroupModal('${g.id}')">✏️ تعديل</button>
+        <button class="btn sm grp-act-del" title="حذف المجموعة" onclick="delGroup('${g.id}')">🗑</button>
       </div>
     </div>`;
   }).join('');
