@@ -326,6 +326,29 @@ tbody tr:hover{background:#f4fafb}
 .adp-ft{margin-top:16px;padding-top:14px;border-top:1px solid #eef3f6;display:flex;gap:8px}
 .adp-ft .btn{flex:1;padding:12px 14px;font-size:14.5px;border-radius:13px}
 
+/* Custom Professional Dropdown Menus */
+.csel{position:relative;width:100%}
+.csel-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.csel-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border:1.5px solid var(--bd);border-radius:12px;background:#fbfdfe;cursor:pointer;text-align:right;font-size:13.5px;font-weight:600;color:var(--txt);transition:all .18s ease}
+.csel-btn:hover{border-color:var(--pri-b);background:#fff;box-shadow:0 3px 10px rgba(13,116,130,.07)}
+.csel.open .csel-btn{background:#fff;border-color:var(--pri2);box-shadow:0 0 0 3px rgba(20,152,166,.14)}
+.csel-ic{color:var(--pri);display:inline-flex;flex:none;opacity:.85}
+.csel-ic svg,.csel-chev svg,.csel-chk svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.csel-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csel-txt.ph{color:var(--mut);font-weight:400}
+.csel-chev{color:var(--mut);display:inline-flex;flex:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.csel.open .csel-chev{transform:rotate(180deg);color:var(--pri)}
+.csel-menu{position:absolute;top:calc(100% + 6px);right:0;left:0;min-width:170px;background:#fff;border:1px solid #d7e6ee;border-radius:15px;box-shadow:0 16px 42px rgba(9,45,58,.15);padding:6px;z-index:85;display:none;max-height:270px;overflow-y:auto;animation:cselIn .16s cubic-bezier(.22,1,.36,1)}
+.csel-menu.up{top:auto;bottom:calc(100% + 6px)}
+.csel.open .csel-menu{display:block}
+@keyframes cselIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.csel-menu::-webkit-scrollbar{width:5px}
+.csel-menu::-webkit-scrollbar-thumb{background:#cbd9e3;border-radius:99px}
+.csel-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:#273f4e;font-size:13.5px;font-weight:500;cursor:pointer;text-align:right;transition:background .13s ease,color .13s ease}
+.csel-opt:hover{background:#f1f9fa;color:var(--pri-d)}
+.csel-opt.sel{background:var(--pri-l);color:var(--pri-d);font-weight:700}
+.csel-chk{color:var(--pri);display:inline-flex;flex:none}
+
 /* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b3a;color:#fff;padding:12px 22px;border-radius:13px;z-index:200;transition:.28s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(15,43,58,.3)}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -3782,6 +3805,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 function render(){
   applyBrand();
   if(typeof syncAllArDates==='function')syncAllArDates();
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
   const t=today(),pc=new Set(DB.attendance.filter(a=>a.date===t&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;
   if($('#head-att-pill'))$('#head-att-pill').textContent='حضور اليوم: '+pc;
   if(currentView==='dash')renderDash();
@@ -3903,6 +3927,7 @@ function showStudentForm(isEdit){
   $('#st-form-panel').style.display='';
   if(!isEdit)resetForm();
   applyBrand();updateCardPreview();
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
   window.scrollTo(0,0);
   setTimeout(()=>$('#f-name').focus(),60);
 }
@@ -3932,7 +3957,7 @@ function editStudent(id){
   setFormStage(s.stage,s.grade);
   $('#f-day').value=s.subDay||'';$('#f-month').value=s.subMonth||'';$('#f-notes').value=s.notes||'';
   $('#form-title').textContent='تعديل بيانات الطالب';$('#f-submit').textContent='💾 حفظ التعديلات';
-  updateCardPreview();closeModal();
+  updateCardPreview();if(typeof syncAllArSelects==='function')syncAllArSelects();closeModal();
 }
 $('#st-form').onsubmit=async e=>{
   e.preventDefault();
@@ -4869,6 +4894,75 @@ function bindArMonthPicker(btnId,monthId,yearId,onChange){
 enhanceArDates(document);
 bindArMonthPicker('#pay-my-btn','#pay-month','#pay-year',renderPayments);
 bindArMonthPicker('#qs-my-btn','#qs-month','#qs-year',()=>{if($('#qs-input').value.trim())renderQsSugg()});
+
+/* ============ Custom Professional Dropdown Menus ============ */
+const CSEL_ICONS={
+  stage:'<svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  status:'<svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+  cal:ADP_CAL_SVG
+};
+const CSEL_CHEV='<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+const CSEL_CHK='<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+function closeAllCsels(except){$$('.csel.open').forEach(w=>{if(w!==except)w.classList.remove('open')})}
+function syncCsel(sel){
+  const w=sel._csel;if(!w)return;
+  const opt=sel.options[sel.selectedIndex]||sel.options[0];
+  const txt=w.querySelector('.csel-txt');
+  txt.textContent=opt?opt.textContent:'—';
+  txt.classList.toggle('ph',!sel.value&&sel.required);
+}
+function syncAllArSelects(){$$('select.inp').forEach(syncCsel)}
+function enhanceArSelects(root=document){
+  root.querySelectorAll('select.inp').forEach(sel=>{
+    if(sel._csel){syncCsel(sel);return}
+    const id=sel.id||'';
+    const ic=/stage|grade/i.test(id)?CSEL_ICONS.stage:(/day|month/i.test(id)?CSEL_ICONS.cal:CSEL_ICONS.status);
+    const wrap=document.createElement('div');
+    wrap.className='csel';
+    sel.parentNode.insertBefore(wrap,sel);
+    sel.classList.add('csel-native');
+    sel.tabIndex=-1;
+    wrap.appendChild(sel);
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='csel-btn';
+    btn.innerHTML=`<span class="csel-ic">${ic}</span><span class="csel-txt"></span><span class="csel-chev">${CSEL_CHEV}</span>`;
+    const menu=document.createElement('div');
+    menu.className='csel-menu';
+    wrap.appendChild(btn);wrap.appendChild(menu);
+    sel._csel=wrap;
+
+    function buildMenu(){
+      menu.innerHTML=[...sel.options].map(o=>{
+        const isSel=o.value===sel.value;
+        return `<button type="button" class="csel-opt${isSel?' sel':''}" data-v="${esc(o.value)}"><span>${esc(o.textContent)}</span>${isSel?`<span class="csel-chk">${CSEL_CHK}</span>`:''}</button>`;
+      }).join('');
+      menu.querySelectorAll('.csel-opt').forEach(b=>b.onclick=()=>{
+        const nv=b.dataset.v;
+        const changed=sel.value!==nv;
+        sel.value=nv;syncCsel(sel);wrap.classList.remove('open');
+        if(changed)sel.dispatchEvent(new Event('change',{bubbles:true}));
+      });
+    }
+    btn.onclick=e=>{
+      e.stopPropagation();
+      const willOpen=!wrap.classList.contains('open');
+      closeAllCsels(wrap);
+      if(!willOpen){wrap.classList.remove('open');return}
+      buildMenu();
+      const rect=btn.getBoundingClientRect();
+      menu.classList.toggle('up',window.innerHeight-rect.bottom<240&&rect.top>240);
+      wrap.classList.add('open');
+      const act=menu.querySelector('.csel-opt.sel');
+      if(act)act.scrollIntoView({block:'nearest'});
+    };
+    sel.addEventListener('change',()=>syncCsel(sel));
+    new MutationObserver(()=>syncCsel(sel)).observe(sel,{childList:true,subtree:true});
+    syncCsel(sel);
+  });
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeAllCsels()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllCsels()});
+enhanceArSelects(document);
 
 /* ============ Start ============ */
 (function start(){
