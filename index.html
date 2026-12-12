@@ -623,6 +623,24 @@ tbody tr:hover{background:#f4fafb}
 .st-grp-item{background:#fff;border:1px solid #e1edf2;border-right:3px solid var(--pri);border-radius:10px;padding:7px 10px}
 .st-grp-item .gn{font-size:12.5px;font-weight:800;color:#0e2230;margin-bottom:3px}
 
+/* Print Reports Center */
+.pr-card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--pri);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 20px rgba(15,35,50,.06)}
+.pr-card.t-tch{border-top-color:#d97706}
+.pr-hd{display:flex;align-items:center;gap:13px}
+.pr-ic{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.pr-ic.st{background:linear-gradient(135deg,#e6f7f9,#cff0f4);border:1px solid #b5e3ea;color:#085763}
+.pr-ic.tc{background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fcd34d;color:#b45309}
+.pr-hd h3{margin:0 0 3px;font-size:17px;font-weight:800;color:#0e2230}
+.pr-hd p{margin:0;font-size:12px;color:var(--mut);line-height:1.45}
+.pr-prev{background:#f7fbfc;border:1px solid #dce9ee;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#244050;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:48px}
+.pr-prev b{color:#084e59}
+.prep-info-box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f7fbfc;border:1px solid #d5e6eb;border-radius:11px;padding:10px 12px;margin-bottom:13px;font-size:11.5px;break-inside:avoid}
+.prep-info-box div span{display:block;font-size:10px;color:#5e7584;font-weight:600}
+.prep-info-box div b{color:#0e2230;font-weight:700}
+.prep-total-box{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1.5px solid #86efac;border-radius:12px;padding:11px 16px;margin:12px 0;break-inside:avoid}
+.prep-total-box span{font-size:13px;font-weight:700;color:#166534}
+.prep-total-box b{font-family:var(--font-display);font-size:18px;font-weight:800;color:#15803d}
+
 @media print{
   @page{size:A4;margin:8mm}
   *{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
@@ -729,6 +747,10 @@ tbody tr:hover{background:#f4fafb}
     <button class="nav-btn" data-v="reports">
       <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
       سجل الحضور
+    </button>
+    <button class="nav-btn" data-v="printrep">
+      <span class="ni t-teal"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+      طباعة تقرير
     </button>
 
     <div class="nav-sec">النظام والإعدادات</div>
@@ -1191,6 +1213,75 @@ tbody tr:hover{background:#f4fafb}
         </div>
       </section>
 
+      <!-- PRINT REPORTS -->
+      <section class="view" id="v-printrep">
+        <div class="page-title">
+          <h2>🖨️ طباعة تقرير</h2>
+          <span class="today-pill" id="pr-clock"></span>
+        </div>
+
+        <div class="grid g2">
+          <!-- Student Report Card -->
+          <div class="pr-card">
+            <div class="pr-hd">
+              <div class="pr-ic st">🎓</div>
+              <div>
+                <h3>طباعة تقرير طالب</h3>
+                <p>بيانات الطالب، المواد والمدرسون، سجل الحضور والغياب، سجل المدفوعات، وسجل المستحقات المتبقية</p>
+              </div>
+            </div>
+            <div class="grid g2">
+              <div>
+                <label class="f">بحث عن طالب (اسم أو كود)</label>
+                <input class="inp" id="pr-st-search" placeholder="🔍 اكتب اسم الطالب أو الكود...">
+              </div>
+              <div>
+                <label class="f">سنة التقرير والمستحقات</label>
+                <input class="inp" id="pr-st-year" type="number" min="2020" max="2040" dir="ltr" style="text-align:center">
+              </div>
+            </div>
+            <div>
+              <label class="f">اختر الطالب <span class="req">*</span></label>
+              <select class="inp" id="pr-st-sel"><option value="">— اختر الطالب —</option></select>
+            </div>
+            <div class="pr-prev" id="pr-st-prev"><span class="muted">اختر طالباً لعرض ملخص بياناته قبل الطباعة</span></div>
+            <button class="btn lg" id="pr-st-btn" style="width:100%;margin-top:auto">🖨️ طباعة تقرير الطالب الشامل (A4)</button>
+          </div>
+
+          <!-- Teacher Report Card -->
+          <div class="pr-card t-tch">
+            <div class="pr-hd">
+              <div class="pr-ic tc">👨‍🏫</div>
+              <div>
+                <h3>طباعة تقرير مدرس</h3>
+                <p>اسم المدرس والمادة، عدد وأسماء طلابه مرتّبين حسب المرحلة والصف الدراسي، والمبلغ الشهري المستلم من السنتر</p>
+              </div>
+            </div>
+            <div>
+              <label class="f">اختر المدرس <span class="req">*</span></label>
+              <select class="inp" id="pr-tch-sel"><option value="">— اختر المدرس —</option></select>
+            </div>
+            <div class="grid g2">
+              <div>
+                <label class="f">الشهر</label>
+                <select class="inp" id="pr-tch-month">
+                  <option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option>
+                  <option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option>
+                  <option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option>
+                  <option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option>
+                </select>
+              </div>
+              <div>
+                <label class="f">السنة</label>
+                <input class="inp" id="pr-tch-year" type="number" min="2020" max="2040" dir="ltr" style="text-align:center">
+              </div>
+            </div>
+            <div class="pr-prev" id="pr-tch-prev"><span class="muted">اختر مدرساً لعرض ملخص طلابه وإجمالي المبلغ الشهري</span></div>
+            <button class="btn lg ok" id="pr-tch-btn" style="width:100%;margin-top:auto">🖨️ طباعة تقرير المدرس الشهري (A4)</button>
+          </div>
+        </div>
+      </section>
+
       <!-- SETTINGS -->
       <section class="view" id="v-settings">
         <div class="page-title"><h2>الإعدادات والنسخ الاحتياطي</h2></div>
@@ -1280,6 +1371,7 @@ tbody tr:hover{background:#f4fafb}
     <button data-v="groups"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>المجاميع</button>
     <button data-v="prices"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>أسعار الشهور</button>
     <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل الحضور</button>
+    <button data-v="printrep"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة تقرير</button>
     <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات والنسخ</button>
   </div>
 
@@ -4137,7 +4229,7 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
-const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',reports:'سجل الحضور والغياب',printrep:'طباعة تقرير',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
   if(v==='add'){go('students');showStudentForm(false);return}
@@ -4145,7 +4237,7 @@ function go(v){
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#mob-more'))$('#mob-more').classList.remove('show');
-  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','reports','settings'].includes(v));
+  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','reports','printrep','settings'].includes(v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
@@ -4515,6 +4607,7 @@ function render(){
   if(currentView==='payments')renderPayments();
   if(currentView==='prices')renderPrices();
   if(currentView==='reports')renderReports();
+  if(currentView==='printrep'&&typeof renderPrintRep==='function')renderPrintRep();
   if(currentView==='settings')renderSettings();
 }
 function nextCodePreview(){const used=new Set(DB.students.map(s=>s.code));let c=Math.max(+DB.settings.nextCode||1001);while(used.has(String(c)))c++;return c}
@@ -4538,6 +4631,9 @@ if($('#grp-stage'))$('#grp-stage').onchange=()=>{fillGradeSelect($('#grp-grade')
  $('#pay-year').value=String(y);
  $('#qs-month').value=String(m);
  $('#qs-year').value=String(y);
+ if($('#pr-st-year'))$('#pr-st-year').value=String(y);
+ if($('#pr-tch-month'))$('#pr-tch-month').value=String(m);
+ if($('#pr-tch-year'))$('#pr-tch-year').value=String(y);
 })();
 
 function updateFeeHint(stage,grade,autoFill){
@@ -6103,12 +6199,388 @@ function tickClock(){
   const d=new Date(),h=d.getHours(),pill=todayPillHTML(d);
   $('#clock').innerHTML=pill;$('#clock2').innerHTML=pill;
   if($('#qs-clock'))$('#qs-clock').innerHTML=pill;
+  if($('#pr-clock'))$('#pr-clock').innerHTML=pill;
   if($('#hero-clock'))$('#hero-clock').innerHTML=pill;
   if($('#hero-greet'))$('#hero-greet').textContent=(h>=5&&h<12?'صباح الخير، أهلاً بك ☀️':'مساء الخير، أهلاً بك 🌙');
 }
 setInterval(tickClock,1000);tickClock();
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();$('#ab-date').value=lastDay;syncAllArDates();if(FB.on)startListeners();render()}},30000);
 window.addEventListener('storage',e=>{if(e.key===LS_KEY&&!FB.on){DB=loadDB();checkGate()}});
+
+/* ============ Print Reports (تقرير طالب + تقرير مدرس) ============ */
+function studentDuesForYear(s,year){
+  const now=new Date(),curY=now.getFullYear(),curM=now.getMonth()+1;
+  if(year>curY)return [];
+  const startM=(year===curY&&s.subMonth&&s.subMonth<=curM)?+s.subMonth:1;
+  const endM=year===curY?curM:12;
+  const dues=[];
+  for(let m=startM;m<=endM;m++){
+    const mk=year+'-'+pad(m);
+    const p=DB.payments.find(x=>x.studentId===s.id&&x.monthKey===mk);
+    const info=paymentStatusInfo(s,p);
+    if(!p){
+      dues.push({month:m,year,expected:info.fullTotal,paid:0,remaining:info.fullTotal,status:'unpaid',
+        unpaidLabels:info.grps.map(g=>(g.subject||g.name)+(g.teacher?' ('+g.teacher+')':''))});
+    }else if(info.isPartial){
+      const rem=Math.max(0,info.fullTotal-(+p.amount||0));
+      dues.push({month:m,year,expected:info.fullTotal,paid:+p.amount||0,remaining:rem,status:'partial',
+        unpaidLabels:info.unpaidGroups.map(g=>(g.subject||g.name)+(g.teacher?' ('+g.teacher+')':''))});
+    }
+  }
+  return dues;
+}
+function teacherMonthlyData(teacherName,month,year){
+  const tNorm=norm(teacherName);
+  const mk=year+'-'+pad(month);
+  const stageOrder={primary:1,prep:2,secondary:3};
+  const tGroups=getGroups().filter(g=>norm(g.teacher||'')===tNorm)
+    .sort((a,b)=>(stageOrder[a.stage]||9)-(stageOrder[b.stage]||9)||(+a.grade-+b.grade)||(a.name||'').localeCompare(b.name||'','ar'));
+  const tGroupIds=new Set(tGroups.map(g=>g.id));
+  const subjects=[...new Set(tGroups.map(g=>g.subject).filter(Boolean))];
+  const students=DB.students.filter(s=>studentGroupIds(s).some(gid=>tGroupIds.has(gid)))
+    .sort((a,b)=>(stageOrder[a.stage]||9)-(stageOrder[b.stage]||9)||(+a.grade-+b.grade)||(+a.code-+b.code));
+
+  const pmap=new Map(DB.payments.filter(p=>p.monthKey===mk).map(p=>[p.studentId,p]));
+  let totalCollected=0,paidStudentsCount=0;
+  const rows=students.map(s=>{
+    const sTchGrps=studentGroups(s).filter(g=>tGroupIds.has(g.id));
+    const p=pmap.get(s.id)||null;
+    let paidForTeacher=0,isPaid=false;
+    if(p){
+      const items=paymentPaidItems(p);
+      if(items.length){
+        const matched=items.filter(it=>tGroupIds.has(it.groupId)||norm(it.teacher||'')===tNorm);
+        if(matched.length){
+          paidForTeacher=matched.reduce((a,x)=>a+(+x.amount||0),0);
+          isPaid=true;
+        }
+      }else{
+        const allGrps=studentGroups(s);
+        paidForTeacher=allGrps.length>1?Math.round(((+p.amount||0)/allGrps.length)*sTchGrps.length):(+p.amount||0);
+        isPaid=true;
+      }
+    }
+    if(isPaid){paidStudentsCount++;totalCollected+=paidForTeacher}
+    return{s,groups:sTchGrps,p,isPaid,paidForTeacher};
+  });
+
+  // Group rows by Stage + Grade in strict order
+  const buckets=[];
+  const bMap=new Map();
+  rows.forEach(r=>{
+    const key=(r.s.stage||'')+'_'+r.s.grade;
+    if(!bMap.has(key)){
+      const b={key,stage:r.s.stage,grade:r.s.grade,label:gradeLabel(r.s)||'غير محدد',rows:[]};
+      bMap.set(key,b);buckets.push(b);
+    }
+    bMap.get(key).rows.push(r);
+  });
+  return{teacher:teacherName,month,year,mk,tGroups,subjects,students,rows,buckets,totalCollected,paidStudentsCount};
+}
+function renderPrintRep(){
+  const stSel=$('#pr-st-sel'),tchSel=$('#pr-tch-sel');
+  if(!stSel||!tchSel)return;
+  const q=norm($('#pr-st-search')?$('#pr-st-search').value:'');
+  const prevSt=stSel.value;
+  const sts=DB.students.filter(s=>!q||norm(s.name).includes(q)||norm(s.code).includes(q)).sort((a,b)=>+a.code-+b.code);
+  stSel.innerHTML='<option value="">— اختر الطالب —</option>'+sts.map(s=>`<option value="${esc(s.id)}">${esc(s.code)} — ${esc(s.name)} (${esc(gradeLabel(s))})</option>`).join('');
+  if(prevSt&&sts.some(s=>s.id===prevSt))stSel.value=prevSt;
+  else if(q&&sts.length===1)stSel.value=sts[0].id;
+
+  const prevTch=tchSel.value;
+  const tMap=new Map();
+  getGroups().forEach(g=>{const t=(g.teacher||'').trim();if(t&&!tMap.has(norm(t)))tMap.set(norm(t),t)});
+  const teachers=[...tMap.entries()].sort((a,b)=>a[1].localeCompare(b[1],'ar'));
+  tchSel.innerHTML='<option value="">— اختر المدرس —</option>'+teachers.map(([k,t])=>{
+    const cnt=DB.students.filter(s=>studentGroups(s).some(g=>norm(g.teacher||'')===k)).length;
+    return `<option value="${esc(t)}">👨‍🏫 ${esc(t)} (${toArDigits(cnt)} طالب)</option>`;
+  }).join('');
+  if(prevTch&&teachers.some(([,t])=>t===prevTch))tchSel.value=prevTch;
+
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  updatePrintRepPreviews();
+}
+function updatePrintRepPreviews(){
+  const stBox=$('#pr-st-prev'),tchBox=$('#pr-tch-prev');
+  if(stBox){
+    const sid=$('#pr-st-sel').value,yr=+$('#pr-st-year').value||new Date().getFullYear();
+    const s=getStudent(sid);
+    if(!s){stBox.innerHTML='<span class="muted">اختر طالباً لعرض ملخص بياناته قبل الطباعة</span>'}
+    else{
+      const grps=studentGroups(s),pays=DB.payments.filter(p=>p.studentId===s.id);
+      const dues=studentDuesForYear(s,yr),remSum=dues.reduce((a,x)=>a+x.remaining,0);
+      const att=DB.attendance.filter(a=>a.studentId===s.id);
+      const pres=att.filter(a=>a.status==='present').length,abs=att.filter(a=>a.status==='absent').length;
+      stBox.innerHTML=`
+        <span>🎓 <b>${esc(gradeLabel(s))}</b></span>
+        <span>📚 المجاميع: <b>${toArDigits(grps.length)}</b></span>
+        <span>✅ حضور: <b>${toArDigits(pres)}</b> • ❌ غياب: <b>${toArDigits(abs)}</b></span>
+        <span>💳 مدفوعات: <b>${toArDigits(pays.length)}</b></span>
+        <span>⏳ مستحقات ${toArDigits(yr)}: <b style="color:${remSum?'var(--err)':'var(--ok)'}">${remSum?remSum.toLocaleString('ar-EG')+' ج.م':'لا يوجد'}</b></span>`;
+    }
+  }
+  if(tchBox){
+    const tch=$('#pr-tch-sel').value,m=+$('#pr-tch-month').value||(new Date().getMonth()+1),y=+$('#pr-tch-year').value||new Date().getFullYear();
+    if(!tch){tchBox.innerHTML='<span class="muted">اختر مدرساً لعرض ملخص طلابه وإجمالي المبلغ الشهري</span>'}
+    else{
+      const td=teacherMonthlyData(tch,m,y);
+      tchBox.innerHTML=`
+        ${td.subjects.length?`<span>📘 المادة: <b>${esc(td.subjects.join('، '))}</b></span>`:''}
+        <span>👥 الطلاب: <b>${toArDigits(td.students.length)}</b></span>
+        <span>📚 المجاميع: <b>${toArDigits(td.tGroups.length)}</b></span>
+        <span>💰 المستلم (${esc(MONTHS[m-1])}): <b style="color:var(--ok)">${td.totalCollected.toLocaleString('ar-EG')} ج.م</b></span>`;
+    }
+  }
+}
+async function printStudentReport(studentId,year){
+  const s=getStudent(studentId);if(!s)return toast('اختر طالباً أولاً');
+  year=year||new Date().getFullYear();
+  let attList=allAttForReports().filter(a=>a.studentId===s.id);
+  if(FB.on&&navigator.onLine){
+    try{const srv=await withTimeout(Store.queryAtt({studentId:s.id}),4500);if(srv&&srv.length)attList=srv}catch(e){}
+  }
+  attList=attList.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+  const presCount=attList.filter(a=>a.status==='present').length;
+  const absCount=attList.filter(a=>a.status==='absent').length;
+  const attTotal=presCount+absCount;
+  const attRate=attTotal?Math.round((presCount/attTotal)*100):0;
+
+  const grps=studentGroups(s);
+  const unitFee=studentFee(s);
+  const pays=DB.payments.filter(p=>p.studentId===s.id).sort((a,b)=>(b.year-a.year)||(b.month-a.month));
+  const totalPaid=pays.reduce((a,p)=>a+(+p.amount||0),0);
+  const dues=studentDuesForYear(s,year);
+  const totalDues=dues.reduce((a,d)=>a+d.remaining,0);
+
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+
+  const grpSection=grps.length?`
+    <div class="prep-sec-hd ok"><span>📚 المواد الدراسية والمدرسون والمجاميع المختارة</span><span>${toArDigits(grps.length)} مجموعة</span></div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>اسم المجموعة</th><th>المادة الدراسية</th><th>اسم المدرس</th><th>الميعاد</th><th>الساعة</th><th>سعر الشهر</th></tr></thead>
+      <tbody>${grps.map((g,i)=>`<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td><span class="prep-name">${esc(g.name)}</span></td>
+        <td class="c-nw">${esc(g.subject||'—')}</td>
+        <td class="c-nw">${esc(g.teacher||'—')}</td>
+        <td class="c-nw">${esc(g.days||'—')}</td>
+        <td class="c-nw">${esc(fmtTime12Ar(g.time)||'—')}</td>
+        <td class="c-nw">${unitFee?`<span class="prep-amt">${unitFee.toLocaleString('ar-EG')} ج.م</span>`:'—'}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`
+    :`<div class="prep-sec-hd warn"><span>📚 المواد الدراسية والمدرسون</span><span>غير مسجل بمجاميع بعد</span></div>`;
+
+  const paySection=`
+    <div class="prep-sec-hd ok"><span>💳 سجل المدفوعات المسدّدة</span><span>${toArDigits(pays.length)} دفعة • ${totalPaid.toLocaleString('ar-EG')} ج.م</span></div>
+    ${pays.length?`<div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>الشهر</th><th>يوم الدفع</th><th>تاريخ الدفع</th><th>المواد / المدرسين</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
+      <tbody>${pays.map((p,i)=>`<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td class="c-nw"><b>${esc(MONTHS[p.month-1])} ${toArDigits(p.year)}</b></td>
+        <td class="c-nw">${esc(p.day||'—')}</td>
+        <td class="c-nw">${esc(toArDigits(fmtDate(p.date)))}</td>
+        <td>${esc(paidItemsSummary(p)||'—')}</td>
+        <td class="c-nw">${p.amount?`<span class="prep-amt">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>`:'—'}</td>
+        <td>${esc(p.notes||'—')}</td>
+      </tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="5">إجمالي المدفوعات المسدّدة (${toArDigits(pays.length)} شهر)</td><td class="c-nw">${totalPaid.toLocaleString('ar-EG')} ج.م</td><td></td></tr></tfoot>
+    </table></div>`:'<div class="prep-info-box" style="grid-template-columns:1fr;text-align:center;color:#627886">لا توجد مدفوعات مسجلة لهذا الطالب حتى الآن</div>'}`;
+
+  const duesSection=`
+    <div class="prep-sec-hd ${dues.length?'bad':'ok'}"><span>⏳ سجل المستحقات المتبقية لعام ${toArDigits(year)}</span><span>${dues.length?`${toArDigits(dues.length)} شهر • ${totalDues.toLocaleString('ar-EG')} ج.م`:'خالص بدون مستحقات ✅'}</span></div>
+    ${dues.length?`<div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>الشهر</th><th>الحالة</th><th>المواد / المدرسين غير المسددة</th><th>المطلوب</th><th>المدفوع</th><th>المتبقي</th></tr></thead>
+      <tbody>${dues.map((d,i)=>`<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td class="c-nw"><b>${esc(MONTHS[d.month-1])} ${toArDigits(d.year)}</b></td>
+        <td class="c-nw"><span class="prep-st ${d.status==='partial'?'warn':'bad'}">${d.status==='partial'?'متبقي جزئياً':'غير مدفوع'}</span></td>
+        <td>${esc(d.unpaidLabels.join('، ')||'اشتراك الشهر')}</td>
+        <td class="c-nw">${d.expected.toLocaleString('ar-EG')} ج.م</td>
+        <td class="c-nw">${d.paid?d.paid.toLocaleString('ar-EG')+' ج.م':'٠ ج.م'}</td>
+        <td class="c-nw"><b style="color:#b91c1c">${d.remaining.toLocaleString('ar-EG')} ج.م</b></td>
+      </tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="6">إجمالي المستحقات المتبقية على الطالب</td><td class="c-nw" style="color:#b91c1c">${totalDues.toLocaleString('ar-EG')} ج.م</td></tr></tfoot>
+    </table></div>`:'<div class="prep-total-box"><span>✅ لا توجد أي مستحقات متأخرة على الطالب لعام '+toArDigits(year)+'</span><b>٠ ج.م</b></div>'}`;
+
+  const attSection=`
+    <div class="prep-sec-hd ok"><span>📋 سجل الحضور والغياب</span><span>حضور: ${toArDigits(presCount)} • غياب: ${toArDigits(absCount)}</span></div>
+    ${attList.length?`<div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>اليوم</th><th>التاريخ</th><th>الوقت</th><th>الحالة</th></tr></thead>
+      <tbody>${attList.map((a,i)=>`<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td class="c-nw">${esc(a.day||dayNameOf(a.date))}</td>
+        <td class="c-nw">${esc(toArDigits(fmtDate(a.date)))}</td>
+        <td class="c-nw">${esc(toArDigits(a.time||'—'))}</td>
+        <td class="c-nw"><span class="prep-st ${a.status==='present'?'ok':'bad'}">${a.status==='present'?'✔ حاضر':'✖ غائب'}</span></td>
+      </tr>`).join('')}</tbody>
+    </table></div>`:'<div class="prep-info-box" style="grid-template-columns:1fr;text-align:center;color:#627886">لا يوجد سجل حضور أو غياب مسجل لهذا الطالب حتى الآن</div>'}`;
+
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">التقرير الشامل للطالب • <b>${esc(s.name)} (#${esc(s.code)})</b></div>
+        </div>
+      </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+    </div>
+    <div class="prep-info-box">
+      <div><span>اسم الطالب</span><b>${esc(s.name)}</b></div>
+      <div><span>كود الطالب</span><b style="font-family:var(--font-mono);color:#085763">${esc(s.code)}</b></div>
+      <div><span>المرحلة / الصف</span><b>${esc(gradeLabel(s))}</b></div>
+      <div><span>واتساب ولي الأمر</span><b dir="ltr" style="display:inline-block">${esc(s.parentWa||'—')}</b></div>
+      <div><span>هاتف الطالب</span><b dir="ltr" style="display:inline-block">${esc(s.phone||'—')}</b></div>
+      <div><span>بداية الاشتراك</span><b>${esc(toArDigits(subLabel(s)))}</b></div>
+    </div>
+    <div class="prep-kpis">
+      <div class="prep-kpi em">
+        <span class="k-lbl">أيام الحضور</span>
+        <span class="k-val">${toArDigits(presCount)} يوم</span>
+        <span class="k-sub">نسبة الحضور: ${toArDigits(attRate)}%</span>
+      </div>
+      <div class="prep-kpi rd">
+        <span class="k-lbl">أيام الغياب</span>
+        <span class="k-val">${toArDigits(absCount)} يوم</span>
+        <span class="k-sub">من أصل ${toArDigits(attTotal)} يوم</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">إجمالي المدفوعات</span>
+        <span class="k-val">${totalPaid.toLocaleString('ar-EG')} ج.م</span>
+        <span class="k-sub">${toArDigits(pays.length)} شهر مسدّد</span>
+      </div>
+      <div class="prep-kpi ${totalDues?'rd':'em'}">
+        <span class="k-lbl">المستحقات (${toArDigits(year)})</span>
+        <span class="k-val">${totalDues.toLocaleString('ar-EG')} ج.م</span>
+        <span class="k-sub">${dues.length?toArDigits(dues.length)+' شهر متبقي':'خالص بالكامل'}</span>
+      </div>
+    </div>
+    ${grpSection}
+    ${paySection}
+    ${duesSection}
+    ${attSection}
+    <div class="prep-ft">
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>مسؤول المتابعة</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد الإدارة</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا التقرير آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>الطالب: <b>${esc(s.name)}</b> (كود ${esc(s.code)})</span>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(()=>window.print(),180);
+}
+function printTeacherReport(teacherName,month,year){
+  if(!teacherName)return toast('اختر مدرساً أولاً');
+  const td=teacherMonthlyData(teacherName,month,year);
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+  const monthLabel=toArDigits(`${MONTHS[month-1]} ${year}`);
+  const payPct=td.students.length?Math.round((td.paidStudentsCount/td.students.length)*100):0;
+
+  const groupsTable=`
+    <div class="prep-sec-hd ok"><span>📚 مجاميع ومواعيد المدرس</span><span>${toArDigits(td.tGroups.length)} مجموعة</span></div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>اسم المجموعة</th><th>المرحلة / الصف</th><th>المادة</th><th>الميعاد</th><th>الساعة</th><th>عدد الطلاب</th></tr></thead>
+      <tbody>${td.tGroups.map((g,i)=>{
+        const c=DB.students.filter(s=>studentGroupIds(s).includes(g.id)).length;
+        return `<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td><span class="prep-name">${esc(g.name)}</span></td>
+          <td class="c-nw">${esc(gradeLabel(g))}</td>
+          <td class="c-nw">${esc(g.subject||'—')}</td>
+          <td class="c-nw">${esc(g.days||'—')}</td>
+          <td class="c-nw">${esc(fmtTime12Ar(g.time)||'—')}</td>
+          <td class="c-nw"><b>${toArDigits(c)} طالب</b></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>`;
+
+  const studentsByGrade=td.buckets.length?td.buckets.map(b=>`
+    <div class="prep-sec-hd ok"><span>🎓 ${esc(b.label)}</span><span>${toArDigits(b.rows.length)} طالب</span></div>
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المجموعة</th><th>سداد ${esc(MONTHS[month-1])}</th><th>المبلغ للمدرس</th></tr></thead>
+      <tbody>${b.rows.map((r,i)=>`<tr>
+        <td class="c-num">${toArDigits(i+1)}</td>
+        <td class="c-nw"><span class="prep-code">${esc(r.s.code)}</span></td>
+        <td><span class="prep-name">${esc(r.s.name)}</span></td>
+        <td>${esc(r.groups.map(g=>g.name).join('، '))}</td>
+        <td class="c-nw"><span class="prep-st ${r.isPaid?'ok':'bad'}">${r.isPaid?'✔ مدفوع':'⏳ لم يدفع'}</span></td>
+        <td class="c-nw">${r.isPaid?`<span class="prep-amt">${r.paidForTeacher.toLocaleString('ar-EG')} ج.م</span>`:'—'}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`).join('')
+    :'<div class="prep-info-box" style="grid-template-columns:1fr;text-align:center;color:#627886">لا يوجد طلاب مسجلون مع هذا المدرس حتى الآن</div>';
+
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">تقرير المدرس الشهري • <b>${esc(teacherName)}</b> (${esc(monthLabel)})</div>
+        </div>
+      </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+    </div>
+    <div class="prep-kpis">
+      <div class="prep-kpi">
+        <span class="k-lbl">المدرس / المادة الدراسية</span>
+        <span class="k-val">${esc(teacherName)}</span>
+        <span class="k-sub">${esc(td.subjects.join('، ')||'—')}</span>
+      </div>
+      <div class="prep-kpi sl">
+        <span class="k-lbl">عدد الطلاب المسجلين</span>
+        <span class="k-val">${toArDigits(td.students.length)} طالب</span>
+        <span class="k-sub">في ${toArDigits(td.tGroups.length)} مجموعة</span>
+      </div>
+      <div class="prep-kpi em">
+        <span class="k-lbl">المسدّدون (${esc(MONTHS[month-1])})</span>
+        <span class="k-val">${toArDigits(td.paidStudentsCount)} طالب</span>
+        <span class="k-sub">نسبة السداد: ${toArDigits(payPct)}%</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">المبلغ الشهري المستلم</span>
+        <span class="k-val">${td.totalCollected.toLocaleString('ar-EG')} ج.م</span>
+        <span class="k-sub">عن شهر ${esc(monthLabel)}</span>
+      </div>
+    </div>
+    ${groupsTable}
+    ${studentsByGrade}
+    <div class="prep-total-box">
+      <span>💰 إجمالي المبلغ الشهري المستلم من السنتر عن شهر ${esc(monthLabel)}</span>
+      <b>${td.totalCollected.toLocaleString('ar-EG')} ج.م</b>
+    </div>
+    <div class="prep-ft">
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>توقيع المدرس بالاستلام</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد إدارة السنتر</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا التقرير آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>المدرس: <b>${esc(teacherName)}</b> • الطلاب: <b>${toArDigits(td.students.length)}</b> • المبلغ: <b>${td.totalCollected.toLocaleString('ar-EG')} ج.م</b></span>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(()=>window.print(),180);
+}
+if($('#pr-st-search'))$('#pr-st-search').oninput=renderPrintRep;
+if($('#pr-st-sel'))$('#pr-st-sel').onchange=updatePrintRepPreviews;
+if($('#pr-st-year'))$('#pr-st-year').onchange=updatePrintRepPreviews;
+if($('#pr-tch-sel'))$('#pr-tch-sel').onchange=updatePrintRepPreviews;
+if($('#pr-tch-month'))$('#pr-tch-month').onchange=updatePrintRepPreviews;
+if($('#pr-tch-year'))$('#pr-tch-year').onchange=updatePrintRepPreviews;
+if($('#pr-st-btn'))$('#pr-st-btn').onclick=()=>printStudentReport($('#pr-st-sel').value,+$('#pr-st-year').value||new Date().getFullYear());
+if($('#pr-tch-btn'))$('#pr-tch-btn').onclick=()=>printTeacherReport($('#pr-tch-sel').value,+$('#pr-tch-month').value||(new Date().getMonth()+1),+$('#pr-tch-year').value||new Date().getFullYear());
 
 /* ============ Custom Arabic Date & Month Picker ============ */
 const ADP_CAL_SVG='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
