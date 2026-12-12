@@ -532,6 +532,16 @@ tbody tr:hover{background:#f4fafb}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .page-title h2{font-size:18.5px}
   .card{padding:14px}
+  #v-qscan.active{display:flex;flex-direction:column;gap:14px}
+  #v-qscan .page-title,#v-qscan .qs-modes,#v-qscan .qs-paybar,#qs-log-card{margin:0!important}
+  #v-qscan .page-title{order:0}
+  #qs-grid{display:contents}
+  #v-qscan .qs-modes{order:2}
+  #qs-paybar{order:3}
+  #qs-cam-card{order:5}
+  #qs-log-card{order:6}
+  #v-qscan.mode-pay #qs-inp-card{order:1}
+  #v-qscan.mode-att #qs-inp-card{order:4}
 }
 </style>
 </head>
@@ -844,7 +854,7 @@ tbody tr:hover{background:#f4fafb}
       </section>
 
       <!-- QUICK SCAN -->
-      <section class="view" id="v-qscan">
+      <section class="view mode-pay" id="v-qscan">
         <div class="page-title">
           <h2>⚡ مسح سريع</h2>
           <span class="today-pill" id="qs-clock"></span>
@@ -876,8 +886,8 @@ tbody tr:hover{background:#f4fafb}
           </label>
         </div>
 
-        <div class="grid g2">
-          <div class="card">
+        <div class="grid g2" id="qs-grid">
+          <div class="card" id="qs-cam-card">
             <h3>📷 المسح بكاميرا QR</h3>
             <div class="scan-box" id="qs-scanBox">
               <div class="ph" style="text-align:center;padding:20px">📷<br>اضغط "تشغيل الكاميرا" ثم وجّه كارت الطالب نحو الكاميرا</div>
@@ -891,7 +901,7 @@ tbody tr:hover{background:#f4fafb}
             </div>
             <canvas id="qs-canvas" style="display:none"></canvas>
           </div>
-          <div class="card">
+          <div class="card" id="qs-inp-card">
             <h3 id="qs-inp-title">⌨️ دفع الشهر بالاسم أو الكود أو قارئ QR</h3>
             <input class="inp" id="qs-input" placeholder="اكتب كود الطالب أو اسمه أو امسح بقارئ QR ثم Enter" style="font-size:16px;padding:14px">
             <p class="small muted" style="margin-top:6px">💡 يدعم قارئ الباركود/QR الموصل بالكمبيوتر مباشرة — ضع المؤشر هنا وامسح الكارت.</p>
@@ -900,7 +910,7 @@ tbody tr:hover{background:#f4fafb}
           </div>
         </div>
 
-        <div class="card" style="margin-top:16px">
+        <div class="card" id="qs-log-card" style="margin-top:16px">
           <div class="row" style="justify-content:space-between;margin-bottom:8px">
             <h3 style="margin:0">⚡ أحدث عمليات المسح السريع <span class="badge ok" id="qs-log-count">0</span></h3>
             <button class="btn sm sec" id="qs-clear-log">مسح القائمة</button>
@@ -4487,6 +4497,8 @@ function qsPayInfo(){
 $$('[data-qsmode]').forEach(b=>b.onclick=()=>{
   qsMode=b.dataset.qsmode;
   $$('[data-qsmode]').forEach(x=>x.classList.toggle('active',x.dataset.qsmode===qsMode));
+  $('#v-qscan').classList.toggle('mode-pay',qsMode==='pay');
+  $('#v-qscan').classList.toggle('mode-att',qsMode==='att');
   $('#qs-paybar').style.display=qsMode==='pay'?'':'none';
   $('#qs-inp-title').textContent=qsMode==='pay'?'⌨️ دفع الشهر بالاسم أو الكود أو قارئ QR':'⌨️ تسجيل الحضور بالاسم أو الكود أو قارئ QR';
   $('#qs-result').className='result';
