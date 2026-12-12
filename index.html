@@ -697,6 +697,38 @@ tbody tr:hover{background:#f4fafb}
 .prep-total-box b{font-family:var(--font-display);font-size:18px;font-weight:800;color:#15803d}
 
 /* Teachers Accounting (حساب المدرسين) */
+.ta-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ta-top-r{display:flex;align-items:center;gap:12px}
+.ta-top-ic{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border:1px solid #fcd34d;color:#b45309;display:grid;place-items:center;box-shadow:0 6px 16px rgba(180,83,9,.14)}
+.ta-top-ic svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.1}
+.ta-top-r h2{margin:0 0 2px;font-size:21px;font-weight:800;color:#0e2230;line-height:1.2}
+.ta-top-r p{margin:0;font-size:12px;color:var(--mut);font-weight:500}
+.ta-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#fff;border:1px solid #dce9ee;border-radius:16px;padding:7px 9px;box-shadow:0 4px 14px rgba(10,36,50,.05)}
+.ta-controls .csel{width:144px;flex:none}
+.ta-controls .csel-btn{min-height:40px;padding:7px 11px;border-radius:11px;background:#f7fbfc}
+.ta-controls #ta-year{width:84px;min-height:40px;padding:7px 8px;border-radius:11px;background:#f7fbfc;font-weight:800;text-align:center}
+.ta-controls #ta-open-calc{min-height:40px;padding:8px 16px;border-radius:11px;white-space:nowrap}
+.ta-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.ta-kpi{background:#fff;border:1px solid #dfebf0;border-top:3.5px solid #0d7482;border-radius:18px;padding:15px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px rgba(10,36,50,.05);transition:transform .16s ease,box-shadow .16s ease}
+.ta-kpi:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(10,36,50,.09)}
+.ta-kpi.k-gross{border-top-color:#0d7482;background:linear-gradient(180deg,#ffffff 0%,#f7fcfd 100%)}
+.ta-kpi.k-center{border-top-color:#e11d48;background:linear-gradient(180deg,#ffffff 0%,#fff8f9 100%)}
+.ta-kpi.k-net{border-top-color:#16a34a;background:linear-gradient(180deg,#ffffff 0%,#f4fcf7 100%)}
+.ta-kpi.k-pct{border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%);flex-direction:column;align-items:stretch;justify-content:center;gap:8px}
+.ta-kpi .tk-ic{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center}
+.ta-kpi .tk-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.1}
+.ta-kpi .tk-b{min-width:0;flex:1}
+.ta-kpi .tk-lbl{display:block;font-size:11.5px;font-weight:700;color:#5a7382;margin-bottom:4px}
+.ta-kpi .tk-val{display:block;font-family:var(--font-display);font-size:21px;font-weight:800;color:#0e2230;line-height:1.15;font-variant-numeric:tabular-nums}
+.ta-kpi.k-center .tk-val{color:#dc2626}
+.ta-kpi.k-net .tk-val{color:#15803d}
+.ta-pct-row{display:flex;align-items:center;gap:7px}
+.ta-pct-inp{position:relative;flex:1}
+.ta-pct-inp .inp{min-height:38px;padding:6px 10px 6px 28px;border-radius:10px;font-weight:800;text-align:center;font-size:14px;background:#fff}
+.ta-pct-inp span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:800;color:#b45309;font-size:13px;pointer-events:none}
+.ta-pct-row .btn{min-height:38px;padding:6px 14px;border-radius:10px}
+@media (max-width:1100px){.ta-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ta-controls{width:100%}.ta-controls .csel{flex:1;width:auto}.ta-controls #ta-open-calc{width:100%;justify-content:center}.ta-kpis{grid-template-columns:1fr}}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1371,31 +1403,47 @@ tbody tr:hover{background:#f4fafb}
 
       <!-- TEACHERS ACCOUNTING -->
       <section class="view" id="v-tacc">
-        <div class="page-title">
-          <h2>💰 حساب المدرسين</h2>
-          <div class="row" style="gap:8px">
-            <button type="button" class="btn gold" id="ta-open-calc">🧮 حاسبة النسبة</button>
-            <select class="inp" id="ta-month" style="width:auto">
+        <div class="ta-top">
+          <div class="ta-top-r">
+            <div class="ta-top-ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="16.5" cy="14.5" r="1.5"/></svg></div>
+            <div>
+              <h2>حساب المدرسين</h2>
+              <p>متابعة تحصيل المجاميع ونسبة السنتر وصافي مستحقات كل مدرس</p>
+            </div>
+          </div>
+          <div class="ta-controls">
+            <select class="inp" id="ta-month">
               <option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option>
               <option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option>
               <option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option>
               <option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option>
             </select>
-            <input class="inp" id="ta-year" type="number" min="2020" max="2040" dir="ltr" style="width:92px;text-align:center">
+            <input class="inp" id="ta-year" type="number" min="2020" max="2040" dir="ltr">
+            <button type="button" class="btn gold" id="ta-open-calc">🧮 حاسبة النسبة</button>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:14px">
-          <div class="grid g4">
-            <div class="pstat"><span class="small muted">إجمالي المحصّل</span><b id="ta-sum-gross">0 ج.م</b></div>
-            <div class="pstat"><span class="small muted">إجمالي حصة السنتر</span><b id="ta-sum-center" style="color:var(--err)">0 ج.م</b></div>
-            <div class="pstat"><span class="small muted">صافي مستحقات المدرسين</span><b id="ta-sum-net" style="color:var(--ok)">0 ج.م</b></div>
-            <div>
-              <label class="f">نسبة السنتر الافتراضية (%)</label>
-              <div class="row" style="gap:6px;flex-wrap:nowrap">
-                <input class="inp" id="ta-def-pct" type="number" min="0" max="100" step="0.5" placeholder="20" dir="ltr" style="text-align:center;font-weight:700">
-                <button type="button" class="btn sm sec" id="ta-save-pct">حفظ</button>
+        <div class="ta-kpis">
+          <div class="ta-kpi k-gross">
+            <div class="tk-ic t-teal"><svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">إجمالي المحصّل</span><b class="tk-val" id="ta-sum-gross">٠ ج.م</b></div>
+          </div>
+          <div class="ta-kpi k-center">
+            <div class="tk-ic t-rose"><svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">إجمالي حصة السنتر</span><b class="tk-val" id="ta-sum-center">٠ ج.م</b></div>
+          </div>
+          <div class="ta-kpi k-net">
+            <div class="tk-ic t-green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">صافي مستحقات المدرسين</span><b class="tk-val" id="ta-sum-net">٠ ج.م</b></div>
+          </div>
+          <div class="ta-kpi k-pct">
+            <span class="tk-lbl" style="margin:0">نسبة السنتر الافتراضية</span>
+            <div class="ta-pct-row">
+              <div class="ta-pct-inp">
+                <input class="inp" id="ta-def-pct" type="number" min="0" max="100" step="0.5" placeholder="20" dir="ltr">
+                <span>%</span>
               </div>
+              <button type="button" class="btn sm" id="ta-save-pct">حفظ</button>
             </div>
           </div>
         </div>
