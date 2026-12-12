@@ -711,16 +711,32 @@ tbody tr:hover{background:#f4fafb}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .page-title h2{font-size:18.5px}
   .card{padding:14px}
-  #v-qscan.active{display:flex;flex-direction:column;gap:14px}
+  #v-qscan.active{display:flex;flex-direction:column;gap:12px}
   #v-qscan .page-title,#v-qscan .qs-modes,#v-qscan .qs-paybar,#qs-log-card{margin:0!important}
   #v-qscan .page-title{order:0}
   #qs-grid{display:contents}
-  #v-qscan .qs-modes{order:2}
-  #qs-paybar{order:3}
-  #qs-cam-card{order:5}
-  #qs-log-card{order:6}
-  #v-qscan.mode-pay #qs-inp-card{order:1}
-  #v-qscan.mode-att #qs-inp-card{order:4}
+  #v-qscan .qs-modes{order:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #v-qscan .qs-mode{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 10px 12px;border-radius:18px;position:relative;overflow:hidden;border:1.5px solid #dfebf0;background:linear-gradient(160deg,#ffffff 0%,#f7fbfd 100%);box-shadow:0 6px 18px rgba(9,45,58,.06)}
+  #v-qscan .qs-mode .qmi{width:46px;height:46px;border-radius:14px;box-shadow:0 6px 14px rgba(15,35,50,.09)}
+  #v-qscan .qs-mode b{font-size:13.5px;font-weight:800;line-height:1.3;margin-bottom:2px}
+  #v-qscan .qs-mode small{font-size:10.5px;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #v-qscan .qs-mode.active::after{content:"✓";position:absolute;top:9px;left:9px;width:21px;height:21px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
+  #v-qscan .qs-mode.active.m-pay{background:linear-gradient(155deg,#ecfdf5 0%,#ffffff 78%);border-color:#22c55e;box-shadow:0 10px 24px rgba(21,128,61,.16)}
+  #v-qscan .qs-mode.active.m-pay::after{background:#16a34a}
+  #v-qscan .qs-mode.active.m-att{background:linear-gradient(155deg,#e8f8fa 0%,#ffffff 78%);border-color:#0d7482;box-shadow:0 10px 24px rgba(13,116,130,.16)}
+  #v-qscan .qs-mode.active.m-att::after{background:#0d7482}
+  #v-qscan .qs-mode:active{transform:scale(.965)}
+  #qs-paybar{order:3;border-radius:18px;padding:13px 14px;background:linear-gradient(160deg,#f2fbf6 0%,#ffffff 100%);border:1.5px solid #bbf7d0;box-shadow:0 6px 16px rgba(21,128,61,.06)}
+  #qs-cam-card{order:5;border-radius:18px}
+  #qs-log-card{order:6;border-radius:18px}
+  #v-qscan #qs-inp-card{border-radius:20px;padding:15px 14px;transition:border-color .2s ease,box-shadow .2s ease}
+  #v-qscan.mode-pay #qs-inp-card{order:1;background:linear-gradient(165deg,#f3fcf6 0%,#ffffff 56%);border:1.5px solid #a7f3d0;border-top:4px solid #16a34a;box-shadow:0 10px 26px rgba(21,128,61,.09)}
+  #v-qscan.mode-att #qs-inp-card{order:4;background:linear-gradient(165deg,#f0fafb 0%,#ffffff 56%);border:1.5px solid #a5e2ea;border-top:4px solid #0d7482;box-shadow:0 10px 26px rgba(13,116,130,.09)}
+  #v-qscan #qs-inp-title{font-size:14px;font-weight:800;margin-bottom:10px}
+  #v-qscan #qs-input{font-size:13.5px!important;padding:12px 14px!important;border-radius:14px;background:#fff;border:1.5px solid #cde0e6;box-shadow:inset 0 2px 5px rgba(15,35,50,.03)}
+  #v-qscan.mode-pay #qs-input:focus{border-color:#16a34a;box-shadow:0 0 0 3.5px rgba(22,163,74,.14)}
+  #v-qscan.mode-att #qs-input:focus{border-color:#0d7482;box-shadow:0 0 0 3.5px rgba(13,116,130,.14)}
+  #v-qscan #qs-inp-card > p.small.muted{display:none}
 }
 </style>
 </head>
