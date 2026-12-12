@@ -4843,63 +4843,102 @@ function printAttendanceReport(mode){
   const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
   const gradeTxt=d.stage&&d.grade?('الصف '+ORD[+d.grade]+' '+STAGES[d.stage].suffix):'كل الصفوف';
   const title=mode==='present'?'كشف الطلاب الحاضرين':(mode==='absent'?'كشف الطلاب الغائبين':'كشف الحضور والغياب الشامل');
+  const dateLbl=mode==='present'?'يوم وتاريخ الحضور':(mode==='absent'?'يوم وتاريخ الغياب':'يوم وتاريخ الكشف');
   const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
   const now=new Date();
   const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
   const printTime=toArDigits(timeStr(now));
-  const reportDate=toArDigits(`${dayNameOf(d.date)}، ${fmtDate(d.date)}`);
+  const reportDay=dayNameOf(d.date);
+  const reportDateOnly=toArDigits(fmtDate(d.date));
+  const reportDate=`${reportDay}، ${reportDateOnly}`;
   const rate=d.total?Math.round((d.present.length/d.total)*100):0;
+  const absRate=d.total?100-rate:0;
   const sortByGrade=(a,b)=>(a.s.stage||'').localeCompare(b.s.stage||'')||(+a.s.grade-+b.s.grade)||(+a.s.code-+b.s.code);
   const presList=d.present.slice().sort(sortByGrade);
   const absList=d.absent.slice().sort(sortByGrade);
 
   const presTable=presList.length?`
-    ${mode==='all'?`<div class="prep-sec-hd ok"><span>✅ الطلاب الحاضرون</span><span>${toArDigits(presList.length)} طالب</span></div>`:''}
+    ${mode==='all'?`<div class="prep-sec-hd ok"><span>✅ الطلاب الحاضرون — يوم وتاريخ الحضور: ${esc(reportDate)}</span><span>${toArDigits(presList.length)} طالب</span></div>`:''}
     <div class="prep-tbl-wrap">
       <table class="prep-tbl">
-        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>وقت الحضور</th><th>الطريقة</th><th>ولي الأمر</th></tr></thead>
-        <tbody>${presList.map(({s,a},i)=>`<tr>
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>يوم الحضور</th><th>تاريخ الحضور</th><th>وقت الحضور</th><th>الطريقة</th><th>ولي الأمر</th></tr></thead>
+        <tbody>${presList.map(({s,a},i)=>{const ad=a.date||d.date;return`<tr>
           <td class="c-num">${toArDigits(i+1)}</td>
           <td class="c-nw"><span class="prep-code">${esc(s.code)}</span></td>
           <td><span class="prep-name">${esc(s.name)}</span></td>
           <td class="c-nw">${esc(gradeLabel(s))}</td>
+          <td class="c-nw">${esc(a.day||dayNameOf(ad))}</td>
+          <td class="c-nw">${esc(toArDigits(fmtDate(ad)))}</td>
           <td class="c-nw">${esc(toArDigits(a.time||'—'))}</td>
           <td class="c-nw"><span class="prep-st ok">${esc(METHODS[a.method]||a.method)}</span></td>
           <td class="c-nw" dir="ltr">${esc(s.parentWa||'—')}</td>
-        </tr>`).join('')}</tbody>
+        </tr>`}).join('')}</tbody>
       </table>
     </div>`:'';
 
   const absTable=absList.length?`
-    ${mode==='all'?`<div class="prep-sec-hd bad"><span>❌ الطلاب الغائبون</span><span>${toArDigits(absList.length)} طالب</span></div>`:''}
+    ${mode==='all'?`<div class="prep-sec-hd bad"><span>❌ الطلاب الغائبون — يوم وتاريخ الغياب: ${esc(reportDate)}</span><span>${toArDigits(absList.length)} طالب</span></div>`:''}
     <div class="prep-tbl-wrap">
       <table class="prep-tbl">
-        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الحالة</th><th>ولي الأمر</th><th>ملاحظات</th></tr></thead>
-        <tbody>${absList.map(({s,rec},i)=>`<tr>
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>يوم الغياب</th><th>تاريخ الغياب</th><th>الحالة</th><th>ولي الأمر</th><th>ملاحظات</th></tr></thead>
+        <tbody>${absList.map(({s,rec},i)=>{const rd=(rec&&rec.date)||d.date;return`<tr>
           <td class="c-num">${toArDigits(i+1)}</td>
           <td class="c-nw"><span class="prep-code">${esc(s.code)}</span></td>
           <td><span class="prep-name">${esc(s.name)}</span></td>
           <td class="c-nw">${esc(gradeLabel(s))}</td>
+          <td class="c-nw">${esc((rec&&rec.day)||dayNameOf(rd))}</td>
+          <td class="c-nw">${esc(toArDigits(fmtDate(rd)))}</td>
           <td class="c-nw"><span class="prep-st ${rec?'bad':'warn'}">${rec?'غائب (معتمد)':'لم يحضر'}</span></td>
           <td class="c-nw" dir="ltr">${esc(s.parentWa||'—')}</td>
           <td>${esc(s.notes||'—')}</td>
-        </tr>`).join('')}</tbody>
+        </tr>`}).join('')}</tbody>
       </table>
     </div>`:'';
 
   const shownCount=mode==='present'?presList.length:(mode==='absent'?absList.length:d.total);
-  $('#printArea').innerHTML=`<div class="prep-sheet">
-    <div class="prep-hd">
-      <div class="prep-hd-r">
-        <div class="plg">${lgHtml}</div>
-        <div class="prep-hd-txt">
-          <h2>${esc(centerName())}</h2>
-          <div class="prep-hd-sub">${title} — <b>${esc(reportDate)}</b></div>
-        </div>
+  const kpiCards=mode==='present'?`
+      <div class="prep-kpi">
+        <span class="k-lbl">المرحلة / الصف</span>
+        <span class="k-val">${esc(stageTxt)}</span>
+        <span class="k-sub">${esc(gradeTxt)}</span>
       </div>
-      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
-    </div>
-    <div class="prep-kpis">
+      <div class="prep-kpi sl">
+        <span class="k-lbl">يوم وتاريخ الحضور</span>
+        <span class="k-val">${esc(reportDay)}</span>
+        <span class="k-sub">${esc(reportDateOnly)}</span>
+      </div>
+      <div class="prep-kpi em">
+        <span class="k-lbl">عدد الحاضرين</span>
+        <span class="k-val">${toArDigits(d.present.length)} طالب</span>
+        <span class="k-sub">من أصل ${toArDigits(d.total)} طالب</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">نسبة الحضور</span>
+        <span class="k-val">${toArDigits(rate)}%</span>
+        <span class="k-sub">الغائبون: ${toArDigits(d.absent.length)} طالب</span>
+      </div>`
+    :(mode==='absent'?`
+      <div class="prep-kpi">
+        <span class="k-lbl">المرحلة / الصف</span>
+        <span class="k-val">${esc(stageTxt)}</span>
+        <span class="k-sub">${esc(gradeTxt)}</span>
+      </div>
+      <div class="prep-kpi sl">
+        <span class="k-lbl">يوم وتاريخ الغياب</span>
+        <span class="k-val">${esc(reportDay)}</span>
+        <span class="k-sub">${esc(reportDateOnly)}</span>
+      </div>
+      <div class="prep-kpi rd">
+        <span class="k-lbl">عدد الغائبين</span>
+        <span class="k-val">${toArDigits(d.absent.length)} طالب</span>
+        <span class="k-sub">من أصل ${toArDigits(d.total)} طالب</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">نسبة الغياب</span>
+        <span class="k-val">${toArDigits(absRate)}%</span>
+        <span class="k-sub">الحاضرون: ${toArDigits(d.present.length)} طالب</span>
+      </div>`
+    :`
       <div class="prep-kpi">
         <span class="k-lbl">المرحلة / الصف</span>
         <span class="k-val">${esc(stageTxt)}</span>
@@ -4913,14 +4952,26 @@ function printAttendanceReport(mode){
       <div class="prep-kpi rd">
         <span class="k-lbl">الغائبون</span>
         <span class="k-val">${toArDigits(d.absent.length)} طالب</span>
-        <span class="k-sub">${d.total?toArDigits(100-rate):'٠'}% من الإجمالي</span>
+        <span class="k-sub">${toArDigits(absRate)}% من الإجمالي</span>
       </div>
       <div class="prep-kpi gd">
         <span class="k-lbl">نسبة الحضور</span>
         <span class="k-val">${toArDigits(rate)}%</span>
-        <span class="k-sub">إجمالي الكشف: ${toArDigits(shownCount)} طالب</span>
+        <span class="k-sub">${esc(reportDate)}</span>
+      </div>`);
+
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">${title} • ${dateLbl}: <b>${esc(reportDate)}</b></div>
+        </div>
       </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
     </div>
+    <div class="prep-kpis">${kpiCards}</div>
     ${mode==='present'?presTable:(mode==='absent'?absTable:presTable+absTable)}
     <div class="prep-ft">
       <div class="prep-sigs">
@@ -4930,7 +4981,7 @@ function printAttendanceReport(mode){
       </div>
       <div class="prep-ft-bar">
         <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
-        <span>إجمالي الكشف: <b>${toArDigits(shownCount)}</b> طالب • نسبة الحضور: <b>${toArDigits(rate)}%</b></span>
+        <span>${dateLbl}: <b>${esc(reportDate)}</b> • إجمالي الكشف: <b>${toArDigits(shownCount)}</b> طالب</span>
       </div>
     </div>
   </div>`;
