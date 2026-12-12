@@ -551,6 +551,7 @@ tbody tr:hover{background:#f4fafb}
 .prep-sec-hd{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-radius:9px;margin:12px 0 7px;font-family:var(--font-display);font-size:13px;font-weight:800;break-after:avoid}
 .prep-sec-hd.ok{background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;border-right:4px solid #16a34a}
 .prep-sec-hd.bad{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-right:4px solid #dc2626}
+.prep-sec-hd.warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a;border-right:4px solid #d97706}
 
 .prep-tbl-wrap{border:1px solid #cde0e6;border-radius:12px;overflow:hidden;margin-bottom:14px}
 .prep-tbl{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -1075,13 +1076,14 @@ tbody tr:hover{background:#f4fafb}
               <span class="badge">الإجمالي: <b id="ab-tc">0</b></span>
               <span class="badge ok">حضر: <b id="ab-pc-s">0</b></span>
               <span class="badge err">غاب: <b id="ab-ac-s">0</b></span>
-              <span class="badge warn">النسبة: <b id="ab-rate">0%</b></span>
+              <span class="badge warn">لم يسجل: <b id="ab-uc-s">0</b></span>
+              <span class="badge">النسبة: <b id="ab-rate">0%</b></span>
             </div>
             <button class="btn err sm" id="ab-commit">📝 اعتماد غياب الباقين</button>
           </div>
         </div>
 
-        <div class="grid g2">
+        <div class="grid g3">
           <div class="card">
             <h3>✅ الحاضرون <span class="badge ok" id="ab-pc">0</span></h3>
             <div class="list" id="ab-present"></div>
@@ -1089,6 +1091,10 @@ tbody tr:hover{background:#f4fafb}
           <div class="card">
             <h3>❌ الغائبون <span class="badge err" id="ab-ac">0</span></h3>
             <div class="list" id="ab-absent"></div>
+          </div>
+          <div class="card">
+            <h3>⏳ لم يسجل <span class="badge warn" id="ab-uc">0</span></h3>
+            <div class="list" id="ab-unrec"></div>
           </div>
         </div>
       </section>
@@ -4803,11 +4809,12 @@ function absentData(){
   const sts=filteredStudents(q,stage,grade).sort((a,b)=>+a.code-+b.code);
   const recs=DB.attendance.filter(a=>a.date===date);
   const pres=new Map(recs.filter(a=>a.status==='present').map(a=>[a.studentId,a]));
-  const absRec=new Set(recs.filter(a=>a.status==='absent').map(a=>a.studentId));
+  const absRec=new Map(recs.filter(a=>a.status==='absent').map(a=>[a.studentId,a]));
   return{
     date,stage,grade,total:sts.length,
     present:sts.filter(s=>pres.has(s.id)).map(s=>({s,a:pres.get(s.id)})).sort((x,y)=>x.a.ts-y.a.ts),
-    absent:sts.filter(s=>!pres.has(s.id)).map(s=>({s,rec:absRec.has(s.id)}))
+    absent:sts.filter(s=>!pres.has(s.id)&&absRec.has(s.id)).map(s=>({s,rec:absRec.get(s.id)})),
+    unrecorded:sts.filter(s=>!pres.has(s.id)&&!absRec.has(s.id)).map(s=>({s}))
   };
 }
 
@@ -4816,8 +4823,8 @@ function renderAbsent(){
   $('#ab-date').min=FB.on?FB.winStart:'';$('#ab-date').max=today();
   const d=absentData();
   const rate=d.total?Math.round((d.present.length/d.total)*100):0;
-  $('#ab-pc').textContent=d.present.length;$('#ab-ac').textContent=d.absent.length;
-  $('#ab-tc').textContent=d.total;$('#ab-pc-s').textContent=d.present.length;$('#ab-ac-s').textContent=d.absent.length;$('#ab-rate').textContent=rate+'%';
+  $('#ab-pc').textContent=d.present.length;$('#ab-ac').textContent=d.absent.length;$('#ab-uc').textContent=d.unrecorded.length;
+  $('#ab-tc').textContent=d.total;$('#ab-pc-s').textContent=d.present.length;$('#ab-ac-s').textContent=d.absent.length;$('#ab-uc-s').textContent=d.unrecorded.length;$('#ab-rate').textContent=rate+'%';
 
   $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>`<div class="it">
     <div>
@@ -4830,17 +4837,27 @@ function renderAbsent(){
     </div>
   </div>`).join(''):'<div class="empty">لا يوجد طلاب حاضرون مطابقون للبحث</div>';
 
-  $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s,rec})=>`<div class="it">
+  $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s})=>`<div class="it">
     <div>
-      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${rec?'<span class="badge err">مسجل غياب</span>':''}
+      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> <span class="badge err">غائب</span>
       <div class="small muted">${esc(gradeLabel(s))}</div>
     </div>
     <div class="row" style="flex-wrap:nowrap;gap:5px">
       <button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>
-      ${!rec?`<button class="btn sm sec" title="تأكيد الغياب" onclick="setStudentStatus('${s.id}','absent')">✖ غائب</button>`:''}
       ${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالغياب" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}
     </div>
   </div>`).join(''):'<div class="empty">🎉 لا يوجد طلاب غائبون</div>';
+
+  $('#ab-unrec').innerHTML=d.unrecorded.length?d.unrecorded.map(({s})=>`<div class="it">
+    <div>
+      <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> <span class="badge warn">لم يسجل</span>
+      <div class="small muted">${esc(gradeLabel(s))}</div>
+    </div>
+    <div class="row" style="flex-wrap:nowrap;gap:5px">
+      <button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>
+      <button class="btn sm err" title="تسجيل غياب" onclick="setStudentStatus('${s.id}','absent')">✖ غائب</button>
+    </div>
+  </div>`).join(''):'<div class="empty">✅ تم تسجيل حالة جميع الطلاب</div>';
 }
 
 function setStudentStatus(id,status){
@@ -4856,9 +4873,9 @@ function setStudentStatus(id,status){
 }
 
 $('#ab-commit').onclick=()=>{
-  const d=absentData();const todo=d.absent.filter(x=>!x.rec);
+  const d=absentData();const todo=d.unrecorded;
   if(FB.on&&d.date<FB.winStart)return toast('لا يمكن اعتماد غياب لتاريخ أقدم من '+ATT_WINDOW+' يوم');
-  if(!todo.length)return toast('لا يوجد طلاب جدد لتسجيل غيابهم');
+  if(!todo.length)return toast('لا يوجد طلاب غير مسجلين لاعتماد غيابهم');
   if(!confirm('تسجيل غياب '+todo.length+' طالب بتاريخ '+fmtDate(d.date)+'؟'))return;
   const now=new Date();
   Store.putAtt(todo.map(({s})=>({id:attId(s.id,d.date),studentId:s.id,code:s.code,name:s.name,stage:s.stage,grade:s.grade,date:d.date,day:dayNameOf(d.date),time:timeStr(now),ts:now.getTime(),method:'manual',status:'absent'})));
@@ -4882,10 +4899,11 @@ function printAttendanceReport(mode){
   const reportDateOnly=toArDigits(fmtDate(d.date));
   const reportDate=`${reportDay}، ${reportDateOnly}`;
   const rate=d.total?Math.round((d.present.length/d.total)*100):0;
-  const absRate=d.total?100-rate:0;
+  const absRate=d.total?Math.round((d.absent.length/d.total)*100):0;
   const sortByGrade=(a,b)=>(a.s.stage||'').localeCompare(b.s.stage||'')||(+a.s.grade-+b.s.grade)||(+a.s.code-+b.s.code);
   const presList=d.present.slice().sort(sortByGrade);
   const absList=d.absent.slice().sort(sortByGrade);
+  const unrecList=d.unrecorded.slice().sort(sortByGrade);
 
   const presTable=presList.length?`
     ${mode==='all'?`<div class="prep-sec-hd ok"><span>✅ الطلاب الحاضرون — يوم وتاريخ الحضور: ${esc(reportDate)}</span><span>${toArDigits(presList.length)} طالب</span></div>`:''}
@@ -4916,9 +4934,25 @@ function printAttendanceReport(mode){
           <td class="c-nw">${esc(gradeLabel(s))}</td>
           <td class="c-nw">${esc((rec&&rec.day)||dayNameOf(rd))}</td>
           <td class="c-nw">${esc(toArDigits(fmtDate(rd)))}</td>
-          <td class="c-nw"><span class="prep-st ${rec?'bad':'warn'}">${rec?'غائب (معتمد)':'لم يحضر'}</span></td>
+          <td class="c-nw"><span class="prep-st bad">غائب</span></td>
           <td>${esc(s.notes||'—')}</td>
         </tr>`}).join('')}</tbody>
+      </table>
+    </div>`:'';
+
+  const unrecTable=mode==='all'&&unrecList.length?`
+    <div class="prep-sec-hd warn"><span>⏳ طلاب لم يسجلوا حضور أو غياب — ${esc(reportDate)}</span><span>${toArDigits(unrecList.length)} طالب</span></div>
+    <div class="prep-tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>الحالة</th><th>ملاحظات</th></tr></thead>
+        <tbody>${unrecList.map(({s},i)=>`<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td class="c-nw"><span class="prep-code">${esc(s.code)}</span></td>
+          <td><span class="prep-name">${esc(s.name)}</span></td>
+          <td class="c-nw">${esc(gradeLabel(s))}</td>
+          <td class="c-nw"><span class="prep-st warn">لم يسجل</span></td>
+          <td>${esc(s.notes||'—')}</td>
+        </tr>`).join('')}</tbody>
       </table>
     </div>`:'';
 
@@ -4942,7 +4976,7 @@ function printAttendanceReport(mode){
       <div class="prep-kpi gd">
         <span class="k-lbl">نسبة الحضور</span>
         <span class="k-val">${toArDigits(rate)}%</span>
-        <span class="k-sub">الغائبون: ${toArDigits(d.absent.length)} طالب</span>
+        <span class="k-sub">الغائبون: ${toArDigits(d.absent.length)} • لم يسجل: ${toArDigits(d.unrecorded.length)}</span>
       </div>`
     :(mode==='absent'?`
       <div class="prep-kpi">
@@ -4963,7 +4997,7 @@ function printAttendanceReport(mode){
       <div class="prep-kpi gd">
         <span class="k-lbl">نسبة الغياب</span>
         <span class="k-val">${toArDigits(absRate)}%</span>
-        <span class="k-sub">الحاضرون: ${toArDigits(d.present.length)} طالب</span>
+        <span class="k-sub">الحاضرون: ${toArDigits(d.present.length)} • لم يسجل: ${toArDigits(d.unrecorded.length)}</span>
       </div>`
     :`
       <div class="prep-kpi">
@@ -4974,17 +5008,17 @@ function printAttendanceReport(mode){
       <div class="prep-kpi em">
         <span class="k-lbl">الحاضرون</span>
         <span class="k-val">${toArDigits(d.present.length)} طالب</span>
-        <span class="k-sub">من أصل ${toArDigits(d.total)} طالب</span>
+        <span class="k-sub">نسبة الحضور: ${toArDigits(rate)}%</span>
       </div>
       <div class="prep-kpi rd">
         <span class="k-lbl">الغائبون</span>
         <span class="k-val">${toArDigits(d.absent.length)} طالب</span>
-        <span class="k-sub">${toArDigits(absRate)}% من الإجمالي</span>
+        <span class="k-sub">نسبة الغياب: ${toArDigits(absRate)}%</span>
       </div>
       <div class="prep-kpi gd">
-        <span class="k-lbl">نسبة الحضور</span>
-        <span class="k-val">${toArDigits(rate)}%</span>
-        <span class="k-sub">${esc(reportDate)}</span>
+        <span class="k-lbl">لم يسجل</span>
+        <span class="k-val">${toArDigits(d.unrecorded.length)} طالب</span>
+        <span class="k-sub">من أصل ${toArDigits(d.total)} طالب</span>
       </div>`);
 
   $('#printArea').innerHTML=`<div class="prep-sheet">
@@ -4999,7 +5033,7 @@ function printAttendanceReport(mode){
       <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
     </div>
     <div class="prep-kpis">${kpiCards}</div>
-    ${mode==='present'?presTable:(mode==='absent'?absTable:presTable+absTable)}
+    ${mode==='present'?presTable:(mode==='absent'?absTable:presTable+absTable+unrecTable)}
     <div class="prep-ft">
       <div class="prep-sigs">
         <div class="prep-sig"><span>مسؤول المتابعة</span><i></i></div>
