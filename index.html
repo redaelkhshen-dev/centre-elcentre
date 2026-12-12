@@ -577,6 +577,10 @@ tbody tr:hover{background:#f4fafb}
       <span class="ni t-green"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
       المدفوعات
     </button>
+    <button class="nav-btn" data-v="prices">
+      <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+      أسعار الشهور
+    </button>
     <button class="nav-btn" data-v="reports">
       <span class="ni t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
       سجل الحضور
@@ -767,10 +771,20 @@ tbody tr:hover{background:#f4fafb}
               </div>
 
               <div class="fsec" style="margin-bottom:0">
-                <div class="fsec-h"><span class="fic t-amber"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>بداية الاشتراك والملاحظات</div>
+                <div class="fsec-h"><span class="fic t-amber"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>بداية الاشتراك وسعر الشهر والملاحظات</div>
                 <div class="grid g2">
                   <div><label class="f">اليوم <span class="req">*</span></label><select class="inp" id="f-day" required></select></div>
                   <div><label class="f">الشهر <span class="req">*</span></label><select class="inp" id="f-month" required></select></div>
+                  <div style="grid-column:1/-1">
+                    <div class="row" style="justify-content:space-between;margin-bottom:5px">
+                      <label class="f" style="margin:0">سعر الاشتراك الشهري (ج.م)</label>
+                      <span class="badge ok" id="f-fee-hint" style="display:none"></span>
+                    </div>
+                    <div class="inp-w">
+                      <span class="iic" style="color:#d97706"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+                      <input class="inp" id="f-fee" type="number" min="0" step="1" placeholder="يتم تعبئته تلقائياً من أسعار الشهور أو اكتب سعراً مخصصاً" dir="ltr" style="text-align:right">
+                    </div>
+                  </div>
                   <div style="grid-column:1/-1"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات إضافية عن الطالب..."></textarea></div>
                 </div>
               </div>
@@ -851,6 +865,18 @@ tbody tr:hover{background:#f4fafb}
             <tbody id="pay-body"></tbody>
           </table>
         </div>
+      </section>
+
+      <!-- MONTHLY PRICES -->
+      <section class="view" id="v-prices">
+        <div class="page-title">
+          <h2>🏷️ أسعار الشهور</h2>
+          <button class="btn ok" id="prices-save">💾 حفظ جميع الأسعار</button>
+        </div>
+        <div class="card" style="margin-bottom:16px;background:linear-gradient(120deg,#f5fbfc,#fff);border-color:var(--pri-b)">
+          <p class="small" style="color:#2b4757">حدّد سعر الاشتراك الشهري لكل مرحلة وصف دراسي. يتم تطبيق السعر تلقائياً عند <b>إضافة طالب جديد</b> وعند تسجيل الدفع في <b>المدفوعات</b> و<b>المسح السريع</b>، مع إمكانية تعديل سعر أي طالب بشكل فردي.</p>
+        </div>
+        <div class="grid g3" id="prices-grid"></div>
       </section>
 
       <!-- QUICK SCAN -->
@@ -1071,6 +1097,7 @@ tbody tr:hover{background:#f4fafb}
   <!-- Mobile More Sheet -->
   <div class="mob-more" id="mob-more">
     <button data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
+    <button data-v="prices"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>أسعار الشهور</button>
     <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل الحضور</button>
     <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات والنسخ</button>
   </div>
@@ -3929,7 +3956,7 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
-const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
+const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',reports:'سجل الحضور والغياب',settings:'الإعدادات والنسخ'};
 let currentView='dash';
 function go(v){
   if(v==='add'){go('students');showStudentForm(false);return}
@@ -3937,7 +3964,7 @@ function go(v){
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#mob-more'))$('#mob-more').classList.remove('show');
-  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','reports','settings'].includes(v));
+  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','prices','reports','settings'].includes(v));
   if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
@@ -3951,6 +3978,61 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
 });
 
+function gradePrice(stage,grade){
+  const p=(DB.settings&&DB.settings.prices)||{};
+  return +p[stage+'_'+grade]||0;
+}
+function studentFee(s){
+  if(!s)return 0;
+  return +s.monthlyFee>0?+s.monthlyFee:gradePrice(s.stage,s.grade);
+}
+function renderPrices(){
+  const grid=$('#prices-grid');if(!grid)return;
+  const stgTone={primary:'t-green',prep:'t-blue',secondary:'t-teal'};
+  grid.innerHTML=Object.entries(STAGES).map(([k,v])=>{
+    let rows='';
+    for(let i=1;i<=v.grades;i++){
+      const val=gradePrice(k,i);
+      const cnt=DB.students.filter(s=>s.stage===k&&+s.grade===i).length;
+      rows+=`<div class="it" style="padding:10px 4px;gap:10px">
+        <div style="flex:1;min-width:0">
+          <b style="font-size:13.5px">الصف ${ORD[i]} ${v.suffix}</b>
+          <div class="small muted">${cnt} طالب</div>
+        </div>
+        <div class="row" style="flex-wrap:nowrap;gap:6px;width:136px">
+          <input class="inp" type="number" min="0" step="1" data-pkey="${k}_${i}" value="${val||''}" placeholder="0" dir="ltr" style="text-align:center;padding:8px 10px;font-weight:700">
+          <span class="small muted" style="white-space:nowrap">ج.م</span>
+        </div>
+      </div>`;
+    }
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h3 style="margin:0"><span class="ni ${stgTone[k]||'t-teal'}" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>${v.full}</h3>
+      </div>
+      <div class="row" style="gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)">
+        <input class="inp" type="number" min="0" step="1" id="pbulk-${k}" placeholder="سعر موحّد للمرحلة" dir="ltr" style="flex:1;padding:7px 10px;font-size:12.5px;text-align:right">
+        <button type="button" class="btn sm sec" onclick="applyStageBulkPrice('${k}')">تطبيق</button>
+      </div>
+      <div class="list">${rows}</div>
+    </div>`;
+  }).join('');
+}
+function applyStageBulkPrice(stage){
+  const v=+$('#pbulk-'+stage).value;
+  if(!v&&v!==0)return;
+  $$('#prices-grid input[data-pkey^="'+stage+'_"]').forEach(inp=>inp.value=v||'');
+  toast('تم تعبئة سعر '+STAGES[stage].full+' — اضغط "حفظ جميع الأسعار" للتأكيد');
+}
+$('#prices-save').onclick=()=>{
+  const prices={};
+  $$('#prices-grid input[data-pkey]').forEach(inp=>{
+    const v=+inp.value||0;
+    if(v>0)prices[inp.dataset.pkey]=v;
+  });
+  Store.saveSettings({prices});
+  toast('✅ تم حفظ أسعار الشهور بنجاح');
+};
+
 function render(){
   applyBrand();
   if(typeof syncAllArDates==='function')syncAllArDates();
@@ -3962,6 +4044,7 @@ function render(){
   if(currentView==='qscan'&&typeof renderQsLog==='function')renderQsLog();
   if(currentView==='att')renderAbsent();
   if(currentView==='payments')renderPayments();
+  if(currentView==='prices')renderPrices();
   if(currentView==='reports')renderReports();
   if(currentView==='settings')renderSettings();
 }
@@ -3984,25 +4067,40 @@ $('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').va
  $('#pay-year').value=String(y);
  $('#qs-month').value=String(m);
  $('#qs-year').value=String(y);
- const la=localStorage.getItem('centerSystem_lastAmt')||'';
- if(la)$('#qs-amt').value=la;
 })();
 
+function updateFeeHint(stage,grade,autoFill){
+  const hint=$('#f-fee-hint'),feeInp=$('#f-fee');
+  if(!hint||!feeInp)return;
+  const gp=stage&&grade?gradePrice(stage,grade):0;
+  if(gp>0){
+    hint.textContent='سعر الصف: '+gp+' ج.م';
+    hint.style.display='';
+    if(autoFill)feeInp.value=String(gp);
+  }else{
+    hint.style.display='none';
+    if(autoFill&&!$('#f-id').value)feeInp.value='';
+  }
+}
 function setFormStage(stage,grade){
   $('#f-stage').value=stage||'';
   $$('#stage-pills .pill-opt').forEach(b=>b.classList.toggle('active',b.dataset.st===stage));
   fillGradeSelect($('#f-grade'),stage,'— اختر الصف —');
   const box=$('#grade-pills');
-  if(!stage||!STAGES[stage]){box.innerHTML='<span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span>';$('#f-grade').value='';updateCardPreview();return}
+  if(!stage||!STAGES[stage]){box.innerHTML='<span class="small muted">اختر المرحلة أولاً لعرض الصفوف</span>';$('#f-grade').value='';updateFeeHint('','',false);updateCardPreview();return}
   const s=STAGES[stage];let h='';
-  for(let i=1;i<=s.grades;i++)h+=`<button type="button" class="pill-opt" data-gr="${i}">${ORD[i]}</button>`;
+  for(let i=1;i<=s.grades;i++){
+    const gp=gradePrice(stage,i);
+    h+=`<button type="button" class="pill-opt" data-gr="${i}"><div>${ORD[i]}</div>${gp?`<div style="font-size:11px;opacity:.82;margin-top:2px">${gp} ج.م</div>`:''}</button>`;
+  }
   box.innerHTML=h;
-  box.querySelectorAll('.pill-opt').forEach(b=>b.onclick=()=>setFormGrade(b.dataset.gr));
-  if(grade)setFormGrade(String(grade));else{$('#f-grade').value='';updateCardPreview()}
+  box.querySelectorAll('.pill-opt').forEach(b=>b.onclick=()=>setFormGrade(b.dataset.gr,true));
+  if(grade)setFormGrade(String(grade),false);else{$('#f-grade').value='';updateFeeHint(stage,'',false);updateCardPreview()}
 }
-function setFormGrade(grade){
+function setFormGrade(grade,autoFill){
   $('#f-grade').value=grade||'';
   $$('#grade-pills .pill-opt').forEach(b=>b.classList.toggle('active',b.dataset.gr===String(grade)));
+  updateFeeHint($('#f-stage').value,grade,!!autoFill);
   updateCardPreview();
 }
 $$('#stage-pills .pill-opt').forEach(b=>b.onclick=()=>setFormStage(b.dataset.st,''));
@@ -4090,7 +4188,7 @@ $('#f-back').onclick=hideStudentForm;
 $('#f-cancel').onclick=hideStudentForm;
 
 function resetForm(){
-  $('#st-form').reset();$('#f-id').value='';
+  $('#st-form').reset();$('#f-id').value='';$('#f-fee').value='';
   const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;
   setFormStage('','');
   const d=new Date();$('#f-day').value=d.getDate();$('#f-month').value=d.getMonth()+1;
@@ -4104,6 +4202,7 @@ function editStudent(id){
   $('#f-id').value=s.id;$('#f-name').value=s.name;$('#f-code').value=s.code;$('#f-code-badge').textContent=s.code;
   $('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
   setFormStage(s.stage,s.grade);
+  $('#f-fee').value=studentFee(s)||'';
   $('#f-day').value=s.subDay||'';$('#f-month').value=s.subMonth||'';$('#f-notes').value=s.notes||'';
   $('#form-title').textContent='تعديل بيانات الطالب';$('#f-submit').textContent='💾 حفظ التعديلات';
   updateCardPreview();if(typeof syncAllArSelects==='function')syncAllArSelects();closeModal();
@@ -4114,7 +4213,9 @@ $('#st-form').onsubmit=async e=>{
   const wa=toLatinDigits($('#f-wa').value).replace(/[^\d+]/g,''),phone=toLatinDigits($('#f-phone').value).replace(/[^\d+]/g,'');
   if(!name)return toast('اكتب اسم الطالب');
   if(wa.replace(/\D/g,'').length<8)return toast('رقم واتساب ولي الأمر غير صحيح');
-  const data={name,parentWa:wa,phone,stage:$('#f-stage').value,grade:+$('#f-grade').value,subDay:+$('#f-day').value,subMonth:+$('#f-month').value,notes:$('#f-notes').value.trim()};
+  const stage=$('#f-stage').value,grade=+$('#f-grade').value;
+  const feeVal=+$('#f-fee').value||gradePrice(stage,grade)||0;
+  const data={name,parentWa:wa,phone,stage,grade,subDay:+$('#f-day').value,subMonth:+$('#f-month').value,monthlyFee:feeVal,notes:$('#f-notes').value.trim()};
   if(!data.stage||!data.grade)return toast('اختر المرحلة والصف الدراسي');
   const dup=DB.students.find(s=>s.id!==id&&norm(s.name)===norm(name)&&waNumber(s.parentWa)===waNumber(wa));
   if(dup&&!confirm('يوجد طالب بنفس الاسم ورقم ولي الأمر (كود '+dup.code+'). هل تريد الحفظ على أي حال؟'))return;
@@ -4177,7 +4278,7 @@ function openPayModal(studentId){
   const month=+$('#pay-month').value,year=+$('#pay-year').value,mk=payMonthKey();
   const ex=DB.payments.find(p=>p.id===payId(studentId,mk));
   const defDate=ex?ex.date:today();
-  const defAmt=ex?ex.amount:(localStorage.getItem('centerSystem_lastAmt')||'');
+  const defAmt=ex?ex.amount:(studentFee(s)||localStorage.getItem('centerSystem_lastAmt')||'');
   openModal(`<div class="mh"><h3>💵 ${ex?'تعديل دفع':'تسجيل دفع'} شهر ${MONTHS[month-1]} ${year}</h3><button class="x" onclick="closeModal()">✕</button></div>
   <div class="fsec" style="margin-bottom:14px">
     <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span>
@@ -4553,7 +4654,7 @@ function qsProcessStudent(st,method){
       <a class="btn wa sm" target="_blank" href="${waLink(st.parentWa,payReceiptMsg(st,exPay))}">💬 إرسال الإيصال</a>`);
     return false;
   }
-  const amt=+$('#qs-amt').value||0,notes=$('#qs-notes').value.trim();
+  const amt=+$('#qs-amt').value||studentFee(st)||0,notes=$('#qs-notes').value.trim();
   if(amt)localStorage.setItem('centerSystem_lastAmt',String(amt));
   const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month,year,monthKey:mk,amount:amt,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),notes};
   Store.putPayment(payRec);
