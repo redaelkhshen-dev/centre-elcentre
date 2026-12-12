@@ -759,6 +759,9 @@ tbody tr:hover{background:#f4fafb}
 .rp-mth{display:inline-block;padding:3px 9px;border-radius:8px;background:#f3f7f9;border:1px solid #e1ebf0;color:#47606e;font-size:11.5px;font-weight:700;white-space:nowrap}
 .rp-del{width:32px;height:32px;padding:0;justify-content:center;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#dc2626}
 .rp-del:hover{background:#dc2626;border-color:#dc2626;color:#fff}
+.rp-av.part{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.pay-amt-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;font-family:var(--font-display);font-size:12.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pay-amt-exp{display:inline-block;padding:3px 9px;border-radius:999px;background:#f4f8fa;border:1px solid #dde8ee;color:#526d7c;font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1222,42 +1225,79 @@ tbody tr:hover{background:#f4fafb}
 
       <!-- PAYMENTS -->
       <section class="view" id="v-payments">
-        <div class="page-title">
-          <h2>المدفوعات والاشتراكات</h2>
-          <div class="row">
-            <button class="btn" id="pay-print">🖨️ طباعة كشف الدافعين</button>
-            <button class="btn ok" id="pay-export">⬇️ تصدير Excel</button>
-          </div>
-        </div>
-
-        <div class="grid g4" style="margin-bottom:16px">
-          <div class="card pstat"><div class="pi t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><b id="pay-s-total">0</b><span>إجمالي الطلاب</span></div></div>
-          <div class="card pstat"><div class="pi t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><b id="pay-s-paid">0</b><span>دفعوا الشهر</span></div></div>
-          <div class="card pstat"><div class="pi t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><b id="pay-s-unpaid">0</b><span>لم يدفعوا بعد</span></div></div>
-          <div class="card pstat"><div class="pi t-amber"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b id="pay-s-sum">0</b><span>إجمالي المحصّل (ج.م)</span></div></div>
-        </div>
-
-        <div class="card" style="margin-bottom:14px">
-          <div class="grid g2" style="margin-bottom:10px">
-            <div>
-              <label class="f">الشهر والسنة</label>
-              <button type="button" class="adp-trigger" id="pay-my-btn"></button>
-              <input type="hidden" id="pay-month"><input type="hidden" id="pay-year">
+        <div class="ta-top">
+          <div class="ta-top-r">
+            <div class="ta-top-ic" style="background:linear-gradient(135deg,#dcfce7 0%,#bbf7d0 100%);border-color:#86efac;color:#15803d;box-shadow:0 6px 16px rgba(21,128,61,.15)">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
             </div>
-            <div><label class="f">الحالة</label><select class="inp" id="pay-status"><option value="">الكل</option><option value="paid">دفعوا فقط</option><option value="unpaid">لم يدفعوا</option></select></div>
+            <div>
+              <h2>المدفوعات والاشتراكات</h2>
+              <p>متابعة تحصيل اشتراكات الطلاب شهرياً وإصدار الإيصالات وإرسالها عبر واتساب</p>
+            </div>
           </div>
+          <div class="row" style="gap:8px">
+            <button class="btn sec" id="pay-print" type="button">🖨️ طباعة كشف الدافعين</button>
+            <button class="btn ok" id="pay-export" type="button">⬇️ تصدير Excel</button>
+          </div>
+        </div>
+
+        <div class="rp-kpis">
+          <div class="ta-kpi k-gross">
+            <div class="tk-ic t-teal"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">إجمالي الطلاب</span><b class="tk-val" id="pay-s-total">٠</b></div>
+          </div>
+          <div class="ta-kpi k-net">
+            <div class="tk-ic t-green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="tk-b">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="tk-lbl" style="margin:0">دفعوا الشهر</span><span class="small" id="pay-s-rate" style="font-weight:800;color:#15803d">٠%</span></div>
+              <b class="tk-val" id="pay-s-paid">٠</b>
+              <div class="rp-prog"><i id="pay-s-bar" style="width:0%"></i></div>
+            </div>
+          </div>
+          <div class="ta-kpi k-center">
+            <div class="tk-ic t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">لم يدفعوا بعد</span><b class="tk-val" id="pay-s-unpaid">٠</b></div>
+          </div>
+          <div class="ta-kpi" style="border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)">
+            <div class="tk-ic t-amber"><svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
+            <div class="tk-b"><span class="tk-lbl">إجمالي المحصّل</span><b class="tk-val" style="color:#b45309"><span id="pay-s-sum">٠</span> <span style="font-size:13px;font-weight:700">ج.م</span></b></div>
+          </div>
+        </div>
+
+        <div class="rp-filter-card">
+          <div class="rp-presets">
+            <div class="rp-preset-list" id="pay-st-tabs">
+              <button type="button" class="rp-pre active" data-pst="">الكل</button>
+              <button type="button" class="rp-pre" data-pst="paid">✅ دفعوا فقط</button>
+              <button type="button" class="rp-pre" data-pst="unpaid">⏳ لم يدفعوا بعد</button>
+            </div>
+            <div class="row" style="gap:8px;align-items:center">
+              <div style="min-width:170px">
+                <button type="button" class="adp-trigger" id="pay-my-btn" style="min-height:36px;padding:5px 11px"></button>
+                <input type="hidden" id="pay-month"><input type="hidden" id="pay-year">
+              </div>
+              <button type="button" class="btn sm ghost" id="pay-reset" style="color:var(--mut)">🔄 مسح الفلاتر</button>
+            </div>
+          </div>
+          <select id="pay-status" style="display:none"><option value="">الكل</option><option value="paid">دفعوا فقط</option><option value="unpaid">لم يدفعوا</option></select>
           <div class="grid g3">
             <select class="inp" id="pay-stage"><option value="">كل المراحل</option></select>
             <select class="inp" id="pay-grade"><option value="">كل الصفوف</option></select>
-            <input class="inp" id="pay-search" placeholder="🔍 بحث بالاسم أو الكود">
+            <input class="inp" id="pay-search" placeholder="🔍 بحث سريع بالاسم أو الكود...">
           </div>
         </div>
 
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>الكود</th><th>اسم الطالب</th><th>المرحلة / الصف</th><th>بداية الاشتراك</th><th>حالة الشهر</th><th>يوم وتاريخ الدفع</th><th>المبلغ</th><th>إجراءات</th></tr></thead>
-            <tbody id="pay-body"></tbody>
-          </table>
+        <div class="rp-tbl-card">
+          <div class="rp-tbl-hd">
+            <b id="pay-tbl-title">💳 كشف الاشتراكات</b>
+            <span class="badge" id="pay-shown-badge">٠ طالب</span>
+          </div>
+          <div class="rp-tbl-wrap">
+            <table>
+              <thead><tr><th>الطالب والمدرس</th><th>الصف والاشتراك</th><th>حالة الشهر</th><th>تاريخ الدفع</th><th>المبلغ</th><th>إجراءات</th></tr></thead>
+              <tbody id="pay-body"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -5287,10 +5327,16 @@ function paymentViewData(){
 }
 function renderPayments(){
   const d=paymentViewData();
-  $('#pay-s-total').textContent=d.allRows.length;
-  $('#pay-s-paid').textContent=d.paidRows.length;
-  $('#pay-s-unpaid').textContent=d.allRows.length-d.paidRows.length;
+  const tot=d.allRows.length,paid=d.paidRows.length,unpaid=tot-paid;
+  const rate=tot?Math.round((paid/tot)*100):0;
+  $('#pay-s-total').textContent=toArDigits(tot);
+  $('#pay-s-paid').textContent=toArDigits(paid);
+  $('#pay-s-unpaid').textContent=toArDigits(unpaid);
   $('#pay-s-sum').textContent=d.sum.toLocaleString('ar-EG');
+  if($('#pay-s-rate'))$('#pay-s-rate').textContent=toArDigits(rate)+'%';
+  if($('#pay-s-bar'))$('#pay-s-bar').style.width=rate+'%';
+  if($('#pay-tbl-title'))$('#pay-tbl-title').textContent=`💳 كشف اشتراكات شهر ${MONTHS[(d.month||1)-1]} ${toArDigits(d.year||new Date().getFullYear())}`;
+  if($('#pay-shown-badge'))$('#pay-shown-badge').textContent=`${toArDigits(d.rows.length)} طالب`;
   $('#pay-body').innerHTML=d.rows.length?d.rows.map(({s,p})=>{
     const info=paymentStatusInfo(s,p);
     const paidSum=p?paidItemsSummary(p):'';
@@ -5298,30 +5344,52 @@ function renderPayments(){
       ?info.grps.map(g=>{const sub=g.subject||g.name||'',tch=g.teacher||'';return sub&&tch?`${sub} (${tch})`:(tch||sub)}).filter(Boolean).join('، ')
       :'';
     const tchLine=paidSum||grpSum;
+    const av=esc((s.name||'ط').trim()[0]||'ط');
+    const avCls=p?(info.isPartial?' part':''):' abs';
     const stBadge=p
       ?(info.isPartial
         ?`<span class="badge warn">🟡 جزئي (${toArDigits(info.paidCount)}/${toArDigits(info.grps.length)})</span>`
         :`<span class="badge ok">✅ مدفوع${info.grps.length>1?' ('+toArDigits(info.grps.length)+'/'+toArDigits(info.grps.length)+')':''}</span>`)
-      :`<span class="badge err">⏳ لم يدفع</span>${info.grps.length>1?`<div class="small muted" style="margin-top:2px">${toArDigits(info.grps.length)} مدرسين • ${toArDigits(info.fullTotal)} ج.م</div>`:''}`;
+      :`<span class="badge err">⏳ لم يدفع</span>${info.grps.length>1?`<div class="small muted" style="margin-top:3px">${toArDigits(info.grps.length)} مدرسين</div>`:''}`;
     const amtCell=p&&p.amount
-      ?`<b>${Number(p.amount).toLocaleString('ar-EG')} ج.م</b>${info.isPartial&&info.fullTotal?`<div class="small muted">من ${info.fullTotal.toLocaleString('ar-EG')} ج.م</div>`:''}`
-      :(info.fullTotal?`<span class="small muted">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'—');
+      ?`<span class="pay-amt-pill">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>${info.isPartial&&info.fullTotal?`<div class="small muted" style="margin-top:3px">من ${info.fullTotal.toLocaleString('ar-EG')} ج.م</div>`:''}`
+      :(info.fullTotal?`<span class="pay-amt-exp">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'<span class="muted">—</span>');
     return `<tr>
-    <td class="code">${esc(s.code)}</td>
-    <td><b>${esc(s.name)}</b>${tchLine?`<div class="small muted" style="margin-top:2px">👨‍🏫 ${esc(tchLine)}</div>`:''}</td>
-    <td>${esc(gradeLabel(s))}</td>
-    <td>${esc(subLabel(s))}</td>
+    <td><div class="rp-st-cell">
+      <span class="rp-av${avCls}">${av}</span>
+      <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
+        <b>${esc(s.name)}</b>
+        <small>#${toArDigits(s.code)}${tchLine?` • 👨‍🏫 ${esc(tchLine)}`:''}</small>
+      </button>
+    </div></td>
+    <td>
+      <span class="badge" style="white-space:nowrap">${esc(gradeLabel(s))}</span>
+      <div class="small muted" style="margin-top:3px">📅 ${esc(toArDigits(subLabel(s)))}</div>
+    </td>
     <td>${stBadge}</td>
-    <td>${p?`<b>${esc(p.day)}</b> ${esc(fmtDate(p.date))}`:'—'}</td>
+    <td>${p?`<div class="rp-dt"><b>${esc(p.day||'')}</b><small>${esc(toArDigits(fmtDate(p.date)))}</small></div>`:'<span class="muted">—</span>'}</td>
     <td>${amtCell}</td>
     <td><div class="row" style="flex-wrap:nowrap;gap:4px">
       ${p
-        ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm sec" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
+        ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
         :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`}
     </div></td></tr>`;
   }).join('')
-    :`<tr><td colspan="8" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
+    :`<tr><td colspan="6" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
 }
+$$('#pay-st-tabs .rp-pre').forEach(b=>b.onclick=()=>{
+  $('#pay-status').value=b.dataset.pst;
+  $$('#pay-st-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+  renderPayments();
+});
+if($('#pay-reset'))$('#pay-reset').onclick=()=>{
+  $('#pay-status').value='';$('#pay-stage').value='';
+  fillGradeSelect($('#pay-grade'),'','كل الصفوف');
+  $('#pay-search').value='';
+  $$('#pay-st-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x.dataset.pst===''));
+  if(typeof syncAllArSelects==='function')syncAllArSelects();
+  renderPayments();
+};
 ['#pay-month','#pay-year','#pay-status','#pay-grade'].forEach(s=>$(s).onchange=renderPayments);
 $('#pay-search').oninput=renderPayments;
 
