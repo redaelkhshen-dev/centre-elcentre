@@ -4641,16 +4641,12 @@ function renderStudents(){
   const teacher=$('#st-teacher')?$('#st-teacher').value:'';
   const list=filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,teacher).sort((a,b)=>+a.code-+b.code);
   $('#st-count').textContent=teacher||$('#st-search').value||$('#st-stage').value||$('#st-grade').value?`${list.length} / ${DB.students.length}`:DB.students.length;
-  $('#st-body').innerHTML=list.length?list.map(s=>{
-    const grps=studentGroups(s);
-    const grpTag=grps.length?`<div class="row" style="gap:4px;margin-top:4px">${grps.map(g=>`<span class="badge" style="font-size:10.5px;padding:2px 7px">📚 ${esc(g.subject||g.name)}${g.teacher?' • '+esc(g.teacher):''}</span>`).join('')}</div>`:'';
-    return `<tr>
+  $('#st-body').innerHTML=list.length?list.map(s=>`<tr>
     <td class="code">${esc(s.code)}</td><td><b>${esc(s.name)}</b>${s.notes?' <span title="'+esc(s.notes)+'">📝</span>':''}</td>
-    <td>${esc(gradeLabel(s))}${grpTag}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'—')}</td>
+    <td>${esc(gradeLabel(s))}</td><td dir="ltr" style="text-align:right">${esc(s.phone||'—')}</td>
     <td><a href="${waLink(s.parentWa,'')}" target="_blank" style="color:var(--ok);text-decoration:none" dir="ltr">🟢 ${esc(s.parentWa)}</a></td>
     <td>${esc(subLabel(s))}</td>
-    <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm sec" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`;
-  }).join('')
+    <td><div class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" onclick="showStudent('${s.id}')">👁 عرض</button><button class="btn sm sec" onclick="editStudent('${s.id}')">✏️</button><button class="btn sm sec" onclick="delStudent('${s.id}')">🗑</button></div></td></tr>`).join('')
     :`<tr><td colspan="7" class="empty">${DB.students.length?'لا توجد نتائج':'لا يوجد طلاب بعد — اضغط "➕ إضافة طالب جديد" للبدء'}</td></tr>`;
 }
 $('#st-search').oninput=renderStudents;$('#st-grade').onchange=renderStudents;
