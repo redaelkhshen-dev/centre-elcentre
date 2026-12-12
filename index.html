@@ -3434,6 +3434,29 @@ function defaultDB(){return{students:[],attendance:[],payments:[],settings:{cent
 function loadDB(){try{const d=JSON.parse(localStorage.getItem(LS_KEY));if(d&&Array.isArray(d.students)){d.settings=Object.assign(defaultDB().settings,d.settings||{});d.attendance=d.attendance||[];d.payments=d.payments||[];return d}}catch(e){}return defaultDB()}
 let DB=defaultDB();
 function save(){if(FB.on)return;try{localStorage.setItem(LS_KEY,JSON.stringify(DB))}catch(e){alert('تعذر حفظ البيانات! قد تكون مساحة التخزين ممتلئة.')}}
+const LS_MIRROR='centerSystem_mirror',LS_OUTBOX='centerSystem_outbox';
+let _mirT=null;
+function saveMirror(){
+  clearTimeout(_mirT);
+  _mirT=setTimeout(()=>{try{localStorage.setItem(LS_MIRROR,JSON.stringify(DB))}catch(e){}},250);
+}
+function loadMirror(){
+  try{const d=JSON.parse(localStorage.getItem(LS_MIRROR));if(d&&Array.isArray(d.students)){d.settings=Object.assign(defaultDB().settings,d.settings||{});d.attendance=d.attendance||[];d.payments=d.payments||[];return d}}catch(e){}
+  return loadDB();
+}
+function getOutbox(){try{const a=JSON.parse(localStorage.getItem(LS_OUTBOX));return Array.isArray(a)?a:[]}catch(e){return []}}
+function pushOutbox(ops){
+  if(!ops||!ops.length)return;
+  const q=getOutbox();
+  ops.forEach(op=>{
+    const key=op.path.join('/');
+    const idx=q.findIndex(x=>x.path.join('/')===key);
+    if(idx>=0)q[idx]=op;else q.push(op);
+  });
+  try{localStorage.setItem(LS_OUTBOX,JSON.stringify(q))}catch(e){}
+  renderSync();
+}
+function clearOutbox(){try{localStorage.removeItem(LS_OUTBOX)}catch(e){}}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 
 /* ============ Helpers ============ */
@@ -3499,7 +3522,7 @@ function checkGate(){
 }
 
 /* ============ Firebase layer ============ */
-const FB={on:false,ready:false,db:null,auth:null,m:{},unsub:[],winStart:'',got:{},pending:false,cache:false,older:null};
+const FB={on:false,ready:false,db:null,auth:null,m:{},unsub:[],winStart:'',got:{},pending:false,cache:false,older:null,offlineCfg:null,reconnecting:false};
 function fbConfig(){
   if(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey)return{cfg:window.FIREBASE_CONFIG,src:'file'};
   try{const c=JSON.parse(localStorage.getItem(LS_CFG));if(c&&c.apiKey)return{cfg:c,src:'local'}}catch(e){}
@@ -3521,24 +3544,49 @@ function gate(mode,msg){
   if(msg)$('#gate-msg').textContent=msg;
   if(mode==='login')setTimeout(()=>$('#lg-pass').focus(),50);
 }
+async function flushOutbox(){
+  if(!FB.on||!navigator.onLine)return;
+  const q=getOutbox();if(!q.length)return;
+  try{
+    await batchWrite(q);
+    clearOutbox();renderSync();
+    toast('☁️ تمت مزامنة '+q.length+' تعديل محفوظ بدون إنترنت');
+  }catch(e){console.error('Outbox sync deferred:',e)}
+}
 async function fbInit(cfg){
-  gate('loading','جاري الاتصال بقاعدة البيانات...');
+  FB.offlineCfg=cfg;
+  const silentReconnect=FB.reconnecting;
+  if(!silentReconnect)gate('loading',navigator.onLine?'جاري الاتصال بقاعدة البيانات...':'جاري التشغيل في وضع بدون إنترنت...');
+  DB=loadMirror();
   try{
     const G='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
-    const [appM,authM,fsM]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
+    const loadP=Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
+    const [appM,authM,fsM]=await withTimeout(loadP,navigator.onLine?12000:3500);
     FB.m=Object.assign({},authM,fsM);
-    const app=appM.initializeApp(cfg);
+    const app=appM.getApps().length?appM.getApps()[0]:appM.initializeApp(cfg);
     FB.auth=authM.getAuth(app);
-    try{FB.db=fsM.initializeFirestore(app,{localCache:fsM.persistentLocalCache({tabManager:fsM.persistentMultipleTabManager()})})}
-    catch(e){FB.db=fsM.getFirestore(app)}
-    FB.on=true;DB=defaultDB();
-    // Try anonymous auth silently if enabled in Firebase Authentication
-    try{if(!FB.auth.currentUser)await withTimeout(authM.signInAnonymously(FB.auth),4000)}catch(e){}
+    if(!FB.db){
+      try{FB.db=fsM.initializeFirestore(app,{localCache:fsM.persistentLocalCache({tabManager:fsM.persistentMultipleTabManager()})})}
+      catch(e){FB.db=fsM.getFirestore(app)}
+    }
+    FB.on=true;FB.reconnecting=false;
+    if(navigator.onLine){
+      try{if(!FB.auth.currentUser)await withTimeout(authM.signInAnonymously(FB.auth),4000)}catch(e){}
+    }
+    await flushOutbox();
     startListeners();
+    setTimeout(()=>{if(!FB.ready){FB.ready=true;checkGate();renderSync()}},navigator.onLine?6000:2000);
     renderSync();
   }catch(e){
     console.error(e);
-    gate('error','تعذر الاتصال بـ Firebase. تأكد من الاتصال بالإنترنت (مطلوب أول مرة فقط) ثم أعد المحاولة.');
+    FB.reconnecting=false;
+    // Always allow full offline work from local mirror + outbox instead of locking the user out
+    FB.on=false;DB=loadMirror();
+    if(!silentReconnect){
+      checkGate();
+      toast('📴 وضع بدون إنترنت — يتم حفظ كل البيانات محلياً وسيتم رفعها عند عودة الاتصال',4200);
+    }
+    renderSync();
   }
 }
 function stopListeners(){FB.unsub.forEach(u=>{try{u()}catch(e){}});FB.unsub=[];FB.ready=false}
@@ -3548,7 +3596,7 @@ function fbErr(e){
   console.error(e);
   if(e&&e.code==='permission-denied'){
     gate('error','⛔ قاعدة البيانات ترفض الوصول.\nتأكد من تفعيل قواعد Firestore (أو Anonymous Auth) في لوحة Firebase.');
-  }else toast('⚠️ خطأ في المزامنة: '+(e&&e.message||e));
+  }else if(navigator.onLine)toast('⚠️ خطأ في المزامنة: '+(e&&e.message||e));
 }
 function startListeners(){
   stopListeners();
@@ -3557,6 +3605,7 @@ function startListeners(){
   FB.winStart=ymd(new Date(Date.now()-ATT_WINDOW*864e5));
   const done=k=>{
     FB.got[k]=true;
+    saveMirror();
     if(k==='c'){applyBrand();if(FB.ready&&!isUnlocked())gate('login')}
     if(FB.got.s&&FB.got.a&&FB.got.p&&FB.got.c&&!FB.ready){FB.ready=true;checkGate()}
     queueRender();renderSync();
@@ -3571,33 +3620,61 @@ function startListeners(){
     DB.settings=Object.assign(defaultDB().settings,snap.exists()?snap.data():{});done('c')},fbErr));
 }
 function renderSync(){
-  let cls='',txt='وضع محلي (هذا الجهاز فقط)';
-  if(FB.on){
-    if(!navigator.onLine){cls='off';txt='بدون إنترنت — هيتم الرفع تلقائياً'}
-    else if(FB.pS||FB.pA||FB.pP){cls='pend';txt='جاري المزامنة...'}
-    else {cls='ok';txt='متصل ومتزامن ☁️'}
+  const qLen=getOutbox().length;
+  let cls='',txt='وضع محلي (محفوظ على الجهاز)';
+  if(FB.on||FB.offlineCfg){
+    if(!navigator.onLine){
+      cls='off';
+      txt=qLen?`بدون إنترنت — ${toArDigits(qLen)} تعديل محفوظ`:'بدون إنترنت — الحفظ التلقائي يعمل';
+    }else if(!FB.on&&FB.offlineCfg){
+      cls='pend';txt='جاري إعادة الاتصال...';
+    }else if(FB.pS||FB.pA||FB.pP||qLen){
+      cls='pend';txt='جاري المزامنة...';
+    }else{
+      cls='ok';txt='متصل ومتزامن ☁️';
+    }
   }
   $$('.sync').forEach(e=>{e.className='sync '+cls;e.querySelector('.sync-t').textContent=txt});
 }
-window.addEventListener('online',renderSync);window.addEventListener('offline',renderSync);
+window.addEventListener('online',async()=>{
+  renderSync();
+  if(FB.offlineCfg&&!FB.on&&!FB.reconnecting){
+    FB.reconnecting=true;
+    toast('☁️ عاد الإنترنت — جاري مزامنة البيانات...');
+    await fbInit(FB.offlineCfg);
+  }else if(FB.on){
+    try{if(FB.auth&&!FB.auth.currentUser)await withTimeout(FB.m.signInAnonymously(FB.auth),4000)}catch(e){}
+    await flushOutbox();
+    toast('☁️ عاد الاتصال بالإنترنت وتمت المزامنة');
+    renderSync();
+  }
+});
+window.addEventListener('offline',()=>{
+  saveMirror();renderSync();
+  toast('📴 انقطع الإنترنت — يمكنك متابعة العمل وسيتم حفظ كل البيانات تلقائياً',3600);
+});
 function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))])}
-async function batchWrite(ops){ // ops: [{type:'set'|'del', path:[col,id], data}]
+async function batchWrite(ops){ // ops: [{type:'set'|'del', path:[col,id], data, merge}]
   const {writeBatch,doc}=FB.m;
   for(const part of chunk(ops,400)){
     const b=writeBatch(FB.db);
-    part.forEach(o=>{const r=doc(FB.db,...o.path);o.type==='del'?b.delete(r):b.set(r,o.data)});
+    part.forEach(o=>{const r=doc(FB.db,...o.path);o.type==='del'?b.delete(r):b.set(r,o.data,o.merge?{merge:true}:undefined)});
     await b.commit();
   }
 }
 
-/* ============ Store (local or Firebase) ============ */
+/* ============ Store (local or Firebase + Offline Mirror & Outbox) ============ */
 const Store={
   async addStudent(data){
     const used=new Set(DB.students.map(s=>s.code));
     if(!FB.on){
-      let code=+DB.settings.nextCode||1001;while(used.has(String(code)))code++;
+      let code=Math.max(+DB.settings.nextCode||1001,...DB.students.map(s=>+s.code+1||0));while(used.has(String(code)))code++;
       const st=Object.assign({id:uid(),code:String(code),createdAt:Date.now()},data);
-      DB.students.push(st);DB.settings.nextCode=code+1;save();return st;
+      DB.students.push(st);DB.settings.nextCode=code+1;
+      saveMirror();
+      if(FB.offlineCfg)pushOutbox([{type:'set',path:['students',st.id],data:st},{type:'set',path:['meta','settings'],data:{nextCode:code+1},merge:true}]);
+      else save();
+      return st;
     }
     const {doc,runTransaction,setDoc}=FB.m;const sref=doc(FB.db,'meta','settings');
     let code;
@@ -3616,17 +3693,29 @@ const Store={
     DB.settings.nextCode=code+1;
     const st=Object.assign({id:uid(),code:String(code),createdAt:Date.now()},data);
     DB.students.push(st);
+    saveMirror();
     FB.m.setDoc(doc(FB.db,'students',st.id),st).catch(fbErr);
     return st;
   },
   updateStudent(st){
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox([{type:'set',path:['students',st.id],data:st}]);
+      else save();
+      return;
+    }
     FB.m.setDoc(FB.m.doc(FB.db,'students',st.id),st).catch(fbErr);
   },
   async deleteStudent(id,withAtt){
+    const delAttIds=withAtt?DB.attendance.filter(a=>a.studentId===id).map(a=>a.id):[];
     DB.students=DB.students.filter(x=>x.id!==id);
     if(withAtt)DB.attendance=DB.attendance.filter(a=>a.studentId!==id);
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox([{type:'del',path:['students',id]}].concat(delAttIds.map(aid=>({type:'del',path:['attendance',aid]}))));
+      else save();
+      return;
+    }
     const {doc,deleteDoc,getDocs,query,collection,where}=FB.m;
     deleteDoc(doc(FB.db,'students',id)).catch(fbErr);
     if(withAtt){
@@ -3636,33 +3725,58 @@ const Store={
   },
   putAtt(recs){
     recs.forEach(r=>{DB.attendance=DB.attendance.filter(a=>!(a.studentId===r.studentId&&a.date===r.date));DB.attendance.push(r)});
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox(recs.map(r=>({type:'set',path:['attendance',r.id],data:r})));
+      else save();
+      return;
+    }
     const {writeBatch,doc}=FB.m;
     chunk(recs,400).forEach(part=>{const b=writeBatch(FB.db);part.forEach(r=>b.set(doc(FB.db,'attendance',r.id),r));b.commit().catch(fbErr)});
   },
   delAtt(id){
     DB.attendance=DB.attendance.filter(a=>a.id!==id);
     if(FB.older)FB.older=FB.older.filter(a=>a.id!==id);
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox([{type:'del',path:['attendance',id]}]);
+      else save();
+      return;
+    }
     FB.m.deleteDoc(FB.m.doc(FB.db,'attendance',id)).catch(fbErr);
   },
   putPayment(rec){
     DB.payments=DB.payments.filter(p=>p.id!==rec.id);DB.payments.push(rec);
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox([{type:'set',path:['payments',rec.id],data:rec}]);
+      else save();
+      return;
+    }
     FB.m.setDoc(FB.m.doc(FB.db,'payments',rec.id),rec).catch(fbErr);
   },
   delPayment(id){
     DB.payments=DB.payments.filter(p=>p.id!==id);
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox([{type:'del',path:['payments',id]}]);
+      else save();
+      return;
+    }
     FB.m.deleteDoc(FB.m.doc(FB.db,'payments',id)).catch(fbErr);
   },
   saveSettings(p){
     Object.assign(DB.settings,p);
-    if(!FB.on){save();return}
+    saveMirror();
+    if(!FB.on){
+      if(FB.offlineCfg)pushOutbox([{type:'set',path:['meta','settings'],data:p,merge:true}]);
+      else save();
+      return;
+    }
     FB.m.setDoc(FB.m.doc(FB.db,'meta','settings'),p,{merge:true}).catch(fbErr);
   },
   async allData(){ // full data (for backup)
-    if(!FB.on)return JSON.parse(JSON.stringify(DB));
+    if(!FB.on||!navigator.onLine)return JSON.parse(JSON.stringify(DB));
     const {getDocs,collection}=FB.m;
     const [s,a,p]=await Promise.all([getDocs(collection(FB.db,'students')),getDocs(collection(FB.db,'attendance')),getDocs(collection(FB.db,'payments'))]);
     return{students:s.docs.map(d=>d.data()),attendance:a.docs.map(d=>d.data()),payments:p.docs.map(d=>d.data()),settings:Object.assign({},DB.settings)};
