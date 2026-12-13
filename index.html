@@ -1334,6 +1334,25 @@ html.dark .pc-inst-info b{color:#f0f7fa}
 html.dark .pc-inst-info small{color:#9ab6c7}
 html.dark .pc-inst-tip{background:#162837;border-color:#2b4c5e;color:#cfe3ee}
 
+/* Students Group & Schedule Filter + Summary Banner */
+.st-fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:1180px){.st-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.st-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.st-fgrid > div:first-child{grid-column:1/-1}}
+.st-grp-bar{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;padding:12px 15px;margin-bottom:14px;border-radius:16px;background:linear-gradient(135deg,#eef9fa 0%,#f7fbfd 100%);border:1.5px solid #a9dce4;box-shadow:0 6px 18px rgba(13,116,130,.08);animation:fade .2s ease}
+.st-grp-bar.show{display:flex}
+.st-grp-bar-r{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.st-grp-bar-ic{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#085763,#1498a6);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(13,116,130,.22)}
+.st-grp-bar-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.st-grp-bar-txt{min-width:0}
+.st-grp-bar-txt b{display:block;font-size:14.5px;font-weight:800;color:#0e2230;line-height:1.3}
+.st-grp-bar-meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:11.8px;font-weight:700;color:#3d5a6b}
+.st-grp-bar-meta span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #d5e8ee;padding:2px 9px;border-radius:999px}
+.st-grp-bar-l{display:flex;align-items:center;gap:8px;flex:none}
+.st-grp-bar-cnt{background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:800;box-shadow:0 4px 12px rgba(13,116,130,.2)}
+html.dark .st-grp-bar{background:linear-gradient(135deg,rgba(20,152,166,.18) 0%,rgba(18,33,46,.96) 100%);border-color:#285868}
+html.dark .st-grp-bar-txt b{color:#f0f7fa}
+html.dark .st-grp-bar-meta span{background:#162837;border-color:#284658;color:#cce2ee}
+
 @media print{
   html.dark,html.dark body{background:#fff!important;color:#122533!important;color-scheme:light!important}
 }
@@ -1604,13 +1623,15 @@ html.dark .pc-inst-tip{background:#162837;border-color:#2b4c5e;color:#cfe3ee}
               </div>
               <button type="button" class="btn sm ghost" id="st-reset" style="color:var(--mut)">🔄 مسح الفلاتر</button>
             </div>
-            <div class="grid g4">
+            <div class="st-fgrid">
               <div><label class="f">بحث سريع</label><input class="inp" id="st-search" placeholder="🔍 الاسم، الكود، الهاتف، المدرس..."></div>
               <div><label class="f">المرحلة</label><select class="inp" id="st-stage"><option value="">كل المراحل</option></select></div>
               <div><label class="f">الصف الدراسي</label><select class="inp" id="st-grade"><option value="">كل الصفوف</option></select></div>
               <div><label class="f">المدرس</label><select class="inp" id="st-teacher"><option value="">كل المدرسين</option></select></div>
+              <div><label class="f">المجموعة والميعاد</label><select class="inp" id="st-group"><option value="">كل المجاميع</option></select></div>
             </div>
           </div>
+          <div class="st-grp-bar" id="st-grp-banner"></div>
 
           <div class="rp-tbl-card" id="st-tbl-desktop">
             <div class="rp-tbl-hd">
@@ -5495,6 +5516,33 @@ function fillTeacherFilter(){
   sel.innerHTML=html;
   if(prev&&teachers.some(([,t])=>t===prev))sel.value=prev;
   else sel.value='';
+  fillGroupFilter();
+}
+let _lastGroupFilterHtml='';
+function fillGroupFilter(force){
+  const sel=$('#st-group');if(!sel)return;
+  const prev=sel.value;
+  const stg=$('#st-stage')?$('#st-stage').value:'';
+  const grd=$('#st-grade')?$('#st-grade').value:'';
+  const tch=$('#st-teacher')?norm($('#st-teacher').value):'';
+  const groups=getGroups().filter(g=>{
+    if(stg&&g.stage!==stg)return false;
+    if(grd&&+g.grade!==+grd)return false;
+    if(tch&&norm(g.teacher||'')!==tch)return false;
+    return true;
+  }).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+  const html='<option value="">كل المجاميع ('+toArDigits(groups.length)+')</option>'+groups.map(g=>{
+    const cnt=DB.students.filter(s=>studentGroupIds(s).includes(g.id)).length;
+    const tStr=fmtTime12Ar(g.time);
+    const sched=[g.days,tStr].filter(Boolean).join(' ');
+    return `<option value="${esc(g.id)}">📚 ${esc(g.name)}${sched?' • '+esc(sched):''} (${toArDigits(cnt)})</option>`;
+  }).join('');
+  if(!force&&html===_lastGroupFilterHtml)return;
+  _lastGroupFilterHtml=html;
+  sel.innerHTML=html;
+  if(prev&&groups.some(g=>g.id===prev))sel.value=prev;
+  else sel.value='';
+  if(typeof syncCsel==='function')syncCsel(sel);
 }
 function renderGroups(){
   const grid=$('#grp-grid');if(!grid)return;
@@ -5613,7 +5661,9 @@ function filterStudentsByGroup(gid){
   fillGradeSelect($('#st-grade'),g.stage||'','كل الصفوف');
   $('#st-grade').value=String(g.grade||'');
   if($('#st-teacher'))$('#st-teacher').value=g.teacher||'';
-  $('#st-search').value=g.name;
+  fillGroupFilter(true);
+  if($('#st-group'))$('#st-group').value=g.id;
+  $('#st-search').value='';
   if(typeof syncAllArSelects==='function')syncAllArSelects();
   renderStudents();
 }
@@ -5624,6 +5674,8 @@ function filterStudentsByTeacher(teacher){
   fillGradeSelect($('#st-grade'),'','كل الصفوف');
   $('#st-search').value='';
   if($('#st-teacher'))$('#st-teacher').value=teacher||'';
+  fillGroupFilter(true);
+  if($('#st-group'))$('#st-group').value='';
   if(typeof syncAllArSelects==='function')syncAllArSelects();
   renderStudents();
 }
@@ -5799,7 +5851,8 @@ function renderFormGroupInfo(){
 if($('#grp-add-btn'))$('#grp-add-btn').onclick=()=>openGroupModal();
 if($('#grp-search'))$('#grp-search').oninput=renderGroups;
 if($('#grp-grade'))$('#grp-grade').onchange=renderGroups;
-if($('#st-teacher'))$('#st-teacher').onchange=renderStudents;
+if($('#st-teacher'))$('#st-teacher').onchange=()=>{fillGroupFilter(true);renderStudents()};
+if($('#st-group'))$('#st-group').onchange=renderStudents;
 
 function render(){
   applyBrand();
@@ -5830,7 +5883,7 @@ fillStageSelect($('#st-stage'),'كل المراحل');
 fillStageSelect($('#ab-stage'),'كل المراحل');
 fillStageSelect($('#pay-stage'),'كل المراحل');
 if($('#grp-stage'))fillStageSelect($('#grp-stage'),'كل المراحل');
-$('#st-stage').onchange=()=>{fillGradeSelect($('#st-grade'),$('#st-stage').value,'كل الصفوف');renderStudents()};
+$('#st-stage').onchange=()=>{fillGradeSelect($('#st-grade'),$('#st-stage').value,'كل الصفوف');fillGroupFilter(true);renderStudents()};
 $('#ab-stage').onchange=()=>{fillGradeSelect($('#ab-grade'),$('#ab-stage').value,'كل الصفوف');renderAbsent()};
 $('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').value,'كل الصفوف');renderPayments()};
 if($('#grp-stage'))$('#grp-stage').onchange=()=>{fillGradeSelect($('#grp-grade'),$('#grp-stage').value,'كل الصفوف');renderGroups()};
@@ -5961,23 +6014,25 @@ function renderDash(){
 }
 
 /* ============ Students (List + Integrated Modern Form) ============ */
-function filteredStudents(q,stage,grade,teacher){
+function filteredStudents(q,stage,grade,teacher,groupId){
   q=norm(q);
   const tNorm=teacher?norm(teacher):'';
   return DB.students.filter(s=>{
     if(stage&&s.stage!==stage)return false;
     if(grade&&+s.grade!==+grade)return false;
     const grps=studentGroups(s);
+    if(groupId&&!studentGroupIds(s).includes(groupId))return false;
     if(tNorm&&!grps.some(g=>norm(g.teacher||'')===tNorm))return false;
     if(!q)return true;
-    return norm(s.name).includes(q)||norm(s.code).includes(q)||toLatinDigits(s.phone).includes(q)||toLatinDigits(s.parentWa).includes(q)||grps.some(g=>norm(g.name).includes(q)||norm(g.teacher||'').includes(q)||norm(g.subject||'').includes(q));
+    return norm(s.name).includes(q)||norm(s.code).includes(q)||toLatinDigits(s.phone).includes(q)||toLatinDigits(s.parentWa).includes(q)||grps.some(g=>norm(g.name).includes(q)||norm(g.teacher||'').includes(q)||norm(g.subject||'').includes(q)||norm(g.days||'').includes(q));
   });
 }
 function renderStudents(){
   const stageVal=$('#st-stage').value,gradeVal=$('#st-grade').value,qVal=$('#st-search').value;
   const teacher=$('#st-teacher')?$('#st-teacher').value:'';
-  const list=filteredStudents(qVal,stageVal,gradeVal,teacher).sort((a,b)=>+a.code-+b.code);
-  const filtered=!!(teacher||qVal||stageVal||gradeVal);
+  const groupId=$('#st-group')?$('#st-group').value:'';
+  const list=filteredStudents(qVal,stageVal,gradeVal,teacher,groupId).sort((a,b)=>+a.code-+b.code);
+  const filtered=!!(groupId||teacher||qVal||stageVal||gradeVal);
   $('#st-count').textContent=filtered?`${toArDigits(list.length)} / ${toArDigits(DB.students.length)}`:toArDigits(DB.students.length);
   if($('#st-shown-badge'))$('#st-shown-badge').textContent=`${toArDigits(list.length)} طالب`;
   if($('#st-k-total'))$('#st-k-total').textContent=toArDigits(DB.students.length);
@@ -5985,6 +6040,37 @@ function renderStudents(){
   if($('#st-k-prep'))$('#st-k-prep').textContent=toArDigits(DB.students.filter(s=>s.stage==='prep').length);
   if($('#st-k-sec'))$('#st-k-sec').textContent=toArDigits(DB.students.filter(s=>s.stage==='secondary').length);
   $$('#st-stg-tabs .rp-pre').forEach(b=>b.classList.toggle('active',b.dataset.sttab===stageVal));
+
+  const gBar=$('#st-grp-banner');
+  if(gBar){
+    const selG=groupId?getGroup(groupId):null;
+    if(selG){
+      const tStr=fmtTime12Ar(selG.time);
+      const cntTxt=`${toArDigits(list.length)} ${list.length>=3&&list.length<=10?'طلاب':'طالب'}`;
+      gBar.innerHTML=`
+        <div class="st-grp-bar-r">
+          <span class="st-grp-bar-ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <div class="st-grp-bar-txt">
+            <b>${esc(selG.name)}</b>
+            <div class="st-grp-bar-meta">
+              <span>🎓 ${esc(gradeLabel(selG))}</span>
+              ${selG.days?`<span>📅 ${esc(selG.days)}</span>`:''}
+              ${tStr?`<span>🕒 ${esc(tStr)}</span>`:''}
+              ${selG.teacher?`<span>👨‍🏫 ${esc(selG.teacher)}</span>`:''}
+              ${selG.subject?`<span>📘 ${esc(selG.subject)}</span>`:''}
+            </div>
+          </div>
+        </div>
+        <div class="st-grp-bar-l">
+          <span class="st-grp-bar-cnt">👥 ${cntTxt}</span>
+          <button type="button" class="btn sm sec" onclick="$('#st-group').value='';if(typeof syncCsel==='function')syncCsel($('#st-group'));renderStudents()">✕ الكل</button>
+        </div>`;
+      gBar.classList.add('show');
+    }else{
+      gBar.classList.remove('show');
+      gBar.innerHTML='';
+    }
+  }
 
   $('#st-body').innerHTML=list.length?list.map(s=>{
     const av=esc((s.name||'ط').trim()[0]||'ط');
@@ -6038,6 +6124,7 @@ function renderStudents(){
 function pickStudentsStage(st){
   $('#st-stage').value=st;
   fillGradeSelect($('#st-grade'),st,'كل الصفوف');
+  fillGroupFilter(true);
   if(typeof syncAllArSelects==='function')syncAllArSelects();
   renderStudents();
 }
@@ -6047,11 +6134,14 @@ if($('#st-reset'))$('#st-reset').onclick=()=>{
   $('#st-search').value='';$('#st-stage').value='';
   fillGradeSelect($('#st-grade'),'','كل الصفوف');
   if($('#st-teacher'))$('#st-teacher').value='';
+  if($('#st-group'))$('#st-group').value='';
+  fillGroupFilter(true);
   if(typeof syncAllArSelects==='function')syncAllArSelects();
   renderStudents();
 };
-$('#st-search').oninput=renderStudents;$('#st-grade').onchange=renderStudents;
-$('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,$('#st-teacher')?$('#st-teacher').value:'').sort((a,b)=>+a.code-+b.code));
+$('#st-search').oninput=renderStudents;
+$('#st-grade').onchange=()=>{fillGroupFilter(true);renderStudents()};
+$('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,$('#st-teacher')?$('#st-teacher').value:'',$('#st-group')?$('#st-group').value:'').sort((a,b)=>+a.code-+b.code));
 
 function showStudentForm(isEdit){
   $('#st-list-panel').style.display='none';

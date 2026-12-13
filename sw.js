@@ -1,5 +1,5 @@
 // Offline cache for the installed app (Full Offline PWA + Firebase SDK Cache + Dynamic Brand)
-const CACHE = 'center-system-v81';
+const CACHE = 'center-system-v82';
 const BRAND_CACHE = 'center-brand-v1';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
