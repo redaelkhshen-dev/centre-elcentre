@@ -17,6 +17,7 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=3">
+<script>(function(){try{var raw=localStorage.getItem('centerSystem_dynIcons');if(!raw)return;var d=JSON.parse(raw);if(!d||!d.ic192)return;var f=document.querySelector('link[rel="icon"]');if(f)f.href=d.ic192;document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(a){a.href=a.getAttribute('sizes')==='512x512'?(d.ic512||d.ic192):d.ic192});if(d.manifest){var m=document.querySelector('link[rel="manifest"]');if(m)m.href=URL.createObjectURL(new Blob([d.manifest],{type:'application/manifest+json'}))}}catch(e){}})()</script>
 <style>
 :root{
   --pri:#0d7482;--pri2:#1498a6;--pri-d:#095a66;--pri-l:#e6f6f8;--pri-b:#bce6ec;
@@ -4768,6 +4769,7 @@ function applyDynamicAppIcons(name,rawLogo){
   };
   if(!rawLogo){
     if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}_dynManifestUrl=null}
+    try{localStorage.removeItem('centerSystem_dynIcons')}catch(e){}
     setLinks('icon-192.png?v=3','icon-192.png?v=3','icon-512.png?v=3','manifest.json?v=3');
     return;
   }
@@ -4798,8 +4800,10 @@ function applyDynamicAppIcons(name,rawLogo){
           {src:icMask,sizes:'512x512',type:'image/png',purpose:'maskable'}
         ]
       };
+      const manifestStr=JSON.stringify(manifestObj);
+      try{localStorage.setItem('centerSystem_dynIcons',JSON.stringify({ic192,ic512,manifest:manifestStr}))}catch(e){}
       if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}}
-      const blob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});
+      const blob=new Blob([manifestStr],{type:'application/manifest+json'});
       _dynManifestUrl=URL.createObjectURL(blob);
       setLinks(ic192,ic192,ic512,_dynManifestUrl);
     }catch(err){
