@@ -949,11 +949,36 @@ tbody tr:hover{background:#f4fafb}
   .bnav-scan:active .bnav-orb{transform:scale(.92)}
   .bnav-scan.active .bnav-orb{background:linear-gradient(135deg,#064852 0%,#0d7482 45%,#f59e0b 100%);box-shadow:0 12px 30px rgba(13,116,130,.46),0 0 0 5px rgba(255,255,255,.98);transform:translateY(-2px) scale(1.04)}
   .bnav-scan.active{color:var(--pri-d)}
-  .mob-more{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:16px;width:210px;background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:18px;box-shadow:0 18px 46px rgba(9,45,58,.18);padding:7px;z-index:44;display:none;flex-direction:column;gap:4px;animation:cselIn .18s cubic-bezier(.22,1,.36,1)}
+  .mob-more{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;padding:16px 14px calc(94px + env(safe-area-inset-bottom));background:rgba(7,30,40,.46);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:mmFadeIn .22s ease both}
   .mob-more.show{display:flex}
-  .mob-more button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:600;color:#273f4e;cursor:pointer;text-align:right;transition:background .15s ease}
-  .mob-more button:hover,.mob-more button.active{background:var(--pri-l);color:var(--pri-d);font-weight:700}
-  .mob-more button svg.ico{width:19px;height:19px}
+  .mob-more-sheet{width:100%;max-width:440px;background:linear-gradient(180deg,rgba(255,255,255,.98) 0%,rgba(246,251,253,.98) 100%);border:1px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:0 24px 60px rgba(6,34,46,.28),0 0 0 1px rgba(13,116,130,.08);padding:12px 14px 16px;transform-origin:bottom center;animation:mmPopUp .34s cubic-bezier(.22,1.18,.36,1) both}
+  .mm-handle{width:42px;height:4.5px;border-radius:99px;background:#cbd9e1;margin:0 auto 10px}
+  .mm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 10px;margin-bottom:10px;border-bottom:1px dashed #dce9ee}
+  .mm-hd b{font-family:var(--font-display);font-size:15px;font-weight:800;color:#0e2230;display:flex;align-items:center;gap:7px}
+  .mm-hd b i{width:8px;height:8px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 4px rgba(13,116,130,.16)}
+  .mm-x{width:30px;height:30px;border-radius:10px;border:1px solid #dce8ee;background:#f4f9fb;color:#4a6574;font-size:14px;font-weight:800;display:grid;place-items:center;cursor:pointer;transition:.15s}
+  .mm-x:active{transform:scale(.9)}
+  .mm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .mob-more .mm-tile{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #e2edf2;background:#fff;padding:11px 11px;border-radius:16px;font-family:var(--font-sans);text-align:right;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;box-shadow:0 4px 12px rgba(9,45,58,.04);animation:mmTileIn .32s cubic-bezier(.22,1.15,.36,1) both}
+  .mob-more .mm-tile:nth-child(1){animation-delay:.02s}
+  .mob-more .mm-tile:nth-child(2){animation-delay:.05s}
+  .mob-more .mm-tile:nth-child(3){animation-delay:.08s}
+  .mob-more .mm-tile:nth-child(4){animation-delay:.11s}
+  .mob-more .mm-tile:nth-child(5){animation-delay:.14s}
+  .mob-more .mm-tile:nth-child(6){animation-delay:.17s}
+  .mob-more .mm-tile:nth-child(7){animation-delay:.20s}
+  .mob-more .mm-tile:nth-child(8){animation-delay:.23s}
+  .mob-more .mm-tile:active{transform:scale(.96)}
+  .mob-more .mm-tile.active{background:linear-gradient(135deg,#eef9fa 0%,#ffffff 100%);border-color:var(--pri);box-shadow:0 6px 16px rgba(13,116,130,.15)}
+  .mob-more .mm-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center}
+  .mob-more .mm-ic svg.ico{width:19px;height:19px}
+  .mob-more .mm-txt{min-width:0;flex:1}
+  .mob-more .mm-txt b{display:block;font-size:12.8px;font-weight:800;color:#0e2230;line-height:1.25}
+  .mob-more .mm-txt small{display:block;font-size:10.5px;color:#627b8a;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mob-more .mm-tile.active .mm-txt b{color:var(--pri-d)}
+  @keyframes mmFadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes mmPopUp{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes mmTileIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
   .hero{padding:18px 16px;border-radius:18px}
   .hero-txt h2{font-size:19px}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
@@ -1942,13 +1967,47 @@ tbody tr:hover{background:#f4fafb}
 
   <!-- Mobile More Sheet -->
   <div class="mob-more" id="mob-more">
-    <button data-v="dash"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>الرئيسية</button>
-    <button data-v="groups"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>المجاميع</button>
-    <button data-v="prices"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>أسعار الشهور</button>
-    <button data-v="tacc"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/></svg>حساب المدرسين</button>
-    <button data-v="reports"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل الحضور</button>
-    <button data-v="printrep"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة تقرير</button>
-    <button data-v="settings"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>الإعدادات والنسخ</button>
+    <div class="mob-more-sheet" id="mob-more-sheet">
+      <div class="mm-handle"></div>
+      <div class="mm-hd">
+        <b><i></i>الأقسام الإضافية</b>
+        <button type="button" class="mm-x" id="mob-more-close" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="mm-grid">
+        <button class="mm-tile" data-v="dash">
+          <span class="mm-ic t-teal"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+          <span class="mm-txt"><b>الرئيسية</b><small>لوحة المتابعة</small></span>
+        </button>
+        <button class="mm-tile" data-v="groups">
+          <span class="mm-ic t-purple"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+          <span class="mm-txt"><b>المجاميع</b><small>المواعيد والمدرسون</small></span>
+        </button>
+        <button class="mm-tile" data-v="tacc">
+          <span class="mm-ic t-amber"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/></svg></span>
+          <span class="mm-txt"><b>حساب المدرسين</b><small>النسبة والمستحقات</small></span>
+        </button>
+        <button class="mm-tile" data-v="prices">
+          <span class="mm-ic t-green"><svg class="ico" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+          <span class="mm-txt"><b>أسعار الشهور</b><small>تسعير الصفوف</small></span>
+        </button>
+        <button class="mm-tile" data-v="reports">
+          <span class="mm-ic t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+          <span class="mm-txt"><b>سجل الحضور</b><small>التقارير وExcel</small></span>
+        </button>
+        <button class="mm-tile" data-v="printrep">
+          <span class="mm-ic t-teal"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+          <span class="mm-txt"><b>طباعة تقرير</b><small>طالب / مدرس PDF</small></span>
+        </button>
+        <button class="mm-tile" data-v="settings">
+          <span class="mm-ic t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="mm-txt"><b>الإعدادات</b><small>النسخ والحساب</small></span>
+        </button>
+        <button type="button" class="mm-tile" onclick="$('#mob-more').classList.remove('show');lockApp()">
+          <span class="mm-ic t-rose"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+          <span class="mm-txt"><b>قفل البرنامج</b><small>تسجيل الخروج</small></span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Mobile Bottom Navigation -->
@@ -4846,8 +4905,10 @@ function go(v){
 }
 $$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 if($('#bnav-more-btn'))$('#bnav-more-btn').onclick=e=>{e.stopPropagation();$('#mob-more').classList.toggle('show')};
+if($('#mob-more-close'))$('#mob-more-close').onclick=()=>$('#mob-more').classList.remove('show');
+if($('#mob-more'))$('#mob-more').onclick=e=>{if(e.target===$('#mob-more'))$('#mob-more').classList.remove('show')};
 document.addEventListener('click',e=>{
-  if($('#mob-more')&&!e.target.closest('#mob-more')&&!e.target.closest('#bnav-more-btn'))$('#mob-more').classList.remove('show');
+  if($('#mob-more')&&!e.target.closest('#mob-more-sheet')&&!e.target.closest('#bnav-more-btn'))$('#mob-more').classList.remove('show');
   const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
 });
 
