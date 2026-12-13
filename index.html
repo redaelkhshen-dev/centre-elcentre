@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=3">
-<script>(function(){try{var raw=localStorage.getItem('centerSystem_dynIcons');if(!raw)return;var d=JSON.parse(raw);if(!d||!d.ic192)return;var f=document.querySelector('link[rel="icon"]');if(f)f.href=d.ic192;document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(a){a.href=a.getAttribute('sizes')==='512x512'?(d.ic512||d.ic192):d.ic192});if(d.manifest){var m=document.querySelector('link[rel="manifest"]');if(m)m.href=URL.createObjectURL(new Blob([d.manifest],{type:'application/manifest+json'}))}}catch(e){}})()</script>
+<script>(function(){try{localStorage.removeItem('centerSystem_dynIcons');var lg=localStorage.getItem('centerSystem_logo');if(!lg)return;document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(function(e){e.remove()});var f=document.createElement('link');f.rel='icon';f.href=lg;document.head.appendChild(f);var s=document.createElement('link');s.rel='shortcut icon';s.href=lg;document.head.appendChild(s);document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(a){a.href=lg})}catch(e){}})()</script>
 <style>
 :root{
   --pri:#0d7482;--pri2:#1498a6;--pri-d:#095a66;--pri-l:#e6f6f8;--pri-b:#bce6ec;
@@ -4754,9 +4754,9 @@ function applyDynamicAppIcons(name,rawLogo){
   if(key===_lastIconKey)return;
   _lastIconKey=key;
   const setLinks=(fav,ic192,ic512,manifestHref)=>{
-    let favEl=document.querySelector('link[rel="icon"]');
-    if(!favEl){favEl=document.createElement('link');favEl.rel='icon';document.head.appendChild(favEl)}
-    favEl.type='image/png';favEl.href=fav;
+    document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(e=>e.remove());
+    const favEl=document.createElement('link');favEl.rel='icon';favEl.type='image/png';favEl.href=fav;document.head.appendChild(favEl);
+    const shEl=document.createElement('link');shEl.rel='shortcut icon';shEl.type='image/png';shEl.href=fav;document.head.appendChild(shEl);
     const apples=[...document.querySelectorAll('link[rel="apple-touch-icon"]')];
     if(apples.length){
       apples.forEach(a=>{a.href=(a.getAttribute('sizes')==='512x512')?ic512:ic192});
@@ -4769,10 +4769,11 @@ function applyDynamicAppIcons(name,rawLogo){
   };
   if(!rawLogo){
     if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}_dynManifestUrl=null}
-    try{localStorage.removeItem('centerSystem_dynIcons')}catch(e){}
+    if((FB.got&&FB.got.c)||!FB.on){try{localStorage.removeItem('centerSystem_logo')}catch(e){}}
     setLinks('icon-192.png?v=3','icon-192.png?v=3','icon-512.png?v=3','manifest.json?v=3');
     return;
   }
+  try{localStorage.setItem('centerSystem_logo',rawLogo)}catch(e){}
   const img=new Image();
   img.crossOrigin='anonymous';
   img.onload=()=>{
@@ -4801,7 +4802,6 @@ function applyDynamicAppIcons(name,rawLogo){
         ]
       };
       const manifestStr=JSON.stringify(manifestObj);
-      try{localStorage.setItem('centerSystem_dynIcons',JSON.stringify({ic192,ic512,manifest:manifestStr}))}catch(e){}
       if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}}
       const blob=new Blob([manifestStr],{type:'application/manifest+json'});
       _dynManifestUrl=URL.createObjectURL(blob);
@@ -4888,6 +4888,8 @@ async function fbInit(cfg){
   const silentReconnect=FB.reconnecting;
   if(!silentReconnect)gate('loading',navigator.onLine?'جاري الاتصال بقاعدة البيانات...':'جاري التشغيل في وضع بدون إنترنت...');
   DB=loadMirror();
+  if(!DB.settings.centerLogo){try{const cachedLg=localStorage.getItem('centerSystem_logo');if(cachedLg)DB.settings.centerLogo=cachedLg}catch(e){}}
+  applyBrand(true);
   try{
     const G='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
     const loadP=Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
@@ -5113,6 +5115,10 @@ const Store={
   },
   saveSettings(p){
     Object.assign(DB.settings,p);
+    if(p&&Object.prototype.hasOwnProperty.call(p,'centerLogo')){
+      try{if(p.centerLogo)localStorage.setItem('centerSystem_logo',p.centerLogo);else localStorage.removeItem('centerSystem_logo')}catch(e){}
+      try{localStorage.setItem(LS_MIRROR,JSON.stringify(DB))}catch(e){}
+    }
     saveMirror();
     if(!FB.on){
       if(FB.offlineCfg)pushOutbox([{type:'set',path:['meta','settings'],data:p,merge:true}]);
@@ -7570,11 +7576,11 @@ $('#set-logo-file').onchange=e=>{
   r.onload=()=>{
     const img=new Image();
     img.onload=()=>{
-      const max=512,sc=Math.min(1,max/Math.max(img.width,img.height));
+      const max=384,sc=Math.min(1,max/Math.max(img.width,img.height));
       const w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));
       const c=document.createElement('canvas');c.width=w;c.height=h;
       const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
-      const dataUrl=c.toDataURL('image/jpeg',0.86);
+      const dataUrl=c.toDataURL('image/jpeg',0.84);
       Store.saveSettings({centerLogo:dataUrl});applyBrand(true);renderSettings();toast('✅ تم تحديث صورة السيستم وأيقونة الموقع والتطبيق');
     };
     img.onerror=()=>toast('تعذر قراءة الصورة');
