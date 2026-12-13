@@ -533,6 +533,10 @@ tbody tr:hover{background:#f4fafb}
 .gpass-w .inp:focus{background:#fff;border-color:var(--pri2);box-shadow:0 0 0 4px rgba(20,152,166,.15)}
 .gpass-eye{position:absolute;left:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#6e8898;width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center;transition:all .16s ease}
 .gpass-eye:hover{background:#e9f4f6;color:var(--pri-d)}
+.pw-wrap{position:relative}
+.pw-wrap .inp{padding-left:46px}
+html.dark .gpass-eye{color:#8fa8b8}
+html.dark .gpass-eye:hover{background:#1b3244;color:#5eead4}
 .gate-rem{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;color:#516a7a;font-weight:500;user-select:none}
 .gate-rem input{width:17px;height:17px;accent-color:var(--pri);cursor:pointer}
 .gate .gerr{color:var(--err);font-size:12.5px;font-weight:600;min-height:18px;text-align:center}
@@ -2246,9 +2250,9 @@ html.dark .pc-inst-tip{background:#162837;border-color:#2b4c5e;color:#cfe3ee}
           <div class="card">
             <h3>🔑 كلمة مرور الدخول</h3>
             <form id="pw-form" style="display:grid;gap:10px" autocomplete="off">
-              <div><label class="f">كلمة المرور الحالية</label><input class="inp" id="pw-old" type="password" dir="ltr" required placeholder="•••••"></div>
-              <div><label class="f">كلمة المرور الجديدة</label><input class="inp" id="pw-new" type="password" dir="ltr" required placeholder="أدخل كلمة المرور الجديدة"></div>
-              <div><label class="f">تأكيد كلمة المرور الجديدة</label><input class="inp" id="pw-conf" type="password" dir="ltr" required placeholder="أعد كتابة كلمة المرور"></div>
+              <div><label class="f">كلمة المرور الحالية</label><div class="pw-wrap"><input class="inp" id="pw-old" type="password" dir="ltr" required placeholder="•••••"><button type="button" class="gpass-eye" data-eye="pw-old" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+              <div><label class="f">كلمة المرور الجديدة</label><div class="pw-wrap"><input class="inp" id="pw-new" type="password" dir="ltr" required placeholder="أدخل كلمة المرور الجديدة"><button type="button" class="gpass-eye" data-eye="pw-new" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+              <div><label class="f">تأكيد كلمة المرور الجديدة</label><div class="pw-wrap"><input class="inp" id="pw-conf" type="password" dir="ltr" required placeholder="أعد كتابة كلمة المرور"><button type="button" class="gpass-eye" data-eye="pw-conf" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
               <div class="row">
                 <button class="btn ok" type="submit">💾 تغيير كلمة المرور</button>
                 <button class="btn sec" type="button" id="set-lock">🔒 قفل البرنامج الآن</button>
@@ -7777,15 +7781,20 @@ $('#fb-upload').onclick=async()=>{
     renderSettings();toast('✅ تم رفع البيانات')}catch(e){fbErr(e)}
 };
 
-/* Password Login */
-if($('#lg-eye'))$('#lg-eye').onclick=()=>{
-  const p=$('#lg-pass'),isP=p.type==='password';
-  p.type=isP?'text':'password';
-  $('#lg-eye').innerHTML=isP
-    ?'<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
-    :'<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-  p.focus();
-};
+/* Password Login & Settings Eye Toggles */
+const EYE_OPEN_SVG='<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF_SVG='<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+function bindEyeToggle(btn,inp){
+  if(!btn||!inp)return;
+  btn.onclick=()=>{
+    const isP=inp.type==='password';
+    inp.type=isP?'text':'password';
+    btn.innerHTML=isP?EYE_OFF_SVG:EYE_OPEN_SVG;
+    inp.focus();
+  };
+}
+bindEyeToggle($('#lg-eye'),$('#lg-pass'));
+$$('[data-eye]').forEach(btn=>bindEyeToggle(btn,document.getElementById(btn.dataset.eye)));
 $('#gate-login').onsubmit=e=>{
   e.preventDefault();$('#lg-err').textContent='';
   const entered=toLatinDigits($('#lg-pass').value.trim());
