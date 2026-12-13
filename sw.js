@@ -1,5 +1,6 @@
-// Offline cache for the installed app (Full Offline PWA + Firebase SDK Cache)
-const CACHE = 'center-system-v80';
+// Offline cache for the installed app (Full Offline PWA + Firebase SDK Cache + Dynamic Brand)
+const CACHE = 'center-system-v81';
+const BRAND_CACHE = 'center-brand-v1';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
@@ -8,7 +9,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== BRAND_CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function fetchWithTimeout(req, ms) {
@@ -34,6 +35,20 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return; // Don't intercept Firestore API calls
+  if (/(?:^|\/)(manifest\.json|icon-192\.png|icon-512\.png|icon-maskable-512\.png)$/.test(u.pathname)) {
+    const file = u.pathname.split('/').pop();
+    const keyUrl = new URL('./' + file, self.registration.scope).href;
+    e.respondWith(
+      caches.open(BRAND_CACHE).then(bc => bc.match(keyUrl)).then(hit => {
+        if (hit) return hit;
+        return fetchWithTimeout(e.request, 2500).then(r => {
+          if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
+          return r;
+        }).catch(() => caches.match(e.request, { ignoreSearch: true }));
+      })
+    );
+    return;
+  }
   e.respondWith(
     fetchWithTimeout(e.request, 2500).then(r => {
       if (r && r.ok) {
