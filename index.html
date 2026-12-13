@@ -760,6 +760,43 @@ html.dark .grp-st-row-code{background:#1b3244;border-color:#2b485e;color:#b8d0de
 .f-paynow-box input[type="checkbox"]{width:18px;height:18px;margin-top:2px;accent-color:#15803d;cursor:pointer;flex:none}
 .f-paynow-box b{display:block;font-size:13px;color:#14532d;font-weight:800;line-height:1.35}
 .f-paynow-box small{display:block;font-size:11.5px;color:#3f6250;margin-top:2px;line-height:1.45}
+.fpm-box{margin-top:12px;border-radius:16px;background:linear-gradient(180deg,#f7fcfd 0%,#ffffff 100%);border:1.5px solid #bfe3ea;padding:12px 13px;display:flex;flex-direction:column;gap:10px}
+.fpm-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fpm-hd-t{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#085763}
+.fpm-acts{display:flex;flex-wrap:wrap;gap:5px}
+.fpm-acts button{border:1px solid #cce3e8;background:#fff;color:#335464;border-radius:999px;padding:3px 9px;font-family:var(--font-sans);font-size:11px;font-weight:700;cursor:pointer;transition:.14s}
+.fpm-acts button:hover{background:#e6f6f8;border-color:var(--pri);color:#085763}
+.fpm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media (max-width:600px){.fpm-grid{grid-template-columns:1fr}}
+.fpm-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid #ddeaf0;cursor:pointer;transition:all .16s ease;user-select:none}
+.fpm-item:hover{border-color:#8fd0da;background:#f4fbfc}
+.fpm-item.checked{background:linear-gradient(135deg,#ecfdf5 0%,#f6fef9 100%);border-color:#22c55e;box-shadow:0 4px 12px rgba(22,163,74,.1)}
+.fpm-item.adv.checked{background:linear-gradient(135deg,#f3e8ff 0%,#faf5ff 100%);border-color:#9333ea;box-shadow:0 4px 12px rgba(147,51,234,.12)}
+.fpm-item.already{background:#f1f5f9;border-color:#cbd5e1;opacity:.82;cursor:default}
+.fpm-item-r{display:flex;align-items:center;gap:8px;min-width:0}
+.fpm-item input[type="checkbox"]{width:17px;height:17px;accent-color:#15803d;cursor:pointer;flex:none}
+.fpm-item.adv input[type="checkbox"]{accent-color:#7e22ce}
+.fpm-item-m{font-size:12.5px;font-weight:800;color:#0e2230;line-height:1.25}
+.fpm-tag{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;padding:1.5px 7px;border-radius:999px;margin-top:2px}
+.fpm-tag.due{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.fpm-tag.cur{background:#e6f6f8;color:#085763;border:1px solid #bae6ee}
+.fpm-tag.adv{background:#f3e8ff;color:#6b21a8;border:1px solid #d8b4fe}
+.fpm-tag.paid{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.fpm-amt{font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:#0e5a66;white-space:nowrap}
+.fpm-ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:8px;border-top:1px dashed #cfe4ea;font-size:12px;color:#3d5a6b}
+.fpm-ft b{color:#15803d;font-size:13.5px}
+html.dark .fpm-box{background:linear-gradient(180deg,#152836 0%,#12212e 100%);border-color:#264e5e}
+html.dark .fpm-hd-t{color:#5eead4}
+html.dark .fpm-acts button{background:#182d3e;border-color:#2a485c;color:#c3dae6}
+html.dark .fpm-acts button:hover{background:#1f3b4f;color:#5eead4}
+html.dark .fpm-item{background:#162837;border-color:#264155}
+html.dark .fpm-item.checked{background:rgba(22,163,74,.16);border-color:#22c55e}
+html.dark .fpm-item.adv.checked{background:rgba(147,51,234,.2);border-color:#a855f7}
+html.dark .fpm-item.already{background:#1a2b38;border-color:#2b4152}
+html.dark .fpm-item-m{color:#f0f7fa}
+html.dark .fpm-amt{color:#5eead4}
+html.dark .fpm-ft{border-top-color:#264155;color:#a8c1d0}
+html.dark .fpm-ft b{color:#4ade80}
 .day-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .day-chip{border:1px solid var(--bd);background:#f6fafb;color:#2c4656;border-radius:999px;padding:5px 11px;font-family:var(--font-sans);font-size:12px;font-weight:700;cursor:pointer;transition:.14s}
 .day-chip:hover{border-color:var(--pri);color:var(--pri)}
@@ -1727,13 +1764,19 @@ html.dark .st-grp-bar-meta span{background:#162837;border-color:#284658;color:#c
                       <span class="iic" style="color:#d97706"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
                       <input class="inp" id="f-fee" type="number" min="0" step="1" placeholder="يتم تعبئته تلقائياً من أسعار الشهور أو اكتب سعراً مخصصاً" dir="ltr" style="text-align:right">
                     </div>
-                    <label class="f-paynow-box" id="f-pay-now-wrap">
-                      <input type="checkbox" id="f-pay-now" checked>
-                      <div>
-                        <b id="f-pay-now-title">✅ تسجيل دفع الشهر تلقائياً وإضافته لحساب المدرس</b>
-                        <small id="f-pay-now-desc">يتم إضافة الطالب للمجموعة وتسجيل قيمة الشهر مباشرة في المدفوعات وحساب المدرس</small>
+                    <div class="fpm-box" id="f-pay-months-box">
+                      <div class="fpm-hd">
+                        <span class="fpm-hd-t">💳 سداد الشهور المستحقة والدفع المقدم</span>
+                        <div class="fpm-acts">
+                          <button type="button" id="fpm-sel-due">تحديد المستحق</button>
+                          <button type="button" id="fpm-sel-all">تحديد الكل</button>
+                          <button type="button" id="fpm-sel-none">إلغاء</button>
+                          <button type="button" id="fpm-add-adv" title="إضافة شهر مقدم إضافي">➕ شهر مقدم</button>
+                        </div>
                       </div>
-                    </label>
+                      <div class="fpm-grid" id="fpm-grid"></div>
+                      <div class="fpm-ft" id="fpm-ft"></div>
+                    </div>
                   </div>
                   <div style="grid-column:1/-1"><label class="f">ملاحظات</label><textarea class="inp" id="f-notes" placeholder="أي ملاحظات إضافية عن الطالب..."></textarea></div>
                 </div>
@@ -5938,30 +5981,113 @@ function setFormGrade(grade,autoFill,groupIds){
 }
 $$('#stage-pills .pill-opt').forEach(b=>b.onclick=()=>setFormStage(b.dataset.st,''));
 
-function updateFormPayNowSummary(){
-  const wrap=$('#f-pay-now-wrap');if(!wrap)return;
+let formSelectedPayMonths=new Set();
+let formExtraAdvCount=1;
+let _lastFormPaySubKey='';
+function getFormPayMonthsList(){
+  const now=new Date(),curM=now.getMonth()+1,curY=now.getFullYear();
+  const subM=+$('#f-month').value||curM;
+  const editId=$('#f-id').value;
+  const paidKeys=new Set(editId?DB.payments.filter(p=>p.studentId===editId).map(p=>p.monthKey):[]);
+  let startY=curY,startM=subM;
+  if(subM>curM){
+    if(subM-curM>2){startY=curY-1} // late previous year (e.g. Nov when now is Feb)
+    else{startY=curY} // upcoming month in same year
+  }
+  const list=[];
+  const curIdx=curY*12+(curM-1);
+  let startIdx=startY*12+(startM-1);
+  if(curIdx-startIdx>11)startIdx=curIdx-11; // cap at 12 months back
+  const endIdx=Math.max(curIdx,startIdx)+Math.max(1,formExtraAdvCount);
+  for(let idx=startIdx;idx<=endIdx;idx++){
+    const y=Math.floor(idx/12),m=(idx%12)+1;
+    const mk=y+'-'+pad(m);
+    const kind=idx<curIdx?'due':(idx===curIdx?'cur':'adv');
+    list.push({year:y,month:m,mk,kind,alreadyPaid:paidKeys.has(mk)});
+  }
+  return list;
+}
+function updateFormPayNowSummary(resetSel){
+  const box=$('#f-pay-months-box'),grid=$('#fpm-grid'),ft=$('#fpm-ft');
+  if(!box||!grid||!ft)return;
   const isEdit=!!$('#f-id').value;
-  wrap.style.display=isEdit?'none':'';
-  if(isEdit)return;
-  const m=+$('#f-month').value||(new Date().getMonth()+1);
-  const y=new Date().getFullYear();
+  const subKey=($('#f-id').value||'new')+'|'+($('#f-month').value||'');
+  const months=getFormPayMonthsList();
+  if(resetSel||subKey!==_lastFormPaySubKey){
+    _lastFormPaySubKey=subKey;
+    formSelectedPayMonths=new Set();
+    if(!isEdit){
+      const curItem=months.find(x=>x.kind==='cur'&&!x.alreadyPaid)||months.find(x=>!x.alreadyPaid);
+      if(curItem)formSelectedPayMonths.add(curItem.mk);
+    }
+  }
   const stage=$('#f-stage').value,grade=+$('#f-grade').value;
   const feeVal=+$('#f-fee').value||(stage&&grade?gradePrice(stage,grade):0)||0;
   const grps=getSelectedFormGroupIds().map(getGroup).filter(Boolean);
-  const mult=Math.max(1,grps.length);
-  const total=feeVal*mult;
-  const ttl=$('#f-pay-now-title'),desc=$('#f-pay-now-desc');
-  if(ttl)ttl.textContent=`✅ تسجيل دفع شهر ${MONTHS[m-1]} ${toArDigits(y)} تلقائياً وإضافته لحساب المدرس`;
-  if(desc){
-    if(total>0){
-      const tNames=[...new Set(grps.map(g=>g.teacher).filter(Boolean))];
-      const grpTxt=grps.length?` • ${toArDigits(grps.length)} ${grps.length===1?'مجموعة':'مجاميع'}${tNames.length?' ('+tNames.join('، ')+')':''}`:'';
-      desc.innerHTML=`الإجمالي المسجّل للشهر: <b style="display:inline;color:#15803d">${total.toLocaleString('ar-EG')} ج.م</b>${esc(grpTxt)}`;
-    }else{
-      desc.textContent='أدخل قيمة الشهر ليتم تسجيله تلقائياً في المدفوعات وحساب المدرس عند الحفظ';
-    }
-  }
+  const perMonth=feeVal*Math.max(1,grps.length);
+  const dueCount=months.filter(x=>x.kind==='due'&&!x.alreadyPaid).length;
+
+  grid.innerHTML=months.map(x=>{
+    const isSel=!x.alreadyPaid&&formSelectedPayMonths.has(x.mk);
+    const tag=x.alreadyPaid
+      ?'<span class="fpm-tag paid">✅ مدفوع</span>'
+      :(x.kind==='due'?'<span class="fpm-tag due">⏳ مستحق قديم</span>'
+        :(x.kind==='cur'?'<span class="fpm-tag cur">📅 الشهر الحالي</span>'
+          :'<span class="fpm-tag adv">⭐ شهر مقدم</span>'));
+    const cls=`fpm-item${x.kind==='adv'?' adv':''}${isSel?' checked':''}${x.alreadyPaid?' already':''}`;
+    return `<label class="${cls}" data-fpm="${x.mk}">
+      <div class="fpm-item-r">
+        <input type="checkbox" value="${x.mk}" ${isSel?'checked':''} ${x.alreadyPaid?'disabled':''}>
+        <div>
+          <div class="fpm-item-m">${MONTHS[x.month-1]} ${toArDigits(x.year)}</div>
+          ${tag}
+        </div>
+      </div>
+      <span class="fpm-amt">${perMonth>0?perMonth.toLocaleString('ar-EG')+' ج':'—'}</span>
+    </label>`;
+  }).join('');
+
+  grid.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+    cb.onchange=()=>{
+      if(cb.checked)formSelectedPayMonths.add(cb.value);
+      else formSelectedPayMonths.delete(cb.value);
+      updateFormPayNowSummary(false);
+    };
+  });
+
+  const chosen=months.filter(x=>!x.alreadyPaid&&formSelectedPayMonths.has(x.mk));
+  const total=chosen.length*perMonth;
+  const advCnt=chosen.filter(x=>x.kind==='adv').length;
+  const dueNote=dueCount?`<span style="color:#b91c1c;font-weight:800">⚠️ يوجد ${toArDigits(dueCount)} ${dueCount===1?'شهر مستحق سابق':'شهور مستحقة سابقة'}</span>`:'<span>يمكنك اختيار الشهر الحالي أو الدفع مقدم للشهر القادم</span>';
+  const sumNote=chosen.length
+    ?(total>0
+      ?`<span>المحدد: <b>${toArDigits(chosen.length)} ${chosen.length>=3&&chosen.length<=10?'شهور':'شهر'}</b>${advCnt?' (منها مقدم)':''} • الإجمالي: <b>${total.toLocaleString('ar-EG')} ج.م</b></span>`
+      :`<span>تم تحديد <b>${toArDigits(chosen.length)}</b> (أدخل سعر الشهر لحساب الإجمالي)</span>`)
+    :'<span class="muted">لم يتم تحديد شهور للدفع الآن</span>';
+  ft.innerHTML=`${dueNote}${sumNote}`;
 }
+if($('#fpm-sel-due'))$('#fpm-sel-due').onclick=()=>{
+  const ms=getFormPayMonthsList();
+  formSelectedPayMonths=new Set(ms.filter(x=>!x.alreadyPaid&&(x.kind==='due'||x.kind==='cur')).map(x=>x.mk));
+  updateFormPayNowSummary(false);
+};
+if($('#fpm-sel-all'))$('#fpm-sel-all').onclick=()=>{
+  const ms=getFormPayMonthsList();
+  formSelectedPayMonths=new Set(ms.filter(x=>!x.alreadyPaid).map(x=>x.mk));
+  updateFormPayNowSummary(false);
+};
+if($('#fpm-sel-none'))$('#fpm-sel-none').onclick=()=>{
+  formSelectedPayMonths=new Set();
+  updateFormPayNowSummary(false);
+};
+if($('#fpm-add-adv'))$('#fpm-add-adv').onclick=()=>{
+  if(formExtraAdvCount>=6)return toast('الحد الأقصى ٦ شهور مقدمة في المرة الواحدة');
+  formExtraAdvCount++;
+  const ms=getFormPayMonthsList();
+  const last=ms[ms.length-1];
+  if(last&&!last.alreadyPaid)formSelectedPayMonths.add(last.mk);
+  updateFormPayNowSummary(false);
+};
 function updateCardPreview(){
   if(!$('#pv-name'))return;
   const code=$('#f-code').value||String(nextCodePreview());
@@ -6163,8 +6289,7 @@ $('#f-cancel').onclick=hideStudentForm;
 
 function resetForm(){
   $('#st-form').reset();$('#f-id').value='';$('#f-fee').value='';
-  if($('#f-pay-now'))$('#f-pay-now').checked=true;
-  if($('#f-pay-now-wrap'))$('#f-pay-now-wrap').style.display='';
+  formExtraAdvCount=1;_lastFormPaySubKey='';formSelectedPayMonths=new Set();
   const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;
   setFormStage('','',[]);
   const d=new Date();$('#f-day').value=d.getDate();$('#f-month').value=d.getMonth()+1;
@@ -6176,8 +6301,7 @@ function editStudent(id){
   if(currentView!=='students')go('students');
   showStudentForm(true);
   $('#f-id').value=s.id;$('#f-name').value=s.name;$('#f-code').value=s.code;$('#f-code-badge').textContent=s.code;
-  if($('#f-pay-now'))$('#f-pay-now').checked=false;
-  if($('#f-pay-now-wrap'))$('#f-pay-now-wrap').style.display='none';
+  formExtraAdvCount=1;_lastFormPaySubKey='';formSelectedPayMonths=new Set();
   $('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
   setFormStage(s.stage,s.grade,studentGroupIds(s));
   $('#f-fee').value=studentFee(s)||'';
@@ -6199,23 +6323,31 @@ $('#st-form').onsubmit=async e=>{
   if(!data.stage||!data.grade)return toast('اختر المرحلة والصف الدراسي');
   const dup=DB.students.find(s=>s.id!==id&&norm(s.name)===norm(name)&&waNumber(s.parentWa)===waNumber(wa));
   if(dup&&!confirm('يوجد طالب بنفس الاسم ورقم ولي الأمر (كود '+dup.code+'). هل تريد الحفظ على أي حال؟'))return;
-  let st,autoPaid=false;
+  let st,paidCount=0,advCount=0;
+  const chosenMonths=getFormPayMonthsList().filter(x=>!x.alreadyPaid&&formSelectedPayMonths.has(x.mk));
   const btn=$('#f-submit');btn.disabled=true;
   try{
-    if(id){st=getStudent(id);Object.assign(st,data);Store.updateStudent(st);toast('✅ تم حفظ التعديلات')}
-    else{
-      st=await Store.addStudent(data);
-      if($('#f-pay-now')&&$('#f-pay-now').checked&&feeVal>0){
-        const now=new Date(),month=data.subMonth||(now.getMonth()+1),year=now.getFullYear();
-        const mk=year+'-'+pad(month),pid=payId(st.id,mk),date=ymd(now),day=DAYS[now.getDay()],tm=timeStr(now);
-        const grps=studentGroups(st);
+    if(id){st=getStudent(id);Object.assign(st,data);Store.updateStudent(st)}
+    else{st=await Store.addStudent(data)}
+    if(chosenMonths.length&&feeVal>0){
+      const now=new Date(),date=ymd(now),day=DAYS[now.getDay()],tm=timeStr(now);
+      const grps=studentGroups(st);
+      const finalAmt=grps.length?feeVal*grps.length:feeVal;
+      chosenMonths.forEach((mObj,idx)=>{
+        const pid=payId(st.id,mObj.mk);
         const paidItems=grps.map(g=>({groupId:g.id,groupName:g.name,subject:g.subject||'',teacher:g.teacher||'',amount:feeVal,date,day,time:tm}));
-        const finalAmt=grps.length?feeVal*grps.length:feeVal;
-        const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month,year,monthKey:mk,amount:finalAmt,date,day,time:tm,ts:now.getTime(),notes:'دفع تلقائي عند تسجيل الطالب',paidItems,paidGroupIds:paidItems.map(x=>x.groupId)};
+        const note=mObj.kind==='adv'?'دفع شهر مقدم عند التسجيل':(mObj.kind==='due'?'سداد شهر مستحق عند التسجيل':'دفع تلقائي عند تسجيل الطالب');
+        const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month:mObj.month,year:mObj.year,monthKey:mObj.mk,amount:finalAmt,date,day,time:tm,ts:now.getTime()+idx,notes:note,paidItems,paidGroupIds:paidItems.map(x=>x.groupId)};
         Store.putPayment(payRec);
-        autoPaid=true;
-      }
-      toast(autoPaid?'✅ تم إضافة الطالب للمجموعة وتسجيل دفع الشهر في حساب المدرس':'✅ تم إضافة الطالب بنجاح');
+        paidCount++;
+        if(mObj.kind==='adv')advCount++;
+      });
+    }
+    if(paidCount>0){
+      const mTxt=`${toArDigits(paidCount)} ${paidCount>=3&&paidCount<=10?'شهور':'شهر'}`;
+      toast(`✅ تم ${id?'تحديث':'إضافة'} الطالب وتسجيل دفع ${mTxt}${advCount?' (منها شهر مقدم)':''} في المدفوعات وحساب المدرس`);
+    }else{
+      toast(id?'✅ تم حفظ التعديلات':'✅ تم إضافة الطالب بنجاح');
     }
   }finally{btn.disabled=false}
   hideStudentForm();render();
