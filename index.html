@@ -1230,6 +1230,15 @@ html.dark .mob-more .mm-tile.active{background:linear-gradient(135deg,rgba(20,15
 html.dark .mob-more .mm-txt b{color:#f0f7fa}
 html.dark .mob-more .mm-txt small{color:#8fa8b8}
 
+/* New Student (< 30 days) Badge */
+.st-new-badge{display:inline-flex;align-items:center;gap:5px;padding:1.5px 8px;border-radius:999px;font-family:var(--font-sans);font-size:10.5px;font-weight:800;letter-spacing:0;line-height:1.4;background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);color:#047857;border:1px solid #86efac;box-shadow:0 2px 6px rgba(16,185,129,.12);white-space:nowrap;vertical-align:middle}
+.st-new-badge i{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 0 2.5px rgba(16,185,129,.22);flex:none;animation:stNewPulse 2.2s ease-in-out infinite}
+@keyframes stNewPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.28);opacity:.65}}
+html.dark .st-new-badge{background:linear-gradient(135deg,rgba(16,185,129,.22) 0%,rgba(5,150,105,.14) 100%);color:#6ee7b7;border-color:rgba(52,211,153,.42);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+html.dark .st-new-badge i{background:#34d399;box-shadow:0 0 0 2.5px rgba(52,211,153,.24)}
+.st-hero .st-new-badge{background:rgba(16,185,129,.26);color:#ecfdf5;border-color:rgba(167,243,208,.5);box-shadow:none;font-size:11px;padding:2px 9px}
+.st-hero .st-new-badge i{background:#6ee7b7;box-shadow:0 0 0 2.5px rgba(110,231,183,.28)}
+
 @media print{
   html.dark,html.dark body{background:#fff!important;color:#122533!important;color-scheme:light!important}
 }
@@ -4625,6 +4634,25 @@ function toLatinDigits(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤
 function norm(s){return toLatinDigits(s).toLowerCase().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim()}
 function gradeLabel(st){if(!st||!STAGES[st.stage])return '';return 'الصف '+ORD[st.grade]+' '+STAGES[st.stage].suffix}
 function subLabel(st){if(!st.subDay)return '—';return st.subDay+' '+MONTHS[st.subMonth-1]}
+function isNewStudent(st){
+  if(!st)return false;
+  const now=new Date();
+  let ref=null;
+  if(st.subDay&&st.subMonth){
+    const y=st.createdAt?new Date(Number(st.createdAt)).getFullYear():now.getFullYear();
+    let d=new Date(y,Number(st.subMonth)-1,Number(st.subDay));
+    if((d.getTime()-now.getTime())/86400000>60)d=new Date(y-1,Number(st.subMonth)-1,Number(st.subDay));
+    ref=d.getTime();
+  }else if(st.createdAt){
+    ref=Number(st.createdAt);
+  }
+  if(ref==null||isNaN(ref))return false;
+  const diffDays=(now.getTime()-ref)/86400000;
+  return diffDays>-31&&diffDays<30;
+}
+function newStudentBadge(st){
+  return isNewStudent(st)?'<span class="st-new-badge" title="لم يُكمل شهراً منذ التسجيل"><i></i>طالب جديد</span>':'';
+}
 function waNumber(p){p=toLatinDigits(p).replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.startsWith('0'))p='20'+p.slice(1);return p}
 function waLink(p,msg){return 'https://wa.me/'+waNumber(p)+'?text='+encodeURIComponent(msg)}
 function fmtDate(ds){const [y,m,d]=ds.split('-').map(Number);return d+' '+MONTHS[m-1]+' '+y}
@@ -5680,7 +5708,7 @@ function renderStudents(){
       <span class="rp-av st-${esc(stCls)}">${av}</span>
       <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
         <b>${esc(s.name)}${s.notes?' <span title="'+esc(s.notes)+'">📝</span>':''}</b>
-        <small>#${toArDigits(s.code)}</small>
+        <small>#${toArDigits(s.code)}${newStudentBadge(s)}</small>
       </button>
     </div></td>
     <td><span class="badge st-stg-${esc(stCls)}" style="white-space:nowrap">${esc(gradeLabel(s))}</span></td>
@@ -5702,7 +5730,7 @@ function renderStudents(){
             <span class="rp-av st-${esc(stCls)}">${av}</span>
             <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')">
               <b>${esc(s.name)}${s.notes?' 📝':''}</b>
-              <small>#${toArDigits(s.code)}</small>
+              <small>#${toArDigits(s.code)}${newStudentBadge(s)}</small>
             </button>
           </div>
           <span class="badge st-stg-${esc(stCls)}" style="white-space:nowrap;font-size:11px">${esc(gradeLabel(s))}</span>
@@ -5898,7 +5926,7 @@ function renderPayments(){
       <span class="rp-av${avCls}">${av}</span>
       <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
         <b>${esc(s.name)}</b>
-        <small>#${toArDigits(s.code)}${tchLine?` • 👨‍🏫 ${esc(tchLine)}`:''}</small>
+        <small>#${toArDigits(s.code)}${newStudentBadge(s)}${tchLine?` • 👨‍🏫 ${esc(tchLine)}`:''}</small>
       </button>
     </div></td>
     <td>
@@ -6519,6 +6547,7 @@ function showStudent(id,isNew){
         <div class="st-badges">
           <span class="st-cbadge">#${esc(s.code)}</span>
           <span class="st-gbadge"><svg style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>${esc(gradeLabel(s))}</span>
+          ${newStudentBadge(s)}
         </div>
       </div>
     </div>
@@ -6659,6 +6688,7 @@ function renderAbsent(){
           <div class="rp-sub-row">
             <span class="rp-code-tag">#${toArDigits(s.code)}</span>
             <span class="rp-grade-tag st-stg-${esc(stCls)}">${esc(gradeLabel(s))}</span>
+            ${newStudentBadge(s)}
             ${timeHtml}
           </div>
         </button>
