@@ -7864,44 +7864,46 @@ async function downloadDesktopLauncher(){
     toast('⏳ جاري تجهيز مثبّت البرنامج بأيقونة واسم السيستم...');
     const appUrl=location.origin+location.pathname;
     const rawName=(centerName()||'سنتر السنتر').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim()||'سنتر السنتر';
-    const fileSlug=rawName.replace(/\s+/g,'_');
     const icoB64=await buildCenterIcoBase64();
     const escPs=s=>String(s).replace(/'/g,"''");
+    const icoFile='app_'+Date.now()+'.ico';
     const ps=[
-      "$ErrorActionPreference='SilentlyContinue'",
       "$self=$env:CS_SELF",
       "$dir=Join-Path $env:LOCALAPPDATA 'CenterSystem'",
       "New-Item -ItemType Directory -Force -Path $dir | Out-Null",
-      "Get-ChildItem $dir -Filter 'app*.ico' | Remove-Item -Force",
-      "$ico=Join-Path $dir 'app_"+Date.now()+".ico'",
-      "$txt=Get-Content -Raw -Path $self",
-      "$m=[regex]::Match($txt,'::ICO_START::([\\s\\S]*?)::ICO_END::')",
-      "if($m.Success){$b64=($m.Groups[1].Value -replace '(?m)^\\s*REM\\s?','') -replace '\\s+','';[IO.File]::WriteAllBytes($ico,[Convert]::FromBase64String($b64))}",
+      "Get-ChildItem -LiteralPath $dir -Filter 'app*.ico' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue",
+      "$ico=Join-Path $dir '"+icoFile+"'",
+      "if($self -and (Test-Path -LiteralPath $self)){$txt=Get-Content -Raw -LiteralPath $self;$m=[regex]::Match($txt,'::ICO_START::([\\s\\S]*?)::ICO_END::');if($m.Success){$b64=($m.Groups[1].Value -replace '(?m)^\\s*REM\\s?','') -replace '\\s+','';[IO.File]::WriteAllBytes($ico,[Convert]::FromBase64String($b64))}}",
       "$cands=@(\"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\",\"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\",\"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\",\"${env:ProgramFiles(x86)}\\Google\\Chrome\\Application\\chrome.exe\",\"$env:LocalAppData\\Google\\Chrome\\Application\\chrome.exe\")",
-      "$exe=$cands | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1",
+      "$exe=$cands | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1",
+      "if(-not $exe){foreach($k in @('HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge.exe','HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\chrome.exe')){try{$p=(Get-ItemProperty $k -ErrorAction Stop).'(default)';if($p -and (Test-Path -LiteralPath $p)){$exe=$p;break}}catch{}}}",
       "$ws=New-Object -ComObject WScript.Shell",
       "$name='"+escPs(rawName)+"'",
       "$url='"+escPs(appUrl)+"'",
       "$desk=[Environment]::GetFolderPath('Desktop')",
       "$prog=[Environment]::GetFolderPath('Programs')",
       "$targets=@((Join-Path $desk ($name+'.lnk')),(Join-Path $prog ($name+'.lnk')))",
-      "foreach($t in $targets){$sc=$ws.CreateShortcut($t);if($exe){$sc.TargetPath=$exe;$sc.Arguments='--app=\"'+$url+'\"'}else{$sc.TargetPath=$url};if(Test-Path $ico){$sc.IconLocation=$ico+',0'};$sc.Description=$name;$sc.Save()}",
-      "Start-Process ($targets[0])"
+      "foreach($t in $targets){try{$sc=$ws.CreateShortcut($t);if($exe){$sc.TargetPath=$exe;$sc.Arguments='--app='+$url;$sc.WorkingDirectory=(Split-Path -Parent $exe)}else{$sc.TargetPath=$url};if(Test-Path -LiteralPath $ico){$sc.IconLocation=$ico+',0'};$sc.Description=$name;$sc.Save()}catch{}}",
+      "if($exe){Start-Process -FilePath $exe -ArgumentList ('--app='+$url)}else{Start-Process $url}",
+      "$ws.Popup('تم تثبيت برنامج '+$name+' بنجاح على سطح المكتب!',4,$name,64) | Out-Null"
     ].join('; ');
     const encPs=toPsEncodedCommand(ps);
     const icoLines=[];
     for(let i=0;i<icoB64.length;i+=120)icoLines.push('REM '+icoB64.slice(i,i+120));
     const bat=[
       '@echo off',
+      'chcp 65001 >nul',
+      'echo Installing desktop app...',
       'set "CS_SELF=%~f0"',
-      'powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand '+encPs,
+      'powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand '+encPs,
+      'if errorlevel 1 (echo. & echo Installation error - press any key & pause)',
       'exit /b',
       'REM ::ICO_START::',
       ...icoLines,
       'REM ::ICO_END::'
     ].join('\r\n');
-    download('تثبيت_'+fileSlug+'.bat',bat,'application/x-bat;charset=utf-8');
-    toast('✅ تم تنزيل المثبّت! اضغط عليه مرتين مرة واحدة لإنشاء أيقونة «'+rawName+'» على سطح المكتب بصورة السيستم',5200);
+    download('Install_Center_App.bat',bat,'application/x-bat;charset=utf-8');
+    toast('✅ تم تنزيل ملف التثبيت (Install_Center_App.bat) — اضغط عليه مرتين لإنشاء أيقونة «'+rawName+'» على سطح المكتب',5500);
   }catch(err){
     console.error(err);
     toast('⚠️ تعذر تجهيز ملف التثبيت');
