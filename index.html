@@ -116,11 +116,38 @@ svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stro
 .hero-txt{position:relative;z-index:1}
 .hero-txt h2{font-size:24px;font-weight:800;line-height:1.35;margin-bottom:4px}
 .hero-txt p{opacity:.9;font-size:13px;font-weight:400}
-.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(108px,1fr));gap:10px;position:relative;z-index:1}
-.hstat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:15px;padding:12px 14px;text-align:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s ease}
-.hstat:hover{transform:translateY(-4px);background:rgba(255,255,255,.22)}
-.hstat b{display:block;font-size:26px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
-.hstat span{font-size:11.5px;font-weight:400;opacity:.92}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(134px,1fr));gap:12px;position:relative;z-index:1}
+.hstat{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.08) 100%);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:18px;padding:13px 15px 14px;text-align:right;cursor:pointer;box-shadow:0 8px 22px rgba(4,42,50,.18),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .24s cubic-bezier(.34,1.56,.64,1),background .22s ease,border-color .22s ease,box-shadow .22s ease;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.hstat::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;opacity:.92;pointer-events:none}
+.hstat::after{content:"";position:absolute;width:82px;height:82px;border-radius:50%;left:-24px;bottom:-28px;opacity:.22;pointer-events:none;transition:transform .3s ease}
+.hstat:hover{transform:translateY(-4px);background:linear-gradient(155deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.12) 100%);border-color:rgba(255,255,255,.42);box-shadow:0 14px 28px rgba(4,42,50,.26),inset 0 1px 0 rgba(255,255,255,.36)}
+.hstat:hover::after{transform:scale(1.18)}
+.hstat:active{transform:scale(.97)}
+.hstat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hstat-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;border:1px solid rgba(255,255,255,.24);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.hstat-ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round}
+.hstat-dot{width:7px;height:7px;border-radius:50%;opacity:.85;flex:none}
+.hstat-body{position:relative;z-index:1}
+.hstat b{display:block;font-size:27px;font-weight:800;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 2px 10px rgba(4,36,44,.22)}
+.hstat span{display:block;font-size:11.8px;font-weight:600;color:rgba(255,255,255,.88);margin-top:3px;line-height:1.3}
+.hstat-bar{height:4.5px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}
+.hstat-bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#fde68a,#fbbf24,#34d399);transition:width .55s cubic-bezier(.22,1,.36,1);box-shadow:0 0 8px rgba(251,191,36,.45)}
+.hstat.hs-total::before{background:linear-gradient(90deg,#38bdf8,#7dd3fc)}
+.hstat.hs-total::after{background:radial-gradient(circle,#38bdf8,transparent 70%)}
+.hstat.hs-total .hstat-ic{background:rgba(56,189,248,.22);color:#e0f2fe}
+.hstat.hs-total .hstat-dot{background:#7dd3fc;box-shadow:0 0 0 3px rgba(125,211,252,.22)}
+.hstat.hs-pres::before{background:linear-gradient(90deg,#34d399,#6ee7b7)}
+.hstat.hs-pres::after{background:radial-gradient(circle,#34d399,transparent 70%)}
+.hstat.hs-pres .hstat-ic{background:rgba(52,211,153,.24);color:#d1fae5}
+.hstat.hs-pres .hstat-dot{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.24)}
+.hstat.hs-abs::before{background:linear-gradient(90deg,#fb7185,#fda4af)}
+.hstat.hs-abs::after{background:radial-gradient(circle,#fb7185,transparent 70%)}
+.hstat.hs-abs .hstat-ic{background:rgba(251,113,133,.24);color:#ffe4e6}
+.hstat.hs-abs .hstat-dot{background:#fda4af;box-shadow:0 0 0 3px rgba(253,164,175,.24)}
+.hstat.hs-rate::before{background:linear-gradient(90deg,#fbbf24,#fde68a)}
+.hstat.hs-rate::after{background:radial-gradient(circle,#fbbf24,transparent 70%)}
+.hstat.hs-rate .hstat-ic{background:rgba(251,191,36,.24);color:#fef3c7}
+.hstat.hs-rate .hstat-dot{background:#fde047;box-shadow:0 0 0 3px rgba(253,224,71,.24)}
 
 /* Quick Access Tiles (ERP Style) */
 .sec-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
@@ -980,10 +1007,14 @@ tbody tr:hover{background:#f4fafb}
   @keyframes mmFadeIn{from{opacity:0}to{opacity:1}}
   @keyframes mmPopUp{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
   @keyframes mmTileIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-  .hero{padding:18px 16px;border-radius:18px}
+  .hero{padding:18px 15px;border-radius:20px;gap:14px}
   .hero-txt h2{font-size:19px}
-  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-  .hstat b{font-size:22px}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+  .hstat{padding:12px 13px;border-radius:16px;gap:7px}
+  .hstat-ic{width:31px;height:31px;border-radius:10px}
+  .hstat-ic svg{width:15.5px;height:15.5px}
+  .hstat b{font-size:23px}
+  .hstat span{font-size:11.2px}
   .qgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:18px}
   .qcard{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:14px 13px 13px;border-radius:18px;position:relative;overflow:hidden;min-height:118px;background:linear-gradient(160deg,#ffffff 0%,#f7fbfd 100%);border:1px solid #dfebf0;box-shadow:0 6px 18px rgba(9,45,58,.06)}
   .qcard::before{content:"";position:absolute;top:-22px;left:-22px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,rgba(13,116,130,.11) 0%,transparent 70%);pointer-events:none}
@@ -1362,10 +1393,47 @@ html.dark .st-new-badge i{background:#34d399;box-shadow:0 0 0 2.5px rgba(52,211,
             <div class="today-pill" id="hero-clock"></div>
           </div>
           <div class="hero-stats">
-            <div class="hstat"><b id="s-total">0</b><span>إجمالي الطلاب</span></div>
-            <div class="hstat"><b id="s-present">0</b><span>حضور اليوم</span></div>
-            <div class="hstat"><b id="s-absent">0</b><span>لم يحضر اليوم</span></div>
-            <div class="hstat"><b id="s-rate">0%</b><span>نسبة الحضور</span></div>
+            <div class="hstat hs-total" onclick="go('students')" title="عرض جميع الطلاب">
+              <div class="hstat-top">
+                <span class="hstat-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <i class="hstat-dot"></i>
+              </div>
+              <div class="hstat-body">
+                <b id="s-total">0</b>
+                <span>إجمالي الطلاب</span>
+              </div>
+            </div>
+            <div class="hstat hs-pres" onclick="go('att')" title="عرض الحضور اليوم">
+              <div class="hstat-top">
+                <span class="hstat-ic"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                <i class="hstat-dot"></i>
+              </div>
+              <div class="hstat-body">
+                <b id="s-present">0</b>
+                <span>حضور اليوم</span>
+              </div>
+            </div>
+            <div class="hstat hs-abs" onclick="go('att')" title="عرض الغياب اليوم">
+              <div class="hstat-top">
+                <span class="hstat-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+                <i class="hstat-dot"></i>
+              </div>
+              <div class="hstat-body">
+                <b id="s-absent">0</b>
+                <span>لم يحضر اليوم</span>
+              </div>
+            </div>
+            <div class="hstat hs-rate" onclick="go('att')" title="نسبة الحضور اليوم">
+              <div class="hstat-top">
+                <span class="hstat-ic"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+                <i class="hstat-dot"></i>
+              </div>
+              <div class="hstat-body">
+                <b id="s-rate">0%</b>
+                <span>نسبة الحضور</span>
+                <div class="hstat-bar"><i id="s-rate-bar"></i></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -5649,8 +5717,10 @@ function renderDash(){
   const t=today(),total=DB.students.length;
   const present=new Set(DB.attendance.filter(a=>a.date===t&&a.status==='present').map(a=>a.studentId));
   const pc=[...present].filter(id=>getStudent(id)).length;
+  const rate=total?Math.round(pc/total*100):0;
   $('#s-total').textContent=total;$('#s-present').textContent=pc;$('#s-absent').textContent=Math.max(total-pc,0);
-  $('#s-rate').textContent=total?Math.round(pc/total*100)+'%':'0%';
+  $('#s-rate').textContent=rate+'%';
+  if($('#s-rate-bar'))$('#s-rate-bar').style.width=rate+'%';
   const stgCls={primary:'sp-pri',prep:'sp-prep',secondary:'sp-sec'};
   const arN=v=>typeof toArDigits==='function'?toArDigits(v):String(v);
   $('#stage-stats').innerHTML='<div class="sp-list">'+Object.entries(STAGES).map(([k,v])=>{
