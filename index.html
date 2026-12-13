@@ -1585,11 +1585,11 @@ tbody tr:hover{background:#f4fafb}
         </div>
 
         <div class="rp-kpis">
-          <div class="ta-kpi k-gross">
+          <div class="ta-kpi k-gross" style="cursor:pointer" data-attkpi="all" title="اضغط لعرض جميع الطلاب">
             <div class="tk-ic t-teal"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div class="tk-b"><span class="tk-lbl">إجمالي الطلاب</span><b class="tk-val" id="ab-tc">٠</b></div>
           </div>
-          <div class="ta-kpi k-net">
+          <div class="ta-kpi k-net" style="cursor:pointer" data-attkpi="pres" title="اضغط لعرض الحاضرين">
             <div class="tk-ic t-green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
             <div class="tk-b">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><span class="tk-lbl" style="margin:0">الحاضرون</span><span class="small" id="ab-rate" style="font-weight:800;color:#15803d">٠%</span></div>
@@ -1597,11 +1597,11 @@ tbody tr:hover{background:#f4fafb}
               <div class="rp-prog"><i id="ab-rate-bar" style="width:0%"></i></div>
             </div>
           </div>
-          <div class="ta-kpi k-center">
+          <div class="ta-kpi k-center" style="cursor:pointer" data-attkpi="abs" title="اضغط لعرض الغائبين">
             <div class="tk-ic t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
             <div class="tk-b"><span class="tk-lbl">الغائبون</span><b class="tk-val" id="ab-ac-s">٠</b></div>
           </div>
-          <div class="ta-kpi" style="border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)">
+          <div class="ta-kpi" style="border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%);cursor:pointer" data-attkpi="unrec" title="اضغط لعرض من لم يسجل بعد">
             <div class="tk-ic t-amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
             <div class="tk-b"><span class="tk-lbl">لم يسجل بعد</span><b class="tk-val" id="ab-uc-s" style="color:#b45309">٠</b></div>
           </div>
@@ -6415,14 +6415,102 @@ function renderAbsent(){
     `<button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button><button class="btn sm err" title="تسجيل غياب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>`
   )).join(''):'<div class="empty">✅ تم تسجيل حالة جميع الطلاب</div>';
 }
-$$('#ab-col-tabs .rp-pre').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.abtab;
-  $$('#ab-col-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+function applyAbColTab(k){
+  $$('#ab-col-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x.dataset.abtab===k));
   $$('#ab-cols [data-abcol]').forEach(col=>{
     col.style.display=(k==='all'||col.dataset.abcol===k)?'':'none';
   });
   const grid=$('#ab-cols');
   if(grid)grid.style.gridTemplateColumns=(k==='all'?'':'1fr');
+}
+$$('#ab-col-tabs .rp-pre').forEach(b=>b.onclick=()=>applyAbColTab(b.dataset.abtab));
+
+function openAttBreakdownModal(mode,keepStage){
+  const d=absentData();
+  const titles={all:'👥 إجمالي الطلاب',pres:'✅ الطلاب الحاضرون',abs:'❌ الطلاب الغائبون',unrec:'⏳ طلاب لم يسجلوا بعد'};
+  const dateLbl=toArDigits(`${dayNameOf(d.date)}، ${fmtDate(d.date)}`);
+  const rowsAll=mode==='pres'
+    ?d.present.map(x=>({s:x.s,st:'pres',a:x.a}))
+    :(mode==='abs'
+      ?d.absent.map(x=>({s:x.s,st:'abs'}))
+      :(mode==='unrec'
+        ?d.unrecorded.map(x=>({s:x.s,st:'unrec'}))
+        :[...d.present.map(x=>({s:x.s,st:'pres',a:x.a})),...d.absent.map(x=>({s:x.s,st:'abs'})),...d.unrecorded.map(x=>({s:x.s,st:'unrec'}))]));
+  const stageKeys=Object.keys(STAGES);
+  const counts={all:rowsAll.length};
+  stageKeys.forEach(sk=>counts[sk]=rowsAll.filter(x=>x.s.stage===sk).length);
+  let activeStg=keepStage||'all';
+
+  function buildBody(){
+    const filtered=activeStg==='all'?rowsAll:rowsAll.filter(x=>x.s.stage===activeStg);
+    if(!filtered.length){
+      return `<div class="empty" style="padding:28px 12px">لا يوجد طلاب في هذه القائمة</div>`;
+    }
+    const groups=stageKeys
+      .filter(sk=>activeStg==='all'||activeStg===sk)
+      .map(sk=>({
+        sk,
+        title:STAGES[sk].full,
+        rows:filtered.filter(x=>x.s.stage===sk).sort((a,b)=>(+a.s.grade-+b.s.grade)||(+a.s.code-+b.s.code))
+      }))
+      .filter(g=>g.rows.length>0);
+
+    return groups.map(g=>`<div style="margin-bottom:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;margin-bottom:8px;background:${g.sk==='primary'?'#ecfdf5':(g.sk==='prep'?'#eff6ff':'#eef8fa')};border:1px solid ${g.sk==='primary'?'#bbf7d0':(g.sk==='prep'?'#bfdbfe':'#bfe0e6')}">
+        <b style="font-size:13.5px;color:${g.sk==='primary'?'#15803d':(g.sk==='prep'?'#1d4ed8':'#085763')}">🎓 ${esc(g.title)}</b>
+        <span class="badge ${g.sk==='primary'?'ok':''}" style="font-size:11px">${toArDigits(g.rows.length)} طالب</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px">${g.rows.map(({s,st,a})=>{
+        const av=esc((s.name||'ط').trim()[0]||'ط');
+        const avCls=st==='pres'?' st-primary':(st==='abs'?' abs':' part');
+        const stPill=st==='pres'
+          ?`<span class="rp-time-tag">✔ حاضر${a&&a.time?' • '+esc(toArDigits(a.time)):''}</span>`
+          :(st==='abs'?'<span class="badge err" style="font-size:10.5px;padding:1px 7px">✖ غائب</span>':'<span class="badge warn" style="font-size:10.5px;padding:1px 7px">⏳ لم يسجل</span>');
+        const acts=st==='pres'
+          ?`<button class="btn sm err" onclick="setStudentStatus('${s.id}','absent');openAttBreakdownModal('${mode}','${activeStg}')">✖ غياب</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="واتساب ولي الأمر" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
+          :(st==='abs'
+            ?`<button class="btn sm ok" onclick="setStudentStatus('${s.id}','present');openAttBreakdownModal('${mode}','${activeStg}')">✔ حضور</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="واتساب ولي الأمر" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}`
+            :`<button class="btn sm ok" onclick="setStudentStatus('${s.id}','present');openAttBreakdownModal('${mode}','${activeStg}')">✔ حضور</button><button class="btn sm err" onclick="setStudentStatus('${s.id}','absent');openAttBreakdownModal('${mode}','${activeStg}')">✖ غياب</button>`);
+        return `<div class="att-item">
+          <div class="att-item-r">
+            <span class="rp-av${avCls}">${av}</span>
+            <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')">
+              <b>${esc(s.name)}</b>
+              <div class="rp-sub-row">
+                <span class="rp-code-tag">#${toArDigits(s.code)}</span>
+                <span class="rp-grade-tag st-stg-${esc(g.sk)}">${esc(gradeLabel(s))}</span>
+                ${stPill}
+              </div>
+            </button>
+          </div>
+          <div class="att-item-acts">${acts}</div>
+        </div>`;
+      }).join('')}</div>
+    </div>`).join('');
+  }
+
+  openModal(`
+    <div class="mh">
+      <h3>${titles[mode]||titles.all} — ${esc(dateLbl)}</h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="rp-preset-list" id="am-stg-tabs" style="margin-bottom:12px">
+      <button type="button" class="rp-pre${activeStg==='all'?' active':''}" data-astg="all">الكل (${toArDigits(counts.all)})</button>
+      ${stageKeys.map(sk=>`<button type="button" class="rp-pre${activeStg===sk?' active':''}" data-astg="${sk}">${STAGES[sk].name} (${toArDigits(counts[sk])})</button>`).join('')}
+    </div>
+    <div id="am-stg-body" style="max-height:62vh;overflow-y:auto;padding-left:2px">${buildBody()}</div>
+  `);
+
+  $$('#am-stg-tabs .rp-pre').forEach(b=>b.onclick=()=>{
+    activeStg=b.dataset.astg;
+    $$('#am-stg-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+    $('#am-stg-body').innerHTML=buildBody();
+  });
+}
+$$('[data-attkpi]').forEach(c=>c.onclick=()=>{
+  const k=c.dataset.attkpi;
+  applyAbColTab(k);
+  openAttBreakdownModal(k);
 });
 
 function setStudentStatus(id,status){
