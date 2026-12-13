@@ -485,12 +485,15 @@ tbody tr:hover{background:#f4fafb}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
 /* Sync pill */
-.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f2f7f9;color:#415a6b;border:1px solid var(--bd);white-space:nowrap}
-.sync i{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f2f7f9;color:#415a6b;border:1px solid var(--bd);white-space:nowrap;position:relative;overflow:hidden;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.sync i{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block;flex:none}
 .sync.ok{background:var(--ok-l);color:var(--ok);border-color:#bce8ce}
 .sync.ok i{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.2)}
-.sync.pend{background:var(--warn-l);color:var(--warn);border-color:#f6d992}
-.sync.pend i{background:#d97706}
+.sync.pend{background:var(--pri-l);color:var(--pri-d);border-color:var(--pri-b)}
+.sync.pend i{width:11px;height:11px;background:transparent!important;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;box-shadow:none!important;animation:syncSpin .75s linear infinite}
+.sync.pend::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);transform:translateX(100%);animation:syncShimmer 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes syncSpin{to{transform:rotate(360deg)}}
+@keyframes syncShimmer{0%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
 .sync.off{background:var(--err-l);color:var(--err);border-color:#f9c6c6}
 .sync.off i{background:#dc2626}
 
@@ -1102,6 +1105,8 @@ html.dark .nav-btn.active{background:rgba(20,152,166,.18);color:#5eead4}
 html.dark .today-pill{background:#162837;border-color:#264155;color:#d6e8f2}
 html.dark .sync{background:#162837;border-color:#264155;color:#b8d0de}
 html.dark .sync.ok{background:rgba(22,163,74,.16);border-color:rgba(74,222,128,.32);color:#86efac}
+html.dark .sync.pend{background:rgba(20,152,166,.2);border-color:rgba(45,212,191,.36);color:#5eead4}
+html.dark .sync.pend::after{background:linear-gradient(100deg,transparent 20%,rgba(94,234,212,.22) 50%,transparent 80%)}
 html.dark .sync.off{background:rgba(217,119,6,.18);border-color:rgba(251,191,36,.32);color:#fde68a}
 html.dark .hd-ic-btn{background:#162837;border-color:#264155;color:#cbdce6}
 html.dark .hd-ic-btn:hover{background:#1d3548;border-color:#345a73;color:#5eead4}
@@ -2306,7 +2311,7 @@ html.dark .st-new-badge i{background:#34d399;box-shadow:0 0 0 2.5px rgba(52,211,
 <div id="printArea"></div>
 
 <!-- Login / loading screen -->
-<div class="gate show" id="gate">
+<div class="gate" id="gate">
   <div class="gate-orbs"><span></span><span></span><span></span></div>
   <div class="gbox" id="gate-box">
     <div class="gate-logo-ring"><div class="logo clogo"><img src="logo.png" alt="سنتر السنتر"></div></div>
@@ -4886,10 +4891,11 @@ async function flushOutbox(){
 async function fbInit(cfg){
   FB.offlineCfg=cfg;
   const silentReconnect=FB.reconnecting;
-  if(!silentReconnect)gate('loading',navigator.onLine?'جاري الاتصال بقاعدة البيانات...':'جاري التشغيل في وضع بدون إنترنت...');
   DB=loadMirror();
   if(!DB.settings.centerLogo){try{const cachedLg=localStorage.getItem('centerSystem_logo');if(cachedLg)DB.settings.centerLogo=cachedLg}catch(e){}}
   applyBrand(true);
+  if(!silentReconnect)checkGate();
+  renderSync();
   try{
     const G='https://www.gstatic.com/firebasejs/'+FB_VER+'/';
     const loadP=Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]);
@@ -4907,7 +4913,7 @@ async function fbInit(cfg){
     }
     await flushOutbox();
     startListeners();
-    setTimeout(()=>{if(!FB.ready){FB.ready=true;checkGate();renderSync()}},navigator.onLine?6000:2000);
+    setTimeout(()=>{if(!FB.ready){FB.ready=true;renderSync()}},navigator.onLine?6000:2000);
     renderSync();
   }catch(e){
     console.error(e);
@@ -4941,7 +4947,7 @@ function startListeners(){
     FB.got[k]=true;
     if(first||changed)saveMirror();
     if(k==='c'&&(first||changed)){applyBrand();if(FB.ready&&!isUnlocked())gate('login')}
-    if(FB.got.s&&FB.got.a&&FB.got.p&&FB.got.c&&!FB.ready){FB.ready=true;checkGate();renderSync();return}
+    if(FB.got.s&&FB.got.a&&FB.got.p&&FB.got.c&&!FB.ready){FB.ready=true;if(isUnlocked())queueRender();else checkGate();renderSync();return}
     if(first||changed)queueRender();
     renderSync();
   };
@@ -4974,10 +4980,8 @@ function renderSync(){
     if(!navigator.onLine){
       cls='off';
       txt=qLen?`بدون إنترنت — ${toArDigits(qLen)} تعديل محفوظ`:'بدون إنترنت — الحفظ التلقائي يعمل';
-    }else if(!FB.on&&FB.offlineCfg){
-      cls='pend';txt='جاري إعادة الاتصال...';
-    }else if(FB.pS||FB.pA||FB.pP||qLen){
-      cls='pend';txt='جاري المزامنة...';
+    }else if(!FB.on||!FB.ready||FB.pS||FB.pA||FB.pP||qLen){
+      cls='pend';txt='متصل ومتزامن ☁️';
     }else{
       cls='ok';txt='متصل ومتزامن ☁️';
     }
