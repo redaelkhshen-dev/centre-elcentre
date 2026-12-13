@@ -1276,6 +1276,23 @@ html.dark .st-new-badge i{background:#34d399;box-shadow:0 0 0 2.5px rgba(52,211,
 .st-hero .st-new-badge{background:rgba(16,185,129,.26);color:#ecfdf5;border-color:rgba(167,243,208,.5);box-shadow:none;font-size:11px;padding:2px 9px}
 .st-hero .st-new-badge i{background:#6ee7b7;box-shadow:0 0 0 2.5px rgba(110,231,183,.28)}
 
+/* Settings Desktop App Install Card */
+.pc-inst-box{display:flex;align-items:center;gap:14px;padding:14px 15px;border-radius:16px;background:linear-gradient(135deg,#eef9fa 0%,#f7fbfd 100%);border:1.5px solid #bfe4ea;margin-bottom:12px}
+.pc-inst-ic{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#085763 0%,#0f8694 60%,#18b4bf 100%);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(13,116,130,.28)}
+.pc-inst-ic svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc-inst-info{flex:1;min-width:0}
+.pc-inst-info b{display:block;font-size:14.5px;font-weight:800;color:#0e2230;line-height:1.35}
+.pc-inst-info small{display:block;font-size:12px;color:#526c7b;margin-top:3px;line-height:1.45}
+.pc-inst-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pc-inst-tip{display:none;margin-top:10px;padding:11px 13px;border-radius:12px;background:#f8fbfd;border:1px dashed #b9dce3;font-size:12.2px;color:#334e5e;line-height:1.65}
+.pc-inst-tip.show{display:block;animation:fade .2s ease}
+.pc-inst-done{display:none;align-items:center;gap:8px;padding:10px 13px;border-radius:12px;background:var(--ok-l);border:1px solid #86efac;color:var(--ok);font-size:12.5px;font-weight:800;margin-top:10px}
+.pc-inst-done.show{display:inline-flex}
+html.dark .pc-inst-box{background:linear-gradient(135deg,rgba(20,152,166,.18) 0%,rgba(18,33,46,.95) 100%);border-color:#285566}
+html.dark .pc-inst-info b{color:#f0f7fa}
+html.dark .pc-inst-info small{color:#9ab6c7}
+html.dark .pc-inst-tip{background:#162837;border-color:#2b4c5e;color:#cfe3ee}
+
 @media print{
   html.dark,html.dark body{background:#fff!important;color:#122533!important;color-scheme:light!important}
 }
@@ -2234,9 +2251,29 @@ html.dark .st-new-badge i{background:#34d399;box-shadow:0 0 0 2.5px rgba(52,211,
             <p class="small muted" style="margin-top:12px" id="bk-last"></p>
           </div>
           <div class="card">
-            <h3>📲 تثبيت البرنامج على الموبايل</h3>
-            <p class="small muted">افتح البرنامج من متصفح Chrome على الموبايل ثم من القائمة ⋮ اختر <b>"إضافة إلى الشاشة الرئيسية"</b> ليظهر كتطبيق.</p>
-            <button class="btn" id="installBtn" style="margin-top:10px;display:none">📲 تثبيت الآن</button>
+            <h3>💻 تثبيت السيستم على الكمبيوتر والموبايل</h3>
+            <div class="pc-inst-box">
+              <span class="pc-inst-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M12 7v5"/><path d="m9.5 10.5 2.5 2.5 2.5-2.5"/></svg>
+              </span>
+              <div class="pc-inst-info">
+                <b>تثبيت السيستم على الكمبيوتر (بصيغة البرامج)</b>
+                <small>يُثبّت كبرنامج مستقل على سطح المكتب وقائمة ابدأ بدون شريط المتصفح، ويعمل بكفاءة حتى بدون إنترنت.</small>
+              </div>
+            </div>
+            <div class="pc-inst-acts">
+              <button type="button" class="btn" id="pc-install-btn">
+                <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                تثبيت السيستم على الكمبيوتر
+              </button>
+              <button type="button" class="btn sec" id="pc-dl-launcher" title="تنزيل ملف تشغيل مباشر يفتح السيستم كبرنامج مستقل على ويندوز">
+                <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                ملف تشغيل سطح المكتب (Windows)
+              </button>
+              <button type="button" class="btn ok" id="installBtn" style="display:none">📲 تثبيت على الموبايل</button>
+            </div>
+            <div class="pc-inst-done" id="pc-inst-done">✅ السيستم مثبّت ويعمل كبرنامج مستقل على هذا الجهاز</div>
+            <div class="pc-inst-tip" id="pc-inst-tip"></div>
           </div>
           <div class="card" style="grid-column:1/-1">
             <h3 style="color:var(--err)">⚠️ منطقة الخطر</h3>
@@ -7736,27 +7773,47 @@ function syncInstallUI(){
   const inst=isStandalone();
   if($('#gate-install'))$('#gate-install').style.display=inst?'none':'';
   if($('#installBtn'))$('#installBtn').style.display=(!inst&&deferredPrompt)?'':'none';
+  if($('#pc-install-btn'))$('#pc-install-btn').style.display=inst?'none':'';
+  if($('#pc-inst-done'))$('#pc-inst-done').classList.toggle('show',inst);
 }
-async function triggerPwaInstall(tipEl){
+async function triggerPwaInstall(tipEl,desktopMode){
   if(deferredPrompt){
     deferredPrompt.prompt();
     const res=await deferredPrompt.userChoice;
     deferredPrompt=null;
-    if(res&&res.outcome==='accepted')toast('✅ جاري تثبيت النظام على جهازك...');
+    if(res&&res.outcome==='accepted')toast('✅ جاري تثبيت السيستم كبرنامج على جهازك...');
     syncInstallUI();
     return;
   }
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  const msg=isIOS
-    ?'للتثبيت على آيفون: اضغط زر <b>المشاركة ⬆️</b> أسفل المتصفح ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.'
-    :'للتثبيت: اضغط أيقونة <b>التثبيت ⊕</b> في شريط العنوان أعلى المتصفح، أو من قائمة المتصفح (⋮) اختر <b>تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</b>.';
+  const msg=desktopMode
+    ?'لتثبيت السيستم كبرنامج مستقل على الكمبيوتر: افتح الموقع في <b>Google Chrome</b> أو <b>Microsoft Edge</b> واضغط أيقونة <b>التثبيت 💻</b> في شريط العنوان أعلى المتصفح ثم اختر <b>تثبيت (Install)</b> — أو اضغط زر <b>«ملف تشغيل سطح المكتب (Windows)»</b> بجانبه لتشغيله مباشرةً كبرنامج بدون شريط المتصفح.'
+    :(isIOS
+      ?'للتثبيت على آيفون: اضغط زر <b>المشاركة ⬆️</b> أسفل المتصفح ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>.'
+      :'للتثبيت: اضغط أيقونة <b>التثبيت ⊕</b> في شريط العنوان أعلى المتصفح، أو من قائمة المتصفح (⋮) اختر <b>تثبيت التطبيق / إضافة إلى الشاشة الرئيسية</b>.');
   if(tipEl){tipEl.innerHTML=msg;tipEl.classList.toggle('show')}
   else toast(msg.replace(/<[^>]+>/g,''),5000);
 }
+function downloadDesktopLauncher(){
+  const appUrl=location.origin+location.pathname;
+  const safeName=(centerName()||'سنتر_السنتر').replace(/[\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_')||'Center_System';
+  const bat=[
+    '@echo off',
+    'title '+centerName(),
+    'start "" msedge --app="'+appUrl+'" 2>nul && exit /b',
+    'start "" chrome --app="'+appUrl+'" 2>nul && exit /b',
+    'start "" "'+appUrl+'"',
+    'exit /b'
+  ].join('\r\n');
+  download(safeName+'_تشغيل_البرنامج.bat',bat,'application/x-bat;charset=utf-8');
+  toast('✅ تم تنزيل ملف تشغيل البرنامج — انقله لسطح المكتب واضغط عليه مرتين للتشغيل كبرنامج مستقل',4200);
+}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;syncInstallUI()});
-window.addEventListener('appinstalled',()=>{deferredPrompt=null;if($('#gate-install'))$('#gate-install').style.display='none';if($('#gate-inst-tip'))$('#gate-inst-tip').classList.remove('show');if($('#installBtn'))$('#installBtn').style.display='none';toast('✅ تم تثبيت النظام بنجاح')});
-if($('#installBtn'))$('#installBtn').onclick=()=>triggerPwaInstall(null);
-if($('#gate-install'))$('#gate-install').onclick=()=>triggerPwaInstall($('#gate-inst-tip'));
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;syncInstallUI();if($('#gate-inst-tip'))$('#gate-inst-tip').classList.remove('show');if($('#pc-inst-tip'))$('#pc-inst-tip').classList.remove('show');toast('✅ تم تثبيت السيستم كبرنامج بنجاح')});
+if($('#installBtn'))$('#installBtn').onclick=()=>triggerPwaInstall($('#pc-inst-tip'),false);
+if($('#pc-install-btn'))$('#pc-install-btn').onclick=()=>triggerPwaInstall($('#pc-inst-tip'),true);
+if($('#pc-dl-launcher'))$('#pc-dl-launcher').onclick=downloadDesktopLauncher;
+if($('#gate-install'))$('#gate-install').onclick=()=>triggerPwaInstall($('#gate-inst-tip'),false);
 syncInstallUI();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
