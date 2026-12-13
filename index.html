@@ -2266,9 +2266,9 @@ html.dark .pc-inst-tip{background:#162837;border-color:#2b4c5e;color:#cfe3ee}
                 <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                 تثبيت السيستم على الكمبيوتر
               </button>
-              <button type="button" class="btn sec" id="pc-dl-launcher" title="تنزيل ملف تشغيل مباشر يفتح السيستم كبرنامج مستقل على ويندوز">
+              <button type="button" class="btn sec" id="pc-dl-launcher" title="ينشئ أيقونة برنامج حقيقية على سطح المكتب وقائمة ابدأ باسم وصورة السيستم">
                 <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                ملف تشغيل سطح المكتب (Windows)
+                مثبّت سطح المكتب بأيقونة واسم السيستم (Windows)
               </button>
               <button type="button" class="btn ok" id="installBtn" style="display:none">📲 تثبيت على الموبايل</button>
             </div>
@@ -7794,19 +7794,114 @@ async function triggerPwaInstall(tipEl,desktopMode){
   if(tipEl){tipEl.innerHTML=msg;tipEl.classList.toggle('show')}
   else toast(msg.replace(/<[^>]+>/g,''),5000);
 }
-function downloadDesktopLauncher(){
-  const appUrl=location.origin+location.pathname;
-  const safeName=(centerName()||'سنتر_السنتر').replace(/[\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'_')||'Center_System';
-  const bat=[
-    '@echo off',
-    'title '+centerName(),
-    'start "" msedge --app="'+appUrl+'" 2>nul && exit /b',
-    'start "" chrome --app="'+appUrl+'" 2>nul && exit /b',
-    'start "" "'+appUrl+'"',
-    'exit /b'
-  ].join('\r\n');
-  download(safeName+'_تشغيل_البرنامج.bat',bat,'application/x-bat;charset=utf-8');
-  toast('✅ تم تنزيل ملف تشغيل البرنامج — انقله لسطح المكتب واضغط عليه مرتين للتشغيل كبرنامج مستقل',4200);
+async function buildCenterIcoBase64(){
+  const loadLogo=src=>new Promise((res,rej)=>{
+    const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>res(im);im.onerror=rej;im.src=src;
+  });
+  let im=null;
+  try{im=await loadLogo(centerLogo())}catch(e){try{im=await loadLogo('icon-512.png')}catch(e2){}}
+  const size=256,rad=48;
+  const c=document.createElement('canvas');c.width=size;c.height=size;
+  const x=c.getContext('2d');
+  x.clearRect(0,0,size,size);
+  x.save();
+  x.beginPath();
+  x.moveTo(rad,0);x.lineTo(size-rad,0);x.quadraticCurveTo(size,0,size,rad);
+  x.lineTo(size,size-rad);x.quadraticCurveTo(size,size,size-rad,size);
+  x.lineTo(rad,size);x.quadraticCurveTo(0,size,0,size-rad);
+  x.lineTo(0,rad);x.quadraticCurveTo(0,0,rad,0);x.closePath();
+  x.clip();
+  const g=x.createLinearGradient(0,0,size,size);
+  g.addColorStop(0,'#085763');g.addColorStop(1,'#1498a6');
+  x.fillStyle=g;x.fillRect(0,0,size,size);
+  if(im&&(im.naturalWidth||im.width)){
+    const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
+    const sc=Math.max(size/iw,size/ih);
+    const dw=iw*sc,dh=ih*sc;
+    x.drawImage(im,(size-dw)/2,(size-dh)/2,dw,dh);
+  }else{
+    x.fillStyle='#fff';x.font='bold 124px Alexandria,Tahoma,sans-serif';
+    x.textAlign='center';x.textBaseline='middle';
+    x.fillText((centerName().trim()[0]||'س'),size/2,size/2+6);
+  }
+  x.restore();
+  const pngB64=c.toDataURL('image/png').split(',')[1];
+  const pngBin=atob(pngB64);
+  const pngLen=pngBin.length;
+  const ico=new Uint8Array(22+pngLen);
+  const dv=new DataView(ico.buffer);
+  dv.setUint16(0,0,true); // reserved
+  dv.setUint16(2,1,true); // type 1 = ICO
+  dv.setUint16(4,1,true); // count = 1
+  ico[6]=0;ico[7]=0;ico[8]=0;ico[9]=0; // 256x256
+  dv.setUint16(10,1,true); // planes
+  dv.setUint16(12,32,true); // bpp
+  dv.setUint32(14,pngLen,true); // size
+  dv.setUint32(18,22,true); // offset
+  for(let i=0;i<pngLen;i++)ico[22+i]=pngBin.charCodeAt(i);
+  let bin='';
+  for(let i=0;i<ico.length;i+=8192)bin+=String.fromCharCode.apply(null,ico.subarray(i,i+8192));
+  return btoa(bin);
+}
+function toPsEncodedCommand(ps){
+  const bytes=new Uint8Array(ps.length*2);
+  for(let i=0;i<ps.length;i++){
+    const code=ps.charCodeAt(i);
+    bytes[i*2]=code&0xff;
+    bytes[i*2+1]=(code>>8)&0xff;
+  }
+  let bin='';
+  for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(bin);
+}
+async function downloadDesktopLauncher(){
+  try{
+    toast('⏳ جاري تجهيز مثبّت البرنامج بأيقونة واسم السيستم...');
+    const appUrl=location.origin+location.pathname;
+    const rawName=(centerName()||'سنتر السنتر').replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,' ').trim()||'سنتر السنتر';
+    const fileSlug=rawName.replace(/\s+/g,'_');
+    const icoB64=await buildCenterIcoBase64();
+    const escPs=s=>String(s).replace(/'/g,"''");
+    const ps=[
+      "$ErrorActionPreference='SilentlyContinue'",
+      "$self=$env:CS_SELF",
+      "$dir=Join-Path $env:LOCALAPPDATA 'CenterSystem'",
+      "New-Item -ItemType Directory -Force -Path $dir | Out-Null",
+      "Get-ChildItem $dir -Filter 'app*.ico' | Remove-Item -Force",
+      "$ico=Join-Path $dir 'app_"+Date.now()+".ico'",
+      "$txt=Get-Content -Raw -Path $self",
+      "$m=[regex]::Match($txt,'::ICO_START::([\\s\\S]*?)::ICO_END::')",
+      "if($m.Success){$b64=($m.Groups[1].Value -replace '(?m)^\\s*REM\\s?','') -replace '\\s+','';[IO.File]::WriteAllBytes($ico,[Convert]::FromBase64String($b64))}",
+      "$cands=@(\"${env:ProgramFiles(x86)}\\Microsoft\\Edge\\Application\\msedge.exe\",\"$env:ProgramFiles\\Microsoft\\Edge\\Application\\msedge.exe\",\"$env:ProgramFiles\\Google\\Chrome\\Application\\chrome.exe\",\"${env:ProgramFiles(x86)}\\Google\\Chrome\\Application\\chrome.exe\",\"$env:LocalAppData\\Google\\Chrome\\Application\\chrome.exe\")",
+      "$exe=$cands | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1",
+      "$ws=New-Object -ComObject WScript.Shell",
+      "$name='"+escPs(rawName)+"'",
+      "$url='"+escPs(appUrl)+"'",
+      "$desk=[Environment]::GetFolderPath('Desktop')",
+      "$prog=[Environment]::GetFolderPath('Programs')",
+      "$targets=@((Join-Path $desk ($name+'.lnk')),(Join-Path $prog ($name+'.lnk')))",
+      "foreach($t in $targets){$sc=$ws.CreateShortcut($t);if($exe){$sc.TargetPath=$exe;$sc.Arguments='--app=\"'+$url+'\"'}else{$sc.TargetPath=$url};if(Test-Path $ico){$sc.IconLocation=$ico+',0'};$sc.Description=$name;$sc.Save()}",
+      "Start-Process ($targets[0])"
+    ].join('; ');
+    const encPs=toPsEncodedCommand(ps);
+    const icoLines=[];
+    for(let i=0;i<icoB64.length;i+=120)icoLines.push('REM '+icoB64.slice(i,i+120));
+    const bat=[
+      '@echo off',
+      'set "CS_SELF=%~f0"',
+      'powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand '+encPs,
+      'exit /b',
+      'REM ::ICO_START::',
+      ...icoLines,
+      'REM ::ICO_END::'
+    ].join('\r\n');
+    download('تثبيت_'+fileSlug+'.bat',bat,'application/x-bat;charset=utf-8');
+    toast('✅ تم تنزيل المثبّت! اضغط عليه مرتين مرة واحدة لإنشاء أيقونة «'+rawName+'» على سطح المكتب بصورة السيستم',5200);
+  }catch(err){
+    console.error(err);
+    toast('⚠️ تعذر تجهيز ملف التثبيت');
+  }
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;syncInstallUI()});
 window.addEventListener('appinstalled',()=>{deferredPrompt=null;syncInstallUI();if($('#gate-inst-tip'))$('#gate-inst-tip').classList.remove('show');if($('#pc-inst-tip'))$('#pc-inst-tip').classList.remove('show');toast('✅ تم تثبيت السيستم كبرنامج بنجاح')});
