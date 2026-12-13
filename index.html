@@ -5166,7 +5166,11 @@ const Store={
       else save();
       return;
     }
-    FB.m.setDoc(FB.m.doc(FB.db,'meta','settings'),p,{merge:true}).catch(fbErr);
+    const ref=FB.m.doc(FB.db,'meta','settings');
+    FB.m.updateDoc(ref,p).catch(err=>{
+      if(err&&err.code==='not-found')return FB.m.setDoc(ref,p,{merge:true});
+      throw err;
+    }).catch(fbErr);
   },
   async allData(){ // full data (for backup)
     if(!FB.on||!navigator.onLine)return JSON.parse(JSON.stringify(DB));
@@ -8729,12 +8733,21 @@ function renderTeacherAcc(){
   $('#ta-sum-net').textContent=fmtMoneyAr(sumNet)+' ج.م';
 }
 function delTeacherPayout(teacherName,month,year){
-  if(!confirm(`إلغاء اعتماد حساب "${teacherName}" لشهر ${MONTHS[month-1]} ${year}؟`))return;
+  const hasGrps=getGroups().some(g=>norm(g.teacher||'')===norm(teacherName));
+  const msg=hasGrps
+    ?`إلغاء اعتماد حساب "${teacherName}" لشهر ${MONTHS[month-1]} ${year}؟`
+    :`حذف سجل حساب "${teacherName}" لشهر ${MONTHS[month-1]} ${year} نهائياً؟`;
+  if(!confirm(msg))return;
   const payouts=Object.assign({},getTeacherPayouts());
+  const targetNorm=norm(teacherName);
   delete payouts[teacherPayoutKey(teacherName,month,year)];
+  Object.keys(payouts).forEach(k=>{
+    const p=payouts[k];
+    if(p&&norm(p.teacher||'')===targetNorm&&+p.month===+month&&+p.year===+year)delete payouts[k];
+  });
   Store.saveSettings({teacherPayouts:payouts});
   renderTeacherAcc();
-  toast('تم إلغاء اعتماد الحساب');
+  toast(hasGrps?'تم إلغاء اعتماد الحساب':'🗑 تم حذف حساب المدرس نهائياً');
 }
 function openTeacherCalcModal(teacherName,month,year){
   const key=teacherPayoutKey(teacherName,month,year);
