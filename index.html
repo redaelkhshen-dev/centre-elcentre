@@ -696,19 +696,55 @@ tbody tr:hover{background:#f4fafb}
 .grp-tile .gtv{display:block;font-size:12.5px;font-weight:800;color:#0e2230;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grp-tch-btn{flex:none;border:1px solid #c5e1e7;background:#eef8fa;color:#085763;border-radius:8px;padding:4px 8px;font-family:var(--font-sans);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.14s}
 .grp-tch-btn:hover{background:var(--pri);border-color:var(--pri);color:#fff}
-.grp-sts{background:#f9fcfd;border:1px solid #e2edf1;border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;gap:8px}
-.grp-sts-hd{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;color:#0e5a66;padding-bottom:6px;border-bottom:1px dashed #d8e7ec}
-.grp-sts-hd span:last-child{background:#e6f6f8;color:#085763;padding:1px 8px;border-radius:999px;font-size:11px}
+.grp-sts{background:#f9fcfd;border:1px solid #e2edf1;border-radius:14px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
+.grp-sts.open{border-color:#9cd4dc;box-shadow:0 6px 18px rgba(13,116,130,.08)}
+.grp-sts-btn{width:100%;border:0;background:transparent;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-family:var(--font-sans);text-align:right;transition:background .16s ease}
+.grp-sts-btn:hover{background:rgba(13,116,130,.055)}
+.grp-sts-r{display:flex;align-items:center;gap:8px;min-width:0}
+.grp-sts-ic{width:28px;height:28px;border-radius:9px;background:#e6f6f8;color:#0d7482;display:grid;place-items:center;flex:none}
+.grp-sts-ic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.grp-sts-ttl{font-size:12px;font-weight:800;color:#0e5a66;white-space:nowrap}
+.grp-sts-avs{display:inline-flex;align-items:center;margin-right:2px}
+.grp-sts-avs i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;font-style:normal;font-size:9.5px;font-weight:800;display:grid;place-items:center;border:1.5px solid #fff;margin-right:-6px;box-shadow:0 1px 3px rgba(10,36,50,.12)}
+.grp-sts-avs i:first-child{margin-right:0}
+.grp-card.st-primary .grp-sts-avs i{background:linear-gradient(135deg,#15803d,#22c55e)}
+.grp-card.st-prep .grp-sts-avs i{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.grp-sts-l{display:flex;align-items:center;gap:6px;flex:none}
+.grp-sts-cnt{background:#e6f6f8;color:#085763;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.grp-sts-chev{width:24px;height:24px;border-radius:8px;background:#eef6f8;color:#0d7482;display:grid;place-items:center;transition:transform .26s cubic-bezier(.34,1.56,.64,1),background .16s ease}
+.grp-sts-chev svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.grp-sts.open .grp-sts-chev{transform:rotate(180deg);background:var(--pri);color:#fff}
+.grp-sts-drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1)}
+.grp-sts.open .grp-sts-drop{grid-template-rows:1fr}
+.grp-sts-inner{overflow:hidden}
+.grp-sts-list{border-top:1px dashed #d8e7ec;padding:8px 9px;display:flex;flex-direction:column;gap:5px;max-height:230px;overflow-y:auto}
+.grp-st-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:11px;background:#fff;border:1px solid #e1edf1;color:#0e2230;font-family:var(--font-sans);cursor:pointer;text-align:right;transition:all .16s ease;box-shadow:0 1px 3px rgba(10,36,50,.03)}
+.grp-st-row:hover{background:#eef9fa;border-color:var(--pri);transform:translateX(-2px);box-shadow:0 4px 10px rgba(13,116,130,.1)}
+.grp-st-row-r{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.grp-st-row-n{font-size:12.2px;font-weight:800;color:#0e2230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp-st-row-l{display:flex;align-items:center;gap:6px;flex:none}
+.grp-st-row-code{font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:#526c7b;background:#f1f7f9;padding:2px 7px;border-radius:999px;border:1px solid #dce8ee}
+.grp-st-row-arr{color:#8fa6b5;font-size:14px;font-weight:800;line-height:1}
 .grp-st-chips{display:flex;flex-wrap:wrap;gap:6px}
 .grp-st-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 8px;border-radius:999px;background:#fff;border:1px solid #d4e6ec;color:#0e2230;font-size:11.5px;font-weight:700;cursor:pointer;font-family:var(--font-sans);transition:all .15s ease;box-shadow:0 1px 3px rgba(10,36,50,.04)}
 .grp-st-chip:hover{background:#eef8fa;border-color:var(--pri);transform:translateY(-1px);box-shadow:0 4px 10px rgba(13,116,130,.12)}
-.grp-st-av{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;flex:none}
+.grp-st-av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#0d7482,#1498a6);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
 .grp-card.st-primary .grp-st-av{background:linear-gradient(135deg,#15803d,#22c55e)}
 .grp-card.st-prep .grp-st-av{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
 .grp-st-chip small{font-family:var(--font-mono);font-size:10px;color:#5a7886;background:#f1f7f9;padding:1px 5px;border-radius:999px;font-weight:700}
 .grp-st-chip.more{background:#f1f5f9;border-color:#cbd5e1;color:#334155;padding:4px 10px}
 .grp-st-chip.paid{background:#ecfdf5;border-color:#bbf7d0;color:#166534}
 .grp-st-chip.unpaid{background:#fffbeb;border-color:#fde68a;color:#92400e}
+html.dark .grp-sts-btn:hover{background:rgba(255,255,255,.04)}
+html.dark .grp-sts-ic,html.dark .grp-sts-cnt{background:rgba(20,152,166,.2);color:#5eead4}
+html.dark .grp-sts-ttl{color:#99e6ee}
+html.dark .grp-sts-avs i{border-color:#172a3a}
+html.dark .grp-sts-chev{background:#1e3547;color:#5eead4}
+html.dark .grp-sts-list{border-top-color:#243c4f}
+html.dark .grp-st-row{background:#12212e;border-color:#243c4f;color:#e8f2f7}
+html.dark .grp-st-row:hover{background:#1a3142;border-color:#1ab5c4}
+html.dark .grp-st-row-n{color:#f0f7fa}
+html.dark .grp-st-row-code{background:#1b3244;border-color:#2b485e;color:#b8d0de}
 .grp-ft{display:flex;align-items:center;gap:7px;padding:11px 15px;background:#f8fbfc;border-top:1px solid #e6eff3;margin-top:auto}
 .grp-ft .grp-act-main{flex:1;justify-content:center;background:#eef8fa;border:1px solid #c5e1e7;color:#085763;font-weight:800}
 .grp-ft .grp-act-main:hover{background:var(--pri);border-color:var(--pri);color:#fff}
@@ -5465,15 +5501,37 @@ function renderGroups(){
     const cnt=grpStudents.length;
     const tCnt=g.teacher?DB.students.filter(s=>studentGroups(s).some(x=>norm(x.teacher||'')===norm(g.teacher))).length:0;
     const tStr=fmtTime12Ar(g.time);
-    const shown=grpStudents.slice(0,10);
-    const moreCnt=grpStudents.length-shown.length;
+    const avStack=grpStudents.slice(0,3).map(s=>`<i>${esc((s.name||'ط').trim()[0]||'ط')}</i>`).join('');
     const stsHtml=cnt?`<div class="grp-sts">
-      <div class="grp-sts-hd"><span>الطلاب المسجلون</span><span>${toArDigits(cnt)} ${cnt>=3&&cnt<=10?'طلاب':'طالب'}</span></div>
-      <div class="grp-st-chips">
-        ${shown.map(s=>{const av=esc((s.name||'ط').trim()[0]||'ط');return `<button type="button" class="grp-st-chip" onclick="showStudent('${s.id}')" title="عرض ملف الطالب"><span class="grp-st-av">${av}</span><span>${esc(s.name)}</span><small>${toArDigits(s.code)}</small></button>`}).join('')}
-        ${moreCnt>0?`<button type="button" class="grp-st-chip more" onclick="filterStudentsByGroup('${g.id}')">+${toArDigits(moreCnt)} آخرين</button>`:''}
+      <button type="button" class="grp-sts-btn" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">
+        <span class="grp-sts-r">
+          <span class="grp-sts-ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="grp-sts-ttl">الطلاب المسجلون</span>
+          <span class="grp-sts-avs">${avStack}</span>
+        </span>
+        <span class="grp-sts-l">
+          <span class="grp-sts-cnt">${toArDigits(cnt)} ${cnt>=3&&cnt<=10?'طلاب':'طالب'}</span>
+          <span class="grp-sts-chev"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </span>
+      </button>
+      <div class="grp-sts-drop">
+        <div class="grp-sts-inner">
+          <div class="grp-sts-list">
+            ${grpStudents.map(s=>{const av=esc((s.name||'ط').trim()[0]||'ط');return `<button type="button" class="grp-st-row" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
+              <span class="grp-st-row-r">
+                <span class="grp-st-av">${av}</span>
+                <span class="grp-st-row-n">${esc(s.name)}</span>
+                ${newStudentBadge(s)}
+              </span>
+              <span class="grp-st-row-l">
+                <span class="grp-st-row-code">#${toArDigits(s.code)}</span>
+                <span class="grp-st-row-arr">‹</span>
+              </span>
+            </button>`}).join('')}
+          </div>
+        </div>
       </div>
-    </div>`:`<div class="grp-sts"><div class="small muted" style="text-align:center;padding:4px 0">لا يوجد طلاب مسجلون في هذه المجموعة بعد</div></div>`;
+    </div>`:`<div class="grp-sts" style="padding:10px 12px"><div class="small muted" style="text-align:center">لا يوجد طلاب مسجلون في هذه المجموعة بعد</div></div>`;
     return `<div class="grp-card st-${esc(g.stage||'secondary')}">
       <div class="grp-banner">
         <div class="grp-b-r">
