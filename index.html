@@ -2175,7 +2175,7 @@ html.dark .st-new-badge i{background:#34d399;box-shadow:0 0 0 2.5px rgba(52,211,
                   <button class="btn sm sec" id="set-logo-del" type="button" style="display:none">🗑 إزالة</button>
                   <input type="file" id="set-logo-file" accept="image/*" style="display:none">
                 </div>
-                <p class="small muted" style="margin-top:6px">تظهر في شاشة الدخول، القائمة، وكروت الطلاب.</p>
+                <p class="small muted" style="margin-top:6px">تتغير تلقائياً كأيقونة للموقع والتليفون وسطح المكتب، وشاشة الدخول وكروت الطلاب.</p>
               </div>
             </div>
             <label class="f">اسم السنتر / السيستم</label>
@@ -4733,7 +4733,81 @@ function attId(studentId,date){return studentId+'_'+date}
 function sName(a){const s=getStudent(a.studentId);return s?s.name:a.name}
 function chunk(arr,n){const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o}
 
-let logoImg=null,logoSrc='',_lastBrandKey='';
+let logoImg=null,logoSrc='',_lastBrandKey='',_dynManifestUrl=null,_lastIconKey='';
+function makeSquareIconDataUrl(img,size,maskable){
+  const c=document.createElement('canvas');
+  c.width=size;c.height=size;
+  const x=c.getContext('2d');
+  x.fillStyle='#ffffff';
+  x.fillRect(0,0,size,size);
+  const pad=maskable?Math.round(size*0.12):0;
+  const box=size-pad*2;
+  const iw=img.naturalWidth||img.width||1,ih=img.naturalHeight||img.height||1;
+  const sc=maskable?Math.min(box/iw,box/ih):Math.max(box/iw,box/ih);
+  const dw=iw*sc,dh=ih*sc;
+  x.drawImage(img,(size-dw)/2,(size-dh)/2,dw,dh);
+  return c.toDataURL('image/png');
+}
+function applyDynamicAppIcons(name,rawLogo){
+  const key=name+'|'+(rawLogo||'');
+  if(key===_lastIconKey)return;
+  _lastIconKey=key;
+  const setLinks=(fav,ic192,ic512,manifestHref)=>{
+    let favEl=document.querySelector('link[rel="icon"]');
+    if(!favEl){favEl=document.createElement('link');favEl.rel='icon';document.head.appendChild(favEl)}
+    favEl.type='image/png';favEl.href=fav;
+    const apples=[...document.querySelectorAll('link[rel="apple-touch-icon"]')];
+    if(apples.length){
+      apples.forEach(a=>{a.href=(a.getAttribute('sizes')==='512x512')?ic512:ic192});
+    }else{
+      const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic192;document.head.appendChild(a);
+    }
+    let manEl=document.querySelector('link[rel="manifest"]');
+    if(!manEl){manEl=document.createElement('link');manEl.rel='manifest';document.head.appendChild(manEl)}
+    manEl.href=manifestHref;
+  };
+  if(!rawLogo){
+    if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}_dynManifestUrl=null}
+    setLinks('icon-192.png?v=3','icon-192.png?v=3','icon-512.png?v=3','manifest.json?v=3');
+    return;
+  }
+  const img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=()=>{
+    try{
+      const ic192=makeSquareIconDataUrl(img,192,false);
+      const ic512=makeSquareIconDataUrl(img,512,false);
+      const icMask=makeSquareIconDataUrl(img,512,true);
+      const base=location.href;
+      const isDark=document.documentElement.classList.contains('dark');
+      const manifestObj={
+        name:name,
+        short_name:name.length>18?name.slice(0,18):name,
+        description:'نظام إدارة الطلاب والحضور والغياب بالـ QR Code',
+        lang:'ar',
+        dir:'rtl',
+        start_url:new URL('./index.html',base).href,
+        scope:new URL('./',base).href,
+        display:'standalone',
+        orientation:'any',
+        background_color:isDark?'#0b151e':'#f2f6f9',
+        theme_color:isDark?'#0b151e':'#0d7482',
+        icons:[
+          {src:ic192,sizes:'192x192',type:'image/png',purpose:'any'},
+          {src:ic512,sizes:'512x512',type:'image/png',purpose:'any'},
+          {src:icMask,sizes:'512x512',type:'image/png',purpose:'maskable'}
+        ]
+      };
+      if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}}
+      const blob=new Blob([JSON.stringify(manifestObj)],{type:'application/manifest+json'});
+      _dynManifestUrl=URL.createObjectURL(blob);
+      setLinks(ic192,ic192,ic512,_dynManifestUrl);
+    }catch(err){
+      console.warn('Dynamic icon update failed:',err);
+    }
+  };
+  img.src=rawLogo;
+}
 function applyBrand(force){
   const name=centerName(),logo=centerLogo();
   const key=name+'|'+logo;
@@ -4746,6 +4820,7 @@ function applyBrand(force){
     else{el.textContent=name.trim().charAt(0)||'س'}
   });
   if(logo!==logoSrc){logoSrc=logo;if(logo){logoImg=new Image();logoImg.src=logo}else logoImg=null}
+  applyDynamicAppIcons(name,DB.settings.centerLogo||'');
 }
 
 /* ============ Password Gate ============ */
@@ -7467,7 +7542,7 @@ $('#rp-export').onclick=()=>{
 function localDataCount(){try{const d=JSON.parse(localStorage.getItem(LS_KEY));return d&&d.students?d.students.length:0}catch(e){return 0}}
 function renderSettings(){
   $('#set-name').value=centerName();$('#set-next').value=nextCodePreview();
-  $('#set-logo-del').style.display=centerLogo()?'':'none';
+  $('#set-logo-del').style.display=DB.settings.centerLogo?'':'none';
   const lb=localStorage.getItem(LS_BACKUP);
   $('#bk-last').textContent=lb?'آخر نسخة احتياطية من هذا الجهاز: '+new Date(+lb).toLocaleString('ar-EG'):'لم يتم عمل نسخة احتياطية بعد — ننصح بعمل نسخة أسبوعياً.';
   $('#bk-hint').textContent=FB.on?'البيانات محفوظة على Firebase ومتزامنة بين كل الأجهزة. يمكنك أيضاً تنزيل نسخة احتياطية كاملة كملف للأمان.':'البيانات تُحفظ على هذا الجهاز فقط. لنقل البيانات بين الأجهزة اعمل "تصدير نسخة" ثم "استيراد نسخة" على الجهاز الآخر — أو اربط البرنامج بـ Firebase.';
@@ -7491,19 +7566,19 @@ $('#set-logo-file').onchange=e=>{
   r.onload=()=>{
     const img=new Image();
     img.onload=()=>{
-      const max=240,sc=Math.min(1,max/Math.max(img.width,img.height));
+      const max=512,sc=Math.min(1,max/Math.max(img.width,img.height));
       const w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));
       const c=document.createElement('canvas');c.width=w;c.height=h;
       const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
-      const dataUrl=c.toDataURL('image/jpeg',0.85);
-      Store.saveSettings({centerLogo:dataUrl});applyBrand();renderSettings();toast('✅ تم تغيير صورة السيستم');
+      const dataUrl=c.toDataURL('image/jpeg',0.86);
+      Store.saveSettings({centerLogo:dataUrl});applyBrand(true);renderSettings();toast('✅ تم تحديث صورة السيستم وأيقونة الموقع والتطبيق');
     };
     img.onerror=()=>toast('تعذر قراءة الصورة');
     img.src=r.result;
   };
   r.readAsDataURL(f);e.target.value='';
 };
-$('#set-logo-del').onclick=()=>{if(!confirm('إزالة صورة السيستم والعودة للأيقونة الافتراضية؟'))return;Store.saveSettings({centerLogo:''});applyBrand();renderSettings();toast('تمت إزالة الصورة')};
+$('#set-logo-del').onclick=()=>{if(!confirm('إزالة صورة السيستم والعودة للأيقونة الافتراضية؟'))return;Store.saveSettings({centerLogo:''});applyBrand(true);renderSettings();toast('تمت استعادة الأيقونة الافتراضية')};
 
 /* Change password */
 $('#pw-form').onsubmit=e=>{
