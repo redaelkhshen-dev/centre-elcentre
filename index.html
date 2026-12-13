@@ -17,6 +17,7 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png?v=3">
+<script>window.__bip=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e});</script>
 <script>(function(){try{localStorage.removeItem('centerSystem_dynIcons');var lg=localStorage.getItem('centerSystem_logo');if(!lg)return;document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(function(e){e.remove()});var f=document.createElement('link');f.rel='icon';f.href=lg;document.head.appendChild(f);var s=document.createElement('link');s.rel='shortcut icon';s.href=lg;document.head.appendChild(s);document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(a){a.href=lg})}catch(e){}})()</script>
 <style>
 :root{
@@ -4831,7 +4832,7 @@ function applyDynamicAppIcons(name,rawLogo){
   const key=name+'|'+(rawLogo||'');
   if(key===_lastIconKey)return;
   _lastIconKey=key;
-  const setLinks=(fav,ic192,ic512,manifestHref)=>{
+  const setLinks=(fav,ic192,ic512)=>{
     document.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]').forEach(e=>e.remove());
     const favEl=document.createElement('link');favEl.rel='icon';favEl.type='image/png';favEl.href=fav;document.head.appendChild(favEl);
     const shEl=document.createElement('link');shEl.rel='shortcut icon';shEl.type='image/png';shEl.href=fav;document.head.appendChild(shEl);
@@ -4841,14 +4842,10 @@ function applyDynamicAppIcons(name,rawLogo){
     }else{
       const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic192;document.head.appendChild(a);
     }
-    let manEl=document.querySelector('link[rel="manifest"]');
-    if(!manEl){manEl=document.createElement('link');manEl.rel='manifest';document.head.appendChild(manEl)}
-    manEl.href=manifestHref;
   };
   if(!rawLogo){
-    if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}_dynManifestUrl=null}
     if((FB.got&&FB.got.c)||!FB.on){try{localStorage.removeItem('centerSystem_logo')}catch(e){}}
-    setLinks('icon-192.png?v=3','icon-192.png?v=3','icon-512.png?v=3','manifest.json?v=3');
+    setLinks('icon-192.png?v=3','icon-192.png?v=3','icon-512.png?v=3');
     return;
   }
   try{localStorage.setItem('centerSystem_logo',rawLogo)}catch(e){}
@@ -4858,32 +4855,7 @@ function applyDynamicAppIcons(name,rawLogo){
     try{
       const ic192=makeSquareIconDataUrl(img,192,false);
       const ic512=makeSquareIconDataUrl(img,512,false);
-      const icMask=makeSquareIconDataUrl(img,512,true);
-      const base=location.href;
-      const isDark=document.documentElement.classList.contains('dark');
-      const manifestObj={
-        name:name,
-        short_name:name.length>18?name.slice(0,18):name,
-        description:'نظام إدارة الطلاب والحضور والغياب بالـ QR Code',
-        lang:'ar',
-        dir:'rtl',
-        start_url:new URL('./index.html',base).href,
-        scope:new URL('./',base).href,
-        display:'standalone',
-        orientation:'any',
-        background_color:isDark?'#0b151e':'#f2f6f9',
-        theme_color:isDark?'#0b151e':'#0d7482',
-        icons:[
-          {src:ic192,sizes:'192x192',type:'image/png',purpose:'any'},
-          {src:ic512,sizes:'512x512',type:'image/png',purpose:'any'},
-          {src:icMask,sizes:'512x512',type:'image/png',purpose:'maskable'}
-        ]
-      };
-      const manifestStr=JSON.stringify(manifestObj);
-      if(_dynManifestUrl){try{URL.revokeObjectURL(_dynManifestUrl)}catch(e){}}
-      const blob=new Blob([manifestStr],{type:'application/manifest+json'});
-      _dynManifestUrl=URL.createObjectURL(blob);
-      setLinks(ic192,ic192,ic512,_dynManifestUrl);
+      setLinks(ic192,ic192,ic512);
     }catch(err){
       console.warn('Dynamic icon update failed:',err);
     }
@@ -7829,20 +7801,22 @@ $('#gate-login').onsubmit=e=>{
 };
 
 /* PWA install */
-let deferredPrompt=null;
+let deferredPrompt=window.__bip||null;
 const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 function syncInstallUI(){
   const inst=isStandalone();
   if($('#gate-install'))$('#gate-install').style.display=inst?'none':'';
-  if($('#installBtn'))$('#installBtn').style.display=(!inst&&deferredPrompt)?'':'none';
+  if($('#installBtn'))$('#installBtn').style.display=(!inst&&(deferredPrompt||window.__bip))?'':'none';
   if($('#pc-install-btn'))$('#pc-install-btn').style.display=inst?'none':'';
   if($('#pc-inst-done'))$('#pc-inst-done').classList.toggle('show',inst);
 }
 async function triggerPwaInstall(tipEl,desktopMode){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    const res=await deferredPrompt.userChoice;
-    deferredPrompt=null;
+  const ev=deferredPrompt||window.__bip;
+  if(ev){
+    if(tipEl)tipEl.classList.remove('show');
+    ev.prompt();
+    const res=await ev.userChoice;
+    deferredPrompt=null;window.__bip=null;
     if(res&&res.outcome==='accepted')toast('✅ جاري تثبيت السيستم كبرنامج على جهازك...');
     syncInstallUI();
     return;
