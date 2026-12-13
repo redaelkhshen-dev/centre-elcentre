@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0d7482">
+<script>(function(){try{if(localStorage.getItem('centerSystem_theme')==='dark'){document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0b151e')}}catch(e){}})()</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>إدارة سنتر السنتر</title>
@@ -1036,6 +1037,201 @@ tbody tr:hover{background:#f4fafb}
   #v-qscan.mode-pay #qs-input:focus{border-color:#16a34a;box-shadow:0 0 0 3.5px rgba(22,163,74,.14)}
   #v-qscan.mode-att #qs-input:focus{border-color:#0d7482;box-shadow:0 0 0 3.5px rgba(13,116,130,.14)}
   #v-qscan #qs-inp-card > p.small.muted{display:none}
+  .topbar .theme-btn{margin-right:auto}
+  .topbar .sync{margin-right:0}
+}
+
+/* ============ Dark Mode Theme ============ */
+.hd-ic-btn.theme-btn{background:linear-gradient(135deg,#f5f9fc,#edf5f9);color:#334155;border-color:#d4e4ec;position:relative;overflow:hidden}
+.hd-ic-btn.theme-btn:hover{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1;box-shadow:0 4px 12px rgba(2,132,199,.18)}
+.hd-ic-btn.theme-btn svg.ico,.mlock.theme-btn svg.ico{transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .2s ease}
+.hd-ic-btn.theme-btn:active svg.ico,.mlock.theme-btn:active svg.ico{transform:rotate(-24deg) scale(.86)}
+
+html.dark{
+  color-scheme:dark;
+  --pri:#1498a6;--pri2:#1ab5c4;--pri-d:#2dd4bf;--pri-l:rgba(20,152,166,.16);--pri-b:#234e5e;
+  --bg:#0b151e;--card:#12212e;--txt:#e8f2f7;--mut:#8fa8b8;--bd:#213647;
+  --ok:#22c55e;--ok-l:rgba(22,163,74,.18);--err:#f87171;--err-l:rgba(220,38,38,.2);--warn:#fbbf24;--warn-l:rgba(217,119,6,.2);
+  --ic-teal-bg:rgba(20,152,166,.18);--ic-teal:#2dd4bf;
+  --ic-blue-bg:rgba(59,130,246,.18);--ic-blue:#60a5fa;
+  --ic-green-bg:rgba(34,197,94,.18);--ic-green:#4ade80;
+  --ic-purple-bg:rgba(167,139,250,.18);--ic-purple:#c084fc;
+  --ic-amber-bg:rgba(245,158,11,.18);--ic-amber:#fbbf24;
+  --ic-rose-bg:rgba(244,63,94,.18);--ic-rose:#fb7185;
+  --sh:0 4px 18px rgba(0,0,0,.32);--sh-h:0 12px 30px rgba(0,0,0,.44);
+}
+html.dark body{background:var(--bg);color:var(--txt)}
+html.dark .side{background:#0e1b26;border-left-color:var(--bd)}
+html.dark .dhead{background:rgba(14,27,38,.92);border-bottom-color:var(--bd);backdrop-filter:blur(12px)}
+html.dark .dhead-title strong,html.dark .page-title h2,html.dark .sec-head h3,html.dark .card h3{color:#f0f7fa}
+html.dark .nav-btn{color:#a8bfce}
+html.dark .nav-btn:hover{background:rgba(255,255,255,.05);color:#f0f7fa}
+html.dark .nav-btn.active{background:rgba(20,152,166,.18);color:#5eead4}
+html.dark .today-pill{background:#162837;border-color:#264155;color:#d6e8f2}
+html.dark .sync{background:#162837;border-color:#264155;color:#b8d0de}
+html.dark .sync.ok{background:rgba(22,163,74,.16);border-color:rgba(74,222,128,.32);color:#86efac}
+html.dark .sync.off{background:rgba(217,119,6,.18);border-color:rgba(251,191,36,.32);color:#fde68a}
+html.dark .hd-ic-btn{background:#162837;border-color:#264155;color:#cbdce6}
+html.dark .hd-ic-btn:hover{background:#1d3548;border-color:#345a73;color:#5eead4}
+html.dark .hd-ic-btn.theme-btn{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(251,191,36,.1));border-color:rgba(251,191,36,.42);color:#fbbf24;box-shadow:0 0 14px rgba(251,191,36,.16)}
+html.dark .hd-ic-btn.theme-btn:hover{background:rgba(245,158,11,.26);border-color:#fbbf24;color:#fde68a;box-shadow:0 4px 16px rgba(251,191,36,.28)}
+html.dark .topbar .mlock.theme-btn{background:rgba(251,191,36,.2);color:#fde68a}
+html.dark .hd-ic-btn.out{background:rgba(220,38,38,.14);border-color:rgba(248,113,113,.3);color:#fca5a5}
+html.dark .hd-ic-btn.out:hover{background:rgba(220,38,38,.25);border-color:#f87171;color:#fecaca}
+html.dark .gsearch{background:#162837;border-color:#264155}
+html.dark .gsearch input{color:#e8f2f7}
+html.dark .gsearch input::placeholder{color:#7994a6}
+html.dark .gsearch kbd{background:#0e1b26;border-color:#264155;color:#8fa8b8}
+html.dark .gsearch-dd{background:#12212e;border-color:#264155;box-shadow:0 18px 42px rgba(0,0,0,.5)}
+html.dark .gs-item:hover,html.dark .gs-item.active{background:#192e40}
+html.dark .gs-item b{color:#f0f7fa}
+
+html.dark .card,
+html.dark .qcard,
+html.dark .stat,
+html.dark .pstat,
+html.dark .st-kpi,
+html.dark .ta-kpi,
+html.dark .rp-filter-card,
+html.dark .rp-tbl-card,
+html.dark .grp-card,
+html.dark .ta-card,
+html.dark .ta-controls,
+html.dark .pr-card,
+html.dark .att-col,
+html.dark .st-mcard,
+html.dark .fsec,
+html.dark .modal .box,
+html.dark .gate .gbox{
+  background:#12212e!important;
+  border-color:#213647!important;
+  color:var(--txt);
+}
+html.dark .qcard b,
+html.dark .st-kpi b,
+html.dark .ta-kpi b,
+html.dark .pstat b,
+html.dark .stat b,
+html.dark .grp-tile b,
+html.dark .ta-num b,
+html.dark .att-item-n,
+html.dark .st-mc-name,
+html.dark .pr-card h3,
+html.dark .modal .mh h3,
+html.dark .fsec-h,
+html.dark .gate h2{
+  color:#f0f7fa!important;
+}
+html.dark .qcard::after{background:#1a2f40;color:#9ab6c7}
+html.dark .stage-row,
+html.dark .grp-tile,
+html.dark .grp-sts,
+html.dark .grp-ft,
+html.dark .ta-num,
+html.dark .ta-grps,
+html.dark .ta-grp-item,
+html.dark .pr-prev,
+html.dark .att-col-hd,
+html.dark .att-item,
+html.dark .st-mc-meta,
+html.dark .st-tile,
+html.dark .rp-tbl-hd,
+html.dark .grp-opt,
+html.dark .tc-row,
+html.dark .tc-tier,
+html.dark .qs-log-row,
+html.dark .modal .mh,
+html.dark .modal .mf{
+  background:#172a3a!important;
+  border-color:#243c4f!important;
+}
+html.dark .stage-bar{background:#1e3547}
+html.dark .grp-st-chip,
+html.dark .rp-code-tag,
+html.dark .rp-grade-tag,
+html.dark .rp-time-tag{
+  background:#1b3244!important;
+  border-color:#2b485e!important;
+  color:#cbe2ee!important;
+}
+html.dark .rp-pre{background:#162837;border-color:#243c4f;color:#b8d0de}
+html.dark .rp-pre:hover,html.dark .rp-pre.active{background:rgba(20,152,166,.22);border-color:#1ab5c4;color:#5eead4}
+html.dark .att-tabs{background:#162837;border-color:#243c4f}
+html.dark .att-tab{color:#9ab6c7}
+html.dark .att-tab.active{background:#0d7482;color:#fff}
+
+html.dark table{color:var(--txt)}
+html.dark th{background:#172a3a!important;color:#a9c3d4!important;border-bottom-color:#243c4f!important}
+html.dark td{border-bottom-color:#1e3344!important;color:#ddebf2}
+html.dark tbody tr:hover{background:#182d3e!important}
+
+html.dark .inp,
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html.dark select,
+html.dark textarea,
+html.dark .csel-btn{
+  background:#0e1b26!important;
+  border-color:#284357!important;
+  color:#e8f2f7!important;
+}
+html.dark .inp:focus,
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus,
+html.dark .csel.open .csel-btn{
+  border-color:#1ab5c4!important;
+  box-shadow:0 0 0 3px rgba(26,181,196,.2)!important;
+}
+html.dark .csel-menu,
+html.dark .adp-box{
+  background:#12212e!important;
+  border-color:#284357!important;
+  color:#e8f2f7!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.55)!important;
+}
+html.dark .csel-opt{color:#d6e8f2}
+html.dark .csel-opt:hover{background:#1b3244}
+html.dark .csel-opt.sel{background:rgba(20,152,166,.22);color:#5eead4}
+html.dark .adp-day{color:#d6e8f2}
+html.dark .adp-day:hover{background:#1b3244}
+html.dark .adp-nav button,html.dark .adp-ft button{background:#172a3a;border-color:#284357;color:#d6e8f2}
+
+html.dark .btn.sec,
+html.dark .btn.ghost{
+  background:#172a3a!important;
+  border-color:#2a4559!important;
+  color:#d9ebf4!important;
+}
+html.dark .btn.sec:hover,
+html.dark .btn.ghost:hover{
+  background:#20384c!important;
+  border-color:#3a5e78!important;
+}
+html.dark .qs-mode,
+html.dark #qs-paybar,
+html.dark #qs-inp-card{
+  background:#12212e!important;
+  border-color:#243c4f!important;
+}
+html.dark #v-qscan .qs-mode.active.m-pay{background:linear-gradient(155deg,rgba(22,163,74,.22) 0%,#12212e 80%)!important;border-color:#22c55e!important}
+html.dark #v-qscan .qs-mode.active.m-att{background:linear-gradient(155deg,rgba(20,152,166,.24) 0%,#12212e 80%)!important;border-color:#1ab5c4!important}
+
+html.dark .bnav{background:rgba(14,27,38,.94);border-color:#243c4f;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+html.dark .bnav button{color:#8fa8b8}
+html.dark .bnav button.active{color:#5eead4}
+html.dark .bnav-orb{box-shadow:0 10px 26px rgba(13,116,130,.45),0 0 0 5px #0e1b26}
+html.dark .mob-more-sheet{background:linear-gradient(180deg,rgba(18,33,46,.98) 0%,rgba(12,24,35,.98) 100%);border-color:#284357}
+html.dark .mm-handle{background:#345066}
+html.dark .mm-hd{border-bottom-color:#243c4f}
+html.dark .mm-hd b{color:#f0f7fa}
+html.dark .mm-x{background:#182d3e;border-color:#2a4559;color:#b8d0de}
+html.dark .mob-more .mm-tile{background:#162837;border-color:#243c4f}
+html.dark .mob-more .mm-tile.active{background:linear-gradient(135deg,rgba(20,152,166,.22),#162837);border-color:#1ab5c4}
+html.dark .mob-more .mm-txt b{color:#f0f7fa}
+html.dark .mob-more .mm-txt small{color:#8fa8b8}
+
+@media print{
+  html.dark,html.dark body{background:#fff!important;color:#122533!important;color-scheme:light!important}
 }
 </style>
 </head>
@@ -1112,6 +1308,9 @@ tbody tr:hover{background:#f4fafb}
     <div class="topbar">
       <div class="logo clogo">س</div>
       <h1 class="cname">إدارة سنتر السنتر</h1>
+      <button type="button" class="mlock theme-btn" id="mob-theme-toggle" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
+        <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
       <button class="mlock" id="mob-lock" title="قفل البرنامج">
         <svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -1131,6 +1330,9 @@ tbody tr:hover{background:#f4fafb}
       </div>
       <div class="dhead-pills">
         <span class="today-pill" id="clock"></span>
+        <button type="button" class="hd-ic-btn theme-btn" id="theme-toggle" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
         <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
         <button type="button" class="hd-ic-btn" data-go="settings" title="إعدادات السيستم" aria-label="إعدادات السيستم">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -8688,6 +8890,36 @@ function enhanceArSelects(root=document){
 document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeAllCsels()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllCsels()});
 enhanceArSelects(document);
+
+/* ============ Dark Mode Toggle ============ */
+const THEME_MOON_SVG='<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const THEME_SUN_SVG='<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+function applyTheme(isDark,save=true){
+  document.documentElement.classList.toggle('dark',!!isDark);
+  if(save){try{localStorage.setItem('centerSystem_theme',isDark?'dark':'light')}catch(e){}}
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',isDark?'#0b151e':'#0d7482');
+  const label=isDark?'الوضع النهاري':'الوضع الليلي';
+  ['theme-toggle','mob-theme-toggle'].forEach(id=>{
+    const btn=document.getElementById(id);
+    if(!btn)return;
+    btn.innerHTML=isDark?THEME_SUN_SVG:THEME_MOON_SVG;
+    if(id==='mob-theme-toggle'){const svg=btn.querySelector('svg');if(svg){svg.style.width='17px';svg.style.height='17px'}}
+    btn.title=label;
+    btn.setAttribute('aria-label',label);
+    btn.setAttribute('aria-pressed',isDark?'true':'false');
+  });
+}
+function toggleTheme(){
+  const next=!document.documentElement.classList.contains('dark');
+  applyTheme(next,true);
+  toast(next?'تم تفعيل الوضع الليلي 🌙':'تم تفعيل الوضع النهاري ☀️');
+}
+['theme-toggle','mob-theme-toggle'].forEach(id=>{
+  const btn=document.getElementById(id);
+  if(btn)btn.addEventListener('click',toggleTheme);
+});
+applyTheme(document.documentElement.classList.contains('dark'),false);
 
 /* ============ Start ============ */
 (function start(){
