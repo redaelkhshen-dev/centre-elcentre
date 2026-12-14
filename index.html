@@ -4897,7 +4897,7 @@ function makeSquareIconCanvas(img,size,maskable){
   return c;
 }
 function canvasToPngBlob(c){return new Promise(res=>c.toBlob(b=>res(b),'image/png'))}
-async function writeBrandManifestCache(name,blobs){
+async function writeBrandManifestCache(name,iconsData){
   if(!('caches' in window))return;
   try{
     const bc=await caches.open('center-brand-v1');
@@ -4907,11 +4907,12 @@ async function writeBrandManifestCache(name,blobs){
     const u512=new URL('./icon-512.png',base).href;
     const uMsk=new URL('./icon-maskable-512.png',base).href;
     const ver=Date.now();
-    if(blobs&&blobs.b192&&blobs.b512&&blobs.bMask){
+    const hasCustom=!!(iconsData&&iconsData.d192&&iconsData.d512&&iconsData.dMask);
+    if(hasCustom&&iconsData.b192&&iconsData.b512&&iconsData.bMask){
       await Promise.all([
-        bc.put(u192,new Response(blobs.b192,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}})),
-        bc.put(u512,new Response(blobs.b512,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}})),
-        bc.put(uMsk,new Response(blobs.bMask,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}}))
+        bc.put(u192,new Response(iconsData.b192,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}})),
+        bc.put(u512,new Response(iconsData.b512,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}})),
+        bc.put(uMsk,new Response(iconsData.bMask,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}}))
       ]);
     }else{
       await Promise.all([bc.delete(u192),bc.delete(u512),bc.delete(uMsk)]);
@@ -4930,10 +4931,14 @@ async function writeBrandManifestCache(name,blobs){
       orientation:'any',
       background_color:isDark?'#0b151e':'#f2f6f9',
       theme_color:isDark?'#0b151e':'#0d7482',
-      icons:[
-        {src:'icon-192.png?b='+ver,sizes:'192x192',type:'image/png',purpose:'any'},
-        {src:'icon-512.png?b='+ver,sizes:'512x512',type:'image/png',purpose:'any'},
-        {src:'icon-maskable-512.png?b='+ver,sizes:'512x512',type:'image/png',purpose:'maskable'}
+      icons:hasCustom?[
+        {src:iconsData.d192,sizes:'192x192',type:'image/png',purpose:'any'},
+        {src:iconsData.d512,sizes:'512x512',type:'image/png',purpose:'any'},
+        {src:iconsData.dMask,sizes:'512x512',type:'image/png',purpose:'maskable'}
+      ]:[
+        {src:'icon-192.png?v=3',sizes:'192x192',type:'image/png',purpose:'any'},
+        {src:'icon-512.png?v=3',sizes:'512x512',type:'image/png',purpose:'any'},
+        {src:'icon-maskable-512.png?v=3',sizes:'512x512',type:'image/png',purpose:'maskable'}
       ]
     };
     await bc.put(uMan,new Response(JSON.stringify(manifestObj),{headers:{'Content-Type':'application/manifest+json;charset=utf-8','Cache-Control':'no-cache'}}));
@@ -4973,9 +4978,10 @@ function applyDynamicAppIcons(name,rawLogo){
       const c192=makeSquareIconCanvas(img,192,false);
       const c512=makeSquareIconCanvas(img,512,false);
       const cMsk=makeSquareIconCanvas(img,512,true);
-      setLinks(c192.toDataURL('image/png'),c192.toDataURL('image/png'),c512.toDataURL('image/png'));
+      const d192=c192.toDataURL('image/png'),d512=c512.toDataURL('image/png'),dMask=cMsk.toDataURL('image/png');
+      setLinks(d192,d192,d512);
       const [b192,b512,bMask]=await Promise.all([canvasToPngBlob(c192),canvasToPngBlob(c512),canvasToPngBlob(cMsk)]);
-      await writeBrandManifestCache(name,{b192,b512,bMask});
+      await writeBrandManifestCache(name,{d192,d512,dMask,b192,b512,bMask});
     }catch(err){
       console.warn('Dynamic icon update failed:',err);
     }
