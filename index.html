@@ -969,10 +969,18 @@ html.dark .fpm-ft b{color:#4ade80}
 .att-col.c-abs{border-top-color:#e11d48}
 .att-col.c-unrec{border-top-color:#d97706}
 .att-col-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #e7f0f4}
+.att-col-r{display:flex;align-items:center;gap:7px;flex:none}
+.att-col-chev{display:none;width:28px;height:28px;border-radius:10px;place-items:center;transition:transform .28s cubic-bezier(.34,1.56,.64,1),background .18s ease,color .18s ease}
+.att-col-chev svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.att-col.c-pres .att-col-chev{background:#dcfce7;color:#15803d}
+.att-col.c-abs .att-col-chev{background:#ffe4e6;color:#be123c}
+.att-col.c-unrec .att-col-chev{background:#fef3c7;color:#b45309}
 .att-col.c-pres .att-col-hd{background:linear-gradient(120deg,#f0fdf4,#ffffff)}
 .att-col.c-abs .att-col-hd{background:linear-gradient(120deg,#fff1f2,#ffffff)}
 .att-col.c-unrec .att-col-hd{background:linear-gradient(120deg,#fffbeb,#ffffff)}
 .att-col-hd h3{margin:0;font-size:14.5px;font-weight:800;color:#0e2230;display:flex;align-items:center;gap:7px}
+.att-col-drop{display:block}
+.att-col-inner{min-height:0}
 .att-col-bd{padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-height:560px;overflow-y:auto}
 .att-item{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 11px;border-radius:13px;background:#f8fbfc;border:1px solid #e4eff3;transition:.15s}
 .att-item:hover{background:#fff;border-color:#c6dfe6;box-shadow:0 4px 12px rgba(10,36,50,.06)}
@@ -980,6 +988,26 @@ html.dark .fpm-ft b{color:#4ade80}
 .att-item-acts{display:flex;align-items:center;gap:5px;flex:none}
 .att-item-acts .btn{padding:6px 9px;font-size:11.5px;border-radius:9px}
 @media (max-width:1080px){.att-cols{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .att-cols{gap:10px}
+  .att-col{transition:box-shadow .22s ease,border-color .22s ease}
+  .att-col.m-open{box-shadow:0 10px 26px rgba(10,36,50,.09)}
+  .att-col-hd{cursor:pointer;padding:13px 14px;border-bottom-color:transparent;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .2s ease}
+  .att-col.m-open .att-col-hd{border-bottom-color:#e7f0f4}
+  .att-col-chev{display:grid}
+  .att-col.m-open .att-col-chev{transform:rotate(180deg);color:#fff}
+  .att-col.c-pres.m-open .att-col-chev{background:#16a34a}
+  .att-col.c-abs.m-open .att-col-chev{background:#e11d48}
+  .att-col.c-unrec.m-open .att-col-chev{background:#d97706}
+  .att-col-drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.22,1,.36,1)}
+  .att-col.m-open .att-col-drop{grid-template-rows:1fr}
+  .att-col-inner{overflow:hidden}
+  html.dark .att-col.m-open .att-col-hd{border-bottom-color:#243c4f}
+  html.dark .att-col.c-pres .att-col-chev{background:rgba(22,163,74,.22);color:#4ade80}
+  html.dark .att-col.c-abs .att-col-chev{background:rgba(225,29,72,.22);color:#fb7185}
+  html.dark .att-col.c-unrec .att-col-chev{background:rgba(217,119,6,.22);color:#fbbf24}
+  html.dark .att-col.m-open .att-col-chev{color:#fff}
+}
 @media (max-width:640px){
   .att-print-bar{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .att-print-bar .btn{width:100%;justify-content:center;padding:9px 6px;font-size:11.5px}
@@ -2066,25 +2094,34 @@ html.dark .st-grp-bar-meta span{background:#162837;border-color:#284658;color:#c
 
         <div class="att-cols" id="ab-cols">
           <div class="att-col c-pres" data-abcol="pres">
-            <div class="att-col-hd">
+            <div class="att-col-hd" onclick="if(window.innerWidth<=960)this.parentElement.classList.toggle('m-open')">
               <h3>✅ الحاضرون</h3>
-              <span class="badge ok" id="ab-pc">٠</span>
+              <div class="att-col-r">
+                <span class="badge ok" id="ab-pc">٠</span>
+                <span class="att-col-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </div>
             </div>
-            <div class="att-col-bd" id="ab-present"></div>
+            <div class="att-col-drop"><div class="att-col-inner"><div class="att-col-bd" id="ab-present"></div></div></div>
           </div>
           <div class="att-col c-abs" data-abcol="abs">
-            <div class="att-col-hd">
+            <div class="att-col-hd" onclick="if(window.innerWidth<=960)this.parentElement.classList.toggle('m-open')">
               <h3>❌ الغائبون</h3>
-              <span class="badge err" id="ab-ac">٠</span>
+              <div class="att-col-r">
+                <span class="badge err" id="ab-ac">٠</span>
+                <span class="att-col-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </div>
             </div>
-            <div class="att-col-bd" id="ab-absent"></div>
+            <div class="att-col-drop"><div class="att-col-inner"><div class="att-col-bd" id="ab-absent"></div></div></div>
           </div>
           <div class="att-col c-unrec" data-abcol="unrec">
-            <div class="att-col-hd">
+            <div class="att-col-hd" onclick="if(window.innerWidth<=960)this.parentElement.classList.toggle('m-open')">
               <h3>⏳ لم يسجل</h3>
-              <span class="badge warn" id="ab-uc">٠</span>
+              <div class="att-col-r">
+                <span class="badge warn" id="ab-uc">٠</span>
+                <span class="att-col-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+              </div>
             </div>
-            <div class="att-col-bd" id="ab-unrec"></div>
+            <div class="att-col-drop"><div class="att-col-inner"><div class="att-col-bd" id="ab-unrec"></div></div></div>
           </div>
         </div>
       </section>
@@ -7172,6 +7209,7 @@ function applyAbColTab(k){
   $$('#ab-col-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x.dataset.abtab===k));
   $$('#ab-cols [data-abcol]').forEach(col=>{
     col.style.display=(k==='all'||col.dataset.abcol===k)?'':'none';
+    if(k!=='all'&&col.dataset.abcol===k)col.classList.add('m-open');
   });
   const grid=$('#ab-cols');
   if(grid)grid.style.gridTemplateColumns=(k==='all'?'':'1fr');
