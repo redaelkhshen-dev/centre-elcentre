@@ -1,6 +1,5 @@
-// Offline cache for the installed app (Full Offline PWA + Firebase SDK Cache + Dynamic Brand)
-const CACHE = 'center-system-v85';
-const BRAND_CACHE = 'center-brand-v1';
+// Offline cache for the installed app (Fast Mobile Launch + Full Offline PWA)
+const CACHE = 'center-system-v86';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
@@ -15,7 +14,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== BRAND_CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -53,22 +52,27 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return; // Don't intercept Firestore API calls
-  if (/(?:^|\/)(manifest\.json|icon-192\.png|icon-512\.png|icon-maskable-512\.png)$/.test(u.pathname)) {
-    const file = u.pathname.split('/').pop();
-    const keyUrl = new URL('./' + file, self.registration.scope).href;
+  // Fast stale-while-revalidate for navigations so mobile shortcut always opens immediately
+  if (e.request.mode === 'navigate') {
     e.respondWith(
-      caches.open(BRAND_CACHE).then(bc => bc.match(keyUrl)).catch(() => null).then(hit => {
-        if (hit) return hit;
-        return fetchWithTimeout(e.request, 6000).then(r => {
-          if (r && r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)).catch(() => {}); }
+      caches.open(CACHE).then(async cache => {
+        const cached = (await cache.match(e.request, { ignoreSearch: true })) || (await cache.match('./index.html')) || (await cache.match('./'));
+        const netP = fetchWithTimeout(e.request, 5000).then(r => {
+          if (r && r.ok) cache.put('./index.html', r.clone()).catch(() => {});
           return r;
-        }).catch(() => fallbackAppResponse(e.request));
+        }).catch(() => null);
+        if (cached) {
+          e.waitUntil(netP);
+          return cached;
+        }
+        const net = await netP;
+        return net || fallbackAppResponse(e.request);
       })
     );
     return;
   }
   e.respondWith(
-    fetchWithTimeout(e.request, 6000).then(r => {
+    fetchWithTimeout(e.request, 4000).then(r => {
       if (r && r.ok) {
         const cp = r.clone();
         caches.open(CACHE).then(c => c.put(e.request, cp)).catch(() => {});

@@ -4896,59 +4896,6 @@ function makeSquareIconCanvas(img,size,maskable){
   x.drawImage(img,(size-dw)/2,(size-dh)/2,dw,dh);
   return c;
 }
-function canvasToPngBlob(c){return new Promise(res=>c.toBlob(b=>res(b),'image/png'))}
-async function writeBrandManifestCache(name,iconsData){
-  if(!('caches' in window))return;
-  try{
-    const bc=await caches.open('center-brand-v1');
-    const base=location.href;
-    const uMan=new URL('./manifest.json',base).href;
-    const u192=new URL('./icon-192.png',base).href;
-    const u512=new URL('./icon-512.png',base).href;
-    const uMsk=new URL('./icon-maskable-512.png',base).href;
-    const ver=Date.now();
-    const hasCustom=!!(iconsData&&iconsData.d192&&iconsData.d512&&iconsData.dMask);
-    if(hasCustom&&iconsData.b192&&iconsData.b512&&iconsData.bMask){
-      await Promise.all([
-        bc.put(u192,new Response(iconsData.b192,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}})),
-        bc.put(u512,new Response(iconsData.b512,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}})),
-        bc.put(uMsk,new Response(iconsData.bMask,{headers:{'Content-Type':'image/png','Cache-Control':'no-cache'}}))
-      ]);
-    }else{
-      await Promise.all([bc.delete(u192),bc.delete(u512),bc.delete(uMsk)]);
-    }
-    const isDark=document.documentElement.classList.contains('dark');
-    const manifestObj={
-      name:name,
-      short_name:name.length>20?name.slice(0,20):name,
-      description:'نظام إدارة الطلاب والحضور والغياب بالـ QR Code',
-      lang:'ar',
-      dir:'rtl',
-      id:'./',
-      start_url:'./index.html',
-      scope:'./',
-      display:'standalone',
-      orientation:'any',
-      background_color:isDark?'#0b151e':'#f2f6f9',
-      theme_color:isDark?'#0b151e':'#0d7482',
-      icons:hasCustom?[
-        {src:iconsData.d192,sizes:'192x192',type:'image/png',purpose:'any'},
-        {src:iconsData.d512,sizes:'512x512',type:'image/png',purpose:'any'},
-        {src:iconsData.dMask,sizes:'512x512',type:'image/png',purpose:'maskable'}
-      ]:[
-        {src:'icon-192.png?v=3',sizes:'192x192',type:'image/png',purpose:'any'},
-        {src:'icon-512.png?v=3',sizes:'512x512',type:'image/png',purpose:'any'},
-        {src:'icon-maskable-512.png?v=3',sizes:'512x512',type:'image/png',purpose:'maskable'}
-      ]
-    };
-    await bc.put(uMan,new Response(JSON.stringify(manifestObj),{headers:{'Content-Type':'application/manifest+json;charset=utf-8','Cache-Control':'no-cache'}}));
-    let manEl=document.querySelector('link[rel="manifest"]');
-    if(!manEl){manEl=document.createElement('link');manEl.rel='manifest';document.head.appendChild(manEl)}
-    manEl.href='manifest.json?b='+ver;
-  }catch(err){
-    console.warn('Brand manifest cache update failed:',err);
-  }
-}
 function applyDynamicAppIcons(name,rawLogo){
   const key=name+'|'+(rawLogo||'');
   if(key===_lastIconKey)return;
@@ -4967,21 +4914,16 @@ function applyDynamicAppIcons(name,rawLogo){
   if(!rawLogo){
     if((FB.got&&FB.got.c)||!FB.on){try{localStorage.removeItem('centerSystem_logo')}catch(e){}}
     setLinks('icon-192.png?v=3','icon-192.png?v=3','icon-512.png?v=3');
-    writeBrandManifestCache(name,null);
     return;
   }
   try{localStorage.setItem('centerSystem_logo',rawLogo)}catch(e){}
   const img=new Image();
   img.crossOrigin='anonymous';
-  img.onload=async()=>{
+  img.onload=()=>{
     try{
-      const c192=makeSquareIconCanvas(img,192,false);
-      const c512=makeSquareIconCanvas(img,512,false);
-      const cMsk=makeSquareIconCanvas(img,512,true);
-      const d192=c192.toDataURL('image/png'),d512=c512.toDataURL('image/png'),dMask=cMsk.toDataURL('image/png');
+      const d192=makeSquareIconCanvas(img,192,false).toDataURL('image/png');
+      const d512=makeSquareIconCanvas(img,512,false).toDataURL('image/png');
       setLinks(d192,d192,d512);
-      const [b192,b512,bMask]=await Promise.all([canvasToPngBlob(c192),canvasToPngBlob(c512),canvasToPngBlob(cMsk)]);
-      await writeBrandManifestCache(name,{d192,d512,dMask,b192,b512,bMask});
     }catch(err){
       console.warn('Dynamic icon update failed:',err);
     }
