@@ -1584,6 +1584,36 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
   html.dark #printArea .badge.ok{background:#e6f7ed!important;color:#15803d!important;border-color:#bbf7d0!important}
   html.dark #printArea .badge.err{background:#feecec!important;color:#dc2626!important;border-color:#fecaca!important}
 }
+
+/* ===== Payments table → cards (mobile only) ===== */
+@media (max-width:640px){
+  #v-payments .rp-tbl-wrap{overflow:visible;padding:10px}
+  #v-payments table.pay-tbl{display:block;background:transparent}
+  #v-payments table.pay-tbl thead{display:none}
+  #v-payments table.pay-tbl tbody{display:flex;flex-direction:column;gap:10px}
+  #v-payments table.pay-tbl tr.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:var(--card,#fff);border:1px solid #dbe7eb;border-inline-start:4px solid #16a34a;border-radius:14px;padding:11px 12px;box-shadow:0 1px 4px rgba(8,78,89,.06)}
+  #v-payments table.pay-tbl tr.pay-row.is-unpaid{border-inline-start-color:#dc2626}
+  #v-payments table.pay-tbl tr.pay-row.is-part{border-inline-start-color:#d97706}
+  #v-payments table.pay-tbl tr.pay-row>td{display:block;white-space:normal;padding:0;border:0!important;background:transparent!important;min-width:0}
+  #v-payments .pc-st{grid-column:1/-1}
+  #v-payments .pc-st .rp-st-cell{min-width:0;align-items:flex-start}
+  #v-payments .pc-st .rp-st-btn{min-width:0;flex:1;text-align:right}
+  #v-payments .pc-st .rp-st-btn b{font-size:14.5px;display:block;white-space:normal}
+  #v-payments .pc-st .rp-st-btn small{display:block;white-space:normal;line-height:1.5;margin-top:2px}
+  #v-payments .pc-grade{grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 9px!important;border-radius:10px;background:#f4f9fa!important}
+  #v-payments .pc-grade .small{margin-top:0!important}
+  #v-payments .pc-status,#v-payments .pc-date,#v-payments .pc-amt{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px}
+  #v-payments .pc-status::before,#v-payments .pc-date::before,#v-payments .pc-amt::before{content:attr(data-lbl);font-size:10.5px;font-weight:700;color:#7b8f99}
+  #v-payments .pc-amt{grid-column:1/-1;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:space-between;padding-top:8px!important;border-top:1px dashed #dbe7eb!important}
+  #v-payments .pc-amt::before{flex-basis:auto}
+  #v-payments .pc-acts{grid-column:1/-1}
+  #v-payments .pay-acts{flex-wrap:wrap!important;gap:6px!important}
+  #v-payments .pay-acts .btn{flex:1 1 auto;justify-content:center;min-height:34px}
+  #v-payments table.pay-tbl tr:not(.pay-row)>td{display:block;border:0}
+  html.dark #v-payments table.pay-tbl tr.pay-row{background:#13232f;border-color:#243c4f}
+  html.dark #v-payments .pc-grade{background:#182c3a!important}
+  html.dark #v-payments .pc-amt{border-top-color:#243c4f!important}
+}
 </style>
 </head>
 <body>
@@ -2083,7 +2113,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             <span class="badge" id="pay-shown-badge">٠ طالب</span>
           </div>
           <div class="rp-tbl-wrap">
-            <table>
+            <table class="pay-tbl">
               <thead><tr><th>الطالب والمدرس</th><th>الصف والاشتراك</th><th>حالة الشهر</th><th>تاريخ الدفع</th><th>المبلغ</th><th>إجراءات</th></tr></thead>
               <tbody id="pay-body"></tbody>
             </table>
@@ -6822,22 +6852,22 @@ function renderPayments(){
     const amtCell=(p&&p.amount
       ?`<span class="pay-amt-pill">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>${info.isPartial&&info.fullTotal?`<div class="small muted" style="margin-top:3px">من ${info.fullTotal.toLocaleString('ar-EG')} ج.م</div>`:''}`
       :(info.fullTotal?`<span class="pay-amt-exp">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'<span class="muted">—</span>'))+halfBadge;
-    return `<tr>
-    <td><div class="rp-st-cell">
+    return `<tr class="pay-row ${p?(info.isPartial?'is-part':'is-paid'):'is-unpaid'}">
+    <td class="pc-st"><div class="rp-st-cell">
       <span class="rp-av${avCls}">${av}</span>
       <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
         <b>${esc(s.name)}</b>
         <small>#${toArDigits(s.code)}${newStudentBadge(s)}${tchLine?` • 👨‍🏫 ${esc(tchLine)}`:''}</small>
       </button>
     </div></td>
-    <td>
+    <td class="pc-grade">
       <span class="badge" style="white-space:nowrap">${esc(gradeLabel(s))}</span>
       <div class="small muted" style="margin-top:3px">📅 ${esc(toArDigits(subLabel(s)))}</div>
     </td>
-    <td>${stBadge}</td>
-    <td>${p?`<div class="rp-dt"><b>${esc(p.day||'')}</b><small>${esc(toArDigits(fmtDate(p.date)))}</small></div>`:'<span class="muted">—</span>'}</td>
-    <td>${amtCell}</td>
-    <td><div class="row" style="flex-wrap:nowrap;gap:4px">
+    <td class="pc-status" data-lbl="حالة الشهر">${stBadge}</td>
+    <td class="pc-date" data-lbl="تاريخ الدفع">${p?`<div class="rp-dt"><b>${esc(p.day||'')}</b><small>${esc(toArDigits(fmtDate(p.date)))}</small></div>`:'<span class="muted">—</span>'}</td>
+    <td class="pc-amt" data-lbl="المبلغ">${amtCell}</td>
+    <td class="pc-acts"><div class="row pay-acts" style="flex-wrap:nowrap;gap:4px">
       ${p
         ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
         :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`}
