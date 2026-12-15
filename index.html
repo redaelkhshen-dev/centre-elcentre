@@ -817,6 +817,15 @@ html.dark .fpm-ft b{color:#4ade80}
 .st-grp-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
 .st-grp-item{background:#fff;border:1px solid #e1edf2;border-right:3px solid var(--pri);border-radius:10px;padding:7px 10px}
 .st-grp-item .gn{font-size:12.5px;font-weight:800;color:#0e2230;margin-bottom:3px}
+.st-due-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.st-due-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;border:1.5px solid #fecaca;background:#fff5f5;color:#991b1b;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.16s}
+.st-due-chip:hover{background:#fee2e2;border-color:#f87171;transform:translateY(-1px)}
+.st-due-chip.partial{border-color:#fde68a;background:#fffbeb;color:#92400e}
+.st-due-chip.partial:hover{background:#fef3c7;border-color:#f59e0b}
+.st-due-chip .sdc-amt{font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(185,28,28,.1);color:#b91c1c}
+.st-due-chip.partial .sdc-amt{background:rgba(180,83,9,.12);color:#b45309}
+.st-due-chip .sdc-act{font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px;background:#dc2626;color:#fff}
+.st-due-chip.partial .sdc-act{background:#d97706}
 
 /* Print Reports Center */
 .pr-card{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--pri);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 20px rgba(15,35,50,.06)}
@@ -1505,6 +1514,11 @@ html.dark .st-tile .tl{color:#94b3c4!important}
 html.dark .st-tile .tv{color:#f0f7fa!important}
 html.dark .st-grp-item{background:#12212e!important;border-color:#264155!important;border-right-color:#1ab5c4!important}
 html.dark .st-grp-item .gn{color:#f0f7fa!important}
+html.dark .st-due-chip{background:rgba(185,28,28,.18)!important;border-color:rgba(248,113,113,.45)!important;color:#fecaca!important}
+html.dark .st-due-chip:hover{background:rgba(185,28,28,.3)!important;border-color:#f87171!important}
+html.dark .st-due-chip .sdc-amt{background:rgba(248,113,113,.2)!important;color:#fca5a5!important}
+html.dark .st-due-chip.partial{background:rgba(217,119,6,.18)!important;border-color:rgba(251,191,36,.45)!important;color:#fde68a!important}
+html.dark .st-due-chip.partial .sdc-amt{background:rgba(251,191,36,.2)!important;color:#fcd34d!important}
 html.dark .st-grp-chip{background:#1a3042!important;border-color:#2a4a60!important;color:#b8d4e3!important}
 html.dark .st-grp-chip b{color:#5eead4!important}
 html.dark .st-act-sub{border-top-color:#243c4f!important}
@@ -7383,6 +7397,22 @@ function showStudent(id,isNew){
       <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
       <div class="tb"><span class="tl">الشهور المسددة</span><div class="tv" style="font-weight:500">${paidList}</div></div>
     </div>
+    ${unpaidDue.length?`<div class="st-tile full">
+      <span class="ti t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+      <div class="tb">
+        <span class="tl">الشهور المستحقة للدفع (${toArDigits(unpaidDue.length)})</span>
+        <div class="st-due-list">${unpaidDue.map(d=>{
+          const pRec=DB.payments.find(x=>x.id===payId(s.id,d.mk)||(x.studentId===s.id&&x.monthKey===d.mk));
+          const pInfo=paymentStatusInfo(s,pRec);
+          const rem=Math.max(0,pInfo.fullTotal-(pRec?(+pRec.amount||0):0));
+          return `<button type="button" class="st-due-chip${d.partial?' partial':''}" onclick="openPayModal('${s.id}',{month:${d.month},year:${d.year},mk:'${d.mk}'})">
+            <span class="sdc-m">${d.partial?'🟡':'⏳'} ${esc(fmtMonthWithNum(d.month,d.year))}</span>
+            ${rem?`<span class="sdc-amt">${toArDigits(rem)} ج.م</span>`:''}
+            <span class="sdc-act">${d.partial?'استكمال':'دفع 💵'}</span>
+          </button>`;
+        }).join('')}</div>
+      </div>
+    </div>`:''}
     ${s.notes?`<div class="st-tile full">
       <span class="ti t-amber"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
       <div class="tb"><span class="tl">ملاحظات</span><span class="tv" style="font-weight:500">${esc(s.notes)}</span></div>
