@@ -637,6 +637,7 @@ html.dark .gpass-eye:hover{background:#1b3244;color:#5eead4}
 .prep-hd-qr img{display:block;width:62px;height:62px;image-rendering:pixelated}
 .prep-hd-qr span{font-family:var(--font-mono);font-size:9.5px;font-weight:800;color:#085763;line-height:1.1}
 
+.pm-grd-tabs .rp-pre{font-size:12px;padding:6px 11px;white-space:normal;line-height:1.35}
 .coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
 .coll-card{position:relative;background:#fff;border:1px solid #dbe7eb;border-top:4px solid var(--cc);border-radius:13px;padding:10px 12px 0;overflow:hidden;break-inside:avoid;box-shadow:0 1px 3px rgba(8,78,89,.08);font-variant-numeric:tabular-nums}
 .coll-card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 9%,#fff) 0%,#fff 62%);z-index:0}
@@ -977,6 +978,8 @@ html.dark .fpm-ft b{color:#4ade80}
   .rp-preset-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   .rp-pre{padding:6px 4px;font-size:11.5px;text-align:center}
   #v-payments .rp-preset-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rp-preset-list.pm-grd-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pm-grd-tabs .rp-pre{padding:7px 4px;font-size:11.5px}
   .rp-presets > .btn,#pay-reset{align-self:flex-start;padding:4px 8px;font-size:11.5px}
   .rp-filter-card .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .rp-filter-card .g4 > div{min-width:0}
@@ -6850,10 +6853,31 @@ function openPayBreakdownModal(mode){
   const stageKeys=Object.keys(STAGES);
   const counts={all:list.length};
   stageKeys.forEach(sk=>counts[sk]=list.filter(x=>x.s.stage===sk).length);
-  let activeStg='all';
+  let activeStg='all',activeGrd='';
+
+  function gradeTabsHtml(){
+    if(activeStg==='all'||!STAGES[activeStg])return '';
+    const st=STAGES[activeStg],inStg=list.filter(x=>x.s.stage===activeStg);
+    const btns=[`<button type="button" class="rp-pre${activeGrd===''?' active':''}" data-mgrd="">كل ${esc(st.name)} (${toArDigits(inStg.length)})</button>`];
+    for(let g=1;g<=st.grades;g++){
+      const c=inStg.filter(x=>+x.s.grade===g).length;
+      btns.push(`<button type="button" class="rp-pre${activeGrd===String(g)?' active':''}" data-mgrd="${g}">الصف ${ORD[g]} ${esc(st.suffix)} (${toArDigits(c)})</button>`);
+    }
+    return btns.join('');
+  }
+  function bindGradeTabs(){
+    const box=$('#pm-grd-tabs');if(!box)return;
+    box.innerHTML=gradeTabsHtml();
+    box.style.display=box.innerHTML?'':'none';
+    $$('#pm-grd-tabs .rp-pre').forEach(b=>b.onclick=()=>{
+      activeGrd=b.dataset.mgrd;
+      $$('#pm-grd-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+      $('#pm-stg-body').innerHTML=buildBody();
+    });
+  }
 
   function buildBody(){
-    const filtered=activeStg==='all'?list:list.filter(x=>x.s.stage===activeStg);
+    const filtered=list.filter(x=>(activeStg==='all'||x.s.stage===activeStg)&&(!activeGrd||+x.s.grade===+activeGrd));
     if(!filtered.length){
       return `<div class="empty" style="padding:28px 12px">${isPaid?'لا يوجد طلاب دافعون في هذه المرحلة':'🎉 جميع الطلاب في هذه المرحلة سددوا الشهر بالكامل'}</div>`;
     }
@@ -6861,7 +6885,7 @@ function openPayBreakdownModal(mode){
       .filter(sk=>activeStg==='all'||activeStg===sk)
       .map(sk=>({
         sk,
-        title:STAGES[sk].full,
+        title:activeGrd&&activeStg===sk?`الصف ${ORD[+activeGrd]} ${STAGES[sk].suffix}`:STAGES[sk].full,
         rows:filtered.filter(x=>x.s.stage===sk).sort((a,b)=>(+a.s.grade-+b.s.grade)||(+a.s.code-+b.s.code))
       }))
       .filter(g=>g.rows.length>0);
@@ -6915,12 +6939,14 @@ function openPayBreakdownModal(mode){
       <button type="button" class="rp-pre active" data-mstg="all">الكل (${toArDigits(counts.all)})</button>
       ${stageKeys.map(sk=>`<button type="button" class="rp-pre" data-mstg="${sk}">${STAGES[sk].name} (${toArDigits(counts[sk])})</button>`).join('')}
     </div>
+    <div class="rp-preset-list pm-grd-tabs" id="pm-grd-tabs" style="margin:-4px 0 12px;display:none"></div>
     <div id="pm-stg-body" style="max-height:62vh;overflow-y:auto;padding-left:2px">${buildBody()}</div>
   `);
 
   $$('#pm-stg-tabs .rp-pre').forEach(b=>b.onclick=()=>{
-    activeStg=b.dataset.mstg;
+    activeStg=b.dataset.mstg;activeGrd='';
     $$('#pm-stg-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+    bindGradeTabs();
     $('#pm-stg-body').innerHTML=buildBody();
   });
 }
