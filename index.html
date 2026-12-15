@@ -2323,10 +2323,10 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
           </div>
           <div class="ta-controls">
             <select class="inp" id="ta-month">
-              <option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option>
-              <option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option>
-              <option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option>
-              <option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option>
+              <option value="1">يناير (شهر ١)</option><option value="2">فبراير (شهر ٢)</option><option value="3">مارس (شهر ٣)</option>
+              <option value="4">أبريل (شهر ٤)</option><option value="5">مايو (شهر ٥)</option><option value="6">يونيو (شهر ٦)</option>
+              <option value="7">يوليو (شهر ٧)</option><option value="8">أغسطس (شهر ٨)</option><option value="9">سبتمبر (شهر ٩)</option>
+              <option value="10">أكتوبر (شهر ١٠)</option><option value="11">نوفمبر (شهر ١١)</option><option value="12">ديسمبر (شهر ١٢)</option>
             </select>
             <input class="inp" id="ta-year" type="number" min="2020" max="2040" dir="ltr">
             <button type="button" class="btn gold" id="ta-open-calc">🧮 حاسبة النسبة</button>
@@ -2417,10 +2417,10 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
               <div>
                 <label class="f">الشهر</label>
                 <select class="inp" id="pr-tch-month">
-                  <option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option>
-                  <option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option>
-                  <option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option>
-                  <option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12">ديسمبر</option>
+                  <option value="1">يناير (شهر ١)</option><option value="2">فبراير (شهر ٢)</option><option value="3">مارس (شهر ٣)</option>
+                  <option value="4">أبريل (شهر ٤)</option><option value="5">مايو (شهر ٥)</option><option value="6">يونيو (شهر ٦)</option>
+                  <option value="7">يوليو (شهر ٧)</option><option value="8">أغسطس (شهر ٨)</option><option value="9">سبتمبر (شهر ٩)</option>
+                  <option value="10">أكتوبر (شهر ١٠)</option><option value="11">نوفمبر (شهر ١١)</option><option value="12">ديسمبر (شهر ١٢)</option>
                 </select>
               </div>
               <div>
@@ -4999,6 +4999,15 @@ function toLatinDigits(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤
 function norm(s){return toLatinDigits(s).toLowerCase().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim()}
 function gradeLabel(st){if(!st||!STAGES[st.stage])return '';return 'الصف '+ORD[st.grade]+' '+STAGES[st.stage].suffix}
 function subLabel(st){if(!st.subDay)return '—';return st.subDay+' '+MONTHS[st.subMonth-1]}
+function dueBillingMonth(ref=new Date()){
+  let m=ref.getMonth(),y=ref.getFullYear();
+  if(m===0){m=12;y-=1}
+  return{month:m,year:y,mk:y+'-'+pad(m)};
+}
+function fmtMonthWithNum(m,y){
+  const mn=MONTHS[m-1]||'';
+  return `${mn} (شهر ${toArDigits(m)})${y?' '+toArDigits(y):''}`;
+}
 function isNewStudent(st){
   if(!st)return false;
   const now=new Date();
@@ -6081,13 +6090,13 @@ $('#ab-stage').onchange=()=>{fillGradeSelect($('#ab-grade'),$('#ab-stage').value
 $('#pay-stage').onchange=()=>{fillGradeSelect($('#pay-grade'),$('#pay-stage').value,'كل الصفوف');renderPayments()};
 if($('#grp-stage'))$('#grp-stage').onchange=()=>{fillGradeSelect($('#grp-grade'),$('#grp-stage').value,'كل الصفوف');renderGroups()};
 (function(){let h='<option value="">اليوم</option>';for(let i=1;i<=31;i++)h+=`<option value="${i}">${i}</option>`;$('#f-day').innerHTML=h;
- $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${i+1} - ${m}</option>`).join('');
- const now=new Date(),y=now.getFullYear(),m=now.getMonth()+1;
+ $('#f-month').innerHTML='<option value="">الشهر</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${m} (شهر ${toArDigits(i+1)})</option>`).join('');
+ const due=dueBillingMonth(),y=due.year,m=due.month;
  $('#pay-month').value=String(m);
  $('#pay-year').value=String(y);
  $('#qs-month').value=String(m);
  $('#qs-year').value=String(y);
- if($('#pr-st-year'))$('#pr-st-year').value=String(y);
+ if($('#pr-st-year'))$('#pr-st-year').value=String(new Date().getFullYear());
  if($('#pr-tch-month'))$('#pr-tch-month').value=String(m);
  if($('#pr-tch-year'))$('#pr-tch-year').value=String(y);
  if($('#ta-month'))$('#ta-month').value=String(m);
@@ -6136,23 +6145,24 @@ let formExtraAdvCount=1;
 let _lastFormPaySubKey='';
 function getFormPayMonthsList(){
   const now=new Date(),curM=now.getMonth()+1,curY=now.getFullYear();
-  const subM=+$('#f-month').value||curM;
+  const due=dueBillingMonth(now);
+  const dueIdx=due.year*12+(due.month-1);
+  const subM=+$('#f-month').value||due.month;
   const editId=$('#f-id').value;
   const paidKeys=new Set(editId?DB.payments.filter(p=>p.studentId===editId).map(p=>p.monthKey):[]);
   let startY=curY,startM=subM;
   if(subM>curM){
     if(subM-curM>2){startY=curY-1} // late previous year (e.g. Nov when now is Feb)
-    else{startY=curY} // upcoming month in same year
+    else{startY=curY}
   }
   const list=[];
-  const curIdx=curY*12+(curM-1);
   let startIdx=startY*12+(startM-1);
-  if(curIdx-startIdx>11)startIdx=curIdx-11; // cap at 12 months back
-  const endIdx=Math.max(curIdx,startIdx)+Math.max(1,formExtraAdvCount);
+  if(dueIdx-startIdx>11)startIdx=dueIdx-11; // cap at 12 months back
+  const endIdx=Math.max(dueIdx+1,startIdx)+Math.max(1,formExtraAdvCount);
   for(let idx=startIdx;idx<=endIdx;idx++){
     const y=Math.floor(idx/12),m=(idx%12)+1;
     const mk=y+'-'+pad(m);
-    const kind=idx<curIdx?'due':(idx===curIdx?'cur':'adv');
+    const kind=idx<dueIdx?'due':(idx===dueIdx?'cur':'adv');
     list.push({year:y,month:m,mk,kind,alreadyPaid:paidKeys.has(mk)});
   }
   return list;
@@ -6167,8 +6177,8 @@ function updateFormPayNowSummary(resetSel){
     _lastFormPaySubKey=subKey;
     formSelectedPayMonths=new Set();
     if(!isEdit){
-      const curItem=months.find(x=>x.kind==='cur'&&!x.alreadyPaid)||months.find(x=>!x.alreadyPaid);
-      if(curItem)formSelectedPayMonths.add(curItem.mk);
+      const dueItem=months.find(x=>x.kind==='cur'&&!x.alreadyPaid)||months.find(x=>!x.alreadyPaid);
+      if(dueItem)formSelectedPayMonths.add(dueItem.mk);
     }
   }
   const stage=$('#f-stage').value,grade=+$('#f-grade').value;
@@ -6176,20 +6186,21 @@ function updateFormPayNowSummary(resetSel){
   const grps=getSelectedFormGroupIds().map(getGroup).filter(Boolean);
   const perMonth=feeVal*Math.max(1,grps.length);
   const dueCount=months.filter(x=>x.kind==='due'&&!x.alreadyPaid).length;
+  const dueNow=dueBillingMonth();
 
   grid.innerHTML=months.map(x=>{
     const isSel=!x.alreadyPaid&&formSelectedPayMonths.has(x.mk);
     const tag=x.alreadyPaid
       ?'<span class="fpm-tag paid">✅ مدفوع</span>'
       :(x.kind==='due'?'<span class="fpm-tag due">⏳ مستحق قديم</span>'
-        :(x.kind==='cur'?'<span class="fpm-tag cur">📅 الشهر الحالي</span>'
+        :(x.kind==='cur'?'<span class="fpm-tag cur">📅 الشهر المستحق الآن</span>'
           :'<span class="fpm-tag adv">⭐ شهر مقدم</span>'));
     const cls=`fpm-item${x.kind==='adv'?' adv':''}${isSel?' checked':''}${x.alreadyPaid?' already':''}`;
     return `<label class="${cls}" data-fpm="${x.mk}">
       <div class="fpm-item-r">
         <input type="checkbox" value="${x.mk}" ${isSel?'checked':''} ${x.alreadyPaid?'disabled':''}>
         <div>
-          <div class="fpm-item-m">${MONTHS[x.month-1]} ${toArDigits(x.year)}</div>
+          <div class="fpm-item-m">${fmtMonthWithNum(x.month,x.year)}</div>
           ${tag}
         </div>
       </div>
@@ -6208,7 +6219,9 @@ function updateFormPayNowSummary(resetSel){
   const chosen=months.filter(x=>!x.alreadyPaid&&formSelectedPayMonths.has(x.mk));
   const total=chosen.length*perMonth;
   const advCnt=chosen.filter(x=>x.kind==='adv').length;
-  const dueNote=dueCount?`<span style="color:#b91c1c;font-weight:800">⚠️ يوجد ${toArDigits(dueCount)} ${dueCount===1?'شهر مستحق سابق':'شهور مستحقة سابقة'}</span>`:'<span>يمكنك اختيار الشهر الحالي أو الدفع مقدم للشهر القادم</span>';
+  const dueNote=dueCount
+    ?`<span style="color:#b91c1c;font-weight:800">⚠️ يوجد ${toArDigits(dueCount)} ${dueCount===1?'شهر مستحق سابق':'شهور مستحقة سابقة'} • المستحق الآن: ${fmtMonthWithNum(dueNow.month)}</span>`
+    :`<span>السداد مؤخر • الشهر المستحق الآن: <b style="font-size:12px">${fmtMonthWithNum(dueNow.month)}</b> (مع إمكانية الدفع مقدم)</span>`;
   const sumNote=chosen.length
     ?(total>0
       ?`<span>المحدد: <b>${toArDigits(chosen.length)} ${chosen.length>=3&&chosen.length<=10?'شهور':'شهر'}</b>${advCnt?' (منها مقدم)':''} • الإجمالي: <b>${total.toLocaleString('ar-EG')} ج.م</b></span>`
@@ -7265,12 +7278,12 @@ function attStatsHTML(att){
 function showStudent(id,isNew){
   const s=getStudent(id);if(!s)return;
   const st=attStatsHTML(DB.attendance.filter(a=>a.studentId===id));
-  const now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1),curMonthName=MONTHS[now.getMonth()]+' '+now.getFullYear();
+  const now=new Date(),due=dueBillingMonth(now),curMk=due.mk,curMonthName=fmtMonthWithNum(due.month,due.year);
   const sPays=DB.payments.filter(p=>p.studentId===id).sort((a,b)=>(b.year-a.year)||(b.month-a.month));
   const curPay=sPays.find(p=>p.monthKey===curMk);
   const init=esc((s.name||'ط').trim()[0]||'ط');
   const paidList=sPays.length
-    ?sPays.slice(0,5).map(p=>`<span class="badge ok" style="margin:2px 0 2px 4px">${MONTHS[p.month-1]} ${p.year}${p.amount?' • '+esc(p.amount)+' ج.م':''}</span>`).join('')+(sPays.length>5?` <span class="small muted">+${sPays.length-5}</span>`:'')
+    ?sPays.slice(0,5).map(p=>`<span class="badge ok" style="margin:2px 0 2px 4px">${esc(fmtMonthWithNum(p.month,p.year))}${p.amount?' • '+esc(p.amount)+' ج.م':''}</span>`).join('')+(sPays.length>5?` <span class="small muted">+${sPays.length-5}</span>`:'')
     :'<span class="muted small">لا توجد مدفوعات مسجلة</span>';
 
   openModal(`
@@ -7787,14 +7800,14 @@ function qsUndoAtt(id){
 function qsProcessStudent(st,method){
   const now=new Date(),date=ymd(now),tm=timeStr(now);
   if(qsMode==='att'){
-    const curY=now.getFullYear(),curM=now.getMonth()+1,curMk=curY+'-'+pad(curM);
+    const due=dueBillingMonth(now),curY=due.year,curM=due.month,curMk=due.mk;
     const curPay=DB.payments.find(p=>p.id===payId(st.id,curMk));
     const pInfo=paymentStatusInfo(st,curPay);
     const payWarnPill=!curPay
-      ?`<span class="res-pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c">⏳ <b>أخر شهر غير مدفوع (${esc(MONTHS[curM-1])})</b></span>`
+      ?`<span class="res-pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c">⏳ <b>أخر شهر غير مدفوع (${esc(fmtMonthWithNum(curM))})</b></span>`
       :(pInfo.isPartial?`<span class="res-pill" style="background:#fffbeb;border-color:#fde68a;color:#b45309">🟡 <b>مدفوع جزئياً (${toArDigits(pInfo.paidCount)}/${toArDigits(pInfo.grps.length)})</b></span>`:'');
     const payNowBtn=!curPay||pInfo.isPartial
-      ?`<button class="btn sm ok" onclick="openPayModal('${st.id}',{month:${curM},year:${curY},mk:'${curMk}',fromQs:true})">${pInfo.isPartial?'➕ استكمال الدفع':'💵 دفع الشهر'}</button>`:'';
+      ?`<button class="btn sm ok" onclick="openPayModal('${st.id}',{month:${curM},year:${curY},mk:'${curMk}',fromQs:true})">${pInfo.isPartial?'➕ استكمال الدفع':'💵 دفع '+esc(MONTHS[curM-1])}</button>`:'';
     const ex=DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present');
     if(ex){
       beep(false);
@@ -7934,7 +7947,7 @@ function renderQsSugg(){
   const q=norm(v),clean=toLatinDigits(v).replace(/^CS:/i,'');
   const list=DB.students.filter(s=>norm(s.name).includes(q)||s.code.startsWith(clean)).slice(0,8);
   const t=today(),{mk}=qsPayInfo();
-  const now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1);
+  const due=dueBillingMonth(),curMk=due.mk;
   box.innerHTML=list.length?list.map(s=>{
     if(qsMode==='pay'){
       const pRec=DB.payments.find(p=>p.id===payId(s.id,mk));
@@ -8203,7 +8216,7 @@ if($('#top-search')){
     const q=norm(v),clean=toLatinDigits(v).replace(/^CS:/i,'');
     gsHits=DB.students.filter(s=>norm(s.name).includes(q)||s.code.startsWith(clean)||(s.parentWa&&s.parentWa.includes(clean))).slice(0,8);
     gsIdx=gsHits.length?0:-1;
-    const t=today(),now=new Date(),curMk=now.getFullYear()+'-'+pad(now.getMonth()+1);
+    const t=today(),due=dueBillingMonth(),curMk=due.mk;
     if(!gsHits.length){
       dd.innerHTML=`<div class="gs-empty">لا توجد نتائج مطابقة لـ «<b>${esc(v)}</b>»</div>`;
     }else{
@@ -8219,7 +8232,7 @@ if($('#top-search')){
             <span class="gs-sub">
               <span>${esc(gradeLabel(s))}</span>
               ${pres?'<span class="badge ok">✅ حاضر اليوم</span>':''}
-              ${paid?'<span class="badge ok">💵 مدفوع</span>':'<span class="badge err">⏳ أخر شهر غير مدفوع</span>'}
+              ${paid?'<span class="badge ok">💵 مدفوع</span>':`<span class="badge err">⏳ أخر شهر غير مدفوع (${esc(MONTHS[due.month-1])})</span>`}
             </span>
           </span>
           <span class="gs-go">عرض ←</span>
@@ -9686,13 +9699,15 @@ function bindArMonthPicker(btnId,monthId,yearId,onChange){
   const btn=$(btnId),mEl=$(monthId),yEl=$(yearId);
   if(!btn||!mEl||!yEl)return;
   function sync(){
-    const m=Math.max(1,Math.min(12,+mEl.value||(new Date().getMonth()+1)));
-    const y=+yEl.value||new Date().getFullYear();
-    btn.innerHTML=`<span class="adp-t-ic">${ADP_CAL_SVG}</span><span class="adp-t-txt">${MONTHS[m-1]} ${toArDigits(y)}</span><span class="adp-t-arr">▾</span>`;
+    const due=dueBillingMonth();
+    const m=Math.max(1,Math.min(12,+mEl.value||due.month));
+    const y=+yEl.value||due.year;
+    btn.innerHTML=`<span class="adp-t-ic">${ADP_CAL_SVG}</span><span class="adp-t-txt">${fmtMonthWithNum(m,y)}</span><span class="adp-t-arr">▾</span>`;
   }
   btn.onclick=()=>{
     const now=new Date(),curY=now.getFullYear(),curM=now.getMonth()+1;
-    let selM=+mEl.value||curM,selY=+yEl.value||curY,vy=selY;
+    const due=dueBillingMonth(now);
+    let selM=+mEl.value||due.month,selY=+yEl.value||due.year,vy=selY;
     function pick(m,y){mEl.value=String(m);yEl.value=String(y);sync();closeAdp();if(onChange)onChange()}
     function draw(){
       adpBox.innerHTML=`
@@ -9704,13 +9719,17 @@ function bindArMonthPicker(btnId,monthId,yearId,onChange){
             <button type="button" class="adp-nav-btn" id="adp-next">›</button>
           </div>
           <div class="adp-months">${MONTHS.map((mn,i)=>{
-            const mi=i+1,isSel=(vy===selY&&mi===selM),isCur=(vy===curY&&mi===curM);
-            return `<button type="button" class="adp-mo${isSel?' sel':(isCur?' cur':'')}" data-m="${mi}">${mn}</button>`;
+            const mi=i+1,isSel=(vy===selY&&mi===selM),isDue=(vy===due.year&&mi===due.month);
+            return `<button type="button" class="adp-mo${isSel?' sel':(isDue?' cur':'')}" data-m="${mi}">${mn}<span style="display:block;font-size:10px;opacity:.75;font-weight:700">شهر ${toArDigits(mi)}</span></button>`;
           }).join('')}</div>
-          <div class="adp-ft"><button type="button" class="btn" id="adp-cur-mo">هذا الشهر</button></div>
+          <div class="adp-ft" style="gap:6px">
+            <button type="button" class="btn" id="adp-due-mo">المستحق (${MONTHS[due.month-1]})</button>
+            <button type="button" class="btn sec" id="adp-cur-mo">مقدم (${MONTHS[curM-1]})</button>
+          </div>
         </div>`;
       $('#adp-prev').onclick=()=>{vy--;draw()};
       $('#adp-next').onclick=()=>{vy++;draw()};
+      $('#adp-due-mo').onclick=()=>pick(due.month,due.year);
       $('#adp-cur-mo').onclick=()=>pick(curM,curY);
       adpBox.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>pick(+b.dataset.m,vy));
     }
