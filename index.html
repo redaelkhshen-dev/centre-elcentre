@@ -7411,13 +7411,13 @@ $('#pay-print-coll').onclick=()=>{
   const scopeSts=filteredStudents(q,d.stage,d.grade);
   const allowed=new Set(scopeSts.map(s=>s.id));
   const stMap=new Map(DB.students.map(s=>[s.id,s]));
-  const ymPrefix=`${d.year}-${String(d.month).padStart(2,'0')}-`;
   const monthLabel=toArDigits(`${MONTHS[d.month-1]} ${d.year}`);
-  const list=DB.payments.filter(p=>p&&p.date&&String(p.date).startsWith(ymPrefix)&&(noFilter||allowed.has(p.studentId)));
-  if(!list.length)return toast(`لا توجد دفعات محصّلة خلال شهر ${monthLabel}`);
-  // "Today" = actual today when inside the selected month, otherwise the last collection day of that month
+  // Scope = payments for the selected subscription month (same as the Payments table), whatever day they were collected
+  const list=DB.payments.filter(p=>p&&(p.monthKey===d.mk||(+p.month===d.month&&+p.year===d.year))&&(noFilter||allowed.has(p.studentId)));
+  if(!list.length)return toast(`لا توجد دفعات مسددة لاشتراك شهر ${monthLabel}`);
+  // "Today" = actual today if any payment was collected today, otherwise the last collection day
   const todayStr=ymd(new Date());
-  const dayStr=todayStr.startsWith(ymPrefix)?todayStr:list.map(p=>String(p.date)).sort().pop();
+  const dayStr=list.some(p=>String(p.date)===todayStr)?todayStr:(list.map(p=>String(p.date||'')).filter(Boolean).sort().pop()||todayStr);
   const isRealToday=dayStr===todayStr;
   const dayName=ds=>{const [y,m,dd]=String(ds).split('-').map(Number);return DAYS[new Date(y,m-1,dd).getDay()]};
   const dayLabel=toArDigits(`${dayName(dayStr)} ${fmtDate(dayStr)}`);
@@ -7439,7 +7439,7 @@ $('#pay-print-coll').onclick=()=>{
   });
   const dayTotal=rows.reduce((t,b)=>t+b.dayAmt,0),dayCnt=rows.reduce((t,b)=>t+b.dayCnt,0);
   const monTotal=rows.reduce((t,b)=>t+b.monAmt,0),monCnt=rows.reduce((t,b)=>t+b.monCnt,0);
-  const daysCount=new Set(list.map(p=>p.date)).size;
+  const daysCount=new Set(list.map(p=>p.date).filter(Boolean)).size;
   const palette=['#0d7482','#15803d','#b45309','#7c3aed','#be123c','#1d4ed8','#0f766e','#a16207','#c2410c','#4338ca','#047857','#9d174d'];
   const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
   const gradeTxt=d.stage&&d.grade?gradeLabel({stage:d.stage,grade:d.grade}):'كل الصفوف';
@@ -7453,7 +7453,7 @@ $('#pay-print-coll').onclick=()=>{
       <div class="coll-card-lbl">المحصّل ${isRealToday?'اليوم':'يوم '+esc(toArDigits(fmtDate(dayStr)))}</div>
       <div class="coll-card-val">${money(b.dayAmt)}<small>ج.م</small></div>
       <div class="coll-card-sub">${toArDigits(b.dayCnt)} دفعة اليوم${b.stCount?` • ${toArDigits(b.stCount)} طالب بالصف`:''}</div>
-      <div class="coll-card-ft"><span>خلال الشهر</span><b>${money(b.monAmt)} ج.م</b></div>
+      <div class="coll-card-ft"><span>إجمالي الشهر</span><b>${money(b.monAmt)} ج.م</b></div>
     </div>`}).join('');
   $('#printArea').innerHTML=`<div class="prep-sheet">
     <div class="prep-hd">
@@ -7475,7 +7475,7 @@ $('#pay-print-coll').onclick=()=>{
         <span class="coll-tot-sub">${toArDigits(dayCnt)} دفعة • ${esc(dayLabel)}</span>
       </div>
       <div class="coll-tot mon">
-        <span class="coll-tot-lbl">🗓️ إجمالي المحصّل خلال شهر ${esc(monthLabel)}</span>
+        <span class="coll-tot-lbl">🗓️ إجمالي المحصّل لاشتراك شهر ${esc(monthLabel)}</span>
         <span class="coll-tot-val">${money(monTotal)} <small>ج.م</small></span>
         <span class="coll-tot-sub">${toArDigits(monCnt)} دفعة خلال ${toArDigits(daysCount)} يوم تحصيل</span>
       </div>
