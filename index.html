@@ -1754,6 +1754,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
               </div>
             </div>
             <div class="row" style="gap:8px">
+              <button class="btn sec" id="printStudentsList" type="button">📋 طباعة أسماء الطلاب</button>
               <button class="btn sec" id="printAll" type="button">🖨️ طباعة الكروت</button>
               <button class="btn ok" id="openAddBtn" type="button">➕ إضافة طالب جديد</button>
             </div>
@@ -6353,6 +6354,69 @@ if($('#st-reset'))$('#st-reset').onclick=()=>{
 $('#st-search').oninput=renderStudents;
 $('#st-grade').onchange=()=>{fillGroupFilter(true);renderStudents()};
 $('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,$('#st-teacher')?$('#st-teacher').value:'',$('#st-group')?$('#st-group').value:'').sort((a,b)=>+a.code-+b.code));
+function printStudentsSheet(){
+  const qVal=$('#st-search').value,stageVal=$('#st-stage').value,gradeVal=$('#st-grade').value;
+  const teacher=$('#st-teacher')?$('#st-teacher').value:'';
+  const groupId=$('#st-group')?$('#st-group').value:'';
+  const list=filteredStudents(qVal,stageVal,gradeVal,teacher,groupId).sort((a,b)=>+a.code-+b.code);
+  if(!list.length)return toast('لا يوجد طلاب للطباعة');
+  const selG=groupId?getGroup(groupId):null;
+  const parts=[];
+  if(stageVal&&STAGES[stageVal])parts.push(STAGES[stageVal].full);
+  if(gradeVal&&stageVal&&STAGES[stageVal])parts.push('الصف '+ORD[+gradeVal]+' '+STAGES[stageVal].suffix);
+  if(teacher)parts.push('المدرس: '+teacher);
+  if(selG){
+    const tStr=fmtTime12Ar(selG.time);
+    const sched=[selG.days,tStr].filter(Boolean).join(' • ');
+    parts.push('المجموعة: '+selG.name+(sched?' ('+sched+')':''));
+  }
+  const subTxt=parts.length?parts.join(' • '):'جميع الطلاب المسجلين';
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date(),printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`),printTime=toArDigits(timeStr(now));
+  const priCnt=list.filter(s=>s.stage==='primary').length;
+  const prepCnt=list.filter(s=>s.stage==='prep').length;
+  const secCnt=list.filter(s=>s.stage==='secondary').length;
+  const kpisHtml=selG
+    ?`<div class="prep-kpis">
+        <div class="prep-kpi sl"><span class="k-lbl">إجمالي الطلاب</span><span class="k-val">${toArDigits(list.length)} طالب</span><span class="k-sub">${esc(selG.name)}</span></div>
+        <div class="prep-kpi em"><span class="k-lbl">المدرس والمادة</span><span class="k-val" style="font-size:13.5px">${esc(selG.teacher||'—')}</span><span class="k-sub">${esc(selG.subject||'—')}</span></div>
+        <div class="prep-kpi gd"><span class="k-lbl">الميعاد</span><span class="k-val" style="font-size:13.5px">${esc(selG.days||'—')}</span><span class="k-sub">${esc(fmtTime12Ar(selG.time)||'—')}</span></div>
+        <div class="prep-kpi sl"><span class="k-lbl">الصف الدراسي</span><span class="k-val" style="font-size:13.5px">${esc(gradeLabel(selG))}</span><span class="k-sub">كشف رسمي</span></div>
+      </div>`
+    :`<div class="prep-kpis">
+        <div class="prep-kpi sl"><span class="k-lbl">إجمالي الكشف</span><span class="k-val">${toArDigits(list.length)} طالب</span><span class="k-sub">حسب الفلتر المحدد</span></div>
+        <div class="prep-kpi em"><span class="k-lbl">الابتدائي</span><span class="k-val">${toArDigits(priCnt)}</span><span class="k-sub">طالب</span></div>
+        <div class="prep-kpi gd"><span class="k-lbl">الإعدادي</span><span class="k-val">${toArDigits(prepCnt)}</span><span class="k-sub">طالب</span></div>
+        <div class="prep-kpi sl"><span class="k-lbl">الثانوي</span><span class="k-val">${toArDigits(secCnt)}</span><span class="k-sub">طالب</span></div>
+      </div>`;
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r"><div class="plg">${lgHtml}</div><div class="prep-hd-txt"><h2>${esc(centerName())}</h2><div class="prep-hd-sub">كشف أسماء الطلاب • <b>${esc(subTxt)}</b></div></div></div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+    </div>
+    ${kpisHtml}
+    <div class="prep-tbl-wrap"><table class="prep-tbl">
+      <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>الصف الدراسي</th><th>المجموعة / الميعاد</th><th>هاتف الطالب</th><th>واتس ولي الأمر</th><th>بداية الاشتراك</th></tr></thead>
+      <tbody>${list.map((s,i)=>{
+        const grps=studentGroups(s);
+        const grpTxt=grps.length?grps.map(g=>{const ts=fmtTime12Ar(g.time);return g.name+(g.days||ts?' ('+[g.days,ts].filter(Boolean).join(' ')+')':'')}).join('، '):'—';
+        return `<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td class="c-code">#${toArDigits(s.code)}</td>
+          <td style="font-weight:800;color:#0e2230">${esc(s.name)}</td>
+          <td>${esc(gradeLabel(s))}</td>
+          <td style="font-size:11px;white-space:normal">${esc(grpTxt)}</td>
+          <td dir="ltr" style="text-align:right;font-family:var(--font-mono);font-size:11.5px">${esc(s.phone||'—')}</td>
+          <td dir="ltr" style="text-align:right;font-family:var(--font-mono);font-size:11.5px">${esc(s.parentWa||'—')}</td>
+          <td>${esc(toArDigits(subLabel(s)))}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>
+    <div class="prep-ft"><span>${esc(centerName())} — كشف أسماء الطلاب</span><span>الإجمالي: ${toArDigits(list.length)} طالب</span></div>
+  </div>`;
+  setTimeout(()=>window.print(),120);
+}
+if($('#printStudentsList'))$('#printStudentsList').onclick=printStudentsSheet;
 
 function showStudentForm(isEdit){
   $('#st-list-panel').style.display='none';
