@@ -632,6 +632,10 @@ html.dark .gpass-eye:hover{background:#1b3244;color:#5eead4}
 .prep-hd-sub b{color:#fde68a;font-weight:800}
 .prep-hd-l{flex:none;text-align:left;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:7px 12px;font-size:11px;color:#dff3f6;line-height:1.55;font-variant-numeric:tabular-nums}
 .prep-hd-l b{display:block;font-size:12px;color:#fff;font-weight:700}
+.prep-hd-qrwrap{flex:none;display:flex;align-items:center;gap:9px}
+.prep-hd-qr{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border-radius:9px;padding:4px 4px 2px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.prep-hd-qr img{display:block;width:62px;height:62px;image-rendering:pixelated}
+.prep-hd-qr span{font-family:var(--font-mono);font-size:9.5px;font-weight:800;color:#085763;line-height:1.1}
 
 .prep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px;break-inside:avoid}
 .prep-kpi{background:#f7fbfc;border:1px solid #d5e6eb;border-top:3px solid #0d7482;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
@@ -9027,7 +9031,10 @@ async function printStudentReport(studentId,year){
           <div class="prep-hd-sub">التقرير الشامل للطالب • <b>${esc(s.name)} (#${esc(s.code)})</b></div>
         </div>
       </div>
-      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+      <div class="prep-hd-qrwrap">
+        <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+        ${(()=>{try{return `<div class="prep-hd-qr"><img src="${qrDataURL(s.code,5)}" alt="QR"><span>${esc(toArDigits(s.code))}</span></div>`}catch(e){return ''}})()}
+      </div>
     </div>
     <div class="prep-info-box">
       <div><span>اسم الطالب</span><b>${esc(s.name)}</b></div>
