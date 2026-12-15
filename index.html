@@ -1520,6 +1520,16 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
 
 @media print{
   html.dark,html.dark body{background:#fff!important;color:#122533!important;color-scheme:light!important}
+  html.dark #printArea,html.dark #printArea .prep-sheet{background:#fff!important;color:#122533!important}
+  html.dark #printArea table,html.dark #printArea tbody,html.dark #printArea tbody tr{background:#fff!important;color:#1b3140!important}
+  html.dark #printArea .prep-tbl thead th,html.dark #printArea th{background:#0b5d69!important;color:#fff!important;border-color:#0b5d69!important}
+  html.dark #printArea td{background:#fff!important;color:#1b3140!important;border-bottom-color:#e4eef2!important;border-left-color:#edf3f6!important}
+  html.dark #printArea .prep-tbl tbody tr:nth-child(even) td{background:#f8fbfc!important}
+  html.dark #printArea .prep-tbl tfoot td{background:#eef7f9!important;color:#084e59!important;border-top-color:#0d7482!important}
+  html.dark #printArea .muted{color:#5e7584!important}
+  html.dark #printArea .badge{background:#eef7f9!important;color:#085763!important;border-color:#c7e2e8!important}
+  html.dark #printArea .badge.ok{background:#e6f7ed!important;color:#15803d!important;border-color:#bbf7d0!important}
+  html.dark #printArea .badge.err{background:#feecec!important;color:#dc2626!important;border-color:#fecaca!important}
 }
 </style>
 </head>
@@ -6482,7 +6492,7 @@ function printStudentsSheet(){
         </tr>`;
       }).join('')}</tbody>
     </table></div>
-    <div class="prep-ft"><span>${esc(centerName())} — كشف أسماء الطلاب</span><span>الإجمالي: ${toArDigits(list.length)} طالب</span></div>
+    <div class="prep-ft"><div class="prep-ft-bar"><span>${esc(centerName())} — كشف أسماء الطلاب</span><b>الإجمالي: ${toArDigits(list.length)} طالب</b></div></div>
   </div>`;
   setTimeout(()=>window.print(),120);
 }
