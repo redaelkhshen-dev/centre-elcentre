@@ -389,8 +389,10 @@ tbody tr:hover{background:#f4fafb}
   .st-tile .ti svg{width:15px;height:15px}
   .st-tile .tl{font-size:10.5px;margin-bottom:2px}
   .st-tile .tv{font-size:12px;line-height:1.35}
-  .st-last-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-  .st-last-time{font-size:10.5px;padding:1px 6px}
+  .st-last-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
+  .st-last-date{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;font-size:11px;line-height:1.3;max-width:100%}
+  .st-last-dt{font-size:10.5px;font-weight:700;white-space:nowrap;unicode-bidi:isolate}
+  .st-last-time{font-size:10px;padding:1px 6px}
   .st-grp-chips{gap:4px}
   .st-grp-chip{font-size:10.5px;padding:2px 7px}
   .st-due-list{flex-direction:column;width:100%;gap:7px}
@@ -7428,13 +7430,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#adpOverlay')
 function fmtDateSlash(ymdStr){
   if(!ymdStr)return '';
   const [y,m,d]=String(ymdStr).split('-');
-  if(!y||!m||!d)return ymdStr;
-  return `${+d} / ${+m} / ${y}`;
+  if(!y||!m||!d)return toArDigits(ymdStr);
+  return toArDigits(`${+d}/${+m}/${y}`);
 }
 function attStatsHTML(att){
   const p=att.filter(a=>a.status==='present'),ab=att.filter(a=>a.status==='absent');
   const last=p.slice().sort((a,b)=>b.ts-a.ts)[0];
-  return{p:p.length,ab:ab.length,last:last?`<span class="st-last-wrap"><span class="st-last-date">${esc(last.day)} <span dir="ltr">( ${esc(fmtDateSlash(last.date))} )</span></span><span class="st-last-time">🕒 ${esc(toArDigits(last.time))}</span></span>`:'لم يحضر بعد'};
+  return{p:p.length,ab:ab.length,last:last?`<span class="st-last-wrap"><span class="st-last-date">${esc(last.day)} <span class="st-last-dt" dir="ltr">(${esc(fmtDateSlash(last.date))})</span></span><span class="st-last-time">🕒 ${esc(toArDigits(last.time))}</span></span>`:'لم يحضر بعد'};
 }
 function showStudent(id,isNew){
   const s=getStudent(id);if(!s)return;
