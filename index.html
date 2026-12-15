@@ -637,6 +637,28 @@ html.dark .gpass-eye:hover{background:#1b3244;color:#5eead4}
 .prep-hd-qr img{display:block;width:62px;height:62px;image-rendering:pixelated}
 .prep-hd-qr span{font-family:var(--font-mono);font-size:9.5px;font-weight:800;color:#085763;line-height:1.1}
 
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 14px}
+.coll-card{position:relative;background:#fff;border:1px solid #dbe7eb;border-top:4px solid var(--cc);border-radius:13px;padding:10px 12px 0;overflow:hidden;break-inside:avoid;box-shadow:0 1px 3px rgba(8,78,89,.08);font-variant-numeric:tabular-nums}
+.coll-card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 9%,#fff) 0%,#fff 62%);z-index:0}
+.coll-card>*{position:relative;z-index:1}
+.coll-card-hd{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.coll-card-hd b{font-family:var(--font-display);font-size:12.5px;font-weight:800;color:#0f2c33}
+.coll-ic{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:var(--cc);color:#fff}
+.coll-card-lbl{font-size:10.5px;color:#627886;font-weight:700}
+.coll-card-val{font-family:var(--font-display);font-size:22px;font-weight:900;color:var(--cc);line-height:1.25}
+.coll-card-val small{font-size:11px;font-weight:700;margin-inline-start:4px;color:#627886}
+.coll-card-sub{font-size:10px;color:#7b8f99;margin:1px 0 8px}
+.coll-card-ft{display:flex;justify-content:space-between;align-items:center;margin:0 -12px;padding:6px 12px;background:color-mix(in srgb,var(--cc) 10%,#fff);border-top:1px dashed color-mix(in srgb,var(--cc) 35%,#fff);font-size:10.5px;color:#41545d}
+.coll-card-ft b{color:var(--cc);font-weight:800;font-size:11.5px}
+.coll-totals{display:grid;grid-template-columns:1fr;gap:10px;margin:2px 0 14px;break-inside:avoid}
+.coll-tot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;border-radius:14px;padding:12px 16px;font-variant-numeric:tabular-nums}
+.coll-tot.day{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #f2c94c;color:#92400e}
+.coll-tot.mon{background:linear-gradient(135deg,#074d58 0%,#0b6b7a 58%,#108594 100%);border-bottom:4px solid #e0a62e;color:#fff}
+.coll-tot-lbl{font-family:var(--font-display);font-size:13px;font-weight:800}
+.coll-tot-val{font-family:var(--font-display);font-size:30px;font-weight:900;line-height:1.2}
+.coll-tot.mon .coll-tot-val{color:#fde68a;font-size:34px}
+.coll-tot-val small{font-size:14px;font-weight:700}
+.coll-tot-sub{font-size:11px;opacity:.85}
 .prep-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px;break-inside:avoid}
 .prep-kpi{background:#f7fbfc;border:1px solid #d5e6eb;border-top:3px solid #0d7482;border-radius:11px;padding:9px 11px;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
 .prep-kpi.em{background:#f2fcf7;border-color:#c6ecd9;border-top-color:#15803d}
@@ -7386,19 +7408,39 @@ $('#pay-print-coll').onclick=()=>{
   const d=paymentViewData();
   const q=$('#pay-search').value;
   const noFilter=!d.stage&&!d.grade&&!String(q||'').trim();
-  const allowed=new Set(filteredStudents(q,d.stage,d.grade).map(s=>s.id));
+  const scopeSts=filteredStudents(q,d.stage,d.grade);
+  const allowed=new Set(scopeSts.map(s=>s.id));
+  const stMap=new Map(DB.students.map(s=>[s.id,s]));
   const ymPrefix=`${d.year}-${String(d.month).padStart(2,'0')}-`;
-  const list=DB.payments
-    .filter(p=>p&&p.date&&String(p.date).startsWith(ymPrefix)&&(noFilter||allowed.has(p.studentId)))
-    .sort((a,b)=>String(a.date).localeCompare(String(b.date))||(+a.ts||0)-(+b.ts||0)||String(a.time||'').localeCompare(String(b.time||'')));
   const monthLabel=toArDigits(`${MONTHS[d.month-1]} ${d.year}`);
+  const list=DB.payments.filter(p=>p&&p.date&&String(p.date).startsWith(ymPrefix)&&(noFilter||allowed.has(p.studentId)));
   if(!list.length)return toast(`لا توجد دفعات محصّلة خلال شهر ${monthLabel}`);
-  const groups=[];const gmap=new Map();
-  list.forEach(p=>{let g=gmap.get(p.date);if(!g){g={date:p.date,items:[],sum:0};gmap.set(p.date,g);groups.push(g)}g.items.push(p);g.sum+=(+p.amount||0)});
-  const total=groups.reduce((a,g)=>a+g.sum,0);
-  const money=v=>`${Number(v||0).toLocaleString('ar-EG')} ج.م`;
+  // "Today" = actual today when inside the selected month, otherwise the last collection day of that month
+  const todayStr=ymd(new Date());
+  const dayStr=todayStr.startsWith(ymPrefix)?todayStr:list.map(p=>String(p.date)).sort().pop();
+  const isRealToday=dayStr===todayStr;
   const dayName=ds=>{const [y,m,dd]=String(ds).split('-').map(Number);return DAYS[new Date(y,m-1,dd).getDay()]};
-  const maxG=groups.reduce((m,g)=>g.sum>m.sum?g:m,groups[0]);
+  const dayLabel=toArDigits(`${dayName(dayStr)} ${fmtDate(dayStr)}`);
+  const money=v=>Number(v||0).toLocaleString('ar-EG');
+  // Build one bucket per grade (دفعة)
+  const order=Object.keys(STAGES);
+  const keyOf=s=>s&&STAGES[s.stage]?`${s.stage}|${s.grade}`:'other';
+  const buckets=new Map();
+  const ensure=(k,s)=>{if(!buckets.has(k))buckets.set(k,{k,label:k==='other'?'طلاب غير محددي الصف':gradeLabel(s),stage:s?s.stage:'',grade:s?+s.grade:99,stCount:0,dayAmt:0,dayCnt:0,monAmt:0,monCnt:0});return buckets.get(k)};
+  scopeSts.forEach(s=>{if(STAGES[s.stage])ensure(keyOf(s),s).stCount++});
+  list.forEach(p=>{
+    const s=stMap.get(p.studentId);const b=ensure(keyOf(s),s);const a=+p.amount||0;
+    b.monAmt+=a;b.monCnt++;
+    if(String(p.date)===dayStr){b.dayAmt+=a;b.dayCnt++}
+  });
+  const rows=[...buckets.values()].sort((a,b)=>{
+    const ia=a.k==='other'?99:order.indexOf(a.stage),ib=b.k==='other'?99:order.indexOf(b.stage);
+    return ia-ib||a.grade-b.grade;
+  });
+  const dayTotal=rows.reduce((t,b)=>t+b.dayAmt,0),dayCnt=rows.reduce((t,b)=>t+b.dayCnt,0);
+  const monTotal=rows.reduce((t,b)=>t+b.monAmt,0),monCnt=rows.reduce((t,b)=>t+b.monCnt,0);
+  const daysCount=new Set(list.map(p=>p.date)).size;
+  const palette=['#0d7482','#15803d','#b45309','#7c3aed','#be123c','#1d4ed8','#0f766e','#a16207','#c2410c','#4338ca','#047857','#9d174d'];
   const stageTxt=d.stage?STAGES[d.stage].full:'كل المراحل';
   const gradeTxt=d.stage&&d.grade?gradeLabel({stage:d.stage,grade:d.grade}):'كل الصفوف';
   const logo=centerLogo(),initial=esc(centerName().trim().charAt(0)||'س');
@@ -7406,53 +7448,37 @@ $('#pay-print-coll').onclick=()=>{
   const now=new Date();
   const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
   const printTime=toArDigits(timeStr(now));
-  const summaryRows=groups.map((g,i)=>`<tr>
-      <td class="c-num">${toArDigits(i+1)}</td>
-      <td class="c-nw">${esc(g.items[0].day||dayName(g.date))}</td>
-      <td class="c-nw">${esc(toArDigits(fmtDate(g.date)))}</td>
-      <td class="c-nw">${toArDigits(g.items.length)} دفعة</td>
-      <td class="c-nw"><span class="prep-amt">${money(g.sum)}</span></td>
-    </tr>`).join('');
+  const cards=rows.map((b,i)=>{const c=palette[i%palette.length];return `<div class="coll-card" style="--cc:${c}">
+      <div class="coll-card-hd"><span class="coll-ic">🎓</span><b>${esc(b.label)}</b></div>
+      <div class="coll-card-lbl">المحصّل ${isRealToday?'اليوم':'يوم '+esc(toArDigits(fmtDate(dayStr)))}</div>
+      <div class="coll-card-val">${money(b.dayAmt)}<small>ج.م</small></div>
+      <div class="coll-card-sub">${toArDigits(b.dayCnt)} دفعة اليوم${b.stCount?` • ${toArDigits(b.stCount)} طالب بالصف`:''}</div>
+      <div class="coll-card-ft"><span>خلال الشهر</span><b>${money(b.monAmt)} ج.م</b></div>
+    </div>`}).join('');
   $('#printArea').innerHTML=`<div class="prep-sheet">
     <div class="prep-hd">
       <div class="prep-hd-r">
         <div class="plg">${lgHtml}</div>
         <div class="prep-hd-txt">
           <h2>${esc(centerName())}</h2>
-          <div class="prep-hd-sub">كشف إجمالي المحصّل بالتاريخ — المحصلة الشهرية لشهر <b>${esc(monthLabel)}</b></div>
+          <div class="prep-hd-sub">كشف إجمالي المحصّل لكل صف — شهر <b>${esc(monthLabel)}</b> • ${esc(stageTxt)} / ${esc(gradeTxt)}</div>
         </div>
       </div>
       <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
     </div>
-    <div class="prep-kpis">
-      <div class="prep-kpi gd">
-        <span class="k-lbl">إجمالي المحصّل</span>
-        <span class="k-val">${money(total)}</span>
-        <span class="k-sub">${esc(stageTxt)} • ${esc(gradeTxt)}</span>
+    <div class="prep-sec-hd ok"><span>📅 إجمالي المحصّل ${isRealToday?'اليوم':'يوم'} — ${esc(dayLabel)}</span><span>${toArDigits(rows.length)} صف</span></div>
+    <div class="coll-grid">${cards}</div>
+    <div class="coll-totals">
+      <div class="coll-tot day">
+        <span class="coll-tot-lbl">☀️ إجمالي المحصّل ${isRealToday?'اليوم':'يوم '+esc(toArDigits(fmtDate(dayStr)))} من كل الصفوف</span>
+        <span class="coll-tot-val">${money(dayTotal)} <small>ج.م</small></span>
+        <span class="coll-tot-sub">${toArDigits(dayCnt)} دفعة • ${esc(dayLabel)}</span>
       </div>
-      <div class="prep-kpi em">
-        <span class="k-lbl">عدد الدفعات</span>
-        <span class="k-val">${toArDigits(list.length)} دفعة</span>
-        <span class="k-sub">متوسط ${money(Math.round(total/list.length))} / دفعة</span>
+      <div class="coll-tot mon">
+        <span class="coll-tot-lbl">🗓️ إجمالي المحصّل خلال شهر ${esc(monthLabel)}</span>
+        <span class="coll-tot-val">${money(monTotal)} <small>ج.م</small></span>
+        <span class="coll-tot-sub">${toArDigits(monCnt)} دفعة خلال ${toArDigits(daysCount)} يوم تحصيل</span>
       </div>
-      <div class="prep-kpi sl">
-        <span class="k-lbl">أيام التحصيل</span>
-        <span class="k-val">${toArDigits(groups.length)} يوم</span>
-        <span class="k-sub">متوسط ${money(Math.round(total/groups.length))} / يوم</span>
-      </div>
-      <div class="prep-kpi">
-        <span class="k-lbl">أعلى يوم تحصيل</span>
-        <span class="k-val">${money(maxG.sum)}</span>
-        <span class="k-sub">${esc(toArDigits(fmtDate(maxG.date)))}</span>
-      </div>
-    </div>
-    <div class="prep-sec-hd ok"><span>📊 إجمالي المحصّل من كل دفعة بالتاريخ</span><span>${toArDigits(groups.length)} يوم</span></div>
-    <div class="prep-tbl-wrap">
-      <table class="prep-tbl">
-        <thead><tr><th class="c-num">#</th><th>اليوم</th><th>التاريخ</th><th>عدد الدفعات</th><th>إجمالي المحصّل</th></tr></thead>
-        <tbody>${summaryRows}</tbody>
-        <tfoot><tr><td colspan="3">المحصلة الشهرية لشهر ${esc(monthLabel)}</td><td class="c-nw">${toArDigits(list.length)} دفعة</td><td class="c-nw">${money(total)}</td></tr></tfoot>
-      </table>
     </div>
     <div class="prep-ft">
       <div class="prep-sigs">
@@ -7462,7 +7488,7 @@ $('#pay-print-coll').onclick=()=>{
       </div>
       <div class="prep-ft-bar">
         <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
-        <span>عدد الدفعات: <b>${toArDigits(list.length)}</b> • إجمالي المحصّل: <b>${money(total)}</b></span>
+        <span>محصّل اليوم: <b>${money(dayTotal)} ج.م</b> • محصّل الشهر: <b>${money(monTotal)} ج.م</b></span>
       </div>
     </div>
   </div>`;
