@@ -6905,7 +6905,7 @@ function renderPayments(){
     const groups=[...gmap.values()].sort((a,b)=>{const ia=a.k==='other'?99:order.indexOf(a.stage),ib=b.k==='other'?99:order.indexOf(b.stage);return ia-ib||a.grade-b.grade});
     const autoOpen=groups.length===1||!!String($('#pay-search').value||'').trim();
     bodyHtml=groups.map(g=>{
-      const open=autoOpen||_payOpenGrps.has(g.k);
+      const open=autoOpen||!!(_payOpenGrps&&_payOpenGrps.has(g.k));
       const paidN=g.rows.filter(r=>r.p).length,unpaidN=g.rows.length-paidN;
       const sum=g.rows.reduce((a,r)=>a+(r.p?+r.p.amount||0:0),0);
       const stg=STAGES[g.stage]?g.stage:'other';
@@ -6923,7 +6923,7 @@ function renderPayments(){
   }
   $('#pay-body').innerHTML=bodyHtml||`<tr><td colspan="6" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
 }
-var _payOpenGrps=new Set();
+var _payOpenGrps=_payOpenGrps||new Set();
 function togglePayGrp(btn){
   const tr=btn.closest('tr.pay-grp-hd');if(!tr)return;
   const k=tr.dataset.pgk,open=!tr.classList.contains('open');
