@@ -5046,28 +5046,38 @@ function isHalfMonthForStudent(s,month,year){
   if(year&&+year!==studentSubStartYear(s))return false;
   return true;
 }
-function studentUnpaidDueMonths(s,ref=new Date()){
+function studentDueSummary(s,ref=new Date()){
   const due=dueBillingMonth(ref);
   const dueIdx=due.year*12+(due.month-1);
   const subM=+s.subMonth||due.month;
   const startY=studentSubStartYear(s,ref);
   let startIdx=startY*12+(subM-1);
-  if(startIdx>dueIdx)return [];
+  if(startIdx>dueIdx)return{paid:[],unpaid:[]};
   if(dueIdx-startIdx>11)startIdx=dueIdx-11;
-  const unpaid=[];
+  const paid=[],unpaid=[];
   for(let idx=startIdx;idx<=dueIdx;idx++){
     const y=Math.floor(idx/12),m=(idx%12)+1,mk=y+'-'+pad(m);
     const p=DB.payments.find(x=>x.id===payId(s.id,mk)||(x.studentId===s.id&&x.monthKey===mk));
     const info=paymentStatusInfo(s,p,m,y);
     if(!p||info.isPartial)unpaid.push({year:y,month:m,mk,partial:!!(p&&info.isPartial),isHalf:info.isHalf});
+    else paid.push({year:y,month:m,mk,isHalf:info.isHalf});
   }
-  return unpaid;
+  return{paid,unpaid};
+}
+function studentUnpaidDueMonths(s,ref=new Date()){return studentDueSummary(s,ref).unpaid}
+function studentPayStatusText(s,ref=new Date()){
+  const {paid,unpaid}=studentDueSummary(s,ref);
+  if(!unpaid.length)return{cls:'ok',icon:'💵',text:'اخر شهر مدفوع'};
+  const uNums=unpaid.map(x=>x.month).join(' و ');
+  if(paid.length){
+    const pNums=paid.map(x=>x.month).join(' و ');
+    return{cls:'warn',icon:'🟡',text:`دفع شهر ${pNums} وباقي عليه شهر ${uNums}`};
+  }
+  return{cls:'err',icon:'⏳',text:`عليه شهر ${uNums}`};
 }
 function studentPayBadgeHtml(s,ref=new Date()){
-  const unpaid=studentUnpaidDueMonths(s,ref);
-  if(!unpaid.length)return '<span class="badge ok">💵 اخر شهر مدفوع</span>';
-  const nums=unpaid.map(x=>x.month).join(' و ');
-  return `<span class="badge err">⏳ عليه شهر ${esc(nums)}</span>`;
+  const st=studentPayStatusText(s,ref);
+  return `<span class="badge ${st.cls}">${st.icon} ${esc(st.text)}</span>`;
 }
 function isNewStudent(st){
   if(!st)return false;
@@ -7481,7 +7491,7 @@ function showStudent(id,isNew){
     </div>
     <div class="st-kpi">
       <span class="ki ${unpaidDue.length?'t-amber':'t-teal'}"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-      <div><b style="font-size:13px;color:${unpaidDue.length?'var(--err)':'var(--ok)'}">${unpaidDue.length?('عليه شهر '+esc(unpaidDue.map(x=>x.month).join(' و '))):'اخر شهر مدفوع'}</b><small>${esc(curMonthName)}</small></div>
+      <div><b style="font-size:12.5px;color:${unpaidDue.length?'var(--err)':'var(--ok)'}">${esc(studentPayStatusText(s,now).text)}</b><small>${esc(curMonthName)}</small></div>
     </div>
   </div>
 
@@ -7986,9 +7996,12 @@ function qsProcessStudent(st,method){
     const curY=targetPay.year,curM=targetPay.month,curMk=targetPay.mk;
     const curPay=DB.payments.find(p=>p.id===payId(st.id,curMk));
     const pInfo=paymentStatusInfo(st,curPay);
-    const payWarnPill=unpaidDue.length
-      ?`<span class="res-pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c">⏳ <b>عليه شهر ${esc(unpaidDue.map(x=>x.month).join(' و '))}</b></span>`
-      :'<span class="res-pill" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857">💵 <b>اخر شهر مدفوع</b></span>';
+    const paySt=studentPayStatusText(st,now);
+    const payWarnPill=paySt.cls==='ok'
+      ?`<span class="res-pill" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857">${paySt.icon} <b>${esc(paySt.text)}</b></span>`
+      :(paySt.cls==='warn'
+        ?`<span class="res-pill" style="background:#fffbeb;border-color:#fde68a;color:#b45309">${paySt.icon} <b>${esc(paySt.text)}</b></span>`
+        :`<span class="res-pill" style="background:#fef2f2;border-color:#fecaca;color:#b91c1c">${paySt.icon} <b>${esc(paySt.text)}</b></span>`);
     const payNowBtn=unpaidDue.length
       ?`<button class="btn sm ok" onclick="openPayModal('${st.id}',{month:${curM},year:${curY},mk:'${curMk}',fromQs:true})">${pInfo.isPartial?'➕ استكمال الدفع':'💵 دفع '+esc(MONTHS[curM-1])}</button>`:'';
     const ex=DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present');
@@ -8133,11 +8146,7 @@ function renderQsSugg(){
   const due=dueBillingMonth(),curMk=due.mk;
   box.innerHTML=list.length?list.map(s=>{
     if(qsMode==='pay'){
-      const pRec=DB.payments.find(p=>p.id===payId(s.id,mk));
-      const pInfo=paymentStatusInfo(s,pRec);
-      const stBadge=pRec
-        ?(pInfo.isPartial?`<span class="badge warn">🟡 جزئي (${toArDigits(pInfo.paidCount)}/${toArDigits(pInfo.grps.length)})</span>`:'<span class="badge ok">✅ مدفوع</span>')
-        :'<span class="badge err">⏳ أخر شهر غير مدفوع</span>';
+      const stBadge=studentPayBadgeHtml(s);
       return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">💵 دفع الشهر</button></div>`;
     }
     const done=!!DB.attendance.find(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
