@@ -7359,8 +7359,36 @@ $('#pay-export').onclick=()=>{
 };
 
 /* ============ Modal ============ */
-function openModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('show');if(typeof enhanceArDates==='function')enhanceArDates($('#modalBox'))}
-function closeModal(){$('#modal').classList.remove('show')}
+let _modalHistKind=null,_skipNextPop=false;
+function openModal(html,histKind){
+  const kind=histKind||'modal';
+  const wasOpen=$('#modal').classList.contains('show');
+  $('#modalBox').innerHTML=html;
+  $('#modal').classList.add('show');
+  if(!wasOpen){
+    try{history.pushState({__modal:kind},'')}catch(e){}
+  }
+  _modalHistKind=kind;
+  if(typeof enhanceArDates==='function')enhanceArDates($('#modalBox'));
+}
+function closeModal(fromPop){
+  const wasOpen=$('#modal').classList.contains('show');
+  $('#modal').classList.remove('show');
+  const prevKind=_modalHistKind;
+  _modalHistKind=null;
+  if(!fromPop&&wasOpen&&prevKind){
+    try{if(history.state&&history.state.__modal){_skipNextPop=true;history.back()}}catch(e){}
+  }
+}
+window.addEventListener('popstate',()=>{
+  if(_skipNextPop){_skipNextPop=false;return}
+  if($('#adpOverlay')&&$('#adpOverlay').classList.contains('show')){closeAdp();return}
+  if($('#modal')&&$('#modal').classList.contains('show')){
+    const kind=_modalHistKind;
+    closeModal(true);
+    if(kind==='student'&&currentView!=='students')go('students');
+  }
+});
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#adpOverlay')&&$('#adpOverlay').classList.contains('show'))closeAdp();else closeModal()}});
 function fmtDateSlash(ymdStr){
@@ -7492,7 +7520,7 @@ function showStudent(id,isNew){
       <button class="btn sm sec" onclick="studentLog('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل حضوره</button>
     </div>
     <button class="btn sm ghost" style="color:var(--err)" onclick="delStudent('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>حذف الطالب</button>
-  </div>`);
+  </div>`,'student');
   if(FB.on&&!isNew&&navigator.onLine){ // full history from server (beyond the live window)
     Store.queryAtt({studentId:id}).then(all=>{if(!$('#md-pres'))return;const r=attStatsHTML(all);$('#md-pres').textContent=r.p;$('#md-abs').textContent=r.ab;$('#md-last').innerHTML=r.last}).catch(()=>{});
   }
