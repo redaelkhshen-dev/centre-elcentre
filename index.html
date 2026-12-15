@@ -4996,6 +4996,7 @@ function timeStr(d){let h=d.getHours(),m=pad(d.getMinutes());const ap=h>=12?'م'
 function dayNameOf(dateStr){const [y,m,d]=dateStr.split('-').map(Number);return DAYS[new Date(y,m-1,d).getDay()]}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toLatinDigits(s){return String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
+function toArDigits(v){return String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
 function norm(s){return toLatinDigits(s).toLowerCase().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim()}
 function gradeLabel(st){if(!st||!STAGES[st.stage])return '';return 'الصف '+ORD[st.grade]+' '+STAGES[st.stage].suffix}
 function subLabel(st){if(!st.subDay)return '—';return st.subDay+' '+MONTHS[st.subMonth-1]}
@@ -8498,7 +8499,6 @@ syncInstallUI();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
 /* Clock & day change */
-const toArDigits=v=>String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fmtTodayAr(d=new Date()){return `${DAYS[d.getDay()]}، ${toArDigits(d.getDate())} ${MONTHS[d.getMonth()]} ${toArDigits(d.getFullYear())}`}
 function todayPillHTML(d=new Date()){
   return `<span class="tp-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="tp-lbl">اليوم</span><b class="tp-val">${fmtTodayAr(d)}</b>`;
