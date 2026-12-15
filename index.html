@@ -1798,6 +1798,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             </div>
           </div>
           <div class="st-grp-bar" id="st-grp-banner"></div>
+          <div id="st-dup-bar" style="display:none;margin-bottom:12px"></div>
 
           <div class="rp-tbl-card" id="st-tbl-desktop">
             <div class="rp-tbl-hd">
@@ -5267,12 +5268,28 @@ async function batchWrite(ops){ // ops: [{type:'set'|'del', path:[col,id], data,
 }
 
 /* ============ Store (local or Firebase + Offline Mirror & Outbox) ============ */
+function usedCodesSet(excludeId){
+  const set=new Set();
+  DB.students.forEach(s=>{
+    if(excludeId&&s.id===excludeId)return;
+    const c=toLatinDigits(String(s.code||'').trim());
+    if(c)set.add(c);
+  });
+  return set;
+}
+function highestStudentCode(){
+  let mx=1000;
+  DB.students.forEach(s=>{const n=parseInt(toLatinDigits(String(s.code||'')),10);if(n>mx)mx=n});
+  return mx;
+}
 const Store={
   async addStudent(data){
-    const used=new Set(DB.students.map(s=>s.code));
+    const used=usedCodesSet();
+    const minNext=Math.max(+DB.settings.nextCode||1001,highestStudentCode()+1);
+    const newId=uid();
     if(!FB.on){
-      let code=Math.max(+DB.settings.nextCode||1001,...DB.students.map(s=>+s.code+1||0));while(used.has(String(code)))code++;
-      const st=Object.assign({id:uid(),code:String(code),createdAt:Date.now()},data);
+      let code=minNext;while(used.has(String(code)))code++;
+      const st=Object.assign({id:newId,code:String(code),createdAt:Date.now()},data);
       DB.students.push(st);DB.settings.nextCode=code+1;
       saveMirror();
       if(FB.offlineCfg)pushOutbox([{type:'set',path:['students',st.id],data:st},{type:'set',path:['meta','settings'],data:{nextCode:code+1},merge:true}]);
@@ -5280,24 +5297,31 @@ const Store={
       return st;
     }
     const {doc,runTransaction,setDoc}=FB.m;const sref=doc(FB.db,'meta','settings');
-    let code;
+    let code=null,st=null;
     if(navigator.onLine){
       try{
-        code=await withTimeout(runTransaction(FB.db,async tx=>{
-          const s=await tx.get(sref);let n=(s.exists()&&+s.data().nextCode)||1001;
-          while(used.has(String(n)))n++;tx.set(sref,{nextCode:n+1},{merge:true});return n;
+        const res=await withTimeout(runTransaction(FB.db,async tx=>{
+          const s=await tx.get(sref);
+          const srvNext=(s.exists()&&+s.data().nextCode)||1001;
+          let n=Math.max(srvNext,minNext);
+          while(used.has(String(n)))n++;
+          const rec=Object.assign({id:newId,code:String(n),createdAt:Date.now()},data);
+          tx.set(sref,{nextCode:n+1},{merge:true});
+          tx.set(doc(FB.db,'students',newId),rec);
+          return{code:n,st:rec};
         }),8000);
-      }catch(e){code=null}
+        if(res){code=res.code;st=res.st}
+      }catch(e){code=null;st=null}
     }
-    if(!code){ // offline fallback
-      code=Math.max(+DB.settings.nextCode||1001,...DB.students.map(s=>+s.code+1||0));while(used.has(String(code)))code++;
+    if(!code||!st){ // offline fallback
+      code=minNext;while(used.has(String(code)))code++;
+      st=Object.assign({id:newId,code:String(code),createdAt:Date.now()},data);
       setDoc(sref,{nextCode:code+1},{merge:true}).catch(fbErr);
+      setDoc(doc(FB.db,'students',st.id),st).catch(fbErr);
     }
-    DB.settings.nextCode=code+1;
-    const st=Object.assign({id:uid(),code:String(code),createdAt:Date.now()},data);
-    DB.students.push(st);
+    DB.settings.nextCode=Math.max(+DB.settings.nextCode||1001,code+1);
+    if(!DB.students.some(x=>x.id===st.id))DB.students.push(st);
     saveMirror();
-    FB.m.setDoc(doc(FB.db,'students',st.id),st).catch(fbErr);
     return st;
   },
   updateStudent(st){
@@ -6002,7 +6026,37 @@ function render(){
   if(currentView==='printrep'&&typeof renderPrintRep==='function')renderPrintRep();
   if(currentView==='settings')renderSettings();
 }
-function nextCodePreview(){const used=new Set(DB.students.map(s=>s.code));let c=Math.max(+DB.settings.nextCode||1001);while(used.has(String(c)))c++;return c}
+function nextCodePreview(){const used=usedCodesSet();let c=Math.max(+DB.settings.nextCode||1001,highestStudentCode()+1);while(used.has(String(c)))c++;return c}
+function findDuplicateCodeStudents(){
+  const seen=new Set(),dups=[];
+  const ordered=[...DB.students].sort((a,b)=>(+a.createdAt||0)-(+b.createdAt||0)||String(a.id).localeCompare(String(b.id)));
+  ordered.forEach(s=>{
+    const c=toLatinDigits(String(s.code||'').trim());
+    if(!c||seen.has(c))dups.push(s);
+    else seen.add(c);
+  });
+  return dups;
+}
+function fixDuplicateCodes(){
+  const dups=findDuplicateCodeStudents();
+  if(!dups.length)return toast('✅ لا توجد أكواد مكررة');
+  const used=usedCodesSet();
+  let nextC=Math.max(+DB.settings.nextCode||1001,highestStudentCode()+1);
+  const changed=[];
+  dups.forEach(s=>{
+    while(used.has(String(nextC)))nextC++;
+    const oldCode=s.code,newCode=String(nextC++);
+    used.add(newCode);
+    s.code=newCode;
+    Store.updateStudent(s);
+    DB.attendance.filter(a=>a.studentId===s.id&&a.code!==newCode).forEach(a=>{a.code=newCode;Store.putAtt(a)});
+    DB.payments.filter(p=>p.studentId===s.id&&p.code!==newCode).forEach(p=>{p.code=newCode;Store.putPayment(p)});
+    changed.push(`${s.name}: #${toArDigits(oldCode)} ← #${toArDigits(newCode)}`);
+  });
+  Store.saveSettings({nextCode:nextC});
+  render();
+  toast('✅ تم إصلاح الأكواد المكررة: '+changed.join(' • '),5000);
+}
 
 /* ============ Selects & Stage/Grade Pills ============ */
 function fillStageSelect(sel,first){sel.innerHTML=`<option value="">${first}</option>`+Object.entries(STAGES).map(([k,v])=>`<option value="${k}">${v.full}</option>`).join('')}
@@ -6281,6 +6335,22 @@ function renderStudents(){
     }else{
       gBar.classList.remove('show');
       gBar.innerHTML='';
+    }
+  }
+
+  const dupBar=$('#st-dup-bar');
+  const dupList=findDuplicateCodeStudents();
+  if(dupBar){
+    if(dupList.length){
+      const codesTxt=[...new Set(dupList.map(s=>toArDigits(s.code)))].join('، ');
+      dupBar.style.display='';
+      dupBar.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:11px 14px;border-radius:14px;background:var(--err-l);border:1.5px solid var(--err);color:var(--err)">
+        <div style="font-size:13px;font-weight:800">⚠️ تم اكتشاف تكرار في كود الطالب (${codesTxt}) — عدد ${toArDigits(dupList.length)} طالب بحاجة لكود فريد جديد</div>
+        <button type="button" class="btn sm err" onclick="fixDuplicateCodes()">🔧 إصلاح الأكواد المكررة الآن</button>
+      </div>`;
+    }else{
+      dupBar.style.display='none';
+      dupBar.innerHTML='';
     }
   }
 
