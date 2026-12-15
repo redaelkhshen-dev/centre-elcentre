@@ -5657,9 +5657,25 @@ function printCards(list){
 /* ============ Navigation ============ */
 const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',tacc:'حساب المدرسين',reports:'سجل الحضور والغياب',printrep:'طباعة تقرير',settings:'الإعدادات والنسخ'};
 let currentView='dash';
-function go(v){
-  if(v==='add'){go('students');showStudentForm(false);return}
+try{
+  if(!history.state||(!history.state.__appRoot&&!history.state.__appView&&!history.state.__modal)){
+    history.replaceState({__appRoot:true},'');
+    history.pushState({__appView:currentView},'');
+  }
+}catch(e){}
+function go(v,fromPop){
+  if(v==='add'){go('students',fromPop);showStudentForm(false);return}
   currentView=v;
+  if(!fromPop){
+    try{
+      if(v==='students'){
+        if(history.state&&history.state.__appView){history.replaceState({__appView:'students'},'')}
+      }else{
+        if(!history.state||history.state.__appRoot)history.pushState({__appView:v},'');
+        else if(history.state.__appView)history.replaceState({__appView:v},'');
+      }
+    }catch(e){}
+  }
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
   if($('#mob-more'))$('#mob-more').classList.remove('show');
@@ -7382,11 +7398,29 @@ function closeModal(fromPop){
 }
 window.addEventListener('popstate',()=>{
   if(_skipNextPop){_skipNextPop=false;return}
-  if($('#adpOverlay')&&$('#adpOverlay').classList.contains('show')){closeAdp();return}
+  if($('#adpOverlay')&&$('#adpOverlay').classList.contains('show')){
+    closeAdp();
+    try{history.pushState({__appView:currentView},'')}catch(e){}
+    return;
+  }
+  if($('#mob-more')&&$('#mob-more').classList.contains('show')){
+    $('#mob-more').classList.remove('show');
+    try{history.pushState({__appView:currentView},'')}catch(e){}
+    return;
+  }
   if($('#modal')&&$('#modal').classList.contains('show')){
     const kind=_modalHistKind;
     closeModal(true);
-    if(kind==='student'&&currentView!=='students')go('students');
+    if(kind==='student'&&currentView!=='students')go('students',true);
+    return;
+  }
+  const fWrap=$('#st-form-wrap');
+  if(currentView==='students'&&fWrap&&!fWrap.classList.contains('hide')&&fWrap.style.display!=='none'){
+    hideStudentForm();
+    return;
+  }
+  if(currentView!=='students'){
+    go('students',true);
   }
 });
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
