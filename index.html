@@ -1613,6 +1613,28 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
   html.dark #v-payments table.pay-tbl tr.pay-row{background:#13232f;border-color:#243c4f}
   html.dark #v-payments .pc-grade{background:#182c3a!important}
   html.dark #v-payments .pc-amt{border-top-color:#243c4f!important}
+
+  #v-payments table.pay-tbl tr.pay-row.pg-hide{display:none}
+  #v-payments table.pay-tbl tr.pay-grp-hd{display:block}
+  #v-payments table.pay-tbl tr.pay-grp-hd>td{display:block;padding:0;border:0!important;background:transparent!important;white-space:normal}
+  #v-payments .pay-grp-btn{width:100%;display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;border:1px solid #bfe0e6;background:linear-gradient(135deg,#eef8fa,#fff);cursor:pointer;font-family:inherit;text-align:right;color:#0f2c33;box-shadow:0 1px 4px rgba(8,78,89,.07)}
+  #v-payments tr.pay-grp-hd.st-primary .pay-grp-btn{border-color:#bbf7d0;background:linear-gradient(135deg,#ecfdf5,#fff)}
+  #v-payments tr.pay-grp-hd.st-prep .pay-grp-btn{border-color:#bfdbfe;background:linear-gradient(135deg,#eff6ff,#fff)}
+  #v-payments .pg-ic{width:34px;height:34px;flex:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;background:#0d7482;color:#fff}
+  #v-payments tr.pay-grp-hd.st-primary .pg-ic{background:#16a34a}
+  #v-payments tr.pay-grp-hd.st-prep .pg-ic{background:#2563eb}
+  #v-payments .pg-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  #v-payments .pg-txt b{font-size:14.5px;font-weight:800}
+  #v-payments .pg-txt small{font-size:11px;color:#627886}
+  #v-payments .pg-txt i{font-style:normal;font-weight:700}
+  #v-payments .pg-txt i.ok{color:#15803d}#v-payments .pg-txt i.err{color:#dc2626}
+  #v-payments .pg-sum{flex:none;font-size:12px;font-weight:800;color:#15803d;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:999px;padding:3px 9px}
+  #v-payments .pg-chev{flex:none;font-size:15px;color:#0d7482;transition:transform .2s}
+  #v-payments tr.pay-grp-hd.open .pg-chev{transform:rotate(180deg)}
+  #v-payments tr.pay-grp-hd.open .pay-grp-btn{border-color:#0d7482}
+  html.dark #v-payments .pay-grp-btn{background:#13232f!important;border-color:#243c4f;color:#e8f2f7}
+  html.dark #v-payments .pg-txt small{color:#8fa8b8}
+  html.dark #v-payments .pg-sum{background:#0f2a1f;border-color:#1f5138;color:#4ade80}
 }
 </style>
 </head>
@@ -6834,7 +6856,7 @@ function renderPayments(){
   if($('#pay-s-bar'))$('#pay-s-bar').style.width=rate+'%';
   if($('#pay-tbl-title'))$('#pay-tbl-title').textContent=`💳 كشف اشتراكات شهر ${MONTHS[(d.month||1)-1]} ${toArDigits(d.year||new Date().getFullYear())}`;
   if($('#pay-shown-badge'))$('#pay-shown-badge').textContent=`${toArDigits(d.rows.length)} طالب`;
-  $('#pay-body').innerHTML=d.rows.length?d.rows.map(({s,p})=>{
+  const payRowHtml=({s,p})=>{
     const info=paymentStatusInfo(s,p,d.month,d.year);
     const paidSum=p?paidItemsSummary(p):'';
     const grpSum=!paidSum&&info.grps.length
@@ -6872,9 +6894,49 @@ function renderPayments(){
         ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
         :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`}
     </div></td></tr>`;
-  }).join('')
-    :`<tr><td colspan="6" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
+  };
+  const isMob=window.matchMedia&&window.matchMedia('(max-width:640px)').matches;
+  let bodyHtml='';
+  if(d.rows.length&&isMob){
+    // Mobile: collapsible group (dropdown) per grade
+    const order=Object.keys(STAGES);
+    const gmap=new Map();
+    d.rows.forEach(r=>{const k=STAGES[r.s.stage]?`${r.s.stage}|${r.s.grade}`:'other';if(!gmap.has(k))gmap.set(k,{k,stage:r.s.stage,grade:+r.s.grade||99,label:k==='other'?'غير محدد الصف':gradeLabel(r.s),rows:[]});gmap.get(k).rows.push(r)});
+    const groups=[...gmap.values()].sort((a,b)=>{const ia=a.k==='other'?99:order.indexOf(a.stage),ib=b.k==='other'?99:order.indexOf(b.stage);return ia-ib||a.grade-b.grade});
+    const autoOpen=groups.length===1||!!String($('#pay-search').value||'').trim();
+    bodyHtml=groups.map(g=>{
+      const open=autoOpen||_payOpenGrps.has(g.k);
+      const paidN=g.rows.filter(r=>r.p).length,unpaidN=g.rows.length-paidN;
+      const sum=g.rows.reduce((a,r)=>a+(r.p?+r.p.amount||0:0),0);
+      const stg=STAGES[g.stage]?g.stage:'other';
+      return `<tr class="pay-grp-hd st-${stg}${open?' open':''}" data-pgk="${esc(g.k)}"><td colspan="6">
+        <button type="button" class="pay-grp-btn" onclick="togglePayGrp(this)" aria-expanded="${open}">
+          <span class="pg-ic">🎓</span>
+          <span class="pg-txt"><b>${esc(g.label)}</b><small>${toArDigits(g.rows.length)} طالب • <i class="ok">✅ ${toArDigits(paidN)}</i>${unpaidN?` • <i class="err">⏳ ${toArDigits(unpaidN)}</i>`:''}</small></span>
+          ${sum?`<span class="pg-sum">${sum.toLocaleString('ar-EG')} ج.م</span>`:''}
+          <span class="pg-chev">▾</span>
+        </button>
+      </td></tr>`+g.rows.map(r=>payRowHtml(r).replace('<tr class="pay-row',`<tr data-pgk="${esc(g.k)}" class="pay-row${open?'':' pg-hide'}`)).join('');
+    }).join('');
+  }else if(d.rows.length){
+    bodyHtml=d.rows.map(payRowHtml).join('');
+  }
+  $('#pay-body').innerHTML=bodyHtml||`<tr><td colspan="6" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
 }
+var _payOpenGrps=new Set();
+function togglePayGrp(btn){
+  const tr=btn.closest('tr.pay-grp-hd');if(!tr)return;
+  const k=tr.dataset.pgk,open=!tr.classList.contains('open');
+  tr.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);
+  if(open)_payOpenGrps.add(k);else _payOpenGrps.delete(k);
+  $$('#pay-body tr.pay-row').forEach(r=>{if(r.dataset.pgk===k)r.classList.toggle('pg-hide',!open)});
+}
+(function(){
+  if(!window.matchMedia)return;
+  const mq=window.matchMedia('(max-width:640px)');
+  const fn=()=>{try{if($('#pay-body')&&typeof renderPayments==='function')renderPayments()}catch(e){}};
+  if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn);
+})();
 function openPayBreakdownModal(mode){
   const d=paymentViewData();
   const isPaid=mode==='paid';
