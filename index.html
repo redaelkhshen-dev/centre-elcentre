@@ -7437,16 +7437,16 @@ window.addEventListener('popstate',()=>{
 });
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#adpOverlay')&&$('#adpOverlay').classList.contains('show'))closeAdp();else closeModal()}});
-function fmtDateSlash(ymdStr){
+function fmtDateSlashHtml(ymdStr){
   if(!ymdStr)return '';
   const [y,m,d]=String(ymdStr).split('-');
-  if(!y||!m||!d)return toArDigits(ymdStr);
-  return toArDigits(`${+d}/${+m}/${y}`);
+  if(!y||!m||!d)return esc(toArDigits(ymdStr));
+  return `(<bdi>${esc(toArDigits(+d))}</bdi>/<bdi>${esc(toArDigits(+m))}</bdi>/<bdi>${esc(toArDigits(y))}</bdi>)`;
 }
 function attStatsHTML(att){
   const p=att.filter(a=>a.status==='present'),ab=att.filter(a=>a.status==='absent');
   const last=p.slice().sort((a,b)=>b.ts-a.ts)[0];
-  return{p:p.length,ab:ab.length,last:last?`<span class="st-last-wrap"><span class="st-last-date">${esc(last.day)} <span class="st-last-dt" dir="ltr">(${esc(fmtDateSlash(last.date))})</span></span><span class="st-last-time">🕒 ${esc(toArDigits(last.time))}</span></span>`:'لم يحضر بعد'};
+  return{p:p.length,ab:ab.length,last:last?`<span class="st-last-wrap"><span class="st-last-date">${esc(last.day)} <span class="st-last-dt" dir="rtl">${fmtDateSlashHtml(last.date)}</span></span><span class="st-last-time">🕒 ${esc(toArDigits(last.time))}</span></span>`:'لم يحضر بعد'};
 }
 function showStudent(id,isNew){
   const s=getStudent(id);if(!s)return;
