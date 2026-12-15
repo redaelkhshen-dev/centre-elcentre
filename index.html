@@ -5023,12 +5023,24 @@ function fmtMonthWithNum(m,y){
   const mn=MONTHS[m-1]||'';
   return `${mn} (شهر ${toArDigits(m)})${y?' '+toArDigits(y):''}`;
 }
+function studentSubStartYear(s,ref=new Date()){
+  const curM=ref.getMonth()+1,curY=ref.getFullYear(),subM=+s.subMonth||0;
+  let startY=s.createdAt?new Date(Number(s.createdAt)).getFullYear():curY;
+  if(subM&&startY===curY&&subM>curM&&subM-curM>2)startY=curY-1;
+  return startY;
+}
+function isHalfMonthForStudent(s,month,year){
+  if(!s)return false;
+  const subDay=+s.subDay||0,subM=+s.subMonth||0;
+  if(subDay<15||!subM||+month!==subM)return false;
+  if(year&&+year!==studentSubStartYear(s))return false;
+  return true;
+}
 function studentUnpaidDueMonths(s,ref=new Date()){
-  const due=dueBillingMonth(ref),curM=ref.getMonth()+1,curY=ref.getFullYear();
+  const due=dueBillingMonth(ref);
   const dueIdx=due.year*12+(due.month-1);
   const subM=+s.subMonth||due.month;
-  let startY=s.createdAt?new Date(Number(s.createdAt)).getFullYear():curY;
-  if(startY===curY&&subM>curM&&subM-curM>2)startY=curY-1;
+  const startY=studentSubStartYear(s,ref);
   let startIdx=startY*12+(subM-1);
   if(startIdx>dueIdx)return [];
   if(dueIdx-startIdx>11)startIdx=dueIdx-11;
@@ -5036,8 +5048,8 @@ function studentUnpaidDueMonths(s,ref=new Date()){
   for(let idx=startIdx;idx<=dueIdx;idx++){
     const y=Math.floor(idx/12),m=(idx%12)+1,mk=y+'-'+pad(m);
     const p=DB.payments.find(x=>x.id===payId(s.id,mk)||(x.studentId===s.id&&x.monthKey===mk));
-    const info=paymentStatusInfo(s,p);
-    if(!p||info.isPartial)unpaid.push({year:y,month:m,mk,partial:!!(p&&info.isPartial)});
+    const info=paymentStatusInfo(s,p,m,y);
+    if(!p||info.isPartial)unpaid.push({year:y,month:m,mk,partial:!!(p&&info.isPartial),isHalf:info.isHalf});
   }
   return unpaid;
 }
@@ -6197,12 +6209,14 @@ function getFormPayMonthsList(){
   const list=[];
   let startIdx=startY*12+(startM-1);
   if(dueIdx-startIdx>11)startIdx=dueIdx-11; // cap at 12 months back
+  const subDay=+$('#f-day').value||0;
   const endIdx=Math.max(dueIdx+1,startIdx)+Math.max(1,formExtraAdvCount);
   for(let idx=startIdx;idx<=endIdx;idx++){
     const y=Math.floor(idx/12),m=(idx%12)+1;
     const mk=y+'-'+pad(m);
     const kind=idx<dueIdx?'due':(idx===dueIdx?'cur':'adv');
-    list.push({year:y,month:m,mk,kind,alreadyPaid:paidKeys.has(mk)});
+    const isHalf=(idx===startIdx&&subDay>=15);
+    list.push({year:y,month:m,mk,kind,isHalf,alreadyPaid:paidKeys.has(mk)});
   }
   return list;
 }
@@ -6229,21 +6243,23 @@ function updateFormPayNowSummary(resetSel){
 
   grid.innerHTML=months.map(x=>{
     const isSel=!x.alreadyPaid&&formSelectedPayMonths.has(x.mk);
+    const mAmt=x.isHalf?Math.round(perMonth/2):perMonth;
     const tag=x.alreadyPaid
       ?'<span class="fpm-tag paid">✅ مدفوع</span>'
       :(x.kind==='due'?'<span class="fpm-tag due">⏳ مستحق قديم</span>'
         :(x.kind==='cur'?'<span class="fpm-tag cur">📅 الشهر المستحق الآن</span>'
           :'<span class="fpm-tag adv">⭐ شهر مقدم</span>'));
+    const halfTag=x.isHalf?' <span class="fpm-tag due" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a">½ نص شهر</span>':'';
     const cls=`fpm-item${x.kind==='adv'?' adv':''}${isSel?' checked':''}${x.alreadyPaid?' already':''}`;
     return `<label class="${cls}" data-fpm="${x.mk}">
       <div class="fpm-item-r">
         <input type="checkbox" value="${x.mk}" ${isSel?'checked':''} ${x.alreadyPaid?'disabled':''}>
         <div>
           <div class="fpm-item-m">${fmtMonthWithNum(x.month,x.year)}</div>
-          ${tag}
+          ${tag}${halfTag}
         </div>
       </div>
-      <span class="fpm-amt">${perMonth>0?perMonth.toLocaleString('ar-EG')+' ج':'—'}</span>
+      <span class="fpm-amt">${mAmt>0?mAmt.toLocaleString('ar-EG')+' ج':'—'}</span>
     </label>`;
   }).join('');
 
@@ -6256,7 +6272,7 @@ function updateFormPayNowSummary(resetSel){
   });
 
   const chosen=months.filter(x=>!x.alreadyPaid&&formSelectedPayMonths.has(x.mk));
-  const total=chosen.length*perMonth;
+  const total=chosen.reduce((acc,x)=>acc+(x.isHalf?Math.round(perMonth/2):perMonth),0);
   const advCnt=chosen.filter(x=>x.kind==='adv').length;
   const dueNote=dueCount
     ?`<span style="color:#b91c1c;font-weight:800">⚠️ يوجد ${toArDigits(dueCount)} ${dueCount===1?'شهر مستحق سابق':'شهور مستحقة سابقة'} • المستحق الآن: ${fmtMonthWithNum(dueNow.month)}</span>`
@@ -6613,11 +6629,13 @@ $('#st-form').onsubmit=async e=>{
     if(chosenMonths.length&&feeVal>0){
       const now=new Date(),date=ymd(now),day=DAYS[now.getDay()],tm=timeStr(now);
       const grps=studentGroups(st);
-      const finalAmt=grps.length?feeVal*grps.length:feeVal;
       chosenMonths.forEach((mObj,idx)=>{
+        const unitAmt=mObj.isHalf?Math.round(feeVal/2):feeVal;
+        const finalAmt=grps.length?unitAmt*grps.length:unitAmt;
         const pid=payId(st.id,mObj.mk);
-        const paidItems=grps.map(g=>({groupId:g.id,groupName:g.name,subject:g.subject||'',teacher:g.teacher||'',amount:feeVal,date,day,time:tm}));
-        const note=mObj.kind==='adv'?'دفع شهر مقدم عند التسجيل':(mObj.kind==='due'?'سداد شهر مستحق عند التسجيل':'دفع تلقائي عند تسجيل الطالب');
+        const paidItems=grps.map(g=>({groupId:g.id,groupName:g.name,subject:g.subject||'',teacher:g.teacher||'',amount:unitAmt,date,day,time:tm}));
+        const baseNote=mObj.kind==='adv'?'دفع شهر مقدم عند التسجيل':(mObj.kind==='due'?'سداد شهر مستحق عند التسجيل':'دفع تلقائي عند تسجيل الطالب');
+        const note=mObj.isHalf?(baseNote+' (نص شهر)'):baseNote;
         const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month:mObj.month,year:mObj.year,monthKey:mObj.mk,amount:finalAmt,date,day,time:tm,ts:now.getTime()+idx,notes:note,paidItems,paidGroupIds:paidItems.map(x=>x.groupId)};
         Store.putPayment(payRec);
         paidCount++;
@@ -6654,22 +6672,26 @@ function paidItemsSummary(p){
     return sub&&tch?`${sub} (${tch})`:(tch||sub);
   }).filter(Boolean).join('، ');
 }
-function paymentStatusInfo(s,p){
+function paymentStatusInfo(s,p,month,year){
   const grps=studentGroups(s);
-  const unitFee=studentFee(s);
+  const m=month||(p&&p.month)||0,y=year||(p&&p.year)||0;
+  const isHalf=m?isHalfMonthForStudent(s,m,y):false;
+  const baseUnit=studentFee(s);
+  const unitFee=isHalf?Math.round(baseUnit/2):baseUnit;
   const fullTotal=grps.length>1?unitFee*grps.length:unitFee;
-  if(!p)return{grps,unitFee,fullTotal,paidIds:new Set(),paidCount:0,isFull:false,isPartial:false,unpaidGroups:grps};
-  if(grps.length<=1)return{grps,unitFee,fullTotal,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length||1,isFull:true,isPartial:false,unpaidGroups:[]};
+  if(!p)return{grps,unitFee,fullTotal,isHalf,paidIds:new Set(),paidCount:0,isFull:false,isPartial:false,unpaidGroups:grps};
+  if(grps.length<=1)return{grps,unitFee,fullTotal,isHalf,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length||1,isFull:true,isPartial:false,unpaidGroups:[]};
   const items=paymentPaidItems(p);
-  if(!items.length)return{grps,unitFee,fullTotal,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length,isFull:true,isPartial:false,unpaidGroups:[]};
+  if(!items.length)return{grps,unitFee,fullTotal,isHalf,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length,isFull:true,isPartial:false,unpaidGroups:[]};
   const paidIds=new Set(items.map(x=>x.groupId));
   const paidCount=grps.filter(g=>paidIds.has(g.id)).length;
   const unpaidGroups=grps.filter(g=>!paidIds.has(g.id));
-  return{grps,unitFee,fullTotal,paidIds,paidCount,isFull:unpaidGroups.length===0,isPartial:paidCount>0&&unpaidGroups.length>0,unpaidGroups};
+  return{grps,unitFee,fullTotal,isHalf,paidIds,paidCount,isFull:unpaidGroups.length===0,isPartial:paidCount>0&&unpaidGroups.length>0,unpaidGroups};
 }
 function payReceiptMsg(s,p){
   const sumTxt=paidItemsSummary(p);
-  return `${centerName()}\nإيصال سداد اشتراك شهري ✅\nالطالب/ة: ${s.name} (كود ${s.code})\nالصف: ${gradeLabel(s)}${sumTxt?'\nالمواد / المدرسين: '+sumTxt:''}\nالشهر: ${MONTHS[p.month-1]} ${p.year}\nتاريخ الدفع: ${p.day} ${fmtDate(p.date)}${p.amount?'\nالمبلغ: '+p.amount+' ج.م':''}\nشكراً لكم 🌹`;
+  const halfTxt=isHalfMonthForStudent(s,p.month,p.year)?' (نص شهر)':'';
+  return `${centerName()}\nإيصال سداد اشتراك شهري ✅\nالطالب/ة: ${s.name} (كود ${s.code})\nالصف: ${gradeLabel(s)}${sumTxt?'\nالمواد / المدرسين: '+sumTxt:''}\nالشهر: ${MONTHS[p.month-1]} ${p.year}${halfTxt}\nتاريخ الدفع: ${p.day} ${fmtDate(p.date)}${p.amount?'\nالمبلغ: '+p.amount+' ج.م':''}\nشكراً لكم 🌹`;
 }
 function paymentViewData(){
   const mk=payMonthKey(),stage=$('#pay-stage').value,grade=$('#pay-grade').value,status=$('#pay-status').value,q=$('#pay-search').value;
@@ -6694,7 +6716,7 @@ function renderPayments(){
   if($('#pay-tbl-title'))$('#pay-tbl-title').textContent=`💳 كشف اشتراكات شهر ${MONTHS[(d.month||1)-1]} ${toArDigits(d.year||new Date().getFullYear())}`;
   if($('#pay-shown-badge'))$('#pay-shown-badge').textContent=`${toArDigits(d.rows.length)} طالب`;
   $('#pay-body').innerHTML=d.rows.length?d.rows.map(({s,p})=>{
-    const info=paymentStatusInfo(s,p);
+    const info=paymentStatusInfo(s,p,d.month,d.year);
     const paidSum=p?paidItemsSummary(p):'';
     const grpSum=!paidSum&&info.grps.length
       ?info.grps.map(g=>{const sub=g.subject||g.name||'',tch=g.teacher||'';return sub&&tch?`${sub} (${tch})`:(tch||sub)}).filter(Boolean).join('، ')
@@ -6707,9 +6729,10 @@ function renderPayments(){
         ?`<span class="badge warn">🟡 جزئي (${toArDigits(info.paidCount)}/${toArDigits(info.grps.length)})</span>`
         :`<span class="badge ok">✅ مدفوع${info.grps.length>1?' ('+toArDigits(info.grps.length)+'/'+toArDigits(info.grps.length)+')':''}</span>`)
       :`<span class="badge err">⏳ لم يدفع</span>${info.grps.length>1?`<div class="small muted" style="margin-top:3px">${toArDigits(info.grps.length)} مدرسين</div>`:''}`;
-    const amtCell=p&&p.amount
+    const halfBadge=info.isHalf?'<div style="margin-top:3px"><span class="badge warn" style="font-size:10.5px;padding:1px 7px">½ نص شهر</span></div>':'';
+    const amtCell=(p&&p.amount
       ?`<span class="pay-amt-pill">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>${info.isPartial&&info.fullTotal?`<div class="small muted" style="margin-top:3px">من ${info.fullTotal.toLocaleString('ar-EG')} ج.م</div>`:''}`
-      :(info.fullTotal?`<span class="pay-amt-exp">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'<span class="muted">—</span>');
+      :(info.fullTotal?`<span class="pay-amt-exp">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'<span class="muted">—</span>'))+halfBadge;
     return `<tr>
     <td><div class="rp-st-cell">
       <span class="rp-av${avCls}">${av}</span>
@@ -6846,7 +6869,7 @@ function openPayModal(studentId,opts){
   const mk=opts.mk||(year+'-'+pad(month));
   const pid=payId(studentId,mk);
   const ex=DB.payments.find(p=>p.id===pid);
-  const info=paymentStatusInfo(s,ex);
+  const info=paymentStatusInfo(s,ex,month,year);
   const grps=info.grps;
   const unitFee=info.unitFee||+localStorage.getItem('centerSystem_lastAmt')||0;
   const multi=grps.length>1;
@@ -6866,7 +6889,7 @@ function openPayModal(studentId,opts){
   const multiPickerHtml=multi?`
     <div style="background:#f6fafb;border:1px solid #d5e6eb;border-radius:13px;padding:12px">
       <div class="row" style="justify-content:space-between;margin-bottom:8px;gap:8px">
-        <label class="f" style="margin:0">اختر المدرس / المادة المراد سدادها (${esc(MONTHS[month-1])} ${toArDigits(year)})</label>
+        <label class="f" style="margin:0">اختر المدرس / المادة المراد سدادها (${esc(MONTHS[month-1])} ${toArDigits(year)})${info.isHalf?' — نص شهر':''}</label>
         <div class="row" style="gap:6px">
           <button type="button" class="btn sm ok" id="pm-sel-all">✓ الكل (${toArDigits(unitFee*(info.unpaidGroups.length||grps.length))} ج.م)</button>
         </div>
@@ -6892,15 +6915,15 @@ function openPayModal(studentId,opts){
     <div style="background:#f2fafb;border:1.5px solid #bfe0e6;border-right:4px solid var(--pri);border-radius:13px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
       <div>
         <div style="font-size:13.5px;font-weight:800;color:#0e2230">👨‍🏫 ${esc(grps[0].teacher||grps[0].name)}</div>
-        <div class="small muted" style="margin-top:2px">${grps[0].subject?`📘 ${esc(grps[0].subject)} • `:''}📚 ${esc(grps[0].name)} • 📅 شهر ${esc(MONTHS[month-1])} ${toArDigits(year)}</div>
+        <div class="small muted" style="margin-top:2px">${grps[0].subject?`📘 ${esc(grps[0].subject)} • `:''}📚 ${esc(grps[0].name)} • 📅 شهر ${esc(MONTHS[month-1])} ${toArDigits(year)}${info.isHalf?' • ½ نص شهر':''}</div>
       </div>
       <span class="badge ok" style="font-size:12.5px">💰 ${toArDigits(unitFee||0)} ج.م</span>
     </div>`:'');
 
-  openModal(`<div class="mh"><h3>💵 ${ex?(info.isPartial?'استكمال دفع':'تعديل دفع'):'تسجيل دفع'} شهر ${MONTHS[month-1]} ${year}</h3><button class="x" onclick="closeModal()">✕</button></div>
+  openModal(`<div class="mh"><h3>💵 ${ex?(info.isPartial?'استكمال دفع':'تعديل دفع'):'تسجيل دفع'} شهر ${MONTHS[month-1]} ${year}${info.isHalf?' (نص شهر)':''}</h3><button class="x" onclick="closeModal()">✕</button></div>
   <div class="fsec" style="margin-bottom:14px">
-    <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span>
-    <div class="small muted">${esc(gradeLabel(s))} • بداية الاشتراك: ${esc(subLabel(s))}${multi?` • ${toArDigits(grps.length)} مدرسين (إجمالي الشهر ${toArDigits(info.fullTotal)} ج.م)`:(grps.length===1?` • المدرس: ${esc(grps[0].teacher||grps[0].name)}`:'')}</div>
+    <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${info.isHalf?'<span class="badge warn" style="margin-right:6px">½ نص شهر</span>':''}
+    <div class="small muted">${esc(gradeLabel(s))} • بداية الاشتراك: ${esc(subLabel(s))}${multi?` • ${toArDigits(grps.length)} مدرسين (إجمالي ${info.isHalf?'نص الشهر':'الشهر'} ${toArDigits(info.fullTotal)} ج.م)`:(grps.length===1?` • المدرس: ${esc(grps[0].teacher||grps[0].name)}`:'')}</div>
   </div>
   <form id="pay-form" style="display:grid;gap:12px" autocomplete="off">
     ${multiPickerHtml}
@@ -7403,10 +7426,10 @@ function showStudent(id,isNew){
         <span class="tl">الشهور المستحقة للدفع (${toArDigits(unpaidDue.length)})</span>
         <div class="st-due-list">${unpaidDue.map(d=>{
           const pRec=DB.payments.find(x=>x.id===payId(s.id,d.mk)||(x.studentId===s.id&&x.monthKey===d.mk));
-          const pInfo=paymentStatusInfo(s,pRec);
+          const pInfo=paymentStatusInfo(s,pRec,d.month,d.year);
           const rem=Math.max(0,pInfo.fullTotal-(pRec?(+pRec.amount||0):0));
           return `<button type="button" class="st-due-chip${d.partial?' partial':''}" onclick="openPayModal('${s.id}',{month:${d.month},year:${d.year},mk:'${d.mk}'})">
-            <span class="sdc-m">${d.partial?'🟡':'⏳'} ${esc(fmtMonthWithNum(d.month,d.year))}</span>
+            <span class="sdc-m">${d.partial?'🟡':'⏳'} ${esc(fmtMonthWithNum(d.month,d.year))}${pInfo.isHalf?' • نص شهر':''}</span>
             ${rem?`<span class="sdc-amt">${toArDigits(rem)} ج.م</span>`:''}
             <span class="sdc-act">${d.partial?'استكمال':'دفع 💵'}</span>
           </button>`;
@@ -8564,7 +8587,7 @@ function studentDuesForYear(s,year){
   for(let m=startM;m<=endM;m++){
     const mk=year+'-'+pad(m);
     const p=DB.payments.find(x=>x.studentId===s.id&&x.monthKey===mk);
-    const info=paymentStatusInfo(s,p);
+    const info=paymentStatusInfo(s,p,m,year);
     if(!p){
       dues.push({month:m,year,expected:info.fullTotal,paid:0,remaining:info.fullTotal,status:'unpaid',
         unpaidLabels:info.grps.map(g=>(g.subject||g.name)+(g.teacher?' ('+g.teacher+')':''))});
