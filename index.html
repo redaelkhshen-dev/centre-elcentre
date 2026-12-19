@@ -7387,11 +7387,23 @@ function openPayModal(studentId,opts){
       <span class="badge ok" style="font-size:12.5px">💰 ${toArDigits(unitFee||0)} ج.م</span>
     </div>`:'');
 
-  openModal(`<div class="mh"><h3>💵 ${ex?(info.isPartial?'استكمال دفع':'تعديل دفع'):'تسجيل دفع'} شهر ${MONTHS[month-1]} ${year}${info.isHalf?' (نص شهر)':''}</h3><button class="x" onclick="closeModal()">✕</button></div>
-  <div class="fsec" style="margin-bottom:14px">
+  const dueUnpaid=studentUnpaidDueMonths(s);
+  const duePickerHtml=dueUnpaid.length?`
+    <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:9px 11px;margin-bottom:12px">
+      <div class="small" style="font-weight:800;color:#92400e;margin-bottom:6px">📅 الشهور المستحقة على الطالب (المحدد للدفع الآن: ${esc(MONTHS[month-1])} — شهر ${toArDigits(month)}):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${dueUnpaid.map(u=>{
+        const isCur=u.mk===mk;
+        const nextOpts=JSON.stringify({...opts,month:u.month,year:u.year,mk:u.mk}).replace(/"/g,'&quot;');
+        return `<button type="button" class="btn sm ${isCur?'ok':'sec'}" style="padding:5px 10px;font-size:12px" onclick="openPayModal('${s.id}',${nextOpts})">${isCur?'✓ ':''}${esc(MONTHS[u.month-1])} (${toArDigits(u.month)})${u.isHalf?' • ½':''}</button>`;
+      }).join('')}</div>
+    </div>`:'';
+
+  openModal(`<div class="mh"><h3>💵 ${ex?(info.isPartial?'استكمال دفع':'تعديل دفع'):'تسجيل دفع'} شهر ${MONTHS[month-1]} (${toArDigits(month)}) ${toArDigits(year)}${info.isHalf?' (نص شهر)':''}</h3><button class="x" onclick="closeModal()">✕</button></div>
+  <div class="fsec" style="margin-bottom:12px">
     <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${info.isHalf?'<span class="badge warn" style="margin-right:6px">½ نص شهر</span>':''}
     <div class="small muted">${esc(gradeLabel(s))} • بداية الاشتراك: ${esc(subLabel(s))}${multi?` • ${toArDigits(grps.length)} مدرسين (إجمالي ${info.isHalf?'نص الشهر':'الشهر'} ${toArDigits(info.fullTotal)} ج.م)`:(grps.length===1?` • المدرس: ${esc(grps[0].teacher||grps[0].name)}`:'')}</div>
   </div>
+  ${duePickerHtml}
   <form id="pay-form" style="display:grid;gap:12px" autocomplete="off">
     ${multiPickerHtml}
     <div class="grid g2">
@@ -8995,6 +9007,12 @@ function qsProcessStudent(st,method){
     if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===date&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
     return true;
   }
+  const unpaidDue=studentUnpaidDueMonths(st,now);
+  if(unpaidDue.length){
+    const target=unpaidDue[0];
+    openPayModal(st.id,{month:target.month,year:target.year,mk:target.mk,fromQs:true,method});
+    return true;
+  }
   const {month,year,mk}=qsPayInfo();
   const pid=payId(st.id,mk);
   const exPay=DB.payments.find(p=>p.id===pid);
@@ -9091,7 +9109,9 @@ function renderQsSugg(){
   box.innerHTML=list.length?list.map(s=>{
     if(qsMode==='pay'){
       const stBadge=studentPayBadgeHtml(s);
-      return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">💵 دفع الشهر</button></div>`;
+      const uDue=studentUnpaidDueMonths(s);
+      const btnLbl=uDue.length?`💵 دفع شهر ${esc(MONTHS[uDue[0].month-1])} (${toArDigits(uDue[0].month)})`:'💵 دفع الشهر';
+      return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">${btnLbl}</button></div>`;
     }
     const done=!!DB.attendance.find(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
     const attBadge=done?'<span class="badge ok">✅ حاضر اليوم</span>':'';
