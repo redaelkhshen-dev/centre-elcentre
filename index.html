@@ -1015,6 +1015,32 @@ html.dark .fpm-ft b{color:#4ade80}
 }
 /* Attendance & Absence Section (#v-att) */
 .att-print-bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.att-hist-search{position:relative;min-width:210px;flex:1 1 210px;max-width:290px}
+.att-hist-search input{width:100%;height:36px;padding:0 34px 0 12px;border-radius:11px;border:1.5px solid #cbdce3;background:#fff;color:var(--txt);font-family:var(--font-sans);font-size:12.5px;font-weight:600;outline:none;transition:.15s}
+.att-hist-search input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(13,116,130,.12)}
+.att-hist-ic{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;opacity:.75}
+.att-hist-sugg{position:absolute;top:calc(100% + 5px);right:0;left:0;z-index:80;background:#fff;border:1px solid #cfe0e6;border-radius:13px;box-shadow:0 12px 28px rgba(10,36,50,.15);max-height:280px;overflow-y:auto;display:none;padding:5px}
+.att-hist-sugg.show{display:block}
+.att-hist-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-family:var(--font-sans);text-align:right;color:var(--txt);transition:.12s}
+.att-hist-opt:hover{background:#eef7f9}
+.att-hist-opt b{display:block;font-size:13px;font-weight:800}
+.att-hist-opt small{display:block;font-size:11px;color:#64798a;margin-top:1px}
+.att-hist-opt .aho-cnt{flex:none;display:flex;gap:4px;font-size:10.5px;font-weight:800}
+.att-hist-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.att-hist-kpi{border-radius:12px;padding:10px;text-align:center;border:1px solid #d5e6eb;background:#f7fbfc}
+.att-hist-kpi.ok{background:#ecfdf5;border-color:#bbf7d0;color:#15803d}
+.att-hist-kpi.err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.att-hist-kpi span{display:block;font-size:11px;font-weight:700;opacity:.85}
+.att-hist-kpi b{display:block;font-size:18px;font-weight:900;margin-top:2px;font-family:var(--font-display)}
+.att-hist-acts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.att-hist-acts .btn{flex:1 1 auto;justify-content:center}
+html.dark .att-hist-search input{background:#12212e;border-color:#263f52;color:#e8f2f7}
+html.dark .att-hist-sugg{background:#12212e;border-color:#263f52}
+html.dark .att-hist-opt:hover{background:#1b3040}
+html.dark .att-hist-opt small{color:#8fa8b8}
+html.dark .att-hist-kpi{background:#152634;border-color:#243c4f}
+html.dark .att-hist-kpi.ok{background:rgba(22,163,74,.14);border-color:rgba(74,222,128,.3);color:#4ade80}
+html.dark .att-hist-kpi.err{background:rgba(220,38,38,.14);border-color:rgba(248,113,113,.3);color:#fca5a5}
 .att-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .att-col{background:#fff;border:1px solid #dfebf0;border-top:4px solid var(--pri);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(10,36,50,.05)}
 .att-col.c-pres{border-top-color:#16a34a}
@@ -1066,6 +1092,7 @@ html.dark .att-item-acts .btn.att-undo:hover{background:#233d50;color:#fff;borde
 }
 @media (max-width:640px){
   .att-print-bar{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .att-hist-search{grid-column:1/-1;max-width:none;min-width:0}
   .att-print-bar .btn{width:100%;justify-content:center;padding:9px 6px;font-size:11.5px}
   .att-col-bd{max-height:none;padding:9px 10px}
   .att-item{padding:9px 10px;gap:7px}
@@ -2320,6 +2347,11 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             </div>
           </div>
           <div class="att-print-bar">
+            <div class="att-hist-search">
+              <span class="att-hist-ic" aria-hidden="true">🔍</span>
+              <input type="search" id="att-hist-q" placeholder="بحث سجل حضور وغياب طالب..." autocomplete="off">
+              <div class="att-hist-sugg" id="att-hist-sugg"></div>
+            </div>
             <button class="btn warn sm" id="att-print-topabs" type="button">🖨️ الأكثر غياباً</button>
             <button class="btn ok sm" id="att-print-present" type="button">🖨️ الحاضرون</button>
             <button class="btn err sm" id="att-print-absent" type="button">🖨️ الغائبون</button>
@@ -8466,6 +8498,235 @@ $('#att-print-topabs').onclick=printTopAbsentReport;
 $('#att-print-present').onclick=()=>printAttendanceReport('present');
 $('#att-print-absent').onclick=()=>printAttendanceReport('absent');
 $('#att-print-all').onclick=()=>printAttendanceReport('all');
+
+function studentAttRecords(studentId){
+  const src=typeof allAttForReports==='function'?allAttForReports():DB.attendance;
+  const byDate=new Map();
+  src.forEach(a=>{
+    if(!a||a.studentId!==studentId||!a.date)return;
+    const ex=byDate.get(a.date);
+    if(!ex||(+a.ts||0)>=(+ex.ts||0))byDate.set(a.date,a);
+  });
+  return [...byDate.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(+b.ts||0)-(+a.ts||0));
+}
+function studentGrpSummary(s){
+  const gs=studentGroups(s);
+  if(!gs.length)return '—';
+  return gs.map(g=>{
+    const nm=g.name||g.subject||'';
+    return g.teacher&&nm?`${nm} (${g.teacher})`:(nm||g.teacher||'');
+  }).filter(Boolean).join(' • ')||'—';
+}
+function openStudentAttHistoryModal(studentId){
+  const s=getStudent(studentId);if(!s)return toast('الطالب غير موجود');
+  const recs=studentAttRecords(s.id);
+  const pres=recs.filter(a=>a.status==='present');
+  const abs=recs.filter(a=>a.status==='absent');
+  const rate=recs.length?Math.round((pres.length/recs.length)*100):0;
+  let tab='all';
+  function buildRows(){
+    const list=tab==='pres'?pres:(tab==='abs'?abs:recs);
+    if(!list.length)return `<div class="empty" style="padding:24px 12px">${tab==='abs'?'🎉 لا يوجد غياب مسجّل لهذا الطالب':(tab==='pres'?'لا يوجد حضور مسجّل لهذا الطالب':'لا يوجد سجل حضور أو غياب مسجّل لهذا الطالب بعد')}</div>`;
+    return `<div style="display:flex;flex-direction:column;gap:7px">${list.map(a=>{
+      const isP=a.status==='present';
+      return `<div class="att-item">
+        <div class="att-item-r">
+          <span class="rp-av${isP?' st-primary':' abs'}" style="width:32px;height:32px;font-size:13px">${isP?'✔':'✖'}</span>
+          <div style="min-width:0;flex:1">
+            <b style="display:block;font-size:13.5px">${esc(toArDigits(`${a.day||dayNameOf(a.date)}، ${fmtDate(a.date)}`))}</b>
+            <div class="rp-sub-row" style="margin-top:3px">
+              ${isP&&a.time?`<span class="rp-time-tag">🕒 ${esc(toArDigits(a.time))}</span>`:''}
+              ${a.method&&METHODS[a.method]?`<span class="rp-code-tag">${esc(METHODS[a.method])}</span>`:''}
+            </div>
+          </div>
+        </div>
+        <div class="att-item-acts">
+          <span class="badge ${isP?'ok':'err'}" style="font-size:11.5px;padding:4px 10px">${isP?'✅ حاضر':'❌ غائب'}</span>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+  openModal(`
+    <div class="mh">
+      <h3>📋 سجل حضور وغياب الطالب</h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;background:var(--bg);border:1px solid var(--bd);margin-bottom:12px">
+      <span class="rp-av st-${esc(s.stage||'secondary')}">${esc((s.name||'ط').trim()[0]||'ط')}</span>
+      <div style="min-width:0;flex:1">
+        <b style="display:block;font-size:15px">${esc(s.name)}</b>
+        <div class="rp-sub-row" style="margin-top:3px;flex-wrap:wrap">
+          <span class="rp-code-tag">#${toArDigits(s.code)}</span>
+          <span class="rp-grade-tag st-stg-${esc(s.stage||'secondary')}">${esc(gradeLabel(s))}</span>
+          <span class="small muted">${esc(studentGrpSummary(s))}</span>
+        </div>
+      </div>
+    </div>
+    <div class="att-hist-kpis">
+      <div class="att-hist-kpi ok"><span>أيام الحضور</span><b>${toArDigits(pres.length)}</b></div>
+      <div class="att-hist-kpi err"><span>أيام الغياب</span><b>${toArDigits(abs.length)}</b></div>
+      <div class="att-hist-kpi"><span>نسبة الحضور</span><b>${toArDigits(rate)}%</b></div>
+    </div>
+    <div class="att-hist-acts">
+      <button type="button" class="btn sm" onclick="printStudentAttHistory('${s.id}')">🖨️ طباعة السجل</button>
+      <button type="button" class="btn sm wa" onclick="exportStudentAttPdf('${s.id}',true)">📄 إرسال PDF واتساب</button>
+      <button type="button" class="btn sm sec" onclick="exportStudentAttPdf('${s.id}',false)">📥 حفظ PDF</button>
+    </div>
+    <div class="rp-preset-list" id="sah-tabs" style="margin-bottom:11px;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <button type="button" class="rp-pre active" data-saht="all">الكل (${toArDigits(recs.length)})</button>
+      <button type="button" class="rp-pre" data-saht="pres">✅ الحضور (${toArDigits(pres.length)})</button>
+      <button type="button" class="rp-pre" data-saht="abs">❌ الغياب (${toArDigits(abs.length)})</button>
+    </div>
+    <div id="sah-body" style="max-height:46vh;overflow-y:auto;padding-left:2px">${buildRows()}</div>
+  `);
+  $$('#sah-tabs .rp-pre').forEach(b=>b.onclick=()=>{
+    tab=b.dataset.saht;
+    $$('#sah-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+    $('#sah-body').innerHTML=buildRows();
+  });
+}
+function printStudentAttHistory(studentId){
+  const s=getStudent(studentId);if(!s)return toast('الطالب غير موجود');
+  const recs=studentAttRecords(s.id);
+  if(!recs.length)return toast('لا يوجد سجل حضور أو غياب للطباعة');
+  const pres=recs.filter(a=>a.status==='present').length;
+  const abs=recs.filter(a=>a.status==='absent').length;
+  const rate=Math.round((pres/recs.length)*100);
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">كشف سجل حضور وغياب الطالب • <b>${esc(s.name)} (#${esc(toArDigits(s.code))})</b></div>
+        </div>
+      </div>
+      <div class="prep-hd-qrwrap">
+        <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+        ${(()=>{try{return `<div class="prep-hd-qr"><img src="${qrDataURL(s.code,5)}" alt="QR"><span>${esc(toArDigits(s.code))}</span></div>`}catch(e){return ''}})()}
+      </div>
+    </div>
+    <div class="prep-info-box">
+      <div><span>اسم الطالب</span><b>${esc(s.name)}</b></div>
+      <div><span>كود الطالب</span><b style="font-family:var(--font-mono);color:#085763">${esc(toArDigits(s.code))}</b></div>
+      <div><span>المرحلة / الصف</span><b>${esc(gradeLabel(s))}</b></div>
+      <div><span>المجموعة</span><b>${esc(studentGrpSummary(s))}</b></div>
+    </div>
+    <div class="prep-kpis">
+      <div class="prep-kpi em"><span class="k-lbl">أيام الحضور</span><span class="k-val">${toArDigits(pres)} يوم</span><span class="k-sub">حاضر</span></div>
+      <div class="prep-kpi er"><span class="k-lbl">أيام الغياب</span><span class="k-val">${toArDigits(abs)} يوم</span><span class="k-sub">غائب</span></div>
+      <div class="prep-kpi gd"><span class="k-lbl">نسبة الحضور</span><span class="k-val">${toArDigits(rate)}%</span><span class="k-sub">من إجمالي السجل</span></div>
+      <div class="prep-kpi sl"><span class="k-lbl">إجمالي الأيام</span><span class="k-val">${toArDigits(recs.length)} يوم</span><span class="k-sub">مسجّل بالنظام</span></div>
+    </div>
+    <div class="prep-sec-hd ok"><span>📋 سجل الحضور والغياب التفصيلي</span><span>${toArDigits(recs.length)} سجل</span></div>
+    <div class="prep-tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th class="c-num">#</th><th>اليوم</th><th>التاريخ</th><th>الحالة</th><th>وقت الحضور</th><th>الطريقة</th></tr></thead>
+        <tbody>${recs.map((a,i)=>{const isP=a.status==='present';return `<tr>
+          <td class="c-num">${toArDigits(i+1)}</td>
+          <td class="c-nw">${esc(a.day||dayNameOf(a.date))}</td>
+          <td class="c-nw">${esc(toArDigits(fmtDate(a.date)))}</td>
+          <td class="c-nw"><span class="badge ${isP?'ok':'err'}" style="font-size:11px;padding:2px 8px">${isP?'✔ حاضر':'✖ غائب'}</span></td>
+          <td class="c-nw">${isP&&a.time?esc(toArDigits(a.time)):'—'}</td>
+          <td class="c-nw">${esc(METHODS[a.method]||'—')}</td>
+        </tr>`}).join('')}</tbody>
+        <tfoot><tr><td colspan="3">الإجمالي: ${toArDigits(recs.length)} يوم</td><td class="c-nw">حضور: ${toArDigits(pres)} • غياب: ${toArDigits(abs)}</td><td colspan="2">نسبة الحضور: ${toArDigits(rate)}%</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="prep-ft">
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>مسؤول الحضور والغياب</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد الإدارة</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>الحضور: <b>${toArDigits(pres)}</b> • الغياب: <b>${toArDigits(abs)}</b> • النسبة: <b>${toArDigits(rate)}%</b></span>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(()=>window.print(),150);
+}
+function studentAttPdfCanvas(s){
+  const recs=studentAttRecords(s.id);
+  const pres=recs.filter(a=>a.status==='present').length;
+  const abs=recs.filter(a=>a.status==='absent').length;
+  const rate=recs.length?Math.round((pres/recs.length)*100):0;
+  const shown=recs.slice(0,40);
+  const W=1240;
+  const H=Math.max(820,440+(shown.length?90+shown.length*42:90)+90);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const now=new Date();
+  _pdfDrawHeader(ctx,W,`سجل حضور وغياب الطالب — ${s.name}`,`كود: ${toArDigits(s.code)} • ${gradeLabel(s)} • ${studentGrpSummary(s)}`,toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`));
+  let y=206;
+  y=_pdfDrawKpis(ctx,W,y,[
+    {lbl:'أيام الحضور',val:`${toArDigits(pres)} يوم`,sub:'حاضر',bg:'#f2fcf7',bd:'#c6ecd9',top:'#15803d',col:'#15803d'},
+    {lbl:'أيام الغياب',val:`${toArDigits(abs)} يوم`,sub:'غائب',bg:'#fff5f5',bd:'#f5caca',top:'#dc2626',col:'#b91c1c'},
+    {lbl:'نسبة الحضور',val:`${toArDigits(rate)}%`,sub:`من إجمالي ${toArDigits(recs.length)} يوم`,bg:'#fffbf0',bd:'#f3dfb0',top:'#d97706',col:'#b45309'},
+    {lbl:'الصف الدراسي',val:gradeLabel(s),sub:`كود #${toArDigits(s.code)}`,bg:'#f7fbfc',bd:'#d5e6eb',top:'#0d7482',col:'#085763'}
+  ]);
+  y=_pdfDrawSec(ctx,W,y,'سجل الحضور والغياب التفصيلي',`${toArDigits(recs.length)} سجل`,'ok');
+  if(shown.length){
+    y=_pdfDrawTable(ctx,W,y,[{h:'#',w:.08},{h:'اليوم',w:.18},{h:'التاريخ',w:.28},{h:'الحالة',w:.16},{h:'الوقت',w:.16},{h:'الطريقة',w:.14}],shown.map((a,i)=>{
+      const isP=a.status==='present';
+      return[toArDigits(i+1),a.day||dayNameOf(a.date),toArDigits(fmtDate(a.date)),{t:isP?'✔ حاضر':'✖ غائب',c:isP?'#15803d':'#b91c1c',b:true},isP&&a.time?toArDigits(a.time):'—',METHODS[a.method]||'—'];
+    }));
+  }
+  _pdfDrawFooter(ctx,W,y+12,`حضور: ${toArDigits(pres)} • غياب: ${toArDigits(abs)} • النسبة: ${toArDigits(rate)}%`);
+  const out=document.createElement('canvas');out.width=W;out.height=y+76;
+  out.getContext('2d').drawImage(c,0,0);return out;
+}
+async function exportStudentAttPdf(studentId,viaWa){
+  const s=getStudent(studentId);if(!s)return toast('الطالب غير موجود');
+  const recs=studentAttRecords(s.id);
+  if(!recs.length)return toast('لا يوجد سجل حضور أو غياب لهذا الطالب');
+  const pres=recs.filter(a=>a.status==='present').length;
+  const abs=recs.filter(a=>a.status==='absent').length;
+  const rate=Math.round((pres/recs.length)*100);
+  const fname=`سجل_حضور_${s.code}.pdf`;
+  const msg=`${centerName()}\n📋 سجل حضور وغياب الطالب\nالطالب/ة: ${s.name} (كود ${s.code})\nالصف: ${gradeLabel(s)}\n✅ الحضور: ${pres} يوم • ❌ الغياب: ${abs} يوم (${rate}%)\nمرفق السجل الكامل بصيغة PDF.`;
+  await deliverReportPdf(studentAttPdfCanvas(s),fname,`سجل حضور ${s.name}`,msg,s.parentWa||'',viaWa);
+}
+(function(){
+  const inp=$('#att-hist-q'),box=$('#att-hist-sugg');
+  if(!inp||!box)return;
+  function showSugg(){
+    const q=String(inp.value||'').trim();
+    if(!q){box.classList.remove('show');box.innerHTML='';return}
+    const ql=toLatinDigits(q).toLowerCase();
+    const hits=DB.students.filter(s=>(s.name||'').toLowerCase().includes(ql)||String(s.code||'').includes(ql)).slice(0,10);
+    if(!hits.length){
+      box.innerHTML='<div class="small muted" style="padding:10px;text-align:center">لا يوجد طالب مطابق</div>';
+      box.classList.add('show');return;
+    }
+    box.innerHTML=hits.map(s=>{
+      const r=studentAttRecords(s.id),p=r.filter(a=>a.status==='present').length,ab=r.filter(a=>a.status==='absent').length;
+      return `<button type="button" class="att-hist-opt" data-sid="${s.id}">
+        <div><b>${esc(s.name)}</b><small>#${toArDigits(s.code)} • ${esc(gradeLabel(s))}</small></div>
+        <div class="aho-cnt"><span class="badge ok" style="font-size:10px;padding:2px 6px">✔ ${toArDigits(p)}</span><span class="badge err" style="font-size:10px;padding:2px 6px">✖ ${toArDigits(ab)}</span></div>
+      </button>`;
+    }).join('');
+    box.classList.add('show');
+    box.querySelectorAll('.att-hist-opt').forEach(b=>b.onclick=()=>{
+      box.classList.remove('show');inp.value='';
+      openStudentAttHistoryModal(b.dataset.sid);
+    });
+  }
+  inp.addEventListener('input',showSugg);
+  inp.addEventListener('focus',()=>{if(inp.value.trim())showSugg()});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){
+      const first=box.querySelector('.att-hist-opt');
+      if(first){e.preventDefault();first.click()}
+    }else if(e.key==='Escape'){box.classList.remove('show')}
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.att-hist-search'))box.classList.remove('show')});
+})();
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
 
