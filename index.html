@@ -1082,10 +1082,14 @@ html.dark .att-item-acts .btn.att-undo:hover{background:#233d50;color:#fff;borde
 .att-alert-row.ok .att-alert-msg svg{stroke:#16a34a}
 .att-alert-btn{flex:none;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:10px;padding:8px 16px;font-family:var(--font-sans);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:.15s}
 .att-alert-btn:hover{background:#f8fafc;border-color:#cbd5e1;transform:translateY(-1px)}
-.abs-top-card{background:#f8fbfc;border:1px solid #e4eff3;border-inline-start:4px solid #dc2626;border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:8px}
-.abs-top-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.abs-top-days{display:flex;flex-wrap:wrap;gap:5px;padding-top:6px;border-top:1px dashed #dce8ee}
-.abs-day-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:11.5px;font-weight:700}
+.abs-top-card{background:#f8fbfc;border:1px solid #e4eff3;border-inline-start:4px solid #dc2626;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
+.abs-top-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.abs-top-card .rp-st-btn{min-width:0;flex:1;text-align:right}
+.abs-top-card .rp-st-btn b{font-size:14.5px;line-height:1.35}
+.abs-top-card .rp-sub-row{margin-top:4px;gap:5px;flex-wrap:wrap}
+.abs-top-days{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px dashed #dce8ee;width:100%}
+.abs-day-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:11.5px;font-weight:700;white-space:nowrap}
+.abs-wa-txt{display:none}
 html.dark .att-alert-card{background:#12212e;border-color:#213647}
 html.dark .att-alert-ic{background:#1b2e3d;border-color:#2b4356;color:#cbd5e1}
 html.dark .att-alert-hd h3{color:#e8f2f7}
@@ -1103,6 +1107,16 @@ html.dark .abs-day-chip{background:rgba(220,38,38,.16);border-color:rgba(248,113
   .att-alert-card{padding:12px 13px}
   .att-alert-row{padding:10px 11px;gap:9px}
   .att-alert-btn{width:100%;text-align:center}
+  .abs-top-card{padding:12px;gap:8px}
+  .abs-top-hd{flex-direction:column;align-items:stretch;gap:8px}
+  .abs-top-card .att-item-r{width:100%}
+  .abs-top-card .att-item-acts{width:100%;justify-content:space-between;padding-top:8px;border-top:1px dashed #e2edf1;gap:8px}
+  html.dark .abs-top-card .att-item-acts{border-top-color:#243c4f}
+  .abs-top-card .att-item-acts .btn.wa{padding:6px 12px;font-size:12px;gap:5px}
+  .abs-wa-txt{display:inline}
+  .abs-top-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .abs-top-days.single{grid-template-columns:1fr}
+  .abs-day-chip{font-size:11px;padding:5px 6px;width:100%}
 }
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
@@ -8017,11 +8031,11 @@ function openTopAbsentModal(keepStage){
             </button>
           </div>
           <div class="att-item-acts">
-            <span class="badge err" style="font-size:11.5px;padding:4px 10px">⚠️ ${esc(fmtAbsDaysCount(count))} غياب</span>
-            ${s.parentWa?`<a class="btn sm wa" target="_blank" title="تنبيه ولي الأمر على واتساب" href="${waLink(s.parentWa,waMsg)}">💬</a>`:''}
+            <span class="badge err" style="font-size:12px;padding:5px 11px">⚠️ ${esc(fmtAbsDaysCount(count))} غياب</span>
+            ${s.parentWa?`<a class="btn sm wa" target="_blank" title="تنبيه ولي الأمر على واتساب" href="${waLink(s.parentWa,waMsg)}">💬<span class="abs-wa-txt"> تنبيه ولي الأمر</span></a>`:''}
           </div>
         </div>
-        <div class="abs-top-days">
+        <div class="abs-top-days${dates.length===1?' single':''}">
           ${dates.map(dt=>`<span class="abs-day-chip">📅 ${esc(toArDigits(`${dayNameOf(dt)} ${fmtDate(dt)}`))}</span>`).join('')}
         </div>
       </div>`;
