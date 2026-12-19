@@ -2214,6 +2214,23 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
           </div>
         </div>
 
+        <div class="att-alert-card" id="pay-alert-card">
+          <div class="att-alert-hd">
+            <div class="att-alert-hd-r">
+              <div class="att-alert-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div>
+                <h3>يحتاج انتباهك</h3>
+                <p>تنبيهات تُحسب تلقائياً من الشهور المستحقة</p>
+              </div>
+            </div>
+            <span class="att-alert-pill" id="pay-alert-pill"></span>
+          </div>
+          <div class="att-alert-row" id="pay-alert-row">
+            <div class="att-alert-msg" id="pay-alert-msg"></div>
+            <button type="button" class="att-alert-btn" id="pay-alert-btn" onclick="openTopDuesModal()">عرض الطلاب <span>←</span></button>
+          </div>
+        </div>
+
         <div class="rp-filter-card">
           <div class="rp-presets">
             <div class="rp-preset-list" id="pay-st-tabs">
@@ -7059,6 +7076,115 @@ function renderPayments(){
     bodyHtml=d.rows.map(payRowHtml).join('');
   }
   $('#pay-body').innerHTML=bodyHtml||`<tr><td colspan="6" class="empty">${DB.students.length?'لا توجد نتائج مطابقة للفلتر':'لا يوجد طلاب بعد — أضف طلاباً من قسم الطلاب أولاً'}</td></tr>`;
+  renderPayAlerts();
+}
+function fmtDuesMonthsCount(n){
+  if(n===1)return 'شهر واحد';
+  if(n===2)return 'شهران';
+  if(n>=3&&n<=10)return `${toArDigits(n)} شهور`;
+  return `${toArDigits(n)} شهر`;
+}
+function topDuesData(){
+  const stage=$('#pay-stage').value,grade=$('#pay-grade').value,q=$('#pay-search').value;
+  const sts=filteredStudents(q,stage,grade);
+  const res=[];
+  sts.forEach(s=>{
+    const unpaid=studentUnpaidDueMonths(s);
+    if(!unpaid.length)return;
+    let totalRem=0;
+    const months=unpaid.map(u=>{
+      const p=DB.payments.find(x=>x.id===payId(s.id,u.mk)||(x.studentId===s.id&&x.monthKey===u.mk));
+      const info=paymentStatusInfo(s,p,u.month,u.year);
+      const rem=Math.max(0,info.fullTotal-(p?+p.amount||0:0));
+      totalRem+=rem;
+      return{...u,rem};
+    });
+    res.push({s,months,count:months.length,totalRem});
+  });
+  return res.sort((a,b)=>(b.count-a.count)||(b.totalRem-a.totalRem)||(+a.s.code-+b.s.code));
+}
+function renderPayAlerts(){
+  const row=$('#pay-alert-row'),msg=$('#pay-alert-msg'),btn=$('#pay-alert-btn'),pill=$('#pay-alert-pill');
+  if(!row||!msg||!btn)return;
+  const list=topDuesData();
+  const warnSvg='<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+  const okSvg='<svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
+  if(!list.length){
+    row.classList.add('ok');
+    if(pill){pill.className='att-alert-pill ok';pill.textContent='خالص'}
+    msg.innerHTML=`<span class="att-alert-mic">${okSvg}</span><div class="att-alert-txt"><b>جميع الطلاب مسدّدون للشهور المستحقة بالكامل</b></div>`;
+    btn.style.display='none';
+    return;
+  }
+  const multi=list.filter(x=>x.count>=2);
+  const topMax=list[0].count;
+  const grandRem=list.reduce((a,x)=>a+x.totalRem,0);
+  const mainTxt=multi.length
+    ?`${toArDigits(multi.length)} ${multi.length===1?'طالب/ة عليه أكثر من شهر مستحق':'طالب/ة عليهم أكثر من شهر مستحق'}`
+    :`${toArDigits(list.length)} ${list.length===1?'طالب/ة عليه شهر مستحق':'طالب/ة عليهم شهور مستحقة'}`;
+  const tags=[`<span class="att-alert-tag">أكثر متأخرات: ${esc(fmtDuesMonthsCount(topMax))}</span>`];
+  if(grandRem)tags.push(`<span class="att-alert-tag">إجمالي المستحقات: ${grandRem.toLocaleString('ar-EG')} ج.م</span>`);
+  if(multi.length&&list.length>multi.length)tags.push(`<span class="att-alert-tag">إجمالي المتأخرين: ${toArDigits(list.length)}</span>`);
+  row.classList.remove('ok');
+  if(pill){pill.className='att-alert-pill';pill.textContent=`${toArDigits(list.length)} طالب`}
+  msg.innerHTML=`<span class="att-alert-mic">${warnSvg}</span><div class="att-alert-txt"><b>${esc(mainTxt)}</b><div class="att-alert-meta">${tags.join('')}</div></div>`;
+  btn.style.display='';
+}
+function openTopDuesModal(keepStage){
+  const list=topDuesData();
+  if(!list.length)return toast('🎉 لا يوجد طلاب عليهم شهور مستحقة حالياً');
+  const stageKeys=Object.keys(STAGES);
+  const counts={all:list.length};
+  stageKeys.forEach(sk=>counts[sk]=list.filter(x=>x.s.stage===sk).length);
+  let activeStg=keepStage||'all';
+  function buildBody(){
+    const filtered=activeStg==='all'?list:list.filter(x=>x.s.stage===activeStg);
+    if(!filtered.length)return '<div class="empty" style="padding:28px 12px">🎉 جميع طلاب هذه المرحلة مسدّدون بالكامل</div>';
+    return `<div style="display:flex;flex-direction:column;gap:9px">${filtered.map(({s,months,count,totalRem},idx)=>{
+      const av=esc((s.name||'ط').trim()[0]||'ط');
+      const stCls=s.stage||'secondary';
+      const mListTxt=months.map(m=>`${MONTHS[m.month-1]} (${m.month})${m.isHalf?' - نص شهر':''}${m.rem?' ('+m.rem+' ج.م)':''}`).join('، ');
+      const waMsg=`${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنذكّركم بلطف بوجود مستحقات (${fmtDuesMonthsCount(count)}): ${mListTxt}.${totalRem?'\nالإجمالي المستحق: '+totalRem+' ج.م.':''}\nشكراً لتعاونكم 🌹`;
+      return `<div class="abs-top-card">
+        <div class="abs-top-hd">
+          <div class="att-item-r">
+            <span class="rp-av abs">${av}</span>
+            <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')">
+              <b>${toArDigits(idx+1)}. ${esc(s.name)}</b>
+              <div class="rp-sub-row">
+                <span class="rp-code-tag">#${toArDigits(s.code)}</span>
+                <span class="rp-grade-tag st-stg-${esc(stCls)}">${esc(gradeLabel(s))}</span>
+                ${totalRem?`<span class="badge err" style="font-size:10.5px;padding:1px 7px">${totalRem.toLocaleString('ar-EG')} ج.م</span>`:''}
+              </div>
+            </button>
+          </div>
+          <div class="att-item-acts">
+            <span class="badge err" style="font-size:12px;padding:5px 11px">⏳ ${esc(fmtDuesMonthsCount(count))}</span>
+            ${s.parentWa?`<a class="btn sm wa" target="_blank" title="تذكير ولي الأمر على واتساب" href="${waLink(s.parentWa,waMsg)}">💬<span class="abs-wa-txt"> تذكير ولي الأمر</span></a>`:''}
+          </div>
+        </div>
+        <div class="abs-top-days${months.length===1?' single':''}">
+          ${months.map(m=>`<button type="button" class="abs-day-chip" style="cursor:pointer;font-family:var(--font-sans)" title="اضغط لتسجيل دفع شهر ${esc(MONTHS[m.month-1])}" onclick="openPayModal('${s.id}',{month:${m.month},year:${m.year},mk:'${m.mk}'})">📅 ${esc(MONTHS[m.month-1])} (${toArDigits(m.month)})${m.isHalf?' • ½':''}${m.rem?` — ${m.rem.toLocaleString('ar-EG')} ج`:''}</button>`).join('')}
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+  openModal(`
+    <div class="mh">
+      <h3>💰 أكثر الطلاب عليهم شهور مستحقة (${toArDigits(list.length)})</h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="rp-preset-list" id="top-dues-tabs" style="margin-bottom:12px">
+      <button type="button" class="rp-pre${activeStg==='all'?' active':''}" data-tdstg="all">الكل (${toArDigits(counts.all)})</button>
+      ${stageKeys.map(sk=>`<button type="button" class="rp-pre${activeStg===sk?' active':''}" data-tdstg="${sk}">${STAGES[sk].name} (${toArDigits(counts[sk])})</button>`).join('')}
+    </div>
+    <div id="top-dues-body" style="max-height:62vh;overflow-y:auto;padding-left:2px">${buildBody()}</div>
+  `);
+  $$('#top-dues-tabs .rp-pre').forEach(b=>b.onclick=()=>{
+    activeStg=b.dataset.tdstg;
+    $$('#top-dues-tabs .rp-pre').forEach(x=>x.classList.toggle('active',x===b));
+    $('#top-dues-body').innerHTML=buildBody();
+  });
 }
 var _payOpenGrps=_payOpenGrps||new Set();
 function togglePayGrp(btn){
