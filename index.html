@@ -1099,20 +1099,28 @@ html.dark .att-item-acts .btn.att-undo:hover{background:#233d50;color:#fff;borde
   .att-item-acts{gap:4px}
   .att-item-acts .btn{padding:5px 7px;font-size:11px}
 }
-.att-alert-card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,35,50,.04)}
-.att-alert-hd{display:flex;align-items:center;gap:11px;margin-bottom:12px}
-.att-alert-ic{width:38px;height:38px;flex:none;border-radius:11px;background:#f1f5f9;border:1px solid #e2e8f0;color:#334155;display:grid;place-items:center}
-.att-alert-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.att-alert-card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,35,50,.05)}
+.att-alert-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.att-alert-hd-r{display:flex;align-items:center;gap:10px;min-width:0}
+.att-alert-ic{width:38px;height:38px;flex:none;border-radius:11px;background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:1px solid #fecdd3;color:#dc2626;display:grid;place-items:center}
+.att-alert-ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .att-alert-hd h3{margin:0;font-size:15px;font-weight:800;color:#0f2433;line-height:1.25}
-.att-alert-hd p{margin:2px 0 0;font-size:12px;color:#64798a}
-.att-alert-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fef2f2;border:1px solid #fee2e2;border-radius:12px;padding:10px 14px}
-.att-alert-row.ok{background:#f0fdf4;border-color:#dcfce7}
-.att-alert-msg{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;color:#3b1a1e;flex:1;min-width:200px}
-.att-alert-row.ok .att-alert-msg{color:#166534}
-.att-alert-msg svg{width:19px;height:19px;flex:none;stroke:#dc2626;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.att-alert-row.ok .att-alert-msg svg{stroke:#16a34a}
-.att-alert-btn{flex:none;background:#fff;color:#1e293b;border:1px solid #e2e8f0;border-radius:10px;padding:8px 16px;font-family:var(--font-sans);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:.15s}
-.att-alert-btn:hover{background:#f8fafc;border-color:#cbd5e1;transform:translateY(-1px)}
+.att-alert-hd p{margin:2px 0 0;font-size:11.5px;color:#64798a}
+.att-alert-pill{flex:none;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.att-alert-pill.ok{background:#ecfdf5;color:#15803d;border-color:#bbf7d0}
+.att-alert-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fff5f5 0%,#fef2f2 100%);border:1px solid #fecaca;border-inline-start:3.5px solid #dc2626;border-radius:13px;padding:11px 14px}
+.att-alert-row.ok{background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);border-color:#bbf7d0;border-inline-start-color:#16a34a}
+.att-alert-msg{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
+.att-alert-mic{width:32px;height:32px;flex:none;border-radius:10px;background:#fee2e2;color:#dc2626;display:grid;place-items:center}
+.att-alert-row.ok .att-alert-mic{background:#dcfce7;color:#16a34a}
+.att-alert-mic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.att-alert-txt{min-width:0;display:flex;flex-direction:column;gap:4px}
+.att-alert-txt b{font-size:13.5px;font-weight:800;color:#450a0a;line-height:1.35}
+.att-alert-row.ok .att-alert-txt b{color:#166534}
+.att-alert-meta{display:flex;flex-wrap:wrap;gap:5px}
+.att-alert-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #fecaca;color:#b91c1c;font-size:11px;font-weight:700}
+.att-alert-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#0f2433;border:1px solid #fca5a5;border-radius:10px;padding:8px 16px;font-family:var(--font-sans);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(220,38,38,.08);transition:.15s}
+.att-alert-btn:hover{background:#fffafa;border-color:#ef4444;color:#b91c1c;transform:translateY(-1px)}
 .abs-top-card{background:#f8fbfc;border:1px solid #e4eff3;border-inline-start:4px solid #dc2626;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:9px}
 .abs-top-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .abs-top-card .rp-st-btn{min-width:0;flex:1;text-align:right}
@@ -1122,22 +1130,34 @@ html.dark .att-item-acts .btn.att-undo:hover{background:#233d50;color:#fff;borde
 .abs-day-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:11.5px;font-weight:700;white-space:nowrap}
 .abs-wa-txt{display:none}
 html.dark .att-alert-card{background:#12212e;border-color:#213647}
-html.dark .att-alert-ic{background:#1b2e3d;border-color:#2b4356;color:#cbd5e1}
+html.dark .att-alert-ic{background:rgba(220,38,38,.18);border-color:rgba(248,113,113,.3);color:#f87171}
 html.dark .att-alert-hd h3{color:#e8f2f7}
 html.dark .att-alert-hd p{color:#8fa8b8}
-html.dark .att-alert-row{background:rgba(220,38,38,.13);border-color:rgba(248,113,113,.28)}
-html.dark .att-alert-row.ok{background:rgba(22,163,74,.13);border-color:rgba(74,222,128,.28)}
-html.dark .att-alert-msg{color:#fecaca}
-html.dark .att-alert-row.ok .att-alert-msg{color:#bbf7d0}
-html.dark .att-alert-btn{background:#192c3b;color:#f1f5f9;border-color:#314d63}
-html.dark .att-alert-btn:hover{background:#21384a}
+html.dark .att-alert-pill{background:rgba(220,38,38,.18);color:#fca5a5;border-color:rgba(248,113,113,.3)}
+html.dark .att-alert-pill.ok{background:rgba(22,163,74,.18);color:#86efac;border-color:rgba(74,222,128,.3)}
+html.dark .att-alert-row{background:rgba(220,38,38,.12);border-color:rgba(248,113,113,.28);border-inline-start-color:#f87171}
+html.dark .att-alert-row.ok{background:rgba(22,163,74,.12);border-color:rgba(74,222,128,.28);border-inline-start-color:#4ade80}
+html.dark .att-alert-mic{background:rgba(220,38,38,.22);color:#fca5a5}
+html.dark .att-alert-row.ok .att-alert-mic{background:rgba(22,163,74,.22);color:#86efac}
+html.dark .att-alert-txt b{color:#fecaca}
+html.dark .att-alert-row.ok .att-alert-txt b{color:#bbf7d0}
+html.dark .att-alert-tag{background:#192c3b;border-color:rgba(248,113,113,.32);color:#fca5a5}
+html.dark .att-alert-btn{background:#192c3b;color:#f1f5f9;border-color:rgba(248,113,113,.35)}
+html.dark .att-alert-btn:hover{background:#21384a;color:#fff}
 html.dark .abs-top-card{background:#152634;border-color:#243c4f;border-inline-start-color:#f87171}
 html.dark .abs-top-days{border-top-color:#243c4f}
 html.dark .abs-day-chip{background:rgba(220,38,38,.16);border-color:rgba(248,113,113,.3);color:#fca5a5}
 @media (max-width:640px){
-  .att-alert-card{padding:12px 13px}
-  .att-alert-row{padding:10px 11px;gap:9px}
-  .att-alert-btn{width:100%;text-align:center}
+  .att-alert-card{padding:12px 13px;border-radius:15px}
+  .att-alert-hd{margin-bottom:10px}
+  .att-alert-ic{width:34px;height:34px;border-radius:10px}
+  .att-alert-hd h3{font-size:14px}
+  .att-alert-hd p{font-size:11px}
+  .att-alert-row{padding:11px;gap:10px;border-radius:12px}
+  .att-alert-msg{align-items:flex-start;gap:9px;min-width:0}
+  .att-alert-mic{width:30px;height:30px;border-radius:9px;margin-top:1px}
+  .att-alert-txt b{font-size:13px}
+  .att-alert-btn{width:100%;padding:9px 12px;font-size:12.5px}
   .abs-top-card{padding:12px;gap:8px}
   .abs-top-hd{flex-direction:column;align-items:stretch;gap:8px}
   .abs-top-card .att-item-r{width:100%}
@@ -2384,15 +2404,18 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
 
         <div class="att-alert-card" id="att-alert-card">
           <div class="att-alert-hd">
-            <div class="att-alert-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-            <div>
-              <h3>يحتاج انتباهك</h3>
-              <p>تنبيهات تُحسب تلقائياً من سجل الغياب</p>
+            <div class="att-alert-hd-r">
+              <div class="att-alert-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div>
+                <h3>يحتاج انتباهك</h3>
+                <p>تنبيهات تُحسب تلقائياً من سجل الغياب</p>
+              </div>
             </div>
+            <span class="att-alert-pill" id="att-alert-pill"></span>
           </div>
           <div class="att-alert-row" id="att-alert-row">
             <div class="att-alert-msg" id="att-alert-msg"></div>
-            <button type="button" class="att-alert-btn" id="att-alert-btn" onclick="openTopAbsentModal()">عرض الطلاب</button>
+            <button type="button" class="att-alert-btn" id="att-alert-btn" onclick="openTopAbsentModal()">عرض الطلاب <span>←</span></button>
           </div>
         </div>
 
@@ -8028,24 +8051,28 @@ function topAbsentData(){
   }).sort((a,b)=>(b.count-a.count)||b.dates[0].localeCompare(a.dates[0])||(+a.s.code-+b.s.code));
 }
 function renderAttAlerts(){
-  const row=$('#att-alert-row'),msg=$('#att-alert-msg'),btn=$('#att-alert-btn');
+  const row=$('#att-alert-row'),msg=$('#att-alert-msg'),btn=$('#att-alert-btn'),pill=$('#att-alert-pill');
   if(!row||!msg||!btn)return;
   const list=topAbsentData();
   const warnSvg='<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
   const okSvg='<svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>';
   if(!list.length){
     row.classList.add('ok');
-    msg.innerHTML=`${okSvg}<span>لا يوجد طلاب مسجّل لهم غياب حتى الآن</span>`;
+    if(pill){pill.className='att-alert-pill ok';pill.textContent='ممتاز'}
+    msg.innerHTML=`<span class="att-alert-mic">${okSvg}</span><div class="att-alert-txt"><b>لا يوجد طلاب مسجّل لهم غياب حتى الآن</b></div>`;
     btn.style.display='none';
     return;
   }
   const repeated=list.filter(x=>x.count>=2);
   const topMax=list[0].count;
-  const txt=repeated.length
-    ?`${toArDigits(repeated.length)} طالب/ة تكرر غيابهم (أكثر غياب: ${fmtAbsDaysCount(topMax)}) • إجمالي من غابوا: ${toArDigits(list.length)}`
-    :`${toArDigits(list.length)} طالب/ة سُجّل لهم غياب (أكثر غياب: ${fmtAbsDaysCount(topMax)})`;
+  const mainTxt=repeated.length
+    ?`${toArDigits(repeated.length)} ${repeated.length===1?'طالب/ة تكرر غيابه':'طالب/ة تكرر غيابهم'}`
+    :`${toArDigits(list.length)} ${list.length===1?'طالب/ة سُجّل له غياب':'طالب/ة سُجّل لهم غياب'}`;
+  const tags=[`<span class="att-alert-tag">أكثر غياب: ${esc(fmtAbsDaysCount(topMax))}</span>`];
+  if(repeated.length&&list.length>repeated.length)tags.push(`<span class="att-alert-tag">إجمالي الغائبين: ${toArDigits(list.length)}</span>`);
   row.classList.remove('ok');
-  msg.innerHTML=`${warnSvg}<span>${esc(txt)}</span>`;
+  if(pill){pill.className='att-alert-pill';pill.textContent=`${toArDigits(list.length)} طالب`}
+  msg.innerHTML=`<span class="att-alert-mic">${warnSvg}</span><div class="att-alert-txt"><b>${esc(mainTxt)}</b><div class="att-alert-meta">${tags.join('')}</div></div>`;
   btn.style.display='';
 }
 function openTopAbsentModal(keepStage){
