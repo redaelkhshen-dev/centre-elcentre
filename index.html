@@ -1960,6 +1960,14 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             <div id="dash-recent" class="list"></div>
           </div>
         </div>
+
+        <div class="card" style="margin-top:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <h3 style="margin:0"><span class="ni t-amber" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>آخر عمليات الدفع اليوم</h3>
+            <span class="badge ok" id="dash-pay-sum" style="display:none"></span>
+          </div>
+          <div id="dash-recent-pay" class="list"></div>
+        </div>
       </section>
 
       <!-- STUDENTS (List + Integrated Modern Add/Edit Form) -->
@@ -6650,6 +6658,32 @@ function renderDash(){
   }).join('')+'</div>';
   const rec=DB.attendance.filter(a=>a.date===t&&a.status==='present').sort((a,b)=>b.ts-a.ts).slice(0,8);
   $('#dash-recent').innerHTML=rec.length?rec.map(a=>`<div class="it"><div><b>${esc(sName(a))}</b> <span class="code small">${esc(a.code)}</span></div><span class="badge ok">${esc(a.time)}</span></div>`).join(''):'<div class="empty">لم يتم تسجيل حضور اليوم بعد</div>';
+  const payRec=DB.payments.filter(p=>p&&p.date===t).sort((a,b)=>(+b.ts||0)-(+a.ts||0));
+  const paySum=payRec.reduce((acc,p)=>acc+(+p.amount||0),0);
+  const sumBadge=$('#dash-pay-sum');
+  if(sumBadge){
+    if(payRec.length){
+      sumBadge.style.display='';
+      sumBadge.textContent=`${arN(payRec.length)} دفعة • ${paySum.toLocaleString('ar-EG')} ج.م`;
+    }else{sumBadge.style.display='none'}
+  }
+  if($('#dash-recent-pay')){
+    $('#dash-recent-pay').innerHTML=payRec.length?payRec.slice(0,12).map(p=>{
+      const s=getStudent(p.studentId);
+      const nm=s?s.name:(p.name||'—'),cd=s?s.code:(p.code||'');
+      const mTxt=p.month?`شهر ${MONTHS[p.month-1]} (${arN(p.month)})`:'';
+      return `<div class="it" style="gap:8px;flex-wrap:wrap">
+        <div style="min-width:0;flex:1">
+          <b>${esc(nm)}</b> <span class="code small">${esc(cd)}</span>
+          <div class="small muted" style="margin-top:2px">${s?esc(gradeLabel(s))+' • ':''}${esc(mTxt)}${p.time?' • 🕒 '+esc(arN(p.time)):''}</div>
+        </div>
+        <div class="row" style="gap:6px;flex:none;align-items:center">
+          ${p.amount?`<span class="badge ok">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>`:''}
+          <button type="button" class="btn sm sec" onclick="showReceipt('${p.id}')" title="عرض الوصل">🧾 الوصل</button>
+        </div>
+      </div>`;
+    }).join(''):'<div class="empty">لم يتم تسجيل عمليات دفع اليوم بعد</div>';
+  }
 }
 
 /* ============ Students (List + Integrated Modern Form) ============ */
