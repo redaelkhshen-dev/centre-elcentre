@@ -7362,7 +7362,7 @@ function receiptHTML(s,p){
         <div class="rcpt-row inline"><span>المرحلة / الصف :</span><b>${esc(gradeLabel(s))}</b></div>
         ${sumTxt?`<div class="rcpt-row inline"><span>المواد / المدرسين :</span><b>${esc(sumTxt)}</b></div>`:''}
         <div class="rcpt-row inline"><span>اشتراك شهر :</span><b>${MONTHS[p.month-1]} ( شهر ${toArDigits(p.month)} ) ${toArDigits(p.year)}</b></div>
-        <div class="rcpt-row"><span>تاريخ السداد</span><b>${esc(p.day)}، ${esc(fmtDate(p.date))}${p.time?' • '+esc(p.time):''}</b></div>
+        <div class="rcpt-row inline"><span>تاريخ السداد :</span><b>${esc(p.day)}، ${esc(fmtDate(p.date))}${p.time?' • '+esc(p.time):''}</b></div>
         ${p.notes?`<div class="rcpt-row"><span>ملاحظات</span><b>${esc(p.notes)}</b></div>`:''}
       </div>
       <div class="rcpt-ft">
@@ -7430,7 +7430,7 @@ function receiptCanvas(s,p){
     ['المرحلة / الصف :',gradeLabel(s),true],
     ...(sumTxt?[['المواد / المدرسين :',sumTxt,true]]:[]),
     ['اشتراك شهر :',`${MONTHS[p.month-1]} ( شهر ${toArDigits(p.month)} ) ${toArDigits(p.year)}`,true],
-    ['تاريخ السداد',p.day+'، '+fmtDate(p.date)+(p.time?' • '+p.time:''),false],
+    ['تاريخ السداد :',p.day+'، '+fmtDate(p.date)+(p.time?' • '+p.time:''),true],
     ...(p.notes?[['ملاحظات',p.notes,false]]:[])
   ];
   let y=370;
