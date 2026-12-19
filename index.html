@@ -183,6 +183,7 @@ svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stro
 .btn.sec:hover{border-color:var(--pri-b);background:#f7fbfc;color:var(--pri-d)}
 .btn.ok{background:linear-gradient(135deg,#15803d,#22c55e);box-shadow:0 3px 10px rgba(22,163,74,.22)}
 .btn.err{background:linear-gradient(135deg,#b91c1c,#ef4444);box-shadow:0 3px 10px rgba(220,38,38,.2)}
+.btn.warn{background:linear-gradient(135deg,#b45309,#f59e0b);box-shadow:0 3px 10px rgba(217,119,6,.22)}
 .btn.wa{background:linear-gradient(135deg,#16a34a,#25d366);box-shadow:0 3px 10px rgba(37,211,102,.24)}
 .btn.ghost{background:transparent;color:var(--pri);border-color:transparent;box-shadow:none}
 .btn.ghost:hover{background:var(--pri-l);box-shadow:none}
@@ -1064,7 +1065,7 @@ html.dark .att-item-acts .btn.att-undo:hover{background:#233d50;color:#fff;borde
   html.dark .att-col.m-open .att-col-chev{color:#fff}
 }
 @media (max-width:640px){
-  .att-print-bar{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .att-print-bar{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .att-print-bar .btn{width:100%;justify-content:center;padding:9px 6px;font-size:11.5px}
   .att-col-bd{max-height:none;padding:9px 10px}
   .att-item{padding:9px 10px;gap:7px}
@@ -2319,6 +2320,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             </div>
           </div>
           <div class="att-print-bar">
+            <button class="btn warn sm" id="att-print-topabs" type="button">🖨️ الأكثر غياباً</button>
             <button class="btn ok sm" id="att-print-present" type="button">🖨️ الحاضرون</button>
             <button class="btn err sm" id="att-print-absent" type="button">🖨️ الغائبون</button>
             <button class="btn sm" id="att-print-all" type="button">🖨️ الكل</button>
@@ -8366,6 +8368,101 @@ function printAttendanceReport(mode){
   </div>`;
   setTimeout(()=>window.print(),150);
 }
+function printTopAbsentReport(){
+  const list=topAbsentData();
+  if(!list.length)return toast('لا يوجد طلاب مسجّل لهم غياب للطباعة');
+  const stage=$('#ab-stage').value,grade=$('#ab-grade').value;
+  const stageTxt=stage?STAGES[stage].full:'كل المراحل';
+  const gradeTxt=stage&&grade?('الصف '+ORD[+grade]+' '+STAGES[stage].suffix):'كل الصفوف';
+  const totalAbsDays=list.reduce((sum,x)=>sum+x.count,0);
+  const repeatedCnt=list.filter(x=>x.count>=2).length;
+  const topSt=list[0];
+  const lg=centerLogo(),lgHtml=lg?`<img src="${lg}" alt="">`:esc(centerName().trim()[0]||'س');
+  const now=new Date();
+  const printDate=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const printTime=toArDigits(timeStr(now));
+  const grpText=s=>{
+    const gs=studentGroups(s);
+    if(!gs.length)return '—';
+    return gs.map(g=>{
+      const nm=g.name||g.subject||'';
+      return g.teacher&&nm?`${nm} (${g.teacher})`:(nm||g.teacher||'');
+    }).filter(Boolean).join(' • ')||'—';
+  };
+  const rowsHtml=list.map(({s,dates,count},i)=>`<tr>
+    <td class="c-num">${toArDigits(i+1)}</td>
+    <td class="c-nw"><span class="prep-code">${esc(toArDigits(s.code))}</span></td>
+    <td>
+      <span class="prep-name">${esc(s.name)}</span>
+      ${s.parentWa?`<div style="font-size:10px;color:#5e7584;margin-top:2px;font-family:var(--font-mono)">📞 ${esc(s.parentWa)}</div>`:''}
+    </td>
+    <td class="c-nw">${esc(gradeLabel(s))}</td>
+    <td style="white-space:normal;min-width:110px">${esc(grpText(s))}</td>
+    <td class="c-nw"><span class="badge err" style="font-size:11px;padding:3px 9px">${esc(fmtAbsDaysCount(count))}</span></td>
+    <td style="white-space:normal;line-height:1.65">${dates.map(dt=>`<span style="display:inline-block;margin:1.5px 2px;padding:1px 6px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:10.5px;font-weight:700">${esc(toArDigits(`${dayNameOf(dt)} ${fmtDate(dt)}`))}</span>`).join('')}</td>
+  </tr>`).join('');
+  $('#printArea').innerHTML=`<div class="prep-sheet">
+    <div class="prep-hd">
+      <div class="prep-hd-r">
+        <div class="plg">${lgHtml}</div>
+        <div class="prep-hd-txt">
+          <h2>${esc(centerName())}</h2>
+          <div class="prep-hd-sub">كشف أكثر الطلاب غياباً وتفاصيل أيام وتواريخ الغياب</div>
+        </div>
+      </div>
+      <div class="prep-hd-l">تاريخ الطباعة<b>${esc(printDate)}</b><span>الساعة ${esc(printTime)}</span></div>
+    </div>
+    <div class="prep-kpis">
+      <div class="prep-kpi">
+        <span class="k-lbl">المرحلة / الصف</span>
+        <span class="k-val">${esc(stageTxt)}</span>
+        <span class="k-sub">${esc(gradeTxt)}</span>
+      </div>
+      <div class="prep-kpi er">
+        <span class="k-lbl">عدد الطلاب الغائبين</span>
+        <span class="k-val">${toArDigits(list.length)} طالب</span>
+        <span class="k-sub">متكرر الغياب (٢+): ${toArDigits(repeatedCnt)}</span>
+      </div>
+      <div class="prep-kpi gd">
+        <span class="k-lbl">إجمالي أيام الغياب</span>
+        <span class="k-val">${toArDigits(totalAbsDays)} يوم</span>
+        <span class="k-sub">متوسط ${toArDigits((totalAbsDays/list.length).toFixed(1))} يوم / طالب</span>
+      </div>
+      <div class="prep-kpi sl">
+        <span class="k-lbl">أعلى عدد غياب</span>
+        <span class="k-val">${esc(fmtAbsDaysCount(topSt.count))}</span>
+        <span class="k-sub">${esc(topSt.s.name)}</span>
+      </div>
+    </div>
+    <div class="prep-sec-hd bad"><span>⚠️ قائمة أكثر الطلاب غياباً (مرتبة من الأكثر للأقل)</span><span>${toArDigits(list.length)} طالب</span></div>
+    <div class="prep-tbl-wrap">
+      <table class="prep-tbl">
+        <thead><tr><th class="c-num">#</th><th>الكود</th><th>اسم الطالب</th><th>الصف</th><th>المجموعة</th><th>عدد الغياب</th><th>أيام وتواريخ الغياب</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">إجمالي الطلاب المسجّل لهم غياب (${toArDigits(list.length)} طالب)</td>
+            <td class="c-nw">${toArDigits(totalAbsDays)} يوم</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="prep-ft">
+      <div class="prep-sigs">
+        <div class="prep-sig"><span>مسؤول الحضور والغياب</span><i></i></div>
+        <div class="prep-sig"><span>اعتماد الإدارة</span><i></i></div>
+        <div class="prep-sig"><span>ختم السنتر</span><i></i></div>
+      </div>
+      <div class="prep-ft-bar">
+        <span>تم إصدار هذا الكشف آلياً من نظام إدارة <b>${esc(centerName())}</b></span>
+        <span>إجمالي الطلاب: <b>${toArDigits(list.length)}</b> • إجمالي أيام الغياب: <b>${toArDigits(totalAbsDays)}</b></span>
+      </div>
+    </div>
+  </div>`;
+  setTimeout(()=>window.print(),150);
+}
+$('#att-print-topabs').onclick=printTopAbsentReport;
 $('#att-print-present').onclick=()=>printAttendanceReport('present');
 $('#att-print-absent').onclick=()=>printAttendanceReport('absent');
 $('#att-print-all').onclick=()=>printAttendanceReport('all');
