@@ -482,6 +482,9 @@ tbody tr:hover{background:#f4fafb}
 .rcpt-row:last-child{border-bottom:0;padding-bottom:0}
 .rcpt-row span{color:var(--mut);font-weight:500}
 .rcpt-row b{color:var(--txt);font-weight:700;text-align:left}
+.rcpt-row.inline{justify-content:flex-start;gap:6px}
+.rcpt-row.inline span{flex:none}
+.rcpt-row.inline b{text-align:right}
 .rcpt-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1.5px solid #e6eff4}
 .rcpt-qr{display:flex;align-items:center;gap:8px}
 .rcpt-qr img{width:54px;height:54px;border:1px solid #d5e6eb;border-radius:8px;padding:3px;background:#fff;image-rendering:pixelated}
@@ -7352,11 +7355,11 @@ function receiptHTML(s,p){
         <b>${amtTxt}</b>
       </div>
       <div class="rcpt-rows">
-        <div class="rcpt-row"><span>اسم الطالب</span><b>${esc(s.name)}</b></div>
-        <div class="rcpt-row"><span>كود الطالب</span><b class="code">${esc(s.code)}</b></div>
-        <div class="rcpt-row"><span>المرحلة / الصف</span><b>${esc(gradeLabel(s))}</b></div>
-        ${sumTxt?`<div class="rcpt-row"><span>المواد / المدرسين</span><b>${esc(sumTxt)}</b></div>`:''}
-        <div class="rcpt-row"><span>اشتراك شهر</span><b>${MONTHS[p.month-1]} ${toArDigits(p.year)}</b></div>
+        <div class="rcpt-row inline"><span>اسم الطالب :</span><b>${esc(s.name)}</b></div>
+        <div class="rcpt-row inline"><span>كود الطالب :</span><b class="code">${esc(s.code)}</b></div>
+        <div class="rcpt-row inline"><span>المرحلة / الصف :</span><b>${esc(gradeLabel(s))}</b></div>
+        ${sumTxt?`<div class="rcpt-row inline"><span>المواد / المدرسين :</span><b>${esc(sumTxt)}</b></div>`:''}
+        <div class="rcpt-row inline"><span>اشتراك شهر :</span><b>${MONTHS[p.month-1]} ( شهر ${toArDigits(p.month)} ) ${toArDigits(p.year)}</b></div>
         <div class="rcpt-row"><span>تاريخ السداد</span><b>${esc(p.day)}، ${esc(fmtDate(p.date))}${p.time?' • '+esc(p.time):''}</b></div>
         ${p.notes?`<div class="rcpt-row"><span>ملاحظات</span><b>${esc(p.notes)}</b></div>`:''}
       </div>
@@ -7420,20 +7423,28 @@ function receiptCanvas(s,p){
 
   // Detail rows
   const rows=[
-    ['اسم الطالب',s.name],
-    ['كود الطالب',s.code],
-    ['المرحلة / الصف',gradeLabel(s)],
-    ...(sumTxt?[['المواد / المدرسين',sumTxt]]:[]),
-    ['اشتراك شهر',MONTHS[p.month-1]+' '+toArDigits(p.year)],
-    ['تاريخ السداد',p.day+'، '+fmtDate(p.date)+(p.time?' • '+p.time:'')],
-    ...(p.notes?[['ملاحظات',p.notes]]:[])
+    ['اسم الطالب :',s.name,true],
+    ['كود الطالب :',s.code,true],
+    ['المرحلة / الصف :',gradeLabel(s),true],
+    ...(sumTxt?[['المواد / المدرسين :',sumTxt,true]]:[]),
+    ['اشتراك شهر :',`${MONTHS[p.month-1]} ( شهر ${toArDigits(p.month)} ) ${toArDigits(p.year)}`,true],
+    ['تاريخ السداد',p.day+'، '+fmtDate(p.date)+(p.time?' • '+p.time:''),false],
+    ...(p.notes?[['ملاحظات',p.notes,false]]:[])
   ];
   let y=370;
-  rows.forEach(([lbl,val],idx)=>{
+  rows.forEach(([lbl,val,isInline],idx)=>{
     x.direction='rtl';x.textAlign='right';x.fillStyle='#64798a';x.font='500 22px "Alexandria", Tahoma, Arial';
     x.fillText(lbl,W-64,y);
-    x.textAlign='left';x.fillStyle=idx===1?'#095a66':'#122936';x.font='700 22px "Alexandria", Tahoma, Arial';
-    x.fillText(String(val),64,y,W-280);
+    const lblW=x.measureText(lbl).width;
+    x.fillStyle=idx===1?'#095a66':'#122936';x.font='700 22px "Alexandria", Tahoma, Arial';
+    if(isInline){
+      x.textAlign='right';
+      const valX=W-64-lblW-10;
+      x.fillText(String(val),valX,y,Math.max(120,valX-64));
+    }else{
+      x.textAlign='left';
+      x.fillText(String(val),64,y,W-280);
+    }
     if(idx<rows.length-1){
       x.strokeStyle='#e3edf2';x.lineWidth=1.5;x.setLineDash([6,6]);
       x.beginPath();x.moveTo(64,y+24);x.lineTo(W-64,y+24);x.stroke();x.setLineDash([]);
