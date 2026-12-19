@@ -5880,8 +5880,17 @@ function printCards(list){
 }
 
 /* ============ Navigation ============ */
+const LS_VIEW='centerSystem_lastView';
 const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',tacc:'حساب المدرسين',reports:'سجل الحضور والغياب',printrep:'طباعة تقرير',settings:'الإعدادات والنسخ'};
-let currentView='dash';
+let currentView=(()=>{try{const sv=localStorage.getItem(LS_VIEW);return sv&&VIEW_TITLES[sv]?sv:'dash'}catch(e){return 'dash'}})();
+function applyViewUI(v){
+  $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
+  $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  if($('#mob-more'))$('#mob-more').classList.remove('show');
+  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','tacc','reports','printrep','settings'].includes(v));
+  if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
+}
+applyViewUI(currentView);
 try{
   if(!history.state||(!history.state.__appRoot&&!history.state.__appView&&!history.state.__modal)){
     history.replaceState({__appRoot:true},'');
@@ -5891,6 +5900,7 @@ try{
 function go(v,fromPop){
   if(v==='add'){go('students',fromPop);showStudentForm(false);return}
   currentView=v;
+  try{localStorage.setItem(LS_VIEW,v)}catch(e){}
   if(!fromPop){
     try{
       if(v==='students'){
@@ -5901,11 +5911,7 @@ function go(v,fromPop){
       }
     }catch(e){}
   }
-  $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
-  $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
-  if($('#mob-more'))$('#mob-more').classList.remove('show');
-  if($('#bnav-more-btn'))$('#bnav-more-btn').classList.toggle('active',['dash','groups','prices','tacc','reports','printrep','settings'].includes(v));
-  if($('#head-title'))$('#head-title').textContent=VIEW_TITLES[v]||'الرئيسية';
+  applyViewUI(v);
   if(v!=='qscan'&&typeof stopQsCam==='function')stopQsCam();
   if(v==='students')hideStudentForm();
   render();window.scrollTo(0,0);
