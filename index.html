@@ -1170,6 +1170,35 @@ html.dark .abs-day-chip{background:rgba(220,38,38,.16);border-color:rgba(248,113
   .abs-top-days.single{grid-template-columns:1fr}
   .abs-day-chip{font-size:11px;padding:5px 6px;width:100%}
 }
+.dash-rec-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#f1f6f9;border:1px solid #e1ecf1;border-radius:13px;padding:4px;margin-bottom:12px}
+.dash-rec-tab{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#526a7a;font-family:var(--font-sans);font-size:12.5px;font-weight:800;cursor:pointer;transition:.16s;min-width:0}
+.dash-rec-tab:hover{color:#0f2433;background:rgba(255,255,255,.55)}
+.dash-rec-tab .drt-ic{width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center}
+.dash-rec-tab .drt-ic svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dash-rec-tab.t-att .drt-ic{background:#ecfdf5;color:#15803d}
+.dash-rec-tab.t-pay .drt-ic{background:#fffbeb;color:#b45309}
+.dash-rec-tab .drt-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-rec-tab .drt-cnt{flex:none;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:#e2edf2;color:#334e5e}
+.dash-rec-tab.active{background:#fff;box-shadow:0 3px 10px rgba(15,35,50,.08)}
+.dash-rec-tab.t-att.active{color:#15803d;border-color:#bbf7d0}
+.dash-rec-tab.t-att.active .drt-cnt{background:#dcfce7;color:#15803d}
+.dash-rec-tab.t-pay.active{color:#b45309;border-color:#fde68a}
+.dash-rec-tab.t-pay.active .drt-cnt{background:#fef3c7;color:#b45309}
+.dash-pay-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e;font-size:12px;font-weight:800;margin-bottom:9px}
+html.dark .dash-rec-tabs{background:#0f1d28;border-color:#213647}
+html.dark .dash-rec-tab{color:#8fa8b8}
+html.dark .dash-rec-tab:hover{color:#e8f2f7;background:rgba(255,255,255,.04)}
+html.dark .dash-rec-tab .drt-cnt{background:#1b3040;color:#b8d0de}
+html.dark .dash-rec-tab.active{background:#162837;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+html.dark .dash-rec-tab.t-att.active{color:#4ade80;border-color:rgba(74,222,128,.3)}
+html.dark .dash-rec-tab.t-att .drt-ic,html.dark .dash-rec-tab.t-att.active .drt-cnt{background:rgba(22,163,74,.2);color:#4ade80}
+html.dark .dash-rec-tab.t-pay.active{color:#fbbf24;border-color:rgba(251,191,36,.3)}
+html.dark .dash-rec-tab.t-pay .drt-ic,html.dark .dash-rec-tab.t-pay.active .drt-cnt{background:rgba(217,119,6,.2);color:#fbbf24}
+html.dark .dash-pay-bar{background:rgba(217,119,6,.14);border-color:rgba(251,191,36,.3);color:#fde68a}
+@media (max-width:640px){
+  .dash-rec-tab{padding:8px 6px;font-size:11.5px;gap:5px}
+  .dash-rec-tab .drt-ic{width:22px;height:22px}
+}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1956,17 +1985,26 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             <div id="stage-stats" class="list"></div>
           </div>
           <div class="card">
-            <h3><span class="ni t-green" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>آخر عمليات الحضور اليوم</h3>
-            <div id="dash-recent" class="list"></div>
+            <div class="dash-rec-tabs" id="dash-rec-tabs" role="tablist">
+              <button type="button" class="dash-rec-tab t-att active" data-drt="att" role="tab" aria-selected="true" onclick="switchDashRecTab('att')">
+                <span class="drt-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                <span class="drt-lbl">آخر عمليات الحضور اليوم</span>
+                <span class="drt-cnt" id="dash-att-cnt">٠</span>
+              </button>
+              <button type="button" class="dash-rec-tab t-pay" data-drt="pay" role="tab" aria-selected="false" onclick="switchDashRecTab('pay')">
+                <span class="drt-ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                <span class="drt-lbl">آخر عمليات الدفع اليوم</span>
+                <span class="drt-cnt" id="dash-pay-cnt">٠</span>
+              </button>
+            </div>
+            <div id="dash-pane-att">
+              <div id="dash-recent" class="list"></div>
+            </div>
+            <div id="dash-pane-pay" style="display:none">
+              <div class="dash-pay-bar" id="dash-pay-sum" style="display:none"></div>
+              <div id="dash-recent-pay" class="list"></div>
+            </div>
           </div>
-        </div>
-
-        <div class="card" style="margin-top:14px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <h3 style="margin:0"><span class="ni t-amber" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>آخر عمليات الدفع اليوم</h3>
-            <span class="badge ok" id="dash-pay-sum" style="display:none"></span>
-          </div>
-          <div id="dash-recent-pay" class="list"></div>
         </div>
       </section>
 
@@ -6656,15 +6694,17 @@ function renderDash(){
       </div>
     </div>`;
   }).join('')+'</div>';
-  const rec=DB.attendance.filter(a=>a.date===t&&a.status==='present').sort((a,b)=>b.ts-a.ts).slice(0,8);
-  $('#dash-recent').innerHTML=rec.length?rec.map(a=>`<div class="it"><div><b>${esc(sName(a))}</b> <span class="code small">${esc(a.code)}</span></div><span class="badge ok">${esc(a.time)}</span></div>`).join(''):'<div class="empty">لم يتم تسجيل حضور اليوم بعد</div>';
+  const rec=DB.attendance.filter(a=>a.date===t&&a.status==='present').sort((a,b)=>b.ts-a.ts);
+  if($('#dash-att-cnt'))$('#dash-att-cnt').textContent=arN(rec.length);
+  $('#dash-recent').innerHTML=rec.length?rec.slice(0,10).map(a=>`<div class="it"><div><b>${esc(sName(a))}</b> <span class="code small">${esc(a.code)}</span></div><span class="badge ok">${esc(a.time)}</span></div>`).join(''):'<div class="empty">لم يتم تسجيل حضور اليوم بعد</div>';
   const payRec=DB.payments.filter(p=>p&&p.date===t).sort((a,b)=>(+b.ts||0)-(+a.ts||0));
+  if($('#dash-pay-cnt'))$('#dash-pay-cnt').textContent=arN(payRec.length);
   const paySum=payRec.reduce((acc,p)=>acc+(+p.amount||0),0);
   const sumBadge=$('#dash-pay-sum');
   if(sumBadge){
     if(payRec.length){
       sumBadge.style.display='';
-      sumBadge.textContent=`${arN(payRec.length)} دفعة • ${paySum.toLocaleString('ar-EG')} ج.م`;
+      sumBadge.innerHTML=`<span>💰 إجمالي المحصّل اليوم (${arN(payRec.length)} دفعة)</span><b>${paySum.toLocaleString('ar-EG')} ج.م</b>`;
     }else{sumBadge.style.display='none'}
   }
   if($('#dash-recent-pay')){
@@ -6684,6 +6724,16 @@ function renderDash(){
       </div>`;
     }).join(''):'<div class="empty">لم يتم تسجيل عمليات دفع اليوم بعد</div>';
   }
+}
+function switchDashRecTab(tab){
+  const isPay=tab==='pay';
+  $$('#dash-rec-tabs .dash-rec-tab').forEach(b=>{
+    const on=b.dataset.drt===tab;
+    b.classList.toggle('active',on);
+    b.setAttribute('aria-selected',on?'true':'false');
+  });
+  if($('#dash-pane-att'))$('#dash-pane-att').style.display=isPay?'none':'';
+  if($('#dash-pane-pay'))$('#dash-pane-pay').style.display=isPay?'':'none';
 }
 
 /* ============ Students (List + Integrated Modern Form) ============ */
