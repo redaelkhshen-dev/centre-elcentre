@@ -1033,8 +1033,12 @@ html.dark .fpm-ft b{color:#4ade80}
 .att-item{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 11px;border-radius:13px;background:#f8fbfc;border:1px solid #e4eff3;transition:.15s}
 .att-item:hover{background:#fff;border-color:#c6dfe6;box-shadow:0 4px 12px rgba(10,36,50,.06)}
 .att-item-r{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.att-item-acts{display:flex;align-items:center;gap:5px;flex:none}
+.att-item-acts{display:flex;align-items:center;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .att-item-acts .btn{padding:6px 9px;font-size:11.5px;border-radius:9px}
+.att-item-acts .btn.att-undo{background:#eef4f7;color:#334e5e;border:1px solid #cbdbe3;box-shadow:none}
+.att-item-acts .btn.att-undo:hover{background:#e1ecf2;color:#0e2230;border-color:#9bb6c5}
+html.dark .att-item-acts .btn.att-undo{background:#1b3040;color:#cfe2ee;border-color:#2e4a5f}
+html.dark .att-item-acts .btn.att-undo:hover{background:#233d50;color:#fff;border-color:#3f627c}
 @media (max-width:1080px){.att-cols{grid-template-columns:1fr}}
 @media (max-width:960px){
   .att-cols{gap:10px}
@@ -1060,7 +1064,9 @@ html.dark .fpm-ft b{color:#4ade80}
   .att-print-bar{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .att-print-bar .btn{width:100%;justify-content:center;padding:9px 6px;font-size:11.5px}
   .att-col-bd{max-height:none;padding:9px 10px}
-  .att-item{padding:9px 10px}
+  .att-item{padding:9px 10px;gap:7px}
+  .att-item-acts{gap:4px}
+  .att-item-acts .btn{padding:5px 7px;font-size:11px}
 }
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
@@ -7875,12 +7881,12 @@ function renderAbsent(){
 
   $('#ab-present').innerHTML=d.present.length?d.present.map(({s,a})=>rowHtml(
     s,' st-primary',`<span class="rp-time-tag">🕒 ${esc(toArDigits(a.time))}</span>`,
-    `<button class="btn sm err" title="تحويل إلى غائب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالحضور" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
+    `<button class="btn sm err" title="تحويل إلى غائب" onclick="setStudentStatus('${s.id}','absent')">✖ غياب</button><button class="btn sm att-undo" title="تراجع عن التسجيل" onclick="undoStudentStatus('${s.id}')">↩ تراجع</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالحضور" target="_blank" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
   )).join(''):'<div class="empty">لا يوجد طلاب حاضرون مطابقون للبحث</div>';
 
   $('#ab-absent').innerHTML=d.absent.length?d.absent.map(({s})=>rowHtml(
     s,' abs','',
-    `<button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالغياب" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}`
+    `<button class="btn sm ok" title="تسجيل حضور" onclick="setStudentStatus('${s.id}','present')">✔ حضور</button><button class="btn sm att-undo" title="تراجع عن التسجيل" onclick="undoStudentStatus('${s.id}')">↩ تراجع</button>${s.parentWa?`<a class="btn sm wa" title="إبلاغ ولي الأمر بالغياب" target="_blank" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}`
   )).join(''):'<div class="empty">🎉 لا يوجد طلاب غائبون</div>';
 
   $('#ab-unrec').innerHTML=d.unrecorded.length?d.unrecorded.map(({s})=>rowHtml(
@@ -7941,9 +7947,9 @@ function openAttBreakdownModal(mode,keepStage){
           ?`<span class="rp-time-tag">✔ حاضر${a&&a.time?' • '+esc(toArDigits(a.time)):''}</span>`
           :(st==='abs'?'<span class="badge err" style="font-size:10.5px;padding:1px 7px">✖ غائب</span>':'<span class="badge warn" style="font-size:10.5px;padding:1px 7px">⏳ لم يسجل</span>');
         const acts=st==='pres'
-          ?`<button class="btn sm err" onclick="setStudentStatus('${s.id}','absent');openAttBreakdownModal('${mode}','${activeStg}')">✖ غياب</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="واتساب ولي الأمر" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
+          ?`<button class="btn sm err" onclick="setStudentStatus('${s.id}','absent');openAttBreakdownModal('${mode}','${activeStg}')">✖ غياب</button><button class="btn sm att-undo" title="تراجع عن التسجيل" onclick="undoStudentStatus('${s.id}');openAttBreakdownModal('${mode}','${activeStg}')">↩ تراجع</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="واتساب ولي الأمر" href="${waLink(s.parentWa,presentMsg(s,a))}">💬</a>`:''}`
           :(st==='abs'
-            ?`<button class="btn sm ok" onclick="setStudentStatus('${s.id}','present');openAttBreakdownModal('${mode}','${activeStg}')">✔ حضور</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="واتساب ولي الأمر" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}`
+            ?`<button class="btn sm ok" onclick="setStudentStatus('${s.id}','present');openAttBreakdownModal('${mode}','${activeStg}')">✔ حضور</button><button class="btn sm att-undo" title="تراجع عن التسجيل" onclick="undoStudentStatus('${s.id}');openAttBreakdownModal('${mode}','${activeStg}')">↩ تراجع</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="واتساب ولي الأمر" href="${waLink(s.parentWa,absentMsg(s,d.date))}">💬</a>`:''}`
             :`<button class="btn sm ok" onclick="setStudentStatus('${s.id}','present');openAttBreakdownModal('${mode}','${activeStg}')">✔ حضور</button><button class="btn sm err" onclick="setStudentStatus('${s.id}','absent');openAttBreakdownModal('${mode}','${activeStg}')">✖ غياب</button>`);
         return `<div class="att-item">
           <div class="att-item-r">
@@ -7997,6 +8003,16 @@ function setStudentStatus(id,status){
   beep(status==='present');
   render();
   toast(status==='present'?'✅ تم تعديل الحالة إلى حاضر: '+s.name:'📝 تم تعديل الحالة إلى غائب: '+s.name);
+}
+function undoStudentStatus(id){
+  const s=getStudent(id);if(!s)return;
+  const date=$('#ab-date').value||today();
+  if(FB.on&&date<FB.winStart)return toast('لا يمكن التعديل لتاريخ أقدم من '+ATT_WINDOW+' يوم');
+  const recs=DB.attendance.filter(a=>a.studentId===s.id&&a.date===date);
+  if(!recs.length)return toast('لا يوجد تسجيل لهذا الطالب في هذا اليوم');
+  recs.forEach(r=>Store.delAtt(r.id));
+  render();
+  toast('↩️ تم التراجع عن تسجيل: '+s.name);
 }
 
 $('#ab-commit').onclick=()=>{
