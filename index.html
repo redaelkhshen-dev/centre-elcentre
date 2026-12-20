@@ -2806,9 +2806,10 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
           <div class="card">
             <h3>💾 النسخ الاحتياطي ونقل البيانات</h3>
             <p class="small muted" style="margin-bottom:12px" id="bk-hint">البيانات تُحفظ على هذا الجهاز فقط. لنقل البيانات من الكمبيوتر للموبايل (أو العكس): اعمل "تصدير نسخة" وانقل الملف ثم "استيراد نسخة" على الجهاز الآخر.</p>
-            <div class="row">
+            <div class="row" style="gap:8px;flex-wrap:wrap">
               <button class="btn ok" id="bk-export">⬇️ تصدير نسخة احتياطية</button>
               <button class="btn sec" id="bk-import">⬆️ استيراد نسخة</button>
+              <button class="btn" id="bk-pdf-students" type="button" onclick="openStudentsPdfExportModal()">📄 تنزيل أسماء الطلاب PDF (مرحلة / صف)</button>
               <input type="file" id="bk-file" accept=".json,application/json" style="display:none">
             </div>
             <p class="small muted" style="margin-top:12px" id="bk-last"></p>
@@ -7790,6 +7791,35 @@ function canvasToPdfBlob(canvas,pw){
   push(enc(xr+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
   return new Blob(parts,{type:'application/pdf'});
 }
+function canvasesToPdfBlob(canvases,pw){
+  if(!canvases||!canvases.length)return null;
+  if(canvases.length===1)return canvasToPdfBlob(canvases[0],pw);
+  const pageW=pw||595,enc=s=>new TextEncoder().encode(s);
+  const parts=[],offs=[0];let len=0;
+  const push=u=>{parts.push(u);len+=u.length};
+  push(enc('%PDF-1.4\n'));
+  const obj=(n,body)=>{offs[n]=len;push(enc(`${n} 0 obj\n`));if(typeof body==='string')push(enc(body));else body();push(enc('\nendobj\n'))};
+  const N=canvases.length;
+  const kids=[];for(let i=0;i<N;i++)kids.push(`${3+i*3} 0 R`);
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${N} >>`);
+  canvases.forEach((cv,i)=>{
+    const b64=cv.toDataURL('image/jpeg',0.92).split(',')[1];
+    const bin=atob(b64),jpg=new Uint8Array(bin.length);
+    for(let j=0;j<bin.length;j++)jpg[j]=bin.charCodeAt(j);
+    const ph=Math.round(pageW*cv.height/cv.width);
+    const pId=3+i*3,imId=4+i*3,cId=5+i*3;
+    obj(pId,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${ph}] /Resources << /XObject << /Im0 ${imId} 0 R >> >> /Contents ${cId} 0 R >>`);
+    obj(imId,()=>{push(enc(`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`));push(jpg);push(enc('\nendstream'))});
+    const stream=`q\n${pageW} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ`;
+    obj(cId,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
+  });
+  const totalObjs=3+N*3,xref=len;
+  let xr=`xref\n0 ${totalObjs}\n0000000000 65535 f \n`;
+  for(let i=1;i<totalObjs;i++)xr+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  push(enc(xr+`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
+  return new Blob(parts,{type:'application/pdf'});
+}
 async function sendReceiptPdfWa(pid){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
@@ -9521,6 +9551,107 @@ $('#bk-file').onchange=e=>{
     try{toast('جاري الاستيراد...',8000);await Store.importData(d,mode);render();toast('✅ تم استيراد البيانات بنجاح')}catch(err){fbErr(err)}};
   r.readAsText(f);
 };
+function exportStudentsListPdf(stage,grade){
+  const stg=stage&&STAGES[stage]?STAGES[stage]:null;
+  const grd=stg&&grade?+grade:0;
+  const list=DB.students
+    .filter(s=>(!stg||s.stage===stage)&&(!grd||+s.grade===grd))
+    .sort((a,b)=>{
+      const ord=Object.keys(STAGES);
+      return (ord.indexOf(a.stage)-ord.indexOf(b.stage))||(+a.grade-+b.grade)||(+a.code-+b.code);
+    });
+  if(!list.length)return toast('لا يوجد طلاب في هذا الاختيار للتنزيل');
+  const scopeTitle=grd?`الصف ${ORD[grd]} ${stg.suffix}`:(stg?stg.full:'جميع الطلاب');
+  const now=new Date();
+  const dateStr=toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`);
+  const W=1240,perFirst=24,perNext=32;
+  const chunks=[];
+  chunks.push(list.slice(0,perFirst));
+  for(let i=perFirst;i<list.length;i+=perNext)chunks.push(list.slice(i,i+perNext));
+  const grpSet=new Set();
+  list.forEach(s=>studentGroupIds(s).forEach(id=>grpSet.add(id)));
+  const cols=[{h:'#',w:.07},{h:'الكود',w:.11},{h:'اسم الطالب',w:.28},{h:'الصف الدراسي',w:.17},{h:'المجموعة / المدرس',w:.21},{h:'هاتف ولي الأمر',w:.16}];
+  let rowIdx=0;
+  const canvases=chunks.map((chunk,pi)=>{
+    const isFirst=pi===0;
+    const estH=(isFirst?420:140)+44+chunk.length*42+95;
+    const c=document.createElement('canvas');c.width=W;c.height=estH;const ctx=c.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,estH);
+    let y=36;
+    if(isFirst){
+      _pdfDrawHeader(ctx,W,`كشف أسماء الطلاب — ${scopeTitle}`,`عدد الطلاب: ${toArDigits(list.length)} طالب • ${stg?stg.full:'كل المراحل'}`,dateStr);
+      y=206;
+      y=_pdfDrawKpis(ctx,W,y,[
+        {lbl:'النطاق',val:scopeTitle,sub:stg?stg.full:'كل المراحل والصفوف',bg:'#f7fbfc',bd:'#d5e6eb',top:'#0d7482',col:'#085763'},
+        {lbl:'إجمالي الطلاب',val:`${toArDigits(list.length)} طالب`,sub:'مسجّلين بالنظام',bg:'#f2fcf7',bd:'#c6ecd9',top:'#15803d',col:'#15803d'},
+        {lbl:'عدد المجاميع',val:`${toArDigits(grpSet.size)} مجموعة`,sub:'ضمن هذا الكشف',bg:'#fffbf0',bd:'#f3dfb0',top:'#d97706',col:'#b45309'}
+      ]);
+      y=_pdfDrawSec(ctx,W,y,`قائمة أسماء الطلاب — ${scopeTitle}`,`${toArDigits(list.length)} طالب`,'ok');
+    }else{
+      y=_pdfDrawSec(ctx,W,y,`تابع كشف أسماء الطلاب — ${scopeTitle}`,`صفحة ${toArDigits(pi+1)} من ${toArDigits(chunks.length)}`,'ok');
+    }
+    const rows=chunk.map(s=>{
+      rowIdx++;
+      return[
+        toArDigits(rowIdx),
+        {t:toArDigits(s.code),c:'#085763',b:true},
+        {t:s.name||'—',c:'#0e2230',b:true},
+        gradeLabel(s)||'—',
+        studentGrpSummary(s),
+        s.parentWa||s.phone||'—'
+      ];
+    });
+    y=_pdfDrawTable(ctx,W,y,cols,rows);
+    _pdfDrawFooter(ctx,W,y+8,`صفحة ${toArDigits(pi+1)} من ${toArDigits(chunks.length)} • إجمالي الطلاب: ${toArDigits(list.length)}`);
+    const out=document.createElement('canvas');out.width=W;out.height=y+64;
+    out.getContext('2d').drawImage(c,0,0);
+    return out;
+  });
+  const blob=canvasesToPdfBlob(canvases,595);
+  const safeName=scopeTitle.replace(/\s+/g,'_');
+  const fname=`كشف_أسماء_${safeName}_${today()}.pdf`;
+  const u=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=u;a.download=fname;a.click();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+  toast(`📥 تم تنزيل كشف ${scopeTitle} بصيغة PDF (${toArDigits(list.length)} طالب)`);
+}
+function openStudentsPdfExportModal(){
+  const stageKeys=Object.keys(STAGES);
+  const total=DB.students.length;
+  const stageCards=stageKeys.map(sk=>{
+    const st=STAGES[sk];
+    const cnt=DB.students.filter(s=>s.stage===sk).length;
+    const grdBtns=[];
+    for(let g=1;g<=st.grades;g++){
+      const gc=DB.students.filter(s=>s.stage===sk&&+s.grade===g).length;
+      grdBtns.push(`<button type="button" class="btn sm ${gc?'sec':'ghost'}" style="justify-content:space-between;width:100%;padding:8px 10px;border:1px solid var(--bd);${gc?'':'opacity:.5;cursor:not-allowed'}" ${gc?`onclick="exportStudentsListPdf('${sk}',${g})"`:'disabled'}>
+        <span>الصف ${ORD[g]} ${esc(st.suffix)}</span>
+        <span class="badge ${gc?'ok':''}" style="font-size:10.5px;padding:1px 7px">${toArDigits(gc)} 📄</span>
+      </button>`);
+    }
+    return `<div style="border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--bg)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px">
+        <div>
+          <b style="font-size:14px">🎓 ${esc(st.full)}</b>
+          <span class="badge ${cnt?'ok':''}" style="margin-right:6px;font-size:11px">${toArDigits(cnt)} طالب</span>
+        </div>
+        <button type="button" class="btn sm ${cnt?'ok':'sec'}" ${cnt?`onclick="exportStudentsListPdf('${sk}',0)"`:'disabled style="opacity:.5;cursor:not-allowed"'}>📥 تنزيل المرحلة كاملة PDF</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px">${grdBtns.join('')}</div>
+    </div>`;
+  }).join('');
+  openModal(`
+    <div class="mh">
+      <h3>📄 تنزيل أسماء الطلاب بصيغة PDF</h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);margin-bottom:12px">
+      <div class="small"><b>إجمالي الطلاب المسجّلين:</b> ${toArDigits(total)} طالب</div>
+      <button type="button" class="btn sm" ${total?`onclick="exportStudentsListPdf('',0)"`:'disabled style="opacity:.5"'}>📥 تنزيل كل الطلاب PDF</button>
+    </div>
+    <div style="max-height:60vh;overflow-y:auto;padding-left:2px">${stageCards}</div>
+  `);
+}
 $('#dz-att').onclick=async()=>{if(confirm('مسح كل سجل الحضور والغياب؟')&&confirm('تأكيد نهائي؟')){try{await Store.clearAtt();render();toast('تم المسح')}catch(e){fbErr(e)}}};
 $('#dz-all').onclick=async()=>{if(confirm('مسح كل الطلاب وسجل الحضور؟ ننصح بعمل نسخة احتياطية أولاً.')&&prompt('اكتب كلمة "مسح" للتأكيد')==='مسح'){try{await Store.clearAll();render();toast('تم مسح كل البيانات')}catch(e){fbErr(e)}}};
 
