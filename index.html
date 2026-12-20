@@ -1208,6 +1208,30 @@ html.dark .dash-pay-bar{background:rgba(217,119,6,.14);border-color:rgba(251,191
   .dash-rec-tab{padding:8px 6px;font-size:11.5px;gap:5px}
   .dash-rec-tab .drt-ic{width:22px;height:22px}
 }
+.disc-box{margin-top:11px;padding:11px 12px;border-radius:13px;background:#f8fbfc;border:1px solid #d9e8ee}
+.disc-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.disc-pill{padding:8px 6px;border-radius:10px;border:1.5px solid #d5e4ea;background:#fff;color:#334e5e;font-family:var(--font-sans);font-size:12px;font-weight:800;cursor:pointer;text-align:center;transition:.15s}
+.disc-pill:hover{border-color:var(--pri);color:var(--pri-d)}
+.disc-pill.active{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 3px 9px rgba(13,116,130,.2)}
+.disc-pill[data-dt="exempt"].active{background:#16a34a;border-color:#16a34a;box-shadow:0 3px 9px rgba(22,163,74,.22)}
+.disc-pill[data-dt="siblings"].active,.disc-pill[data-dt="special"].active{background:#d97706;border-color:#d97706;box-shadow:0 3px 9px rgba(217,119,6,.22)}
+.disc-inputs{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:9px;align-items:center}
+.disc-modes{display:inline-flex;border-radius:10px;border:1.5px solid #d5e4ea;background:#fff;overflow:hidden}
+.disc-mode{padding:8px 12px;border:0;background:transparent;color:#476273;font-family:var(--font-sans);font-size:12px;font-weight:800;cursor:pointer}
+.disc-mode.active{background:#d97706;color:#fff}
+.disc-summary{margin-top:9px;padding:7px 11px;border-radius:10px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.disc-summary.exempt{background:#ecfdf5;border-color:#bbf7d0;color:#15803d}
+html.dark .disc-box{background:#132330;border-color:#243c4f}
+html.dark .disc-pill{background:#172a39;border-color:#294357;color:#c2d7e5}
+html.dark .disc-pill.active{color:#fff}
+html.dark .disc-modes{background:#172a39;border-color:#294357}
+html.dark .disc-mode{color:#b8d0de}
+html.dark .disc-mode.active{color:#fff}
+html.dark .disc-summary{background:rgba(217,119,6,.15);border-color:rgba(251,191,36,.32);color:#fde68a}
+html.dark .disc-summary.exempt{background:rgba(22,163,74,.15);border-color:rgba(74,222,128,.32);color:#86efac}
+@media (max-width:640px){
+  .disc-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -2170,7 +2194,26 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
                     </div>
                     <div class="inp-w">
                       <span class="iic" style="color:#d97706"><svg class="ico" style="width:17px;height:17px" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
-                      <input class="inp" id="f-fee" type="number" min="0" step="1" placeholder="يتم تعبئته تلقائياً من أسعار الشهور أو اكتب سعراً مخصصاً" dir="ltr" style="text-align:right">
+                      <input class="inp" id="f-fee" type="number" min="0" step="1" placeholder="السعر الأساسي للشهر (يُعبّأ تلقائياً من أسعار الصفوف)" dir="ltr" style="text-align:right">
+                    </div>
+                    <div class="disc-box" id="f-disc-box">
+                      <label class="f" style="margin:0">🏷️ خصم خاص أو إعفاء شهري (يُطبَّق تلقائياً كل شهر وفي المستحقات)</label>
+                      <input type="hidden" id="f-disc-type" value="">
+                      <input type="hidden" id="f-disc-mode" value="amount">
+                      <div class="disc-pills" id="f-disc-pills">
+                        <button type="button" class="disc-pill active" data-dt="">بدون خصم</button>
+                        <button type="button" class="disc-pill" data-dt="siblings">👨‍👩‍👧‍👦 خصم أخوة</button>
+                        <button type="button" class="disc-pill" data-dt="special">🏷️ خصم خاص</button>
+                        <button type="button" class="disc-pill" data-dt="exempt">🎁 إعفاء كامل</button>
+                      </div>
+                      <div class="disc-inputs" id="f-disc-inputs" style="display:none">
+                        <input class="inp" id="f-disc-val" type="number" min="0" step="1" placeholder="قيمة الخصم (مثال: 50)" dir="ltr" style="text-align:right">
+                        <div class="disc-modes" id="f-disc-modes">
+                          <button type="button" class="disc-mode active" data-dm="amount">ج.م</button>
+                          <button type="button" class="disc-mode" data-dm="percent">%</button>
+                        </div>
+                      </div>
+                      <div class="disc-summary" id="f-disc-summary" style="display:none"></div>
                     </div>
                     <div class="fpm-box" id="f-pay-months-box">
                       <div class="fpm-hd">
@@ -5333,6 +5376,7 @@ function isHalfMonthForStudent(s,month,year){
   return true;
 }
 function studentDueSummary(s,ref=new Date()){
+  if(isStudentExempt(s))return{paid:[],unpaid:[]};
   const due=dueBillingMonth(ref);
   const dueIdx=due.year*12+(due.month-1);
   const subM=+s.subMonth||due.month;
@@ -5352,6 +5396,7 @@ function studentDueSummary(s,ref=new Date()){
 }
 function studentUnpaidDueMonths(s,ref=new Date()){return studentDueSummary(s,ref).unpaid}
 function studentPayStatusText(s,ref=new Date()){
+  if(isStudentExempt(s))return{cls:'ok',icon:'🎁',text:'معفى من الاشتراك'};
   const {paid,unpaid}=studentDueSummary(s,ref);
   if(!unpaid.length)return{cls:'ok',icon:'💵',text:'اخر شهر مدفوع'};
   const uNums=unpaid.map(x=>x.month).join(' و ');
@@ -6003,9 +6048,44 @@ function gradePrice(stage,grade){
   const p=(DB.settings&&DB.settings.prices)||{};
   return +p[stage+'_'+grade]||0;
 }
-function studentFee(s){
+function discountTypeLabel(t){
+  return t==='siblings'?'خصم أخوة':(t==='special'?'خصم خاص':(t==='exempt'?'إعفاء كامل':''));
+}
+function studentBaseFee(s){
   if(!s)return 0;
   return +s.monthlyFee>0?+s.monthlyFee:gradePrice(s.stage,s.grade);
+}
+function calcDiscountedFee(base,type,mode,val){
+  base=Math.max(0,+base||0);
+  if(!type)return{hasDiscount:false,isExempt:false,base,discAmt:0,net:base};
+  if(type==='exempt')return{hasDiscount:true,isExempt:true,base,discAmt:base,net:0};
+  const v=Math.max(0,+val||0);
+  const discAmt=mode==='percent'?Math.round(base*Math.min(100,v)/100):Math.min(base,v);
+  const net=Math.max(0,base-discAmt);
+  return{hasDiscount:discAmt>0||v>0,isExempt:base>0&&net===0,base,discAmt,net};
+}
+function studentDiscountInfo(s){
+  if(!s)return{hasDiscount:false,isExempt:false,type:'',label:'',mode:'amount',val:0,valTxt:'',base:0,discAmt:0,net:0};
+  const type=s.discountType||'',mode=s.discountMode||'amount',val=+s.discountVal||0;
+  const base=studentBaseFee(s);
+  const c=calcDiscountedFee(base,type,mode,val);
+  const label=discountTypeLabel(type);
+  const valTxt=type==='exempt'?'١٠٠٪':(mode==='percent'?`${toArDigits(val)}%`:`${toArDigits(val)} ج.م`);
+  return{...c,type,label,mode,val,valTxt};
+}
+function isStudentExempt(s){
+  return !!(s&&(s.discountType==='exempt'||studentDiscountInfo(s).isExempt));
+}
+function studentFee(s){
+  if(!s)return 0;
+  return studentDiscountInfo(s).net;
+}
+function studentDiscountBadgeHtml(s,compact){
+  const d=studentDiscountInfo(s);
+  if(!d.type)return '';
+  if(d.type==='exempt'||d.isExempt)return '<span class="badge ok" style="font-size:10.5px;padding:2px 7px">🎁 إعفاء كامل</span>';
+  const ic=d.type==='siblings'?'👨‍👩‍👧‍👦':'🏷️';
+  return `<span class="badge warn" style="font-size:10.5px;padding:2px 7px">${ic} ${esc(d.label)}${compact||!d.val?'':' (-'+esc(d.valTxt)+')'}</span>`;
 }
 function renderPrices(){
   const grid=$('#prices-grid');if(!grid)return;
@@ -6571,9 +6651,61 @@ function getFormPayMonthsList(){
   }
   return list;
 }
+function getFormDiscCalc(){
+  const stage=$('#f-stage').value,grade=+$('#f-grade').value;
+  const base=+$('#f-fee').value||(stage&&grade?gradePrice(stage,grade):0)||0;
+  const type=$('#f-disc-type')?$('#f-disc-type').value:'';
+  const mode=$('#f-disc-mode')?$('#f-disc-mode').value:'amount';
+  const val=$('#f-disc-val')?+$('#f-disc-val').value||0:0;
+  return{...calcDiscountedFee(base,type,mode,val),type,mode,val,label:discountTypeLabel(type)};
+}
+function updateFormDiscountUI(){
+  const type=$('#f-disc-type')?$('#f-disc-type').value:'';
+  const mode=$('#f-disc-mode')?$('#f-disc-mode').value:'amount';
+  $$('#f-disc-pills .disc-pill').forEach(b=>b.classList.toggle('active',b.dataset.dt===type));
+  $$('#f-disc-modes .disc-mode').forEach(b=>b.classList.toggle('active',b.dataset.dm===mode));
+  const inpWrap=$('#f-disc-inputs'),sumEl=$('#f-disc-summary'),valInp=$('#f-disc-val');
+  if(inpWrap)inpWrap.style.display=(type==='siblings'||type==='special')?'':'none';
+  if(valInp)valInp.placeholder=mode==='percent'?'نسبة الخصم % (مثال: 25)':'قيمة الخصم بالجنيه (مثال: 50)';
+  const c=getFormDiscCalc();
+  if(sumEl){
+    if(!type){sumEl.style.display='none';sumEl.innerHTML=''}
+    else if(type==='exempt'||c.isExempt){
+      sumEl.style.display='';sumEl.className='disc-summary exempt';
+      sumEl.innerHTML=`<span>🎁 ${type==='exempt'?'إعفاء كامل من الاشتراك الشهري':esc(c.label)+' (١٠٠٪)'}</span><b>المطلوب شهرياً: ٠ ج.م</b>`;
+    }else{
+      sumEl.style.display='';sumEl.className='disc-summary';
+      const vTxt=mode==='percent'?`${toArDigits(c.val)}% (${c.discAmt.toLocaleString('ar-EG')} ج.م)`:`${c.discAmt.toLocaleString('ar-EG')} ج.م`;
+      sumEl.innerHTML=`<span>🏷️ ${esc(c.label)}: -${vTxt}${c.base?` من ${c.base.toLocaleString('ar-EG')} ج.م`:''}</span><b>الصافي شهرياً: ${c.net.toLocaleString('ar-EG')} ج.م</b>`;
+    }
+  }
+}
+function setFormDiscount(type,mode,val){
+  if($('#f-disc-type'))$('#f-disc-type').value=type||'';
+  if($('#f-disc-mode'))$('#f-disc-mode').value=mode||'amount';
+  if($('#f-disc-val'))$('#f-disc-val').value=(val!==undefined&&val!==null&&+val>0)?String(val):'';
+  updateFormDiscountUI();
+}
+$$('#f-disc-pills .disc-pill').forEach(b=>b.onclick=()=>{
+  if($('#f-disc-type'))$('#f-disc-type').value=b.dataset.dt;
+  updateFormDiscountUI();updateFormPayNowSummary(false);
+});
+$$('#f-disc-modes .disc-mode').forEach(b=>b.onclick=()=>{
+  if($('#f-disc-mode'))$('#f-disc-mode').value=b.dataset.dm;
+  updateFormDiscountUI();updateFormPayNowSummary(false);
+});
+if($('#f-disc-val'))$('#f-disc-val').addEventListener('input',()=>{updateFormDiscountUI();updateFormPayNowSummary(false)});
+if($('#f-fee'))$('#f-fee').addEventListener('input',()=>updateFormDiscountUI());
+
 function updateFormPayNowSummary(resetSel){
   const box=$('#f-pay-months-box'),grid=$('#fpm-grid'),ft=$('#fpm-ft');
   if(!box||!grid||!ft)return;
+  const dc=getFormDiscCalc();
+  if(dc.type==='exempt'||dc.isExempt){
+    box.style.display='none';
+    return;
+  }
+  box.style.display='';
   const isEdit=!!$('#f-id').value;
   const subKey=($('#f-id').value||'new')+'|'+($('#f-month').value||'');
   const months=getFormPayMonthsList();
@@ -6585,8 +6717,7 @@ function updateFormPayNowSummary(resetSel){
       if(dueItem)formSelectedPayMonths.add(dueItem.mk);
     }
   }
-  const stage=$('#f-stage').value,grade=+$('#f-grade').value;
-  const feeVal=+$('#f-fee').value||(stage&&grade?gradePrice(stage,grade):0)||0;
+  const feeVal=dc.net;
   const grps=getSelectedFormGroupIds().map(getGroup).filter(Boolean);
   const perMonth=feeVal*Math.max(1,grps.length);
   const dueCount=months.filter(x=>x.kind==='due'&&!x.alreadyPaid).length;
@@ -6829,7 +6960,7 @@ function renderStudents(){
       <span class="rp-av st-${esc(stCls)}">${av}</span>
       <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
         <b>${esc(s.name)}${s.notes?' <span title="'+esc(s.notes)+'">📝</span>':''}</b>
-        <small>#${toArDigits(s.code)}${newStudentBadge(s)}</small>
+        <small>#${toArDigits(s.code)}${newStudentBadge(s)}${studentDiscountBadgeHtml(s,true)?' '+studentDiscountBadgeHtml(s,true):''}</small>
       </button>
     </div></td>
     <td><span class="badge st-stg-${esc(stCls)}" style="white-space:nowrap">${esc(gradeLabel(s))}</span></td>
@@ -6851,7 +6982,7 @@ function renderStudents(){
             <span class="rp-av st-${esc(stCls)}">${av}</span>
             <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')">
               <b>${esc(s.name)}${s.notes?' 📝':''}</b>
-              <small>#${toArDigits(s.code)}${newStudentBadge(s)}</small>
+              <small>#${toArDigits(s.code)}${newStudentBadge(s)}${studentDiscountBadgeHtml(s,true)?' '+studentDiscountBadgeHtml(s,true):''}</small>
             </button>
           </div>
           <span class="badge st-stg-${esc(stCls)}" style="white-space:nowrap;font-size:11px">${esc(gradeLabel(s))}</span>
@@ -6976,6 +7107,7 @@ $('#f-cancel').onclick=hideStudentForm;
 function resetForm(){
   $('#st-form').reset();$('#f-id').value='';$('#f-fee').value='';
   formExtraAdvCount=1;_lastFormPaySubKey='';formSelectedPayMonths=new Set();
+  setFormDiscount('','amount','');
   const c=String(nextCodePreview());$('#f-code').value=c;$('#f-code-badge').textContent=c;
   setFormStage('','',[]);
   const d=new Date();$('#f-day').value=d.getDate();$('#f-month').value=d.getMonth()+1;
@@ -6990,7 +7122,8 @@ function editStudent(id){
   formExtraAdvCount=1;_lastFormPaySubKey='';formSelectedPayMonths=new Set();
   $('#f-wa').value=s.parentWa;$('#f-phone').value=s.phone||'';
   setFormStage(s.stage,s.grade,studentGroupIds(s));
-  $('#f-fee').value=studentFee(s)||'';
+  $('#f-fee').value=studentBaseFee(s)||'';
+  setFormDiscount(s.discountType||'',s.discountMode||'amount',s.discountVal||'');
   $('#f-day').value=s.subDay||'';$('#f-month').value=s.subMonth||'';$('#f-notes').value=s.notes||'';
   $('#form-title').textContent='تعديل بيانات الطالب';$('#f-submit').textContent='💾 حفظ التعديلات';
   updateCardPreview();if(typeof syncAllArSelects==='function')syncAllArSelects();closeModal();
@@ -7002,29 +7135,41 @@ $('#st-form').onsubmit=async e=>{
   if(!name)return toast('اكتب اسم الطالب');
   if(wa.replace(/\D/g,'').length<8)return toast('رقم واتساب ولي الأمر غير صحيح');
   const stage=$('#f-stage').value,grade=+$('#f-grade').value;
-  const feeVal=+$('#f-fee').value||gradePrice(stage,grade)||0;
+  const baseFeeVal=+$('#f-fee').value||gradePrice(stage,grade)||0;
+  const dc=getFormDiscCalc();
+  if((dc.type==='siblings'||dc.type==='special')&&dc.val<=0)return toast('أدخل قيمة الخصم أو اختر "بدون خصم"');
+  const netFeeVal=dc.net;
   const groupIds=getSelectedFormGroupIds();
   const groupId=groupIds[0]||'';
-  const data={name,parentWa:wa,phone,stage,grade,groupId,groupIds,subDay:+$('#f-day').value,subMonth:+$('#f-month').value,monthlyFee:feeVal,notes:$('#f-notes').value.trim()};
+  const data={
+    name,parentWa:wa,phone,stage,grade,groupId,groupIds,
+    subDay:+$('#f-day').value,subMonth:+$('#f-month').value,
+    monthlyFee:baseFeeVal,
+    discountType:dc.type||'',
+    discountMode:(dc.type==='siblings'||dc.type==='special')?(dc.mode||'amount'):'amount',
+    discountVal:(dc.type==='siblings'||dc.type==='special')?dc.val:0,
+    notes:$('#f-notes').value.trim()
+  };
   if(!data.stage||!data.grade)return toast('اختر المرحلة والصف الدراسي');
   const dup=DB.students.find(s=>s.id!==id&&norm(s.name)===norm(name)&&waNumber(s.parentWa)===waNumber(wa));
   if(dup&&!confirm('يوجد طالب بنفس الاسم ورقم ولي الأمر (كود '+dup.code+'). هل تريد الحفظ على أي حال؟'))return;
   let st,paidCount=0,advCount=0;
-  const chosenMonths=getFormPayMonthsList().filter(x=>!x.alreadyPaid&&formSelectedPayMonths.has(x.mk));
+  const chosenMonths=(dc.type==='exempt'||dc.isExempt)?[]:getFormPayMonthsList().filter(x=>!x.alreadyPaid&&formSelectedPayMonths.has(x.mk));
   const btn=$('#f-submit');btn.disabled=true;
   try{
     if(id){st=getStudent(id);Object.assign(st,data);Store.updateStudent(st)}
     else{st=await Store.addStudent(data)}
-    if(chosenMonths.length&&feeVal>0){
+    if(chosenMonths.length&&netFeeVal>0){
       const now=new Date(),date=ymd(now),day=DAYS[now.getDay()],tm=timeStr(now);
       const grps=studentGroups(st);
       chosenMonths.forEach((mObj,idx)=>{
-        const unitAmt=mObj.isHalf?Math.round(feeVal/2):feeVal;
+        const unitAmt=mObj.isHalf?Math.round(netFeeVal/2):netFeeVal;
         const finalAmt=grps.length?unitAmt*grps.length:unitAmt;
         const pid=payId(st.id,mObj.mk);
         const paidItems=grps.map(g=>({groupId:g.id,groupName:g.name,subject:g.subject||'',teacher:g.teacher||'',amount:unitAmt,date,day,time:tm}));
         const baseNote=mObj.kind==='adv'?'دفع شهر مقدم عند التسجيل':(mObj.kind==='due'?'سداد شهر مستحق عند التسجيل':'دفع تلقائي عند تسجيل الطالب');
-        const note=mObj.isHalf?(baseNote+' (نص شهر)'):baseNote;
+        const discTag=dc.type?` (${dc.label})`:'';
+        const note=(mObj.isHalf?(baseNote+' (نص شهر)'):baseNote)+discTag;
         const payRec={id:pid,studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,month:mObj.month,year:mObj.year,monthKey:mObj.mk,amount:finalAmt,date,day,time:tm,ts:now.getTime()+idx,notes:note,paidItems,paidGroupIds:paidItems.map(x=>x.groupId)};
         Store.putPayment(payRec);
         paidCount++;
@@ -7064,18 +7209,23 @@ function paidItemsSummary(p){
 function paymentStatusInfo(s,p,month,year){
   const grps=studentGroups(s);
   const m=month||(p&&p.month)||0,y=year||(p&&p.year)||0;
-  const isHalf=m?isHalfMonthForStudent(s,m,y):false;
-  const baseUnit=studentFee(s);
+  const disc=studentDiscountInfo(s);
+  const isExempt=isStudentExempt(s);
+  const isHalf=!isExempt&&m?isHalfMonthForStudent(s,m,y):false;
+  const baseUnit=disc.net;
   const unitFee=isHalf?Math.round(baseUnit/2):baseUnit;
   const fullTotal=grps.length>1?unitFee*grps.length:unitFee;
-  if(!p)return{grps,unitFee,fullTotal,isHalf,paidIds:new Set(),paidCount:0,isFull:false,isPartial:false,unpaidGroups:grps};
-  if(grps.length<=1)return{grps,unitFee,fullTotal,isHalf,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length||1,isFull:true,isPartial:false,unpaidGroups:[]};
+  if(!p){
+    if(isExempt)return{grps,unitFee:0,fullTotal:0,isHalf:false,isExempt:true,disc,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length||1,isFull:true,isPartial:false,unpaidGroups:[]};
+    return{grps,unitFee,fullTotal,isHalf,isExempt:false,disc,paidIds:new Set(),paidCount:0,isFull:false,isPartial:false,unpaidGroups:grps};
+  }
+  if(grps.length<=1)return{grps,unitFee,fullTotal,isHalf,isExempt,disc,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length||1,isFull:true,isPartial:false,unpaidGroups:[]};
   const items=paymentPaidItems(p);
-  if(!items.length)return{grps,unitFee,fullTotal,isHalf,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length,isFull:true,isPartial:false,unpaidGroups:[]};
+  if(!items.length)return{grps,unitFee,fullTotal,isHalf,isExempt,disc,paidIds:new Set(grps.map(g=>g.id)),paidCount:grps.length,isFull:true,isPartial:false,unpaidGroups:[]};
   const paidIds=new Set(items.map(x=>x.groupId));
   const paidCount=grps.filter(g=>paidIds.has(g.id)).length;
   const unpaidGroups=grps.filter(g=>!paidIds.has(g.id));
-  return{grps,unitFee,fullTotal,isHalf,paidIds,paidCount,isFull:unpaidGroups.length===0,isPartial:paidCount>0&&unpaidGroups.length>0,unpaidGroups};
+  return{grps,unitFee,fullTotal,isHalf,isExempt,disc,paidIds,paidCount,isFull:unpaidGroups.length===0,isPartial:paidCount>0&&unpaidGroups.length>0,unpaidGroups};
 }
 function payReceiptMsg(s,p){
   const sumTxt=paidItemsSummary(p);
@@ -7088,14 +7238,16 @@ function paymentViewData(){
   const pmap=new Map(DB.payments.filter(p=>p.monthKey===mk).map(p=>[p.studentId,p]));
   const allRows=sts.map(s=>({s,p:pmap.get(s.id)||null}));
   const paidRows=allRows.filter(x=>x.p);
-  const rows=status==='paid'?paidRows:(status==='unpaid'?allRows.filter(x=>!x.p||paymentStatusInfo(x.s,x.p).isPartial):allRows);
+  const unpaidRows=allRows.filter(x=>!isStudentExempt(x.s)&&(!x.p||paymentStatusInfo(x.s,x.p).isPartial));
+  const rows=status==='paid'?paidRows:(status==='unpaid'?unpaidRows:allRows);
   const sum=paidRows.reduce((acc,x)=>acc+(+x.p.amount||0),0);
-  return{mk,month:+$('#pay-month').value,year:+$('#pay-year').value,stage,grade,allRows,paidRows,rows,sum};
+  return{mk,month:+$('#pay-month').value,year:+$('#pay-year').value,stage,grade,allRows,paidRows,unpaidRows,rows,sum};
 }
 function renderPayments(){
   const d=paymentViewData();
-  const tot=d.allRows.length,paid=d.paidRows.length,unpaid=tot-paid;
-  const rate=tot?Math.round((paid/tot)*100):0;
+  const tot=d.allRows.length,paid=d.paidRows.length,unpaid=d.unpaidRows.length;
+  const billableTot=Math.max(paid,tot-d.allRows.filter(x=>!x.p&&isStudentExempt(x.s)).length);
+  const rate=billableTot?Math.round((paid/billableTot)*100):(tot?100:0);
   $('#pay-s-total').textContent=toArDigits(tot);
   $('#pay-s-paid').textContent=toArDigits(paid);
   $('#pay-s-unpaid').textContent=toArDigits(unpaid);
@@ -7112,17 +7264,20 @@ function renderPayments(){
       :'';
     const tchLine=paidSum||grpSum;
     const av=esc((s.name||'ط').trim()[0]||'ط');
-    const avCls=p?(info.isPartial?' part':''):' abs';
+    const avCls=p?(info.isPartial?' part':''):(info.isExempt?'':' abs');
     const stBadge=p
       ?(info.isPartial
         ?`<span class="badge warn">🟡 جزئي (${toArDigits(info.paidCount)}/${toArDigits(info.grps.length)})</span>`
         :`<span class="badge ok">✅ مدفوع${info.grps.length>1?' ('+toArDigits(info.grps.length)+'/'+toArDigits(info.grps.length)+')':''}</span>`)
-      :`<span class="badge err">⏳ لم يدفع</span>${info.grps.length>1?`<div class="small muted" style="margin-top:3px">${toArDigits(info.grps.length)} مدرسين</div>`:''}`;
+      :(info.isExempt
+        ?'<span class="badge ok">🎁 معفى بالكامل</span>'
+        :`<span class="badge err">⏳ لم يدفع</span>${info.grps.length>1?`<div class="small muted" style="margin-top:3px">${toArDigits(info.grps.length)} مدرسين</div>`:''}`);
     const halfBadge=info.isHalf?'<div style="margin-top:3px"><span class="badge warn" style="font-size:10.5px;padding:1px 7px">½ نص شهر</span></div>':'';
+    const discBadge=(!info.isExempt&&info.disc&&info.disc.type)?`<div style="margin-top:3px">${studentDiscountBadgeHtml(s)}</div>`:'';
     const amtCell=(p&&p.amount
       ?`<span class="pay-amt-pill">${Number(p.amount).toLocaleString('ar-EG')} ج.م</span>${info.isPartial&&info.fullTotal?`<div class="small muted" style="margin-top:3px">من ${info.fullTotal.toLocaleString('ar-EG')} ج.م</div>`:''}`
-      :(info.fullTotal?`<span class="pay-amt-exp">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'<span class="muted">—</span>'))+halfBadge;
-    return `<tr class="pay-row ${p?(info.isPartial?'is-part':'is-paid'):'is-unpaid'}">
+      :(info.isExempt?'<span class="badge ok">٠ ج.م (إعفاء)</span>':(info.fullTotal?`<span class="pay-amt-exp">${info.fullTotal.toLocaleString('ar-EG')} ج.م</span>`:'<span class="muted">—</span>')))+halfBadge+discBadge;
+    return `<tr class="pay-row ${p?(info.isPartial?'is-part':'is-paid'):(info.isExempt?'is-paid':'is-unpaid')}">
     <td class="pc-st"><div class="rp-st-cell">
       <span class="rp-av${avCls}">${av}</span>
       <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')" title="عرض ملف الطالب">
@@ -7140,7 +7295,9 @@ function renderPayments(){
     <td class="pc-acts"><div class="row pay-acts" style="flex-wrap:nowrap;gap:4px">
       ${p
         ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
-        :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`}
+        :(info.isExempt
+          ?`<span class="small muted">معفى من السداد</span>`
+          :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`)}
     </div></td></tr>`;
   };
   const isMob=window.matchMedia&&window.matchMedia('(max-width:640px)').matches;
@@ -7154,13 +7311,13 @@ function renderPayments(){
     const autoOpen=groups.length===1||!!String($('#pay-search').value||'').trim();
     bodyHtml=groups.map(g=>{
       const open=autoOpen||!!(_payOpenGrps&&_payOpenGrps.has(g.k));
-      const paidN=g.rows.filter(r=>r.p).length,unpaidN=g.rows.length-paidN;
+      const paidN=g.rows.filter(r=>r.p).length,exemptN=g.rows.filter(r=>!r.p&&isStudentExempt(r.s)).length,unpaidN=Math.max(0,g.rows.length-paidN-exemptN);
       const sum=g.rows.reduce((a,r)=>a+(r.p?+r.p.amount||0:0),0);
       const stg=STAGES[g.stage]?g.stage:'other';
       return `<tr class="pay-grp-hd st-${stg}${open?' open':''}" data-pgk="${esc(g.k)}"><td colspan="6">
         <button type="button" class="pay-grp-btn" onclick="togglePayGrp(this)" aria-expanded="${open}">
           <span class="pg-ic">🎓</span>
-          <span class="pg-txt"><b>${esc(g.label)}</b><small>${toArDigits(g.rows.length)} طالب • <i class="ok">✅ ${toArDigits(paidN)}</i>${unpaidN?` • <i class="err">⏳ ${toArDigits(unpaidN)}</i>`:''}</small></span>
+          <span class="pg-txt"><b>${esc(g.label)}</b><small>${toArDigits(g.rows.length)} طالب • <i class="ok">✅ ${toArDigits(paidN)}</i>${exemptN?` • <i class="ok">🎁 ${toArDigits(exemptN)}</i>`:''}${unpaidN?` • <i class="err">⏳ ${toArDigits(unpaidN)}</i>`:''}</small></span>
           ${sum?`<span class="pg-sum">${sum.toLocaleString('ar-EG')} ج.م</span>`:''}
           <span class="pg-chev">▾</span>
         </button>
@@ -7297,7 +7454,7 @@ function togglePayGrp(btn){
 function openPayBreakdownModal(mode){
   const d=paymentViewData();
   const isPaid=mode==='paid';
-  const list=isPaid?d.paidRows:d.allRows.filter(x=>!x.p||paymentStatusInfo(x.s,x.p).isPartial);
+  const list=isPaid?d.paidRows:d.unpaidRows;
   const monthLabel=`${MONTHS[(d.month||1)-1]} ${toArDigits(d.year||new Date().getFullYear())}`;
   const stageKeys=Object.keys(STAGES);
   const counts={all:list.length};
@@ -7432,7 +7589,7 @@ function openPayModal(studentId,opts){
   const ex=DB.payments.find(p=>p.id===pid);
   const info=paymentStatusInfo(s,ex,month,year);
   const grps=info.grps;
-  const unitFee=info.unitFee||+localStorage.getItem('centerSystem_lastAmt')||0;
+  const unitFee=info.isExempt?0:(info.unitFee||(!studentBaseFee(s)?+localStorage.getItem('centerSystem_lastAmt')||0:0));
   const multi=grps.length>1;
   const defDate=(ex&&!info.isPartial)?ex.date:today();
   const prevItems=ex?paymentPaidItems(ex):[];
@@ -7445,7 +7602,7 @@ function openPayModal(studentId,opts){
   );
   const initialAmt=multi
     ?(info.unpaidGroups.length?unitFee*initialSelected.size:(ex?ex.amount:unitFee*grps.length))
-    :(ex?ex.amount:(unitFee||''));
+    :(ex?ex.amount:(info.isExempt?0:(unitFee||'')));
 
   const multiPickerHtml=multi?`
     <div style="background:#f6fafb;border:1px solid #d5e6eb;border-radius:13px;padding:12px">
@@ -7491,12 +7648,17 @@ function openPayModal(studentId,opts){
         return `<button type="button" class="btn sm ${isCur?'ok':'sec'}" style="padding:5px 10px;font-size:12px" onclick="openPayModal('${s.id}',${nextOpts})">${isCur?'✓ ':''}${esc(MONTHS[u.month-1])} (${toArDigits(u.month)})${u.isHalf?' • ½':''}</button>`;
       }).join('')}</div>
     </div>`:'';
+  const dInfo=info.disc;
+  const discBannerHtml=dInfo&&dInfo.type?(dInfo.isExempt||dInfo.type==='exempt'
+    ?`<div class="disc-summary exempt" style="margin:0 0 12px"><span>🎁 هذا الطالب مسجّل له <b>إعفاء كامل</b> من الاشتراك الشهري</span><b>٠ ج.م</b></div>`
+    :`<div class="disc-summary" style="margin:0 0 12px"><span>${dInfo.type==='siblings'?'👨‍👩‍👧‍👦':'🏷️'} مطبّق تلقائياً: <b>${esc(dInfo.label)}</b> (-${esc(dInfo.valTxt)} من ${dInfo.base.toLocaleString('ar-EG')} ج.م)</span><b>الصافي: ${unitFee.toLocaleString('ar-EG')} ج.م</b></div>`):'';
 
   openModal(`<div class="mh"><h3>💵 ${ex?(info.isPartial?'استكمال دفع':'تعديل دفع'):'تسجيل دفع'} شهر ${MONTHS[month-1]} (${toArDigits(month)}) ${toArDigits(year)}${info.isHalf?' (نص شهر)':''}</h3><button class="x" onclick="closeModal()">✕</button></div>
   <div class="fsec" style="margin-bottom:12px">
-    <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${info.isHalf?'<span class="badge warn" style="margin-right:6px">½ نص شهر</span>':''}
+    <b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${info.isHalf?'<span class="badge warn" style="margin-right:6px">½ نص شهر</span>':''} ${studentDiscountBadgeHtml(s)}
     <div class="small muted">${esc(gradeLabel(s))} • بداية الاشتراك: ${esc(subLabel(s))}${multi?` • ${toArDigits(grps.length)} مدرسين (إجمالي ${info.isHalf?'نص الشهر':'الشهر'} ${toArDigits(info.fullTotal)} ج.م)`:(grps.length===1?` • المدرس: ${esc(grps[0].teacher||grps[0].name)}`:'')}</div>
   </div>
+  ${discBannerHtml}
   ${duePickerHtml}
   <form id="pay-form" style="display:grid;gap:12px" autocomplete="off">
     ${multiPickerHtml}
@@ -8153,6 +8315,20 @@ function showStudent(id,isNew){
       <span class="ti t-teal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
       <div class="tb"><span class="tl">آخر حضور</span><div class="tv" id="md-last">${st.last}</div></div>
     </div>
+    ${(()=>{const d=studentDiscountInfo(s);return `<div class="st-tile full">
+      <span class="ti ${d.isExempt||d.type==='exempt'?'t-green':'t-amber'}"><svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+      <div class="tb" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%">
+        <div>
+          <span class="tl">الاشتراك الشهري والخصم / الإعفاء</span>
+          <div class="tv" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px">
+            ${d.isExempt||d.type==='exempt'
+              ?'<span class="badge ok">🎁 إعفاء كامل (٠ ج.م / شهر)</span>'
+              :`<b>${d.net?d.net.toLocaleString('ar-EG')+' ج.م / شهر':'غير محدد'}</b>${d.type?` ${studentDiscountBadgeHtml(s)} <span class="small muted">(بدلاً من ${d.base.toLocaleString('ar-EG')} ج.م)</span>`:'<span class="small muted">(بدون خصم)</span>'}`}
+          </div>
+        </div>
+        <button type="button" class="btn sm sec" onclick="openStudentDiscountModal('${s.id}')">🏷️ ${d.type?'تعديل الخصم':'إضافة خصم / إعفاء'}</button>
+      </div>
+    </div>`})()}
     ${(()=>{const grps=studentGroups(s);if(!grps.length)return '';return `<div class="st-tile full">
       <span class="ti t-purple"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
       <div class="tb">
@@ -8211,6 +8387,80 @@ function showStudent(id,isNew){
   if(FB.on&&!isNew&&navigator.onLine){ // full history from server (beyond the live window)
     Store.queryAtt({studentId:id}).then(all=>{if(!$('#md-pres'))return;const r=attStatsHTML(all);$('#md-pres').textContent=r.p;$('#md-abs').textContent=r.ab;$('#md-last').innerHTML=r.last}).catch(()=>{});
   }
+}
+function openStudentDiscountModal(studentId){
+  const s=getStudent(studentId);if(!s)return;
+  let type=s.discountType||'',mode=s.discountMode||'amount',val=+s.discountVal||0;
+  let base=studentBaseFee(s);
+  openModal(`
+    <div class="mh">
+      <h3>🏷️ خصم خاص أو إعفاء — ${esc(s.name)}</h3>
+      <button class="x" onclick="showStudent('${s.id}')">✕</button>
+    </div>
+    <form id="md-disc-form" style="display:grid;gap:12px" autocomplete="off">
+      <div>
+        <label class="f">السعر الأساسي للشهر (قبل الخصم) — ج.م</label>
+        <input class="inp" id="md-base-fee" type="number" min="0" step="1" value="${base||''}" placeholder="يُؤخذ تلقائياً من سعر الصف (${gradePrice(s.stage,s.grade)||0} ج.م)" dir="ltr" style="text-align:right">
+      </div>
+      <div class="disc-box" style="margin-top:0">
+        <label class="f" style="margin:0">اختر نوع الخصم أو الإعفاء الشهري</label>
+        <div class="disc-pills" id="md-disc-pills">
+          <button type="button" class="disc-pill" data-dt="">بدون خصم</button>
+          <button type="button" class="disc-pill" data-dt="siblings">👨‍👩‍👧‍👦 خصم أخوة</button>
+          <button type="button" class="disc-pill" data-dt="special">🏷️ خصم خاص</button>
+          <button type="button" class="disc-pill" data-dt="exempt">🎁 إعفاء كامل</button>
+        </div>
+        <div class="disc-inputs" id="md-disc-inputs" style="display:none">
+          <input class="inp" id="md-disc-val" type="number" min="0" step="1" value="${val||''}" dir="ltr" style="text-align:right">
+          <div class="disc-modes" id="md-disc-modes">
+            <button type="button" class="disc-mode" data-dm="amount">ج.م</button>
+            <button type="button" class="disc-mode" data-dm="percent">%</button>
+          </div>
+        </div>
+        <div class="disc-summary" id="md-disc-sum" style="display:none"></div>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <button class="btn lg ok" type="submit" style="flex:1">💾 حفظ الخصم وتحديث المستحقات</button>
+        <button class="btn lg sec" type="button" onclick="showStudent('${s.id}')">رجوع</button>
+      </div>
+    </form>
+  `);
+  function syncUI(){
+    base=+$('#md-base-fee').value||gradePrice(s.stage,s.grade)||0;
+    val=+$('#md-disc-val').value||0;
+    $$('#md-disc-pills .disc-pill').forEach(b=>b.classList.toggle('active',b.dataset.dt===type));
+    $$('#md-disc-modes .disc-mode').forEach(b=>b.classList.toggle('active',b.dataset.dm===mode));
+    $('#md-disc-inputs').style.display=(type==='siblings'||type==='special')?'':'none';
+    $('#md-disc-val').placeholder=mode==='percent'?'نسبة الخصم % (مثال: 25)':'قيمة الخصم بالجنيه (مثال: 50)';
+    const c=calcDiscountedFee(base,type,mode,val),sumEl=$('#md-disc-sum');
+    if(!type){sumEl.style.display='none'}
+    else if(type==='exempt'||c.isExempt){
+      sumEl.style.display='';sumEl.className='disc-summary exempt';
+      sumEl.innerHTML=`<span>🎁 ${type==='exempt'?'إعفاء كامل من الاشتراك الشهري':discountTypeLabel(type)+' (١٠٠٪)'}</span><b>المطلوب شهرياً: ٠ ج.م</b>`;
+    }else{
+      sumEl.style.display='';sumEl.className='disc-summary';
+      const vTxt=mode==='percent'?`${toArDigits(val)}% (${c.discAmt.toLocaleString('ar-EG')} ج.م)`:`${c.discAmt.toLocaleString('ar-EG')} ج.م`;
+      sumEl.innerHTML=`<span>🏷️ ${esc(discountTypeLabel(type))}: -${vTxt}${c.base?` من ${c.base.toLocaleString('ar-EG')} ج.م`:''}</span><b>الصافي شهرياً: ${c.net.toLocaleString('ar-EG')} ج.م</b>`;
+    }
+  }
+  $$('#md-disc-pills .disc-pill').forEach(b=>b.onclick=()=>{type=b.dataset.dt;syncUI()});
+  $$('#md-disc-modes .disc-mode').forEach(b=>b.onclick=()=>{mode=b.dataset.dm;syncUI()});
+  $('#md-base-fee').oninput=syncUI;$('#md-disc-val').oninput=syncUI;
+  syncUI();
+  $('#md-disc-form').onsubmit=e=>{
+    e.preventDefault();
+    base=+$('#md-base-fee').value||gradePrice(s.stage,s.grade)||0;
+    val=+$('#md-disc-val').value||0;
+    if((type==='siblings'||type==='special')&&val<=0)return toast('أدخل قيمة الخصم أو اختر "بدون خصم"');
+    s.monthlyFee=base;
+    s.discountType=type||'';
+    s.discountMode=(type==='siblings'||type==='special')?mode:'amount';
+    s.discountVal=(type==='siblings'||type==='special')?val:0;
+    Store.updateStudent(s);
+    render();
+    toast(type?`✅ تم تطبيق (${discountTypeLabel(type)}) تلقائياً على الطالب`:'✅ تم إلغاء الخصم والعودة للسعر الأساسي');
+    showStudent(s.id);
+  };
 }
 function studentLog(id){const s=getStudent(id);closeModal();go('reports');$('#rp-from').value='';$('#rp-to').value='';$('#rp-status').value='';$('#rp-search').value=s.code;renderReports()}
 
@@ -9130,6 +9380,27 @@ function qsProcessStudent(st,method){
     if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===date&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
     return true;
   }
+  if(isStudentExempt(st)){
+    beep(true);
+    let attAdded=false;
+    if($('#qs-also-att')&&$('#qs-also-att').checked&&!DB.attendance.find(a=>a.studentId===st.id&&a.date===date&&a.status==='present')){
+      const attRec={id:attId(st.id,date),studentId:st.id,code:st.code,name:st.name,stage:st.stage,grade:st.grade,date,day:DAYS[now.getDay()],time:tm,ts:now.getTime(),method,status:'present'};
+      Store.putAtt([attRec]);attAdded=true;
+    }
+    showQsResult('ok',`<div class="res-top">
+      <div class="ri">🎁</div>
+      <div class="res-info">
+        <div class="res-head"><span class="res-name">${esc(st.name)}</span><span class="res-code">${esc(st.code)}</span><span class="res-status">إعفاء كامل</span></div>
+        <div class="res-grade">🎓 ${esc(gradeLabel(st))}</div>
+        <div class="res-pills">
+          <span class="res-pill" style="background:#ecfdf5;border-color:#a7f3d0;color:#047857">🎁 <b>هذا الطالب معفى بالكامل من الاشتراك الشهري</b></span>
+          ${attAdded?'<span class="res-pill att">✅ + تم تسجيل الحضور</span>':''}
+        </div>
+      </div>
+    </div>`);
+    renderQsLog();
+    return true;
+  }
   const unpaidDue=studentUnpaidDueMonths(st,now);
   if(unpaidDue.length){
     const target=unpaidDue[0];
@@ -9232,9 +9503,13 @@ function renderQsSugg(){
   box.innerHTML=list.length?list.map(s=>{
     if(qsMode==='pay'){
       const stBadge=studentPayBadgeHtml(s);
+      const discB=studentDiscountBadgeHtml(s,true);
+      if(isStudentExempt(s)){
+        return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><span class="badge ok">🎁 إعفاء كامل</span></div>`;
+      }
       const uDue=studentUnpaidDueMonths(s);
       const btnLbl=uDue.length?`💵 دفع شهر ${esc(MONTHS[uDue[0].month-1])} (${toArDigits(uDue[0].month)})`:'💵 دفع الشهر';
-      return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">${btnLbl}</button></div>`;
+      return `<div class="it"><div><b>${esc(s.name)}</b> <span class="code small">${esc(s.code)}</span> ${stBadge} ${discB}<div class="small muted">${esc(gradeLabel(s))}</div></div><button class="btn sm ok" onclick="pickQsSugg('${s.id}')">${btnLbl}</button></div>`;
     }
     const done=!!DB.attendance.find(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
     const attBadge=done?'<span class="badge ok">✅ حاضر اليوم</span>':'';
@@ -9931,6 +10206,7 @@ window.addEventListener('storage',e=>{if(e.key===LS_KEY&&!FB.on){DB=loadDB();che
 
 /* ============ Print Reports (تقرير طالب + تقرير مدرس) ============ */
 function studentDuesForYear(s,year){
+  if(isStudentExempt(s))return [];
   const due=dueBillingMonth(),curY=due.year,curM=due.month;
   if(year>curY)return [];
   const startM=(year===curY&&s.subMonth&&s.subMonth<=curM)?+s.subMonth:1;
@@ -10582,6 +10858,7 @@ function buildAutoTiers(teacherName,month,year,mode){
   const useAll=mode==='all';
   if(useAll){
     td.rows.forEach(r=>{
+      if(isStudentExempt(r.s))return;
       const gk=(r.s.stage||'')+'_'+r.s.grade;
       const unitPrice=studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0;
       const gCount=Math.max(1,r.groups.length);
@@ -10592,7 +10869,7 @@ function buildAutoTiers(teacherName,month,year,mode){
   }else{
     td.rows.filter(r=>r.isPaid).forEach(r=>{
       const gk=(r.s.stage||'')+'_'+r.s.grade;
-      const price=r.paidForTeacher||studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0;
+      const price=r.paidForTeacher||(isStudentExempt(r.s)?0:(studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0));
       const k=gk+'_'+price;
       if(!byKey.has(k))byKey.set(k,{gradeKey:gk,count:0,price});
       byKey.get(k).count++;
@@ -10646,7 +10923,7 @@ function renderTeacherAcc(){
     const net=Math.max(0,Math.round((gross-centerCut-extraDed)*100)/100);
     sumGross+=gross;sumCenter+=centerCut;sumNet+=net;
     const safeT=esc(tName).replace(/'/g,"\\'");
-    const expectedTotal=td.rows.reduce((sum,r)=>sum+((studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0)*Math.max(1,r.groups.length)),0);
+    const expectedTotal=td.rows.reduce((sum,r)=>sum+((isStudentExempt(r.s)?0:(studentFee(r.s)||gradePrice(r.s.stage,r.s.grade)||0))*Math.max(1,r.groups.length)),0);
 
     const groupsHtml=td.tGroups.length?`<div class="ta-grps">
       <div class="ta-grps-hd">
@@ -10657,7 +10934,7 @@ function renderTeacherAcc(){
         const gRows=td.rows.filter(r=>r.groups.some(x=>x.id===g.id));
         let gPaidCnt=0,gCollected=0,gExpected=0;
         const chipsData=gRows.map(r=>{
-          const fee=studentFee(r.s)||gradePrice(g.stage,g.grade)||0;
+          const fee=isStudentExempt(r.s)?0:(studentFee(r.s)||gradePrice(g.stage,g.grade)||0);
           gExpected+=fee;
           const items=paymentPaidItems(r.p);
           let gIsPaid=false,gPaidAmt=0;
