@@ -1232,6 +1232,33 @@ html.dark .disc-summary.exempt{background:rgba(22,163,74,.15);border-color:rgba(
 @media (max-width:640px){
   .disc-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.gate-roles{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(13,116,130,.07);border:1px solid rgba(13,116,130,.18);border-radius:12px;padding:4px;margin-bottom:4px}
+.gate-role-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#476273;font-family:var(--font-sans);font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s}
+.gate-role-btn.active{background:#fff;color:#085763;border-color:#bfe0e6;box-shadow:0 2px 8px rgba(8,87,99,.12)}
+html.dark .gate-roles{background:rgba(255,255,255,.05);border-color:#263f52}
+html.dark .gate-role-btn{color:#9ab4c4}
+html.dark .gate-role-btn.active{background:#182c3b;color:#5eead4;border-color:#2d4d63}
+.role-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:#fffbeb;color:#b45309;border:1px solid #fde68a;white-space:nowrap}
+.role-pill.is-user{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+html.dark .role-pill{background:rgba(217,119,6,.16);color:#fcd34d;border-color:rgba(251,191,36,.32)}
+html.dark .role-pill.is-user{background:rgba(37,99,235,.18);color:#93c5fd;border-color:rgba(147,197,253,.3)}
+html.role-user [data-v="groups"],
+html.role-user [data-v="tacc"],
+html.role-user [data-v="settings"],
+html.role-user [data-v="prices"],
+html.role-user [data-go="groups"],
+html.role-user [data-go="tacc"],
+html.role-user [data-go="settings"],
+html.role-user [data-go="prices"],
+html.role-user .admin-only,
+html.role-user .rp-del,
+html.role-user .pg-sum{display:none!important}
+html.role-user #v-payments .rp-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.role-user #v-printrep>.grid.g2{grid-template-columns:1fr;max-width:700px}
+@media (max-width:640px){
+  html.role-user #v-payments .rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.role-user #v-payments .rp-kpis .ta-kpi:nth-child(3){grid-column:1/-1}
+}
 .ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .ta-card{background:#fff;border:1px solid var(--bd);border-top:4px solid #b45309;border-radius:18px;padding:17px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(15,35,50,.05);transition:transform .16s ease,box-shadow .16s ease}
 .ta-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,35,50,.09)}
@@ -1861,14 +1888,17 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
       طباعة تقرير
     </button>
 
-    <div class="nav-sec">النظام والإعدادات</div>
+    <div class="nav-sec admin-only">النظام والإعدادات</div>
     <button class="nav-btn" data-v="settings">
-      <span class="ni t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span class="ni t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
       الإعدادات والنسخ
     </button>
 
     <div class="foot">
-      <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;margin-bottom:6px">
+        <span class="sync"><i></i><span class="sync-t">وضع محلي</span></span>
+        <span class="role-pill" id="side-role-pill">👑 مدير</span>
+      </div>
       <button class="lock-btn" id="side-lock">
         <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         قفل البرنامج
@@ -1902,6 +1932,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
         <div class="gsearch-dd" id="top-search-dd"></div>
       </div>
       <div class="dhead-pills">
+        <span class="role-pill" id="head-role-pill">👑 مدير</span>
         <span class="today-pill" id="clock"></span>
         <button type="button" class="hd-ic-btn theme-btn" id="theme-toggle" title="الوضع الليلي" aria-label="تبديل الوضع الليلي">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1984,7 +2015,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
           </button>
           <button class="qcard" data-go="payments">
             <span class="qic t-green"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
-            <div><b>المدفوعات والاشتراكات</b><small>تسجيل الدفع الشهري وطباعة الكشوف</small></div>
+            <div><b>المدفوعات والاشتراكات</b><small id="dash-pay-sub">تسجيل الدفع الشهري وطباعة الكشوف</small></div>
           </button>
           <button class="qcard" data-go="students">
             <span class="qic t-blue"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
@@ -2000,7 +2031,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
           </button>
           <button class="qcard" data-go="printrep">
             <span class="qic t-teal"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-            <div><b>طباعة تقرير</b><small>تقرير طالب شامل • تقرير مدرس شهري</small></div>
+            <div><b>طباعة تقرير</b><small id="dash-pr-sub">تقرير طالب شامل • تقرير مدرس شهري</small></div>
           </button>
           <button class="qcard" data-go="reports">
             <span class="qic t-amber"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
@@ -2282,7 +2313,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
               <p>متابعة تحصيل اشتراكات الطلاب شهرياً وإصدار الإيصالات وإرسالها عبر واتساب</p>
             </div>
           </div>
-          <div class="row" style="gap:8px">
+          <div class="row admin-only" id="pay-top-acts" style="gap:8px">
             <button class="btn sec" id="pay-print" type="button">🖨️ طباعة كشف الدافعين</button>
             <button class="btn sec" id="pay-print-coll" type="button">🧾 طباعة إجمالي المحصّل بالتاريخ</button>
             <button class="btn ok" id="pay-export" type="button">⬇️ تصدير Excel</button>
@@ -2306,7 +2337,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             <div class="tk-ic t-rose"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
             <div class="tk-b"><span class="tk-lbl">لم يدفعوا بعد</span><b class="tk-val" id="pay-s-unpaid">٠</b></div>
           </div>
-          <div class="ta-kpi" style="border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)">
+          <div class="ta-kpi admin-only" id="pay-kpi-sum" style="border-top-color:#d97706;background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)">
             <div class="tk-ic t-amber"><svg viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></div>
             <div class="tk-b"><span class="tk-lbl">إجمالي المحصّل</span><b class="tk-val" style="color:#b45309"><span id="pay-s-sum">٠</span> <span style="font-size:13px;font-weight:700">ج.م</span></b></div>
           </div>
@@ -2753,7 +2784,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
           </div>
 
           <!-- Teacher Report Card -->
-          <div class="pr-card t-tch">
+          <div class="pr-card t-tch admin-only">
             <div class="pr-hd">
               <div class="pr-ic tc">👨‍🏫</div>
               <div>
@@ -2813,14 +2844,38 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             <div class="row"><input class="inp code" id="set-next" type="number" style="flex:1"><button class="btn sec" id="set-next-save">تعديل</button></div>
           </div>
           <div class="card">
-            <h3>🔑 كلمة مرور الدخول</h3>
+            <h3>🔑 كلمات المرور وصلاحيات الدخول</h3>
+            <div style="padding:8px 11px;border-radius:10px;background:rgba(180,83,9,.08);border:1px solid rgba(180,83,9,.2);margin-bottom:10px;font-size:12.5px;font-weight:800;color:#b45309;display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>👑 كلمة مرور المدير (كامل الصلاحيات)</span>
+            </div>
             <form id="pw-form" style="display:grid;gap:10px" autocomplete="off">
-              <div><label class="f">كلمة المرور الحالية</label><div class="pw-wrap"><input class="inp" id="pw-old" type="password" dir="ltr" required placeholder="•••••"><button type="button" class="gpass-eye" data-eye="pw-old" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-              <div><label class="f">كلمة المرور الجديدة</label><div class="pw-wrap"><input class="inp" id="pw-new" type="password" dir="ltr" required placeholder="أدخل كلمة المرور الجديدة"><button type="button" class="gpass-eye" data-eye="pw-new" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-              <div><label class="f">تأكيد كلمة المرور الجديدة</label><div class="pw-wrap"><input class="inp" id="pw-conf" type="password" dir="ltr" required placeholder="أعد كتابة كلمة المرور"><button type="button" class="gpass-eye" data-eye="pw-conf" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+              <div><label class="f">كلمة مرور المدير الحالية</label><div class="pw-wrap"><input class="inp" id="pw-old" type="password" dir="ltr" required placeholder="•••••"><button type="button" class="gpass-eye" data-eye="pw-old" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+              <div><label class="f">كلمة مرور المدير الجديدة</label><div class="pw-wrap"><input class="inp" id="pw-new" type="password" dir="ltr" required placeholder="أدخل كلمة المرور الجديدة"><button type="button" class="gpass-eye" data-eye="pw-new" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+              <div><label class="f">تأكيد كلمة مرور المدير الجديدة</label><div class="pw-wrap"><input class="inp" id="pw-conf" type="password" dir="ltr" required placeholder="أعد كتابة كلمة المرور"><button type="button" class="gpass-eye" data-eye="pw-conf" title="إظهار / إخفاء كلمة المرور" aria-label="إظهار / إخفاء كلمة المرور"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
               <div class="row">
-                <button class="btn ok" type="submit">💾 تغيير كلمة المرور</button>
+                <button class="btn ok" type="submit">💾 تغيير كلمة مرور المدير</button>
                 <button class="btn sec" type="button" id="set-lock">🔒 قفل البرنامج الآن</button>
+              </div>
+            </form>
+
+            <div style="border-top:1px dashed var(--bd);margin:16px 0 12px"></div>
+
+            <div style="padding:8px 11px;border-radius:10px;background:rgba(29,78,216,.08);border:1px solid rgba(29,78,216,.2);margin-bottom:8px;font-size:12.5px;font-weight:800;color:#1d4ed8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <span>👤 الرقم السري للمستخدم (الحضور والمسح وتحصيل الشهر)</span>
+              <span class="badge" style="font-size:10.5px">صلاحية محدودة</span>
+            </div>
+            <p class="small muted" style="margin-bottom:10px;line-height:1.55">يفتح للمستخدم: الرئيسية، الطلاب وإضافة طالب، المسح السريع، الحضور والغياب، المدفوعات (بدون إجمالي المحصّل وبدون أيقونات الطباعة)، وطباعة تقرير طالب — ويخفي المجاميع وحساب المدرسين والإعدادات وحذف البيانات.</p>
+            <form id="upw-form" style="display:grid;gap:10px" autocomplete="off">
+              <div>
+                <label class="f">الرقم السري للمستخدم</label>
+                <div class="pw-wrap">
+                  <input class="inp" id="upw-val" type="password" dir="ltr" required placeholder="12345">
+                  <button type="button" class="gpass-eye" data-eye="upw-val" title="إظهار / إخفاء الرقم السري" aria-label="إظهار / إخفاء الرقم السري"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                </div>
+              </div>
+              <div id="pw-same-note" class="small" style="display:none;padding:7px 10px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a;color:#92400e">💡 تنبيه: كلمة مرور المدير مطابقة حالياً للرقم السري للمستخدم — يُفضّل تغيير كلمة مرور المدير لرقم مختلف لمزيد من الأمان.</div>
+              <div class="row">
+                <button class="btn" type="submit">💾 حفظ الرقم السري للمستخدم</button>
               </div>
             </form>
           </div>
@@ -2925,7 +2980,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
         </button>
         <button class="mm-tile" data-v="printrep">
           <span class="mm-ic t-teal"><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-          <span class="mm-txt"><b>طباعة تقرير</b><small>طالب / مدرس PDF</small></span>
+          <span class="mm-txt"><b>طباعة تقرير</b><small id="mm-pr-sub">طالب / مدرس PDF</small></span>
         </button>
         <button class="mm-tile" data-v="settings">
           <span class="mm-ic t-rose"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
@@ -2964,9 +3019,13 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
     <div id="gate-loading"><div class="spin"></div><p class="muted" id="gate-msg">جاري التحميل...</p>
       <div id="gate-retry" style="display:none;margin-top:10px" class="row"><button class="btn" style="flex:1" onclick="location.reload()">🔄 إعادة المحاولة</button><button class="btn sec" style="flex:1" onclick="fbRemoveConfig()">إلغاء الربط</button></div></div>
     <form id="gate-login" style="display:none" autocomplete="off">
-      <p class="muted small" style="text-align:center">أدخل كلمة المرور للمتابعة إلى لوحة التحكم</p>
+      <div class="gate-roles" id="gate-roles">
+        <button type="button" class="gate-role-btn active" data-lrole="admin">👑 دخول مدير</button>
+        <button type="button" class="gate-role-btn" data-lrole="user">👤 دخول مستخدم</button>
+      </div>
+      <p class="muted small" id="lg-hint" style="text-align:center">أدخل كلمة مرور المدير للمتابعة بكامل الصلاحيات</p>
       <div>
-        <label class="f">كلمة المرور</label>
+        <label class="f" id="lg-pass-lbl">كلمة مرور المدير</label>
         <div class="gpass-w">
           <span class="gpi"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <input class="inp" id="lg-pass" type="password" dir="ltr" required placeholder="•••••">
@@ -5304,12 +5363,14 @@ const LS_KEY='centerSystem_v1';
 const LS_CFG='centerSystem_fbcfg';
 const LS_BACKUP='centerSystem_lastBackup';
 const LS_AUTH='centerSystem_auth';
+const LS_ROLE='centerSystem_role';
+const USER_BLOCKED_VIEWS=['groups','tacc','settings','prices'];
 const QR_PREFIX='CS:';
 const FB_VER='10.14.1';
 const ATT_WINDOW=60; // days of attendance kept live-synced from Firebase
 
 /* ============ Local storage ============ */
-function defaultDB(){return{students:[],attendance:[],payments:[],settings:{centerName:'إدارة سنتر السنتر',centerLogo:'',password:'12345',nextCode:1001}}}
+function defaultDB(){return{students:[],attendance:[],payments:[],settings:{centerName:'إدارة سنتر السنتر',centerLogo:'',password:'12345',userPassword:'12345',nextCode:1001}}}
 function loadDB(){try{const d=JSON.parse(localStorage.getItem(LS_KEY));if(d&&Array.isArray(d.students)){d.settings=Object.assign(defaultDB().settings,d.settings||{});d.attendance=d.attendance||[];d.payments=d.payments||[];return d}}catch(e){}return defaultDB()}
 let DB=defaultDB();
 function save(){if(FB.on)return;try{localStorage.setItem(LS_KEY,JSON.stringify(DB))}catch(e){alert('تعذر حفظ البيانات! قد تكون مساحة التخزين ممتلئة.')}}
@@ -5437,6 +5498,7 @@ function getStudent(id){return DB.students.find(s=>s.id===id)}
 function centerName(){return DB.settings.centerName||'إدارة سنتر السنتر'}
 function centerLogo(){return DB.settings.centerLogo||'logo.png'}
 function currentPass(){return String(DB.settings.password||'12345')}
+function currentUserPass(){return String(DB.settings.userPassword||'12345')}
 function attId(studentId,date){return studentId+'_'+date}
 function sName(a){const s=getStudent(a.studentId);return s?s.name:a.name}
 function chunk(arr,n){const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o}
@@ -5505,27 +5567,71 @@ function applyBrand(force){
   applyDynamicAppIcons(name,DB.settings.centerLogo||'');
 }
 
-/* ============ Password Gate ============ */
-function isUnlocked(){
-  const p=currentPass();
-  return sessionStorage.getItem(LS_AUTH)===p||localStorage.getItem(LS_AUTH)===p;
+/* ============ Password Gate & Role Permissions ============ */
+function resolveAuthRole(){
+  let tok=null,role=null;
+  try{
+    tok=sessionStorage.getItem(LS_AUTH);
+    role=sessionStorage.getItem(LS_ROLE);
+    if(tok===null){tok=localStorage.getItem(LS_AUTH);role=localStorage.getItem(LS_ROLE)}
+  }catch(e){return null}
+  if(!tok)return null;
+  const ap=currentPass(),up=currentUserPass();
+  if(role==='user')return tok===up?'user':null;
+  if(role==='admin')return tok===ap?'admin':null;
+  // Legacy sessions before LS_ROLE existed
+  if(tok===ap)return 'admin';
+  if(tok===up)return 'user';
+  return null;
 }
-function setAuthToken(pass,remember){
-  sessionStorage.setItem(LS_AUTH,pass);
-  if(remember)localStorage.setItem(LS_AUTH,pass);
-  else localStorage.removeItem(LS_AUTH);
+function isUnlocked(){return resolveAuthRole()!==null}
+function isAdminRole(){return resolveAuthRole()==='admin'}
+function isUserRole(){return resolveAuthRole()==='user'}
+function setAuthToken(pass,remember,role='admin'){
+  try{
+    sessionStorage.setItem(LS_AUTH,pass);
+    sessionStorage.setItem(LS_ROLE,role);
+    if(remember){
+      localStorage.setItem(LS_AUTH,pass);
+      localStorage.setItem(LS_ROLE,role);
+    }else{
+      localStorage.removeItem(LS_AUTH);
+      localStorage.removeItem(LS_ROLE);
+    }
+  }catch(e){}
+}
+function applyRolePermissions(){
+  const u=isUserRole();
+  document.documentElement.classList.toggle('role-user',u);
+  ['head-role-pill','side-role-pill'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.textContent=u?'👤 مستخدم':'👑 مدير';
+    el.classList.toggle('is-user',u);
+  });
+  if($('#dash-pay-sub'))$('#dash-pay-sub').textContent=u?'تسجيل وتحصيل اشتراكات الطلاب شهرياً وإصدار الإيصالات':'تسجيل الدفع الشهري وطباعة الكشوف';
+  if($('#dash-pr-sub'))$('#dash-pr-sub').textContent=u?'تقرير طالب شامل PDF وواتساب':'تقرير طالب شامل • تقرير مدرس شهري';
+  if($('#mm-pr-sub'))$('#mm-pr-sub').textContent=u?'تقرير طالب PDF':'طالب / مدرس PDF';
+  if(u&&typeof currentView==='string'&&USER_BLOCKED_VIEWS.includes(currentView)){
+    currentView='dash';
+    try{localStorage.setItem(LS_VIEW,'dash')}catch(e){}
+    if(typeof applyViewUI==='function')applyViewUI('dash');
+  }
 }
 function lockApp(){
   stopCam();
-  sessionStorage.removeItem(LS_AUTH);
-  localStorage.removeItem(LS_AUTH);
+  try{
+    sessionStorage.removeItem(LS_AUTH);sessionStorage.removeItem(LS_ROLE);
+    localStorage.removeItem(LS_AUTH);localStorage.removeItem(LS_ROLE);
+  }catch(e){}
+  document.documentElement.classList.remove('role-user');
   $('#lg-pass').value='';$('#lg-err').textContent='';
   applyBrand();
   gate('login');
 }
 function checkGate(){
   applyBrand();
-  if(isUnlocked()){gate('hide');render()}
+  if(isUnlocked()){applyRolePermissions();gate('hide');render()}
   else{gate('login')}
 }
 
@@ -5619,8 +5725,8 @@ function startListeners(){
     const first=!FB.got[k];
     FB.got[k]=true;
     if(first||changed)saveMirror();
-    if(k==='c'&&(first||changed)){applyBrand();if(FB.ready&&!isUnlocked())gate('login')}
-    if(FB.got.s&&FB.got.a&&FB.got.p&&FB.got.c&&!FB.ready){FB.ready=true;if(isUnlocked())queueRender();else checkGate();renderSync();return}
+    if(k==='c'&&(first||changed)){applyBrand();if(FB.ready){if(!isUnlocked())gate('login');else applyRolePermissions()}}
+    if(FB.got.s&&FB.got.a&&FB.got.p&&FB.got.c&&!FB.ready){FB.ready=true;if(isUnlocked()){applyRolePermissions();queueRender()}else checkGate();renderSync();return}
     if(first||changed)queueRender();
     renderSync();
   };
@@ -6017,6 +6123,11 @@ try{
 }catch(e){}
 function go(v,fromPop){
   if(v==='add'){go('students',fromPop);showStudentForm(false);return}
+  if(isUserRole()&&USER_BLOCKED_VIEWS.includes(v)){
+    toast('⛔ هذا القسم متاح للمدير فقط');
+    if(USER_BLOCKED_VIEWS.includes(currentView))go('dash',fromPop);
+    return;
+  }
   currentView=v;
   try{localStorage.setItem(LS_VIEW,v)}catch(e){}
   if(!fromPop){
@@ -6424,6 +6535,7 @@ function openGroupModal(id){
   };
 }
 function delGroup(id){
+  if(isUserRole())return toast('⛔ حذف البيانات متاح للمدير فقط');
   const g=getGroup(id);if(!g)return;
   const cnt=DB.students.filter(s=>studentGroupIds(s).includes(id)).length;
   const msg=cnt?`حذف المجموعة "${g.name}"؟\n(يوجد ${cnt} طالب مرتبط بها — سيتم إزالتها من ملفاتهم فقط)`:`حذف المجموعة "${g.name}" نهائياً؟`;
@@ -6510,6 +6622,7 @@ if($('#st-group'))$('#st-group').onchange=renderStudents;
 
 function render(){
   applyBrand();
+  applyRolePermissions();
   fillTeacherFilter();
   if(typeof syncAllArDates==='function')syncAllArDates();
   if(typeof syncAllArSelects==='function')syncAllArSelects();
@@ -6845,7 +6958,9 @@ function renderDash(){
   if(sumBadge){
     if(payRec.length){
       sumBadge.style.display='';
-      sumBadge.innerHTML=`<span>💰 إجمالي المحصّل اليوم (${arN(payRec.length)} دفعة)</span><b>${paySum.toLocaleString('ar-EG')} ج.م</b>`;
+      sumBadge.innerHTML=isUserRole()
+        ?`<span>💳 عمليات الدفع المسجّلة اليوم</span><b>${arN(payRec.length)} دفعة</b>`
+        :`<span>💰 إجمالي المحصّل اليوم (${arN(payRec.length)} دفعة)</span><b>${paySum.toLocaleString('ar-EG')} ج.م</b>`;
     }else{sumBadge.style.display='none'}
   }
   if($('#dash-recent-pay')){
@@ -7187,6 +7302,7 @@ $('#st-form').onsubmit=async e=>{
   showStudent(st.id,!id);
 };
 async function delStudent(id){
+  if(isUserRole())return toast('⛔ حذف البيانات متاح للمدير فقط');
   const s=getStudent(id);if(!s)return;
   if(!confirm('حذف الطالب "'+s.name+'" نهائياً؟'))return;
   const withAtt=confirm('هل تريد حذف سجل حضوره أيضاً؟\n(موافق = حذف السجل، إلغاء = الاحتفاظ بالسجل)');
@@ -7294,7 +7410,7 @@ function renderPayments(){
     <td class="pc-amt" data-lbl="المبلغ">${amtCell}</td>
     <td class="pc-acts"><div class="row pay-acts" style="flex-wrap:nowrap;gap:4px">
       ${p
-        ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
+        ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec admin-only" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
         :(info.isExempt
           ?`<span class="small muted">معفى من السداد</span>`
           :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`)}
@@ -7318,7 +7434,7 @@ function renderPayments(){
         <button type="button" class="pay-grp-btn" onclick="togglePayGrp(this)" aria-expanded="${open}">
           <span class="pg-ic">🎓</span>
           <span class="pg-txt"><b>${esc(g.label)}</b><small>${toArDigits(g.rows.length)} طالب • <i class="ok">✅ ${toArDigits(paidN)}</i>${exemptN?` • <i class="ok">🎁 ${toArDigits(exemptN)}</i>`:''}${unpaidN?` • <i class="err">⏳ ${toArDigits(unpaidN)}</i>`:''}</small></span>
-          ${sum?`<span class="pg-sum">${sum.toLocaleString('ar-EG')} ج.م</span>`:''}
+          ${!isUserRole()&&sum?`<span class="pg-sum">${sum.toLocaleString('ar-EG')} ج.م</span>`:''}
           <span class="pg-chev">▾</span>
         </button>
       </td></tr>`+g.rows.map(r=>payRowHtml(r).replace('<tr class="pay-row',`<tr data-pgk="${esc(g.k)}" class="pay-row${open?'':' pg-hide'}`)).join('');
@@ -7374,7 +7490,7 @@ function renderPayAlerts(){
     ?`${toArDigits(multi.length)} ${multi.length===1?'طالب/ة عليه أكثر من شهر مستحق':'طالب/ة عليهم أكثر من شهر مستحق'}`
     :`${toArDigits(list.length)} ${list.length===1?'طالب/ة عليه شهر مستحق':'طالب/ة عليهم شهور مستحقة'}`;
   const tags=[`<span class="att-alert-tag">أكثر متأخرات: ${esc(fmtDuesMonthsCount(topMax))}</span>`];
-  if(grandRem)tags.push(`<span class="att-alert-tag">إجمالي المستحقات: ${grandRem.toLocaleString('ar-EG')} ج.م</span>`);
+  if(grandRem&&!isUserRole())tags.push(`<span class="att-alert-tag">إجمالي المستحقات: ${grandRem.toLocaleString('ar-EG')} ج.م</span>`);
   if(multi.length&&list.length>multi.length)tags.push(`<span class="att-alert-tag">إجمالي المتأخرين: ${toArDigits(list.length)}</span>`);
   row.classList.remove('ok');
   if(pill){pill.className='att-alert-pill';pill.textContent=`${toArDigits(list.length)} طالب`}
@@ -7503,7 +7619,7 @@ function openPayBreakdownModal(mode){
           <b style="font-size:13.5px;color:${g.sk==='primary'?'#15803d':(g.sk==='prep'?'#1d4ed8':'#085763')}">🎓 ${esc(g.title)}</b>
           <div class="row" style="gap:6px">
             <span class="badge ${g.sk==='primary'?'ok':''}" style="font-size:11px">${toArDigits(g.rows.length)} طالب</span>
-            ${stgSum?`<span class="badge ${isPaid?'ok':'err'}" style="font-size:11px">${stgSum.toLocaleString('ar-EG')} ج.م</span>`:''}
+            ${!isUserRole()&&stgSum?`<span class="badge ${isPaid?'ok':'err'}" style="font-size:11px">${stgSum.toLocaleString('ar-EG')} ج.م</span>`:''}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:7px">${g.rows.map(({s,p})=>{
@@ -7784,6 +7900,7 @@ function openPayModal(studentId,opts){
   };
 }
 function delPayment(id){
+  if(isUserRole())return toast('⛔ حذف البيانات متاح للمدير فقط');
   if(!confirm('إلغاء تسجيل دفع هذا الشهر؟'))return;
   Store.delPayment(id);renderPayments();toast('تم إلغاء الدفع');
 }
@@ -8007,6 +8124,7 @@ async function sendReceiptPdfWa(pid){
   }
 }
 $('#pay-print').onclick=()=>{
+  if(isUserRole())return toast('⛔ طباعة كشوف المدفوعات متاحة للمدير فقط');
   const d=paymentViewData();
   const paid=d.paidRows.slice().sort((a,b)=>a.p.date.localeCompare(b.p.date)||+a.s.code-+b.s.code);
   if(!paid.length)return toast('لا يوجد طلاب دافعون لهذا الفلتر للطباعة');
@@ -8091,6 +8209,7 @@ $('#pay-print').onclick=()=>{
   setTimeout(()=>window.print(),180);
 };
 $('#pay-print-coll').onclick=()=>{
+  if(isUserRole())return toast('⛔ طباعة إجمالي المحصّل متاحة للمدير فقط');
   const d=paymentViewData();
   const q=$('#pay-search').value;
   const noFilter=!d.stage&&!d.grade&&!String(q||'').trim();
@@ -8181,6 +8300,7 @@ $('#pay-print-coll').onclick=()=>{
   setTimeout(()=>window.print(),180);
 };
 $('#pay-export').onclick=()=>{
+  if(isUserRole())return toast('⛔ تصدير المدفوعات متاح للمدير فقط');
   const d=paymentViewData();
   if(!d.paidRows.length)return toast('لا يوجد طلاب دافعون للتصدير');
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
@@ -8382,7 +8502,7 @@ function showStudent(id,isNew){
       <button class="btn sm sec" onclick="editStudent('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>تعديل</button>
       <button class="btn sm sec" onclick="studentLog('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>سجل حضوره</button>
     </div>
-    <button class="btn sm ghost" style="color:var(--err)" onclick="delStudent('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>حذف الطالب</button>
+    <button class="btn sm ghost admin-only" style="color:var(--err)" onclick="delStudent('${id}')"><svg class="ico" style="width:14px;height:14px" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>حذف الطالب</button>
   </div>`,'student');
   if(FB.on&&!isNew&&navigator.onLine){ // full history from server (beyond the live window)
     Store.queryAtt({studentId:id}).then(all=>{if(!$('#md-pres'))return;const r=attStatsHTML(all);$('#md-pres').textContent=r.p;$('#md-abs').textContent=r.ab;$('#md-last').innerHTML=r.last}).catch(()=>{});
@@ -8473,7 +8593,7 @@ function stopCam(){if(typeof stopQsCam==='function')stopQsCam()}
 function presentMsg(s,a){return `${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنحيطكم علماً بحضور الطالب اليوم ${a.day} ${fmtDate(a.date)} الساعة ${a.time}.\nشكراً لكم 🌹`}
 function absentMsg(s,date){return `${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنحيطكم علماً بغياب الطالب اليوم ${dayNameOf(date)} ${fmtDate(date)}.\nبرجاء المتابعة 🙏`}
 function findByCode(raw){let c=toLatinDigits(String(raw||'')).trim();if(c.toUpperCase().startsWith(QR_PREFIX))c=c.slice(QR_PREFIX.length);c=c.trim();return DB.students.find(s=>s.code===c)}
-function delAtt(id){if(!confirm('حذف هذا التسجيل؟'))return;Store.delAtt(id);render();toast('تم الحذف')}
+function delAtt(id){if(isUserRole())return toast('⛔ حذف البيانات متاح للمدير فقط');if(!confirm('حذف هذا التسجيل؟'))return;Store.delAtt(id);render();toast('تم الحذف')}
 
 $('#ab-date').value=today();
 $('#ab-date').onchange=renderAbsent;
@@ -9699,6 +9819,8 @@ function localDataCount(){try{const d=JSON.parse(localStorage.getItem(LS_KEY));r
 function renderSettings(){
   $('#set-name').value=centerName();$('#set-next').value=nextCodePreview();
   $('#set-logo-del').style.display=DB.settings.centerLogo?'':'none';
+  if($('#upw-val')&&document.activeElement!==$('#upw-val'))$('#upw-val').value=currentUserPass();
+  if($('#pw-same-note'))$('#pw-same-note').style.display=currentPass()===currentUserPass()?'':'none';
   const lb=localStorage.getItem(LS_BACKUP);
   $('#bk-last').textContent=lb?'آخر نسخة احتياطية من هذا الجهاز: '+new Date(+lb).toLocaleString('ar-EG'):'لم يتم عمل نسخة احتياطية بعد — ننصح بعمل نسخة أسبوعياً.';
   $('#bk-hint').textContent=FB.on?'البيانات محفوظة على Firebase ومتزامنة بين كل الأجهزة. يمكنك أيضاً تنزيل نسخة احتياطية كاملة كملف للأمان.':'البيانات تُحفظ على هذا الجهاز فقط. لنقل البيانات بين الأجهزة اعمل "تصدير نسخة" ثم "استيراد نسخة" على الجهاز الآخر — أو اربط البرنامج بـ Firebase.';
@@ -9736,20 +9858,31 @@ $('#set-logo-file').onchange=e=>{
 };
 $('#set-logo-del').onclick=()=>{if(!confirm('إزالة صورة السيستم والعودة للأيقونة الافتراضية؟'))return;Store.saveSettings({centerLogo:''});applyBrand(true);renderSettings();toast('تمت استعادة الأيقونة الافتراضية')};
 
-/* Change password */
+/* Change Admin & User passwords */
 $('#pw-form').onsubmit=e=>{
   e.preventDefault();
+  if(isUserRole())return toast('⛔ هذه الصلاحية متاحة للمدير فقط');
   const oldP=toLatinDigits($('#pw-old').value.trim());
   const newP=toLatinDigits($('#pw-new').value.trim());
   const confP=toLatinDigits($('#pw-conf').value.trim());
-  if(oldP!==currentPass())return toast('⛔ كلمة المرور الحالية غير صحيحة');
+  if(oldP!==currentPass())return toast('⛔ كلمة مرور المدير الحالية غير صحيحة');
   if(newP.length<3)return toast('كلمة المرور الجديدة يجب أن تكون 3 أحرف/أرقام على الأقل');
   if(newP!==confP)return toast('تأكيد كلمة المرور غير متطابق');
   const wasRemembered=!!localStorage.getItem(LS_AUTH);
   Store.saveSettings({password:newP});
-  setAuthToken(newP,wasRemembered);
+  setAuthToken(newP,wasRemembered,'admin');
   $('#pw-form').reset();
-  toast('✅ تم تغيير كلمة المرور بنجاح');
+  renderSettings();
+  toast('✅ تم تغيير كلمة مرور المدير بنجاح');
+};
+if($('#upw-form'))$('#upw-form').onsubmit=e=>{
+  e.preventDefault();
+  if(isUserRole())return toast('⛔ هذه الصلاحية متاحة للمدير فقط');
+  const newUP=toLatinDigits($('#upw-val').value.trim());
+  if(newUP.length<3)return toast('الرقم السري للمستخدم يجب أن يكون 3 أرقام/أحرف على الأقل');
+  Store.saveSettings({userPassword:newUP});
+  renderSettings();
+  toast('✅ تم حفظ الرقم السري للمستخدم بنجاح');
 };
 $('#side-lock').onclick=lockApp;
 $('#set-lock').onclick=lockApp;
@@ -9979,8 +10112,8 @@ function openStudentsPdfExportModal(){
     <div style="max-height:60vh;overflow-y:auto;padding-left:2px">${stageCards}</div>
   `);
 }
-$('#dz-att').onclick=async()=>{if(confirm('مسح كل سجل الحضور والغياب؟')&&confirm('تأكيد نهائي؟')){try{await Store.clearAtt();render();toast('تم المسح')}catch(e){fbErr(e)}}};
-$('#dz-all').onclick=async()=>{if(confirm('مسح كل الطلاب وسجل الحضور؟ ننصح بعمل نسخة احتياطية أولاً.')&&prompt('اكتب كلمة "مسح" للتأكيد')==='مسح'){try{await Store.clearAll();render();toast('تم مسح كل البيانات')}catch(e){fbErr(e)}}};
+$('#dz-att').onclick=async()=>{if(isUserRole())return toast('⛔ حذف البيانات متاح للمدير فقط');if(confirm('مسح كل سجل الحضور والغياب؟')&&confirm('تأكيد نهائي؟')){try{await Store.clearAtt();render();toast('تم المسح')}catch(e){fbErr(e)}}};
+$('#dz-all').onclick=async()=>{if(isUserRole())return toast('⛔ حذف البيانات متاح للمدير فقط');if(confirm('مسح كل الطلاب وسجل الحضور؟ ننصح بعمل نسخة احتياطية أولاً.')&&prompt('اكتب كلمة "مسح" للتأكيد')==='مسح'){try{await Store.clearAll();render();toast('تم مسح كل البيانات')}catch(e){fbErr(e)}}};
 
 /* Firebase settings actions */
 $('#fb-connect').onclick=()=>{
@@ -10014,13 +10147,38 @@ function bindEyeToggle(btn,inp){
 }
 bindEyeToggle($('#lg-eye'),$('#lg-pass'));
 $$('[data-eye]').forEach(btn=>bindEyeToggle(btn,document.getElementById(btn.dataset.eye)));
+let selectedLoginRole='admin';
+$$('#gate-roles .gate-role-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    selectedLoginRole=btn.dataset.lrole==='user'?'user':'admin';
+    $$('#gate-roles .gate-role-btn').forEach(b=>b.classList.toggle('active',b===btn));
+    if($('#lg-hint'))$('#lg-hint').textContent=selectedLoginRole==='user'
+      ?'أدخل الرقم السري للمستخدم (الحضور والمسح وتحصيل الشهر)'
+      :'أدخل كلمة مرور المدير للمتابعة بكامل الصلاحيات';
+    if($('#lg-pass-lbl'))$('#lg-pass-lbl').textContent=selectedLoginRole==='user'?'الرقم السري للمستخدم':'كلمة مرور المدير';
+    $('#lg-err').textContent='';
+    $('#lg-pass').focus();
+  };
+});
 $('#gate-login').onsubmit=e=>{
   e.preventDefault();$('#lg-err').textContent='';
   const entered=toLatinDigits($('#lg-pass').value.trim());
-  if(entered===currentPass()){
-    setAuthToken(currentPass(),$('#lg-rem').checked);
+  const ap=currentPass(),up=currentUserPass();
+  let role=null,tok=null;
+  if(selectedLoginRole==='user'){
+    if(entered===up){role='user';tok=up}
+    else if(entered===ap){role='admin';tok=ap}
+  }else{
+    if(entered===ap){role='admin';tok=ap}
+    else if(entered===up){role='user';tok=up}
+  }
+  if(role){
+    setAuthToken(tok,$('#lg-rem').checked,role);
     $('#lg-pass').value='';$('#lg-pass').type='password';
+    if($('#lg-eye'))$('#lg-eye').innerHTML=EYE_OPEN_SVG;
+    applyRolePermissions();
     gate('hide');render();
+    toast(role==='admin'?'👑 تم الدخول بصلاحية المدير':'👤 تم الدخول بصلاحية المستخدم');
   }else{
     $('#lg-err').textContent='كلمة المرور غير صحيحة — حاول مرة أخرى';
     const b=$('#gate-box');if(b){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
@@ -10489,6 +10647,7 @@ async function printStudentReport(studentId,year){
   setTimeout(()=>window.print(),180);
 }
 function printTeacherReport(teacherName,month,year){
+  if(isUserRole())return toast('⛔ تقارير وحسابات المدرسين متاحة للمدير فقط');
   if(!teacherName)return toast('اختر مدرساً أولاً');
   const td=teacherMonthlyData(teacherName,month,year);
   const saved=getTeacherPayouts()[teacherPayoutKey(teacherName,month,year)]||null;
@@ -10819,6 +10978,7 @@ async function exportStudentReportPdf(studentId,year,viaWa){
   await deliverReportPdf(studentReportCanvas(s,year),fname,`تقرير الطالب ${s.name}`,msg,s.parentWa||'',viaWa);
 }
 async function exportTeacherReportPdf(teacherName,month,year,viaWa){
+  if(isUserRole())return toast('⛔ تقارير وحسابات المدرسين متاحة للمدير فقط');
   if(!teacherName)return toast('اختر مدرساً أولاً');
   const td=teacherMonthlyData(teacherName,month,year);
   const saved=getTeacherPayouts()[teacherPayoutKey(teacherName,month,year)]||null;
