@@ -1832,6 +1832,40 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
   html.dark #v-payments .pay-grp-btn{background:#13232f!important;border-color:#243c4f;color:#e8f2f7}
   html.dark #v-payments .pg-txt small{color:#8fa8b8}
   html.dark #v-payments .pg-sum{background:#0f2a1f;border-color:#1f5138;color:#4ade80}
+
+  /* ===== Reports attendance log table → cards (mobile only) ===== */
+  #v-reports .rp-tbl-wrap{overflow:visible;padding:10px}
+  #v-reports table.rp-log-tbl{display:block;background:transparent}
+  #v-reports table.rp-log-tbl thead{display:none}
+  #v-reports table.rp-log-tbl tbody{display:flex;flex-direction:column;gap:10px}
+  #v-reports table.rp-log-tbl tr.rp-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:7px;row-gap:6px;align-items:center;background:var(--card,#fff);border:1px solid #dbe7eb;border-inline-start:4px solid #16a34a;border-radius:15px;padding:11px 12px;box-shadow:0 2px 8px rgba(8,78,89,.06)}
+  #v-reports table.rp-log-tbl tr.rp-log-row.is-abs{border-inline-start-color:#e11d48}
+  #v-reports table.rp-log-tbl tr.rp-log-row::before{content:"";grid-column:1/-1;grid-row:2/4;background:#f5fafb;border:1px solid #e3eef2;border-radius:11px;margin-top:3px;pointer-events:none}
+  #v-reports table.rp-log-tbl tr.rp-log-row>td{display:block;white-space:normal;padding:0;border:0!important;background:transparent!important;min-width:0}
+  #v-reports .rc-st{grid-column:1;grid-row:1;min-width:0}
+  #v-reports .rc-st .rp-st-cell{min-width:0;gap:10px}
+  #v-reports .rc-st .rp-av{width:36px;height:36px;border-radius:11px;font-size:14px}
+  #v-reports .rc-st .rp-st-btn{min-width:0;flex:1;text-align:right}
+  #v-reports .rc-st .rp-st-btn b{font-size:14px;display:block;white-space:normal;line-height:1.35}
+  #v-reports .rc-st .rp-st-btn small{margin-top:3px}
+  #v-reports .rc-status{grid-column:2;grid-row:1;justify-self:end}
+  #v-reports .rc-act{grid-column:3;grid-row:1;justify-self:end}
+  html.role-user #v-reports .rc-act{display:none!important}
+  #v-reports .rc-dt{grid-column:1;grid-row:2;position:relative;z-index:1;padding:9px 10px 1px 4px!important}
+  #v-reports .rc-dt .rp-dt{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;white-space:normal}
+  #v-reports .rc-dt .rp-dt::before{content:"📅";font-size:12px;margin-inline-end:2px}
+  #v-reports .rc-dt .rp-dt b{font-size:12.5px}
+  #v-reports .rc-dt .rp-dt b::after{content:"•";margin-inline-start:4px;color:#94abb8;font-weight:400}
+  #v-reports .rc-dt .rp-dt small{font-size:11.5px}
+  #v-reports .rc-tm{grid-column:2/-1;grid-row:2;justify-self:end;position:relative;z-index:1;padding:9px 4px 1px 10px!important}
+  #v-reports tr.rp-log-row.is-abs .rc-tm{display:none!important}
+  #v-reports tr.rp-log-row.is-abs .rc-dt{grid-column:1/-1;padding-inline-end:10px!important}
+  #v-reports .rc-grd{grid-column:1;grid-row:3;position:relative;z-index:1;padding:1px 10px 8px 4px!important}
+  #v-reports .rc-mth{grid-column:2/-1;grid-row:3;justify-self:end;position:relative;z-index:1;padding:1px 4px 8px 10px!important}
+  #v-reports table.rp-log-tbl tr:not(.rp-log-row){display:block}
+  #v-reports table.rp-log-tbl tr:not(.rp-log-row)>td{display:block;border:0;text-align:center;padding:18px 12px;white-space:normal}
+  html.dark #v-reports table.rp-log-tbl tr.rp-log-row{background:#13232f;border-color:#243c4f}
+  html.dark #v-reports table.rp-log-tbl tr.rp-log-row::before{background:#182c3a;border-color:#243c4f}
 }
 </style>
 </head>
@@ -2686,7 +2720,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
             <span class="badge" id="rp-shown-badge">٠ سجل</span>
           </div>
           <div class="rp-tbl-wrap">
-            <table>
+            <table class="rp-log-tbl">
               <thead><tr><th>الطالب</th><th>اليوم والتاريخ</th><th>الساعة</th><th>الصف الدراسي</th><th>الحالة</th><th>الطريقة</th><th style="width:52px"></th></tr></thead>
               <tbody id="rp-body"></tbody>
             </table>
@@ -9730,18 +9764,19 @@ function renderReports(){
     const nm=sName(a),av=esc((nm||'ط').trim()[0]||'ط');
     const isP=a.status==='present';
     const hasSt=!!getStudent(a.studentId);
-    return `<tr>
-      <td><div class="rp-st-cell">
+    const stgCls=s&&STAGES[s.stage]?` st-stg-${esc(s.stage)}`:'';
+    return `<tr class="rp-log-row ${isP?'is-pres':'is-abs'}">
+      <td class="rc-st"><div class="rp-st-cell">
         <span class="rp-av${isP?'':' abs'}">${av}</span>
-        ${hasSt?`<button type="button" class="rp-st-btn" onclick="showStudent('${a.studentId}')" title="عرض ملف الطالب"><b>${esc(nm)}</b><small>#${toArDigits(a.code)}</small></button>`
-          :`<div class="rp-st-btn" style="cursor:default"><b>${esc(nm)}</b><small>#${toArDigits(a.code)}</small></div>`}
+        ${hasSt?`<button type="button" class="rp-st-btn" onclick="showStudent('${a.studentId}')" title="عرض ملف الطالب"><b>${esc(nm)}</b><small><span class="rp-code-tag">#${toArDigits(a.code)}</span></small></button>`
+          :`<div class="rp-st-btn" style="cursor:default"><b>${esc(nm)}</b><small><span class="rp-code-tag">#${toArDigits(a.code)}</span></small></div>`}
       </div></td>
-      <td><div class="rp-dt"><b>${esc(a.day||'')}</b><small>${esc(toArDigits(fmtDate(a.date)))}</small></div></td>
-      <td>${isP?`<span class="rp-time-pill">🕒 ${esc(toArDigits(a.time))}</span>`:'<span class="muted">—</span>'}</td>
-      <td><span class="badge" style="white-space:nowrap">${esc(gradeLabel(s)||'—')}</span></td>
-      <td>${isP?'<span class="badge ok">✔ حاضر</span>':'<span class="badge err">✖ غائب</span>'}</td>
-      <td><span class="rp-mth">${esc(METHODS[a.method]||'—')}</span></td>
-      <td><button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></td>
+      <td class="rc-dt"><div class="rp-dt"><b>${esc(a.day||'')}</b><small>${esc(toArDigits(fmtDate(a.date)))}</small></div></td>
+      <td class="rc-tm">${isP?`<span class="rp-time-pill">🕒 ${esc(toArDigits(a.time))}</span>`:'<span class="muted">—</span>'}</td>
+      <td class="rc-grd"><span class="rp-grade-tag${stgCls}" style="white-space:nowrap">${esc(gradeLabel(s)||'—')}</span></td>
+      <td class="rc-status">${isP?'<span class="badge ok">✔ حاضر</span>':'<span class="badge err">✖ غائب</span>'}</td>
+      <td class="rc-mth"><span class="rp-mth">${esc(METHODS[a.method]||'—')}</span></td>
+      <td class="rc-act"><button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></td>
     </tr>`;
   }).join('')+(rows.length>500?`<tr><td colspan="7" class="empty">يتم عرض أول ٥٠٠ سجل — صدّر Excel لرؤية الكل (${toArDigits(rows.length)})</td></tr>`:'')
     :'<tr><td colspan="7" class="empty">لا توجد سجلات مطابقة للفلاتر الحالية</td></tr>')+note;
