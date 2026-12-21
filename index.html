@@ -1840,6 +1840,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
   #v-reports table.rp-log-tbl tbody{display:flex;flex-direction:column;gap:10px}
   #v-reports table.rp-log-tbl tr.rp-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:7px;row-gap:6px;align-items:center;background:var(--card,#fff);border:1px solid #dbe7eb;border-inline-start:4px solid #16a34a;border-radius:15px;padding:11px 12px;box-shadow:0 2px 8px rgba(8,78,89,.06)}
   #v-reports table.rp-log-tbl tr.rp-log-row.is-abs{border-inline-start-color:#e11d48}
+  #v-reports table.rp-log-tbl tr.rp-log-row.rg-hide{display:none!important}
   #v-reports table.rp-log-tbl tr.rp-log-row::before{content:"";grid-column:1/-1;grid-row:2/4;background:#f5fafb;border:1px solid #e3eef2;border-radius:11px;margin-top:3px;pointer-events:none}
   #v-reports table.rp-log-tbl tr.rp-log-row>td{display:block;white-space:normal;padding:0;border:0!important;background:transparent!important;min-width:0}
   #v-reports .rc-st{grid-column:1;grid-row:1;min-width:0}
@@ -1862,10 +1863,61 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
   #v-reports tr.rp-log-row.is-abs .rc-dt{grid-column:1/-1;padding-inline-end:10px!important}
   #v-reports .rc-grd{grid-column:1;grid-row:3;position:relative;z-index:1;padding:1px 10px 8px 4px!important}
   #v-reports .rc-mth{grid-column:2/-1;grid-row:3;justify-self:end;position:relative;z-index:1;padding:1px 4px 8px 10px!important}
-  #v-reports table.rp-log-tbl tr:not(.rp-log-row){display:block}
-  #v-reports table.rp-log-tbl tr:not(.rp-log-row)>td{display:block;border:0;text-align:center;padding:18px 12px;white-space:normal}
+  #v-reports table.rp-log-tbl tr:not(.rp-log-row):not(.rp-grp-hd){display:block}
+  #v-reports table.rp-log-tbl tr:not(.rp-log-row):not(.rp-grp-hd)>td{display:block;border:0;text-align:center;padding:18px 12px;white-space:normal}
   html.dark #v-reports table.rp-log-tbl tr.rp-log-row{background:#13232f;border-color:#243c4f}
   html.dark #v-reports table.rp-log-tbl tr.rp-log-row::before{background:#182c3a;border-color:#243c4f}
+}
+
+/* ===== Reports per-grade collapsible dropdown (Desktop + Mobile) ===== */
+#v-reports table.rp-log-tbl tr.rp-log-row.rg-hide{display:none!important}
+#v-reports table.rp-log-tbl tr.rp-grp-hd>td{padding:8px 12px;background:transparent!important;border-bottom:0!important}
+#v-reports .rp-grp-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;border:1.5px solid #bfe0e6;background:linear-gradient(135deg,#eef8fa 0%,#ffffff 100%);cursor:pointer;font-family:var(--font-sans);text-align:right;color:#0e2230;box-shadow:0 3px 10px rgba(8,78,89,.06);transition:border-color .18s,box-shadow .18s,transform .15s}
+#v-reports .rp-grp-btn:hover{border-color:#0d7482;box-shadow:0 6px 16px rgba(13,116,130,.12)}
+#v-reports tr.rp-grp-hd.st-primary .rp-grp-btn{border-color:#bbf7d0;background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 100%)}
+#v-reports tr.rp-grp-hd.st-primary .rp-grp-btn:hover,
+#v-reports tr.rp-grp-hd.st-primary.open .rp-grp-btn{border-color:#16a34a}
+#v-reports tr.rp-grp-hd.st-prep .rp-grp-btn{border-color:#bfdbfe;background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%)}
+#v-reports tr.rp-grp-hd.st-prep .rp-grp-btn:hover,
+#v-reports tr.rp-grp-hd.st-prep.open .rp-grp-btn{border-color:#2563eb}
+#v-reports tr.rp-grp-hd.st-other .rp-grp-btn{border-color:#d8e2e8;background:linear-gradient(135deg,#f4f7f9 0%,#ffffff 100%)}
+#v-reports tr.rp-grp-hd.open .rp-grp-btn{border-color:#0d7482;box-shadow:0 5px 15px rgba(13,116,130,.11)}
+#v-reports .rp-grp-ic{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,#085763,#1498a6);color:#fff;box-shadow:0 4px 10px rgba(13,116,130,.2)}
+#v-reports tr.rp-grp-hd.st-primary .rp-grp-ic{background:linear-gradient(135deg,#15803d,#22c55e);box-shadow:0 4px 10px rgba(21,128,61,.2)}
+#v-reports tr.rp-grp-hd.st-prep .rp-grp-ic{background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 4px 10px rgba(29,78,216,.2)}
+#v-reports tr.rp-grp-hd.st-other .rp-grp-ic{background:linear-gradient(135deg,#475569,#64748b);box-shadow:0 4px 10px rgba(71,85,105,.18)}
+#v-reports .rp-grp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#v-reports .rp-grp-txt b{font-family:var(--font-display);font-size:14.5px;font-weight:800;color:#0e2230;line-height:1.3}
+#v-reports .rp-grp-txt small{font-size:11.5px;color:#5f7887;font-weight:600}
+#v-reports .rp-grp-stats{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#v-reports .rp-grp-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;background:#eef8fa;color:#085763;border:1px solid #cce5ea}
+#v-reports .rp-grp-pill.ok{background:#ecfdf5;color:#15803d;border-color:#bbf7d0}
+#v-reports .rp-grp-pill.err{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+#v-reports .rp-grp-pill.rate{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+#v-reports .rp-grp-chev{width:28px;height:28px;flex:none;border-radius:999px;display:grid;place-items:center;background:rgba(13,116,130,.1);color:#085763;font-size:14px;font-weight:800;transition:transform .22s ease,background .18s}
+#v-reports tr.rp-grp-hd.st-primary .rp-grp-chev{background:rgba(22,163,74,.12);color:#15803d}
+#v-reports tr.rp-grp-hd.st-prep .rp-grp-chev{background:rgba(37,99,235,.12);color:#1d4ed8}
+#v-reports tr.rp-grp-hd.open .rp-grp-chev{transform:rotate(180deg)}
+html.dark #v-reports .rp-grp-btn{background:linear-gradient(135deg,#152836 0%,#12212e 100%)!important;border-color:#264155;color:#f0f7fa;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+html.dark #v-reports tr.rp-grp-hd.open .rp-grp-btn{border-color:#1ab5c4}
+html.dark #v-reports tr.rp-grp-hd.st-primary.open .rp-grp-btn{border-color:#22c55e}
+html.dark #v-reports tr.rp-grp-hd.st-prep.open .rp-grp-btn{border-color:#60a5fa}
+html.dark #v-reports .rp-grp-txt b{color:#f0f7fa}
+html.dark #v-reports .rp-grp-txt small{color:#8fa8b8}
+html.dark #v-reports .rp-grp-pill{background:rgba(20,152,166,.18);color:#5eead4;border-color:rgba(45,212,191,.34)}
+html.dark #v-reports .rp-grp-pill.ok{background:rgba(22,163,74,.18);color:#86efac;border-color:rgba(74,222,128,.35)}
+html.dark #v-reports .rp-grp-pill.err{background:rgba(220,38,38,.18);color:#fca5a5;border-color:rgba(248,113,113,.35)}
+html.dark #v-reports .rp-grp-pill.rate{background:rgba(124,58,237,.2);color:#c4b5fd;border-color:rgba(196,181,253,.35)}
+html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
+@media (max-width:640px){
+  #v-reports table.rp-log-tbl tr.rp-grp-hd{display:block}
+  #v-reports table.rp-log-tbl tr.rp-grp-hd>td{display:block;padding:0!important;border:0!important;background:transparent!important;white-space:normal}
+  #v-reports .rp-grp-btn{padding:11px 12px;gap:9px}
+  #v-reports .rp-grp-ic{width:34px;height:34px;font-size:16px}
+  #v-reports .rp-grp-txt b{font-size:13.5px}
+  #v-reports .rp-grp-stats{gap:4px}
+  #v-reports .rp-grp-pill{padding:2px 7px;font-size:10.5px}
+  #v-reports .rp-grp-pill.rate{display:none}
 }
 </style>
 </head>
@@ -2716,8 +2768,11 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
 
         <div class="rp-tbl-card">
           <div class="rp-tbl-hd">
-            <b>📋 سجل الحركات</b>
-            <span class="badge" id="rp-shown-badge">٠ سجل</span>
+            <b>📋 سجل الحركات (حسب الصف الدراسي)</b>
+            <div class="row" style="gap:6px;align-items:center">
+              <button type="button" class="btn sm ghost" id="rp-toggle-all" onclick="toggleAllRpGrps()" style="display:none;padding:4px 9px;font-size:11.5px">📂 فتح الكل</button>
+              <span class="badge" id="rp-shown-badge">٠ سجل</span>
+            </div>
           </div>
           <div class="rp-tbl-wrap">
             <table class="rp-log-tbl">
@@ -9743,6 +9798,35 @@ function reportRows(){
   return allAttForReports().filter(a=>(!f||a.date>=f)&&(!t||a.date<=t)&&(!st||a.status===st)&&(!q||norm(sName(a)).includes(q)||a.code===toLatinDigits(q)||a.code.startsWith(toLatinDigits(q))))
     .sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
 }
+var _rpOpenGrps=_rpOpenGrps||new Set();
+function syncRpToggleAllBtn(){
+  const btn=$('#rp-toggle-all');if(!btn)return;
+  const hds=$$('#rp-body tr.rp-grp-hd');
+  if(!hds.length){btn.style.display='none';return}
+  btn.style.display='';
+  const allOpen=hds.every(tr=>tr.classList.contains('open'));
+  btn.textContent=allOpen?'📁 طي الكل':'📂 فتح الكل';
+}
+function toggleRpGrp(btn){
+  const tr=btn.closest('tr.rp-grp-hd');if(!tr)return;
+  const k=tr.dataset.rgk,open=!tr.classList.contains('open');
+  tr.classList.toggle('open',open);btn.setAttribute('aria-expanded',open);
+  if(open)_rpOpenGrps.add(k);else _rpOpenGrps.delete(k);
+  $$('#rp-body tr.rp-log-row').forEach(r=>{if(r.dataset.rgk===k)r.classList.toggle('rg-hide',!open)});
+  syncRpToggleAllBtn();
+}
+function toggleAllRpGrps(){
+  const hds=$$('#rp-body tr.rp-grp-hd');if(!hds.length)return;
+  const shouldOpen=!hds.every(tr=>tr.classList.contains('open'));
+  hds.forEach(tr=>{
+    const k=tr.dataset.rgk;
+    tr.classList.toggle('open',shouldOpen);
+    const b=tr.querySelector('.rp-grp-btn');if(b)b.setAttribute('aria-expanded',shouldOpen);
+    if(shouldOpen)_rpOpenGrps.add(k);else _rpOpenGrps.delete(k);
+  });
+  $$('#rp-body tr.rp-log-row').forEach(r=>r.classList.toggle('rg-hide',!shouldOpen));
+  syncRpToggleAllBtn();
+}
 function renderReports(){
   const rows=reportRows();
   const presCnt=rows.filter(r=>r.status==='present').length;
@@ -9759,27 +9843,75 @@ function renderReports(){
   let note='';
   if(FB.on&&!FB.older&&(!f||f<FB.winStart))note=`<tr><td colspan="7" class="empty">📅 يتم عرض آخر ${toArDigits(ATT_WINDOW)} يوم فقط. <button class="btn sm" onclick="loadOlder()">📥 تحميل السجلات الأقدم</button></td></tr>`;
   const shown=rows.slice(0,500);
-  $('#rp-body').innerHTML=(shown.length?shown.map(a=>{
+  const hasSearch=!!String($('#rp-search').value||'').trim();
+  const order=Object.keys(STAGES);
+  const gmap=new Map();
+  shown.forEach(a=>{
     const s=getStudent(a.studentId)||a;
-    const nm=sName(a),av=esc((nm||'ط').trim()[0]||'ط');
-    const isP=a.status==='present';
-    const hasSt=!!getStudent(a.studentId);
-    const stgCls=s&&STAGES[s.stage]?` st-stg-${esc(s.stage)}`:'';
-    return `<tr class="rp-log-row ${isP?'is-pres':'is-abs'}">
-      <td class="rc-st"><div class="rp-st-cell">
-        <span class="rp-av${isP?'':' abs'}">${av}</span>
-        ${hasSt?`<button type="button" class="rp-st-btn" onclick="showStudent('${a.studentId}')" title="عرض ملف الطالب"><b>${esc(nm)}</b><small><span class="rp-code-tag">#${toArDigits(a.code)}</span></small></button>`
-          :`<div class="rp-st-btn" style="cursor:default"><b>${esc(nm)}</b><small><span class="rp-code-tag">#${toArDigits(a.code)}</span></small></div>`}
-      </div></td>
-      <td class="rc-dt"><div class="rp-dt"><b>${esc(a.day||'')}</b><small>${esc(toArDigits(fmtDate(a.date)))}</small></div></td>
-      <td class="rc-tm">${isP?`<span class="rp-time-pill">🕒 ${esc(toArDigits(a.time))}</span>`:'<span class="muted">—</span>'}</td>
-      <td class="rc-grd"><span class="rp-grade-tag${stgCls}" style="white-space:nowrap">${esc(gradeLabel(s)||'—')}</span></td>
-      <td class="rc-status">${isP?'<span class="badge ok">✔ حاضر</span>':'<span class="badge err">✖ غائب</span>'}</td>
-      <td class="rc-mth"><span class="rp-mth">${esc(METHODS[a.method]||'—')}</span></td>
-      <td class="rc-act"><button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></td>
-    </tr>`;
+    const stg=s&&STAGES[s.stage]?s.stage:'';
+    const grd=stg?(+s.grade||99):99;
+    const k=stg?`${stg}|${grd}`:'other';
+    if(!gmap.has(k)){
+      gmap.set(k,{
+        k,stage:stg||'other',grade:grd,
+        label:stg?gradeLabel({stage:stg,grade:grd}):'غير محدد الصف',
+        stageFull:stg?STAGES[stg].full:'طلاب بدون صف محدد',
+        rows:[]
+      });
+    }
+    gmap.get(k).rows.push({a,s});
+  });
+  const groups=[...gmap.values()].sort((x,y)=>{
+    const ix=x.k==='other'?99:order.indexOf(x.stage),iy=y.k==='other'?99:order.indexOf(y.stage);
+    return ix-iy||x.grade-y.grade;
+  });
+  const bodyHtml=groups.length?groups.map(g=>{
+    const open=hasSearch||!!(_rpOpenGrps&&_rpOpenGrps.has(g.k));
+    const gPres=g.rows.filter(x=>x.a.status==='present').length;
+    const gAbs=g.rows.filter(x=>x.a.status==='absent').length;
+    const gTot=g.rows.length;
+    const gRate=gTot?Math.round((gPres/gTot)*100):0;
+    const stCount=new Set(g.rows.map(x=>x.a.studentId||x.a.code)).size;
+    const hd=`<tr class="rp-grp-hd st-${esc(g.stage)}${open?' open':''}" data-rgk="${esc(g.k)}"><td colspan="7">
+      <button type="button" class="rp-grp-btn" onclick="toggleRpGrp(this)" aria-expanded="${open}">
+        <span class="rp-grp-ic">🎓</span>
+        <span class="rp-grp-txt">
+          <b>${esc(g.label)}</b>
+          <small>${esc(g.stageFull)} • ${toArDigits(stCount)} ${stCount>=3&&stCount<=10?'طلاب':'طالب'}</small>
+        </span>
+        <span class="rp-grp-stats">
+          <span class="rp-grp-pill">${toArDigits(gTot)} سجل</span>
+          <span class="rp-grp-pill ok">✔ ${toArDigits(gPres)} حاضر</span>
+          ${gAbs?`<span class="rp-grp-pill err">✖ ${toArDigits(gAbs)} غائب</span>`:''}
+          <span class="rp-grp-pill rate">${toArDigits(gRate)}٪</span>
+        </span>
+        <span class="rp-grp-chev">▾</span>
+      </button>
+    </td></tr>`;
+    const rowsHtml=g.rows.map(({a,s})=>{
+      const nm=sName(a),av=esc((nm||'ط').trim()[0]||'ط');
+      const isP=a.status==='present';
+      const hasSt=!!getStudent(a.studentId);
+      const stgCls=s&&STAGES[s.stage]?` st-stg-${esc(s.stage)}`:'';
+      return `<tr class="rp-log-row ${isP?'is-pres':'is-abs'}${open?'':' rg-hide'}" data-rgk="${esc(g.k)}">
+        <td class="rc-st"><div class="rp-st-cell">
+          <span class="rp-av${isP?'':' abs'}">${av}</span>
+          ${hasSt?`<button type="button" class="rp-st-btn" onclick="showStudent('${a.studentId}')" title="عرض ملف الطالب"><b>${esc(nm)}</b><small><span class="rp-code-tag">#${toArDigits(a.code)}</span></small></button>`
+            :`<div class="rp-st-btn" style="cursor:default"><b>${esc(nm)}</b><small><span class="rp-code-tag">#${toArDigits(a.code)}</span></small></div>`}
+        </div></td>
+        <td class="rc-dt"><div class="rp-dt"><b>${esc(a.day||'')}</b><small>${esc(toArDigits(fmtDate(a.date)))}</small></div></td>
+        <td class="rc-tm">${isP?`<span class="rp-time-pill">🕒 ${esc(toArDigits(a.time))}</span>`:'<span class="muted">—</span>'}</td>
+        <td class="rc-grd"><span class="rp-grade-tag${stgCls}" style="white-space:nowrap">${esc(gradeLabel(s)||'—')}</span></td>
+        <td class="rc-status">${isP?'<span class="badge ok">✔ حاضر</span>':'<span class="badge err">✖ غائب</span>'}</td>
+        <td class="rc-mth"><span class="rp-mth">${esc(METHODS[a.method]||'—')}</span></td>
+        <td class="rc-act"><button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></td>
+      </tr>`;
+    }).join('');
+    return hd+rowsHtml;
   }).join('')+(rows.length>500?`<tr><td colspan="7" class="empty">يتم عرض أول ٥٠٠ سجل — صدّر Excel لرؤية الكل (${toArDigits(rows.length)})</td></tr>`:'')
-    :'<tr><td colspan="7" class="empty">لا توجد سجلات مطابقة للفلاتر الحالية</td></tr>')+note;
+    :'<tr><td colspan="7" class="empty">لا توجد سجلات مطابقة للفلاتر الحالية</td></tr>';
+  $('#rp-body').innerHTML=bodyHtml+note;
+  syncRpToggleAllBtn();
 }
 async function loadOlder(){
   if(!navigator.onLine)return toast('تحميل السجلات الأقدم يحتاج اتصال بالإنترنت');
