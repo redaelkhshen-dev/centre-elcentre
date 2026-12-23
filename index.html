@@ -1912,12 +1912,22 @@ html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
 @media (max-width:640px){
   #v-reports table.rp-log-tbl tr.rp-grp-hd{display:block}
   #v-reports table.rp-log-tbl tr.rp-grp-hd>td{display:block;padding:0!important;border:0!important;background:transparent!important;white-space:normal}
-  #v-reports .rp-grp-btn{padding:11px 12px;gap:9px}
-  #v-reports .rp-grp-ic{width:34px;height:34px;font-size:16px}
-  #v-reports .rp-grp-txt b{font-size:13.5px}
-  #v-reports .rp-grp-stats{gap:4px}
-  #v-reports .rp-grp-pill{padding:2px 7px;font-size:10.5px}
-  #v-reports .rp-grp-pill.rate{display:none}
+  #v-reports .rp-grp-btn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic txt chev" "stats stats stats";align-items:center;column-gap:10px;row-gap:9px;padding:11px 12px}
+  #v-reports .rp-grp-ic{grid-area:ic;width:36px;height:36px;font-size:17px}
+  #v-reports .rp-grp-txt{grid-area:txt}
+  #v-reports .rp-grp-txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-reports .rp-grp-txt small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #v-reports .rp-grp-chev{grid-area:chev;width:30px;height:30px}
+  #v-reports .rp-grp-stats{grid-area:stats;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;padding-top:9px;border-top:1px dashed rgba(13,116,130,.18)}
+  #v-reports .rp-grp-pill{justify-content:center;padding:5px 6px;font-size:11.5px}
+  #v-reports .rp-grp-pill.rate{display:inline-flex}
+  html.dark #v-reports .rp-grp-stats{border-top-color:rgba(94,234,212,.18)}
+  #v-reports .rp-tbl-card .rp-tbl-hd{flex-wrap:nowrap;align-items:center}
+  #v-reports .rp-tbl-card .rp-tbl-hd>b{flex:1;min-width:0;font-size:14px;line-height:1.35}
+  #v-reports .rp-hd-sub{display:block;font-size:11px;font-weight:600;color:#5f7887;margin-top:1px}
+  html.dark #v-reports .rp-hd-sub{color:#8fa8b8}
+  #v-reports .rp-tbl-card .rp-tbl-hd>.row{flex-wrap:nowrap;flex:none}
+  #v-reports #rp-toggle-all,#v-reports #rp-shown-badge{white-space:nowrap}
 }
 </style>
 </head>
@@ -2768,7 +2778,7 @@ html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
 
         <div class="rp-tbl-card">
           <div class="rp-tbl-hd">
-            <b>📋 سجل الحركات (حسب الصف الدراسي)</b>
+            <b>📋 سجل الحركات <span class="rp-hd-sub">(حسب الصف الدراسي)</span></b>
             <div class="row" style="gap:6px;align-items:center">
               <button type="button" class="btn sm ghost" id="rp-toggle-all" onclick="toggleAllRpGrps()" style="display:none;padding:4px 9px;font-size:11.5px">📂 فتح الكل</button>
               <span class="badge" id="rp-shown-badge">٠ سجل</span>
