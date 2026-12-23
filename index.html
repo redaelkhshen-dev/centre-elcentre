@@ -150,6 +150,19 @@ svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stro
 .hstat.hs-rate::after{background:radial-gradient(circle,#fbbf24,transparent 70%)}
 .hstat.hs-rate .hstat-ic{background:rgba(251,191,36,.24);color:#fef3c7}
 .hstat.hs-rate .hstat-dot{background:#fde047;box-shadow:0 0 0 3px rgba(253,224,71,.24)}
+/* ===== Attendance: filter by group schedule day ===== */
+.ab-sched{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:9px 12px;border-radius:12px;border:1.5px dashed #bfe0e6;background:linear-gradient(135deg,#f3fafb,#fff);cursor:pointer;user-select:none;font-size:13px;font-weight:700;color:#0e2230}
+.ab-sched input{position:absolute;opacity:0;pointer-events:none}
+.ab-sched-sw{position:relative;width:38px;height:22px;flex:none;border-radius:99px;background:#cbd5e1;transition:background .2s}
+.ab-sched-sw::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.ab-sched input:checked+.ab-sched-sw{background:linear-gradient(135deg,#0d7482,#14b8a6)}
+.ab-sched input:checked+.ab-sched-sw::after{transform:translateX(-16px)}
+.ab-sched-txt b{color:#0d7482}
+.ab-sched-note{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:#5f7887}
+html.dark .ab-sched{background:linear-gradient(135deg,#152836,#12212e);border-color:#264155;color:#f0f7fa}
+html.dark .ab-sched-txt b{color:#5eead4}
+html.dark .ab-sched-note{color:#8fa8b8}
+@media (max-width:640px){.ab-sched{font-size:12px;padding:8px 10px}.ab-sched-note{flex-basis:100%;margin:0}}
 /* ===== Hero stat cards: animations (mobile / tablet / desktop) ===== */
 @keyframes hsIn{0%{opacity:0;transform:translateY(18px) scale(.94);filter:blur(4px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes hsBarFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
@@ -2715,6 +2728,12 @@ html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
             <div><label class="f">الصف الدراسي</label><select class="inp" id="ab-grade"><option value="">كل الصفوف</option></select></div>
             <div><label class="f">بحث سريع</label><input class="inp" id="ab-search" placeholder="🔍 اسم الطالب أو الكود..."></div>
           </div>
+          <label class="ab-sched" id="ab-sched-wrap" title="إظهار الطلاب المسجلين في مجموعات ميعادها هذا اليوم فقط">
+            <input type="checkbox" id="ab-sched" checked>
+            <span class="ab-sched-sw" aria-hidden="true"></span>
+            <span class="ab-sched-txt">📅 طلاب ميعاد يوم <b id="ab-sched-day">—</b> فقط</span>
+            <span class="ab-sched-note" id="ab-sched-note"></span>
+          </label>
         </div>
 
         <div class="att-cols" id="ab-cols">
@@ -8763,15 +8782,28 @@ $('#ab-date').value=today();
 $('#ab-date').onchange=renderAbsent;
 $('#ab-grade').onchange=renderAbsent;
 $('#ab-search').oninput=renderAbsent;
+if($('#ab-sched'))$('#ab-sched').onchange=renderAbsent;
 
+/* هل الطالب له ميعاد في هذا التاريخ؟ (أيام المجموعات المسجل بها). طالب بلا مجموعات أو مجموعات بلا أيام يظهر دائماً */
+function normDayTxt(t){return String(t||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ال(?=\S)/g,'')}
+function studentScheduledOn(s,date){
+  const grps=studentGroups(s).filter(g=>String(g.days||'').trim());
+  if(!grps.length)return true;
+  const dn=normDayTxt(dayNameOf(date));
+  return grps.some(g=>normDayTxt(g.days).includes(dn));
+}
 function absentData(){
   const date=$('#ab-date').value||today(),stage=$('#ab-stage').value,grade=$('#ab-grade').value,q=$('#ab-search').value;
-  const sts=filteredStudents(q,stage,grade).sort((a,b)=>+a.code-+b.code);
+  const all=filteredStudents(q,stage,grade).sort((a,b)=>+a.code-+b.code);
   const recs=DB.attendance.filter(a=>a.date===date);
   const pres=new Map(recs.filter(a=>a.status==='present').map(a=>[a.studentId,a]));
   const absRec=new Map(recs.filter(a=>a.status==='absent').map(a=>[a.studentId,a]));
+  /* إظهار طلاب ميعاد هذا اليوم فقط (حسب أيام مجموعاتهم) — مع إبقاء أي طالب سُجّل له حضور/غياب فعلاً */
+  const onlySched=!$('#ab-sched')||$('#ab-sched').checked;
+  const sts=onlySched?all.filter(s=>pres.has(s.id)||absRec.has(s.id)||studentScheduledOn(s,date)):all;
+  const hiddenCount=all.length-sts.length;
   return{
-    date,stage,grade,total:sts.length,
+    date,stage,grade,total:sts.length,hiddenCount,onlySched,
     present:sts.filter(s=>pres.has(s.id)).map(s=>({s,a:pres.get(s.id)})).sort((x,y)=>x.a.ts-y.a.ts),
     absent:sts.filter(s=>!pres.has(s.id)&&absRec.has(s.id)).map(s=>({s,rec:absRec.get(s.id)})),
     unrecorded:sts.filter(s=>!pres.has(s.id)&&!absRec.has(s.id)).map(s=>({s}))
@@ -8783,6 +8815,8 @@ function renderAbsent(){
   $('#ab-date').min=FB.on?FB.winStart:'';$('#ab-date').max=today();
   const d=absentData();
   const rate=d.total?Math.round((d.present.length/d.total)*100):0;
+  if($('#ab-sched-day'))$('#ab-sched-day').textContent=dayNameOf(d.date);
+  if($('#ab-sched-note'))$('#ab-sched-note').textContent=d.onlySched?(d.hiddenCount?`🙈 تم إخفاء ${toArDigits(d.hiddenCount)} طالب ليس لهم ميعاد اليوم`:'✔ كل الطلاب لهم ميعاد اليوم'):'👥 عرض كل الطلاب';
   $('#ab-pc').textContent=toArDigits(d.present.length);
   $('#ab-ac').textContent=toArDigits(d.absent.length);
   $('#ab-uc').textContent=toArDigits(d.unrecorded.length);

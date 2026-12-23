@@ -1,5 +1,5 @@
 // Offline cache for the installed app (Fast Mobile Launch + Full Offline PWA)
-const CACHE = 'center-system-v143';
+const CACHE = 'center-system-v144';
 const FILES = ['./', './index.html', './firebase-config.js', './manifest.json', './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
