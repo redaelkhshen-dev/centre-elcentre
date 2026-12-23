@@ -6205,7 +6205,9 @@ function printCards(list){
 /* ============ Navigation ============ */
 const LS_VIEW='centerSystem_lastView';
 const VIEW_TITLES={dash:'الرئيسية',students:'الطلاب',groups:'المجاميع',qscan:'مسح سريع',att:'الحضور والغياب',payments:'المدفوعات والاشتراكات',prices:'أسعار الشهور',tacc:'حساب المدرسين',reports:'سجل الحضور والغياب',printrep:'طباعة تقرير',settings:'الإعدادات والنسخ'};
-let currentView=(()=>{try{const sv=localStorage.getItem(LS_VIEW);return sv&&VIEW_TITLES[sv]?sv:'dash'}catch(e){return 'dash'}})();
+/* عند فتح/تحديث الصفحة: نبدأ دائماً من الرئيسية (للمدير والمستخدم) */
+let currentView='dash';
+try{localStorage.setItem(LS_VIEW,'dash')}catch(e){}
 function applyViewUI(v){
   $$('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
   $$('[data-v]').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
@@ -6215,10 +6217,10 @@ function applyViewUI(v){
 }
 applyViewUI(currentView);
 try{
-  if(!history.state||(!history.state.__appRoot&&!history.state.__appView&&!history.state.__modal)){
-    history.replaceState({__appRoot:true},'');
-    history.pushState({__appView:currentView},'');
-  }
+  /* بعد التحديث: نعيد بناء سجل التنقل بحيث تكون الرئيسية هي طبقة الرجوع */
+  if(history.state&&history.state.__appRoot){history.pushState({__appView:'dash'},'')}
+  else if(history.state&&(history.state.__appView||history.state.__modal)){history.replaceState({__appView:'dash'},'')}
+  else{history.replaceState({__appRoot:true},'');history.pushState({__appView:'dash'},'')}
 }catch(e){}
 function go(v,fromPop){
   if(v==='add'){go('students',fromPop);showStudentForm(false);return}
@@ -6231,11 +6233,15 @@ function go(v,fromPop){
   try{localStorage.setItem(LS_VIEW,v)}catch(e){}
   if(!fromPop){
     try{
-      if(v==='students'){
-        if(history.state&&history.state.__appView){history.replaceState({__appView:'students'},'')}
+      /* الرئيسية هي طبقة الأساس؛ أي قسم آخر يُفتح فوقها فيرجع زر الرجوع دائماً للرئيسية */
+      const hs=history.state;
+      if(v==='dash'){
+        if(hs&&hs.__appView)history.replaceState({__appView:'dash'},'');
+        else history.pushState({__appView:'dash'},'');
       }else{
-        if(!history.state||history.state.__appRoot)history.pushState({__appView:v},'');
-        else if(history.state.__appView)history.replaceState({__appView:v},'');
+        if(!hs||hs.__appRoot)history.pushState({__appView:v},'');
+        else if(hs.__appView==='dash')history.pushState({__appView:v},'');
+        else if(hs.__appView)history.replaceState({__appView:v},'');
       }
     }catch(e){}
   }
@@ -8453,8 +8459,10 @@ window.addEventListener('popstate',()=>{
     hideStudentForm();
     return;
   }
-  if(currentView!=='students'){
-    go('students',true);
+  if(currentView!=='dash'){
+    go('dash',true);
+    /* لو وصلنا لطبقة الجذر نعيد طبقة الرئيسية حتى لا يخرج من التطبيق مباشرة */
+    try{if(!history.state||history.state.__appRoot)history.pushState({__appView:'dash'},'')}catch(e){}
   }
 });
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
