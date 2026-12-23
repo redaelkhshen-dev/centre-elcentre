@@ -8678,6 +8678,16 @@ let audioCtx=null,detector=null;
 function beep(ok){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);
   o.frequency.value=ok?880:300;o.type=ok?'sine':'square';g.gain.setValueAtTime(.15,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(ok?.25:.45));o.start();o.stop(audioCtx.currentTime+(ok?.25:.45));
   if(navigator.vibrate)navigator.vibrate(ok?80:[60,60,60])}catch(e){}}
+/* نغمة مميزة عند التراجع (رجوع) عن تسجيل الحضور أو دفع الشهر: لحن هابط ناعم من ٤ نغمات */
+function undoTone(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();
+  const t0=audioCtx.currentTime+.02,notes=[1046.5,783.99,659.25,523.25],dur=.14;
+  notes.forEach((f,i)=>{const st=t0+i*dur*.9,o=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;
+    o.connect(g);o2.connect(g);g.connect(audioCtx.destination);
+    const last=i===notes.length-1,len=last?.5:dur;
+    g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.16,st+.015);g.gain.exponentialRampToValueAtTime(.0001,st+len);
+    o.start(st);o2.start(st);o.stop(st+len+.02);o2.stop(st+len+.02)});
+  if(navigator.vibrate)navigator.vibrate([40,40,40,40,90])}catch(e){}}
 function stopCam(){if(typeof stopQsCam==='function')stopQsCam()}
 function presentMsg(s,a){return `${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنحيطكم علماً بحضور الطالب اليوم ${a.day} ${fmtDate(a.date)} الساعة ${a.time}.\nشكراً لكم 🌹`}
 function absentMsg(s,date){return `${centerName()}\nولي أمر الطالب/ة: ${s.name}\nنحيطكم علماً بغياب الطالب اليوم ${dayNameOf(date)} ${fmtDate(date)}.\nبرجاء المتابعة 🙏`}
@@ -8974,7 +8984,7 @@ function undoStudentStatus(id){
   const recs=DB.attendance.filter(a=>a.studentId===s.id&&a.date===date);
   if(!recs.length)return toast('لا يوجد تسجيل لهذا الطالب في هذا اليوم');
   recs.forEach(r=>Store.delAtt(r.id));
-  render();
+  render();undoTone();
   toast('↩️ تم التراجع عن تسجيل: '+s.name);
 }
 
@@ -9514,7 +9524,7 @@ function qsUndoPay(id){
   Store.delPayment(id);
   qsLog=qsLog.filter(x=>x.payId!==id);
   $('#qs-result').className='result';
-  renderQsLog();toast('تم التراجع عن الدفع');
+  renderQsLog();undoTone();toast('↩️ تم التراجع عن الدفع');
 }
 function qsUndoAtt(id){
   if(!confirm('التراجع وحذف تسجيل حضور اليوم؟'))return;
@@ -9524,7 +9534,7 @@ function qsUndoAtt(id){
   renderQsLog();
   if($('#head-att-pill')){const pc=new Set(DB.attendance.filter(a=>a.date===today()&&a.status==='present'&&getStudent(a.studentId)).map(a=>a.studentId)).size;$('#head-att-pill').textContent='حضور اليوم: '+pc}
   if($('#qs-input')&&$('#qs-input').value.trim())renderQsSugg();
-  toast('↩️ تم التراجع عن تسجيل الحضور');
+  undoTone();toast('↩️ تم التراجع عن تسجيل الحضور');
 }
 function qsProcessStudent(st,method){
   const now=new Date(),date=ymd(now),tm=timeStr(now);
