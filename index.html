@@ -1039,6 +1039,9 @@ html.dark .fpm-ft b{color:#4ade80}
   .rp-preset-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   .rp-pre{padding:6px 4px;font-size:11.5px;text-align:center}
   #v-payments .rp-preset-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #st-stg-tabs{display:flex;flex-wrap:wrap;gap:6px}
+  #st-stg-tabs .rp-pre{flex:1 1 auto;padding:6px 10px;font-size:11.5px;white-space:nowrap}
+  #st-stg-tabs .st-tab-sep{display:none}
   .rp-preset-list.pm-grd-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pm-grd-tabs .rp-pre{padding:7px 4px;font-size:11.5px}
   .rp-presets > .btn,#pay-reset{align-self:flex-start;padding:4px 8px;font-size:11.5px}
@@ -1047,6 +1050,11 @@ html.dark .fpm-ft b{color:#4ade80}
   .rp-tbl-card{border-radius:16px}
   .rp-tbl-hd{padding:10px 13px}
 }
+/* Students classification chips next to stage tabs */
+.st-tab-sep{width:1.5px;height:20px;background:#d5e4ea;margin:0 3px;flex:none;border-radius:2px}
+html.dark .st-tab-sep{background:#284357}
+#st-stg-tabs .st-cat-btn.active{background:linear-gradient(135deg,#0d7482,#1498a6);border-color:#0d7482;color:#fff;box-shadow:0 4px 10px rgba(13,116,130,.24)}
+html.dark #st-stg-tabs .st-cat-btn.active{background:rgba(20,152,166,.26);border-color:#2dd4bf;color:#5eead4}
 /* Students Directory (Desktop Table + Mobile Cards) */
 .st-stg-primary{background:#ecfdf5!important;color:#15803d!important;border-color:#bbf7d0!important}
 .st-stg-prep{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
@@ -2262,6 +2270,13 @@ html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
                 <button type="button" class="rp-pre" data-sttab="primary">ابتدائي</button>
                 <button type="button" class="rp-pre" data-sttab="prep">إعدادي</button>
                 <button type="button" class="rp-pre" data-sttab="secondary">ثانوي</button>
+                <span class="st-tab-sep" aria-hidden="true"></span>
+                <button type="button" class="rp-pre st-cat-btn" data-stcat="new">طالب جديد</button>
+                <button type="button" class="rp-pre st-cat-btn" data-stcat="nogroup">طالب بدون مجموعة</button>
+                <button type="button" class="rp-pre st-cat-btn" data-stcat="nodisc">بدون خصم</button>
+                <button type="button" class="rp-pre st-cat-btn" data-stcat="siblings">خصم أخوة</button>
+                <button type="button" class="rp-pre st-cat-btn" data-stcat="special">خصم خاص</button>
+                <button type="button" class="rp-pre st-cat-btn" data-stcat="exempt">إعفاء كامل</button>
               </div>
               <button type="button" class="btn sm ghost" id="st-reset" style="color:var(--mut)">🔄 مسح الفلاتر</button>
             </div>
@@ -6579,6 +6594,7 @@ function renderGroups(){
 }
 function filterStudentsByGroup(gid){
   const g=getGroup(gid);if(!g)return;
+  stCatFilter='';
   go('students');
   fillTeacherFilter();
   $('#st-stage').value=g.stage||'';
@@ -6592,6 +6608,7 @@ function filterStudentsByGroup(gid){
   renderStudents();
 }
 function filterStudentsByTeacher(teacher){
+  stCatFilter='';
   go('students');
   fillTeacherFilter();
   $('#st-stage').value='';
@@ -7095,7 +7112,7 @@ function renderDash(){
     const pct=total?Math.round((n/total)*100):0;
     const gr=[];for(let i=1;i<=v.grades;i++){const c=DB.students.filter(s=>s.stage===k&&+s.grade===i).length;if(c)gr.push(`<span class="sp-gchip">${ORD[i]}: ${arN(c)}</span>`)}
     const chips=gr.length?gr.join(''):'<span class="sp-gchip empty-g">لا يوجد طلاب</span>';
-    return `<div class="sp-card ${stgCls[k]||'sp-sec'}" onclick="go('students');$('#st-stage').value='${k}';fillGradeSelect($('#st-grade'),'${k}','كل الصفوف');renderStudents()">
+    return `<div class="sp-card ${stgCls[k]||'sp-sec'}" onclick="stCatFilter='';go('students');$('#st-stage').value='${k}';fillGradeSelect($('#st-grade'),'${k}','كل الصفوف');renderStudents()">
       <div class="sp-top">
         <div class="sp-title"><span class="sp-ic"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>${v.full}</div>
         <div class="sp-nums"><b>${arN(n)}</b><span>/ ${arN(total)} طالب</span></div>
@@ -7152,12 +7169,26 @@ function switchDashRecTab(tab){
 }
 
 /* ============ Students (List + Integrated Modern Form) ============ */
-function filteredStudents(q,stage,grade,teacher,groupId){
+let stCatFilter='';
+const ST_CAT_LABELS={new:'طالب جديد',nogroup:'طالب بدون مجموعة',nodisc:'بدون خصم',siblings:'خصم أخوة',special:'خصم خاص',exempt:'إعفاء كامل'};
+function matchStudentCat(s,cat){
+  if(!cat)return true;
+  if(cat==='new')return isNewStudent(s);
+  if(cat==='nogroup')return studentGroups(s).length===0;
+  const dt=s.discountType||'';
+  if(cat==='nodisc')return !dt&&!isStudentExempt(s);
+  if(cat==='siblings')return dt==='siblings';
+  if(cat==='special')return dt==='special';
+  if(cat==='exempt')return isStudentExempt(s);
+  return true;
+}
+function filteredStudents(q,stage,grade,teacher,groupId,cat){
   q=norm(q);
   const tNorm=teacher?norm(teacher):'';
   return DB.students.filter(s=>{
     if(stage&&s.stage!==stage)return false;
     if(grade&&+s.grade!==+grade)return false;
+    if(cat&&!matchStudentCat(s,cat))return false;
     const grps=studentGroups(s);
     if(groupId&&!studentGroupIds(s).includes(groupId))return false;
     if(tNorm&&!grps.some(g=>norm(g.teacher||'')===tNorm))return false;
@@ -7169,15 +7200,16 @@ function renderStudents(){
   const stageVal=$('#st-stage').value,gradeVal=$('#st-grade').value,qVal=$('#st-search').value;
   const teacher=$('#st-teacher')?$('#st-teacher').value:'';
   const groupId=$('#st-group')?$('#st-group').value:'';
-  const list=filteredStudents(qVal,stageVal,gradeVal,teacher,groupId).sort((a,b)=>+a.code-+b.code);
-  const filtered=!!(groupId||teacher||qVal||stageVal||gradeVal);
+  const list=filteredStudents(qVal,stageVal,gradeVal,teacher,groupId,stCatFilter).sort((a,b)=>+a.code-+b.code);
+  const filtered=!!(groupId||teacher||qVal||stageVal||gradeVal||stCatFilter);
   $('#st-count').textContent=filtered?`${toArDigits(list.length)} / ${toArDigits(DB.students.length)}`:toArDigits(DB.students.length);
   if($('#st-shown-badge'))$('#st-shown-badge').textContent=`${toArDigits(list.length)} طالب`;
   if($('#st-k-total'))$('#st-k-total').textContent=toArDigits(DB.students.length);
   if($('#st-k-pri'))$('#st-k-pri').textContent=toArDigits(DB.students.filter(s=>s.stage==='primary').length);
   if($('#st-k-prep'))$('#st-k-prep').textContent=toArDigits(DB.students.filter(s=>s.stage==='prep').length);
   if($('#st-k-sec'))$('#st-k-sec').textContent=toArDigits(DB.students.filter(s=>s.stage==='secondary').length);
-  $$('#st-stg-tabs .rp-pre').forEach(b=>b.classList.toggle('active',b.dataset.sttab===stageVal));
+  $$('#st-stg-tabs [data-sttab]').forEach(b=>b.classList.toggle('active',b.dataset.sttab===''?(!stageVal&&!stCatFilter):b.dataset.sttab===stageVal));
+  $$('#st-stg-tabs [data-stcat]').forEach(b=>b.classList.toggle('active',b.dataset.stcat===stCatFilter));
 
   const gBar=$('#st-grp-banner');
   if(gBar){
@@ -7276,15 +7308,22 @@ function renderStudents(){
   }
 }
 function pickStudentsStage(st){
+  if(!st)stCatFilter='';
   $('#st-stage').value=st;
   fillGradeSelect($('#st-grade'),st,'كل الصفوف');
   fillGroupFilter(true);
   if(typeof syncAllArSelects==='function')syncAllArSelects();
   renderStudents();
 }
-$$('#st-stg-tabs .rp-pre').forEach(b=>b.onclick=()=>pickStudentsStage(b.dataset.sttab));
+function pickStudentsCat(cat){
+  stCatFilter=(stCatFilter===cat?'':cat);
+  renderStudents();
+}
+$$('#st-stg-tabs [data-sttab]').forEach(b=>b.onclick=()=>pickStudentsStage(b.dataset.sttab));
+$$('#st-stg-tabs [data-stcat]').forEach(b=>b.onclick=()=>pickStudentsCat(b.dataset.stcat));
 $$('[data-stkpi]').forEach(c=>c.onclick=()=>pickStudentsStage(c.dataset.stkpi));
 if($('#st-reset'))$('#st-reset').onclick=()=>{
+  stCatFilter='';
   $('#st-search').value='';$('#st-stage').value='';
   fillGradeSelect($('#st-grade'),'','كل الصفوف');
   if($('#st-teacher'))$('#st-teacher').value='';
@@ -7295,17 +7334,18 @@ if($('#st-reset'))$('#st-reset').onclick=()=>{
 };
 $('#st-search').oninput=renderStudents;
 $('#st-grade').onchange=()=>{fillGroupFilter(true);renderStudents()};
-$('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,$('#st-teacher')?$('#st-teacher').value:'',$('#st-group')?$('#st-group').value:'').sort((a,b)=>+a.code-+b.code));
+$('#printAll').onclick=()=>printCards(filteredStudents($('#st-search').value,$('#st-stage').value,$('#st-grade').value,$('#st-teacher')?$('#st-teacher').value:'',$('#st-group')?$('#st-group').value:'',stCatFilter).sort((a,b)=>+a.code-+b.code));
 function printStudentsSheet(){
   const qVal=$('#st-search').value,stageVal=$('#st-stage').value,gradeVal=$('#st-grade').value;
   const teacher=$('#st-teacher')?$('#st-teacher').value:'';
   const groupId=$('#st-group')?$('#st-group').value:'';
-  const list=filteredStudents(qVal,stageVal,gradeVal,teacher,groupId).sort((a,b)=>+a.code-+b.code);
+  const list=filteredStudents(qVal,stageVal,gradeVal,teacher,groupId,stCatFilter).sort((a,b)=>+a.code-+b.code);
   if(!list.length)return toast('لا يوجد طلاب للطباعة');
   const selG=groupId?getGroup(groupId):null;
   const parts=[];
   if(stageVal&&STAGES[stageVal])parts.push(STAGES[stageVal].full);
   if(gradeVal&&stageVal&&STAGES[stageVal])parts.push('الصف '+ORD[+gradeVal]+' '+STAGES[stageVal].suffix);
+  if(stCatFilter&&ST_CAT_LABELS[stCatFilter])parts.push('التصنيف: '+ST_CAT_LABELS[stCatFilter]);
   if(teacher)parts.push('المدرس: '+teacher);
   if(selG){
     const tStr=fmtTime12Ar(selG.time);
