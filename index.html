@@ -1018,6 +1018,10 @@ html.dark .fpm-ft b{color:#4ade80}
 .rp-mth{display:inline-block;padding:3px 9px;border-radius:8px;background:#f3f7f9;border:1px solid #e1ebf0;color:#47606e;font-size:11.5px;font-weight:700;white-space:nowrap}
 .rp-del{width:32px;height:32px;padding:0;justify-content:center;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#dc2626}
 .rp-del:hover{background:#dc2626;border-color:#dc2626;color:#fff}
+.rp-wa-ic{width:32px;height:32px;padding:0;justify-content:center;border-radius:9px;background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;font-size:14px}
+.rp-wa-ic:hover{background:#16a34a;border-color:#16a34a;color:#fff}
+html.dark .rp-wa-ic{background:rgba(22,163,74,.18);border-color:rgba(74,222,128,.35);color:#86efac}
+html.dark .rp-wa-ic:hover{background:#16a34a;border-color:#16a34a;color:#fff}
 .rp-av.part{background:linear-gradient(135deg,#d97706,#f59e0b)}
 .pay-amt-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #bbf7d0;color:#15803d;font-family:var(--font-display);font-size:12.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pay-amt-exp{display:inline-block;padding:3px 9px;border-radius:999px;background:#f4f8fa;border:1px solid #dde8ee;color:#526d7c;font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1032,6 +1036,7 @@ html.dark .fpm-ft b{color:#4ade80}
   .ta-top > .row{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .ta-top > .row .btn{width:100%;justify-content:center;padding:10px 10px;font-size:12.5px}
   .ta-top > .row #openAddBtn{order:-1;grid-column:1/-1;width:auto;min-width:62%;justify-self:center;padding:11px 22px;font-size:13.5px}
+  #v-reports .ta-top > .row #rp-wa-pdf{grid-column:1/-1;padding:10px 14px;font-size:13px}
   .ta-controls{width:100%}.ta-controls .csel{flex:1;width:auto}.ta-controls #ta-open-calc{width:100%;justify-content:center}
   .ta-kpis,.rp-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:13px}
   .ta-kpi{padding:12px 11px;border-radius:15px;gap:9px;min-width:0}
@@ -1912,7 +1917,7 @@ html.dark .qs-res{background:#162837!important;border-color:#264155!important;co
   #v-reports .rc-st .rp-st-btn small{margin-top:3px}
   #v-reports .rc-status{grid-column:2;grid-row:1;justify-self:end}
   #v-reports .rc-act{grid-column:3;grid-row:1;justify-self:end}
-  html.role-user #v-reports .rc-act{display:none!important}
+  html.role-user #v-reports .rc-act .rp-del{display:none!important}
   #v-reports .rc-dt{grid-column:1;grid-row:2;position:relative;z-index:1;padding:9px 10px 1px 4px!important}
   #v-reports .rc-dt .rp-dt{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;white-space:normal}
   #v-reports .rc-dt .rp-dt::before{content:"📅";font-size:12px;margin-inline-end:2px}
@@ -2804,6 +2809,7 @@ html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
             </div>
           </div>
           <div class="row" style="gap:8px">
+            <button class="btn wa" id="rp-wa-pdf" type="button" title="إرسال سجل حضور وغياب الطالب لولي الأمر على واتساب بصيغة PDF">💬 إرسال لولي الأمر (PDF)</button>
             <button class="btn sec" id="rp-print" type="button">🖨️ طباعة السجل</button>
             <button class="btn ok" id="rp-export" type="button">⬇️ تصدير Excel</button>
           </div>
@@ -2860,7 +2866,7 @@ html.dark #v-reports .rp-grp-chev{background:rgba(20,152,166,.22);color:#5eead4}
           </div>
           <div class="rp-tbl-wrap">
             <table class="rp-log-tbl">
-              <thead><tr><th>الطالب</th><th>اليوم والتاريخ</th><th>الساعة</th><th>الصف الدراسي</th><th>الحالة</th><th>الطريقة</th><th style="width:52px"></th></tr></thead>
+              <thead><tr><th>الطالب</th><th>اليوم والتاريخ</th><th>الساعة</th><th>الصف الدراسي</th><th>الحالة</th><th>الطريقة</th><th style="width:88px"></th></tr></thead>
               <tbody id="rp-body"></tbody>
             </table>
           </div>
@@ -10059,7 +10065,7 @@ function renderReports(){
         <td class="rc-grd"><span class="rp-grade-tag${stgCls}" style="white-space:nowrap">${esc(gradeLabel(s)||'—')}</span></td>
         <td class="rc-status">${isP?'<span class="badge ok">✔ حاضر</span>':'<span class="badge err">✖ غائب</span>'}</td>
         <td class="rc-mth"><span class="rp-mth">${esc(METHODS[a.method]||'—')}</span></td>
-        <td class="rc-act"><button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></td>
+        <td class="rc-act"><div class="row" style="gap:5px;flex-wrap:nowrap;justify-content:flex-end">${hasSt?`<button class="btn sm rp-wa-ic" title="إرسال سجل الطالب PDF لولي الأمر على واتساب" onclick="sendRpStudentPdfWa('${a.studentId}')">📄</button>`:''}<button class="btn sm rp-del" title="حذف السجل" onclick="delAtt('${a.id}')">🗑</button></div></td>
       </tr>`;
     }).join('');
     return hd+rowsHtml;
@@ -10092,6 +10098,113 @@ if($('#rp-reset'))$('#rp-reset').onclick=()=>{
   FB.older=null;renderReports();
 };
 ['#rp-from','#rp-to','#rp-status'].forEach(s=>$(s).onchange=()=>{if(s==='#rp-from'||s==='#rp-to')setRpPresetActive('');if(s==='#rp-from')FB.older=null;renderReports()});$('#rp-search').oninput=renderReports;
+function rpFilteredPeriodInfo(){
+  const f=$('#rp-from').value,t=$('#rp-to').value,st=$('#rp-status').value;
+  const period=f&&t?(f===t?`يوم ${toArDigits(fmtDate(f))}`:`من ${toArDigits(fmtDate(f))} إلى ${toArDigits(fmtDate(t))}`):(f?`من ${toArDigits(fmtDate(f))}`:(t?`حتى ${toArDigits(fmtDate(t))}`:'كامل السجل'));
+  const stLbl=st==='present'?' (حضور فقط)':(st==='absent'?' (غياب فقط)':'');
+  return{f,t,st,period:period+stLbl};
+}
+function studentFilteredAttRecords(studentId){
+  const {f,t,st}=rpFilteredPeriodInfo();
+  const useFilter=!!(f||t||st);
+  const src=useFilter?allAttForReports():DB.attendance;
+  return src.filter(a=>a.studentId===studentId&&(!f||a.date>=f)&&(!t||a.date<=t)&&(!st||a.status===st))
+    .sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));
+}
+function studentFilteredAttPdfCanvas(s,recs,periodTxt){
+  const pres=recs.filter(a=>a.status==='present').length;
+  const abs=recs.filter(a=>a.status==='absent').length;
+  const rate=recs.length?Math.round((pres/recs.length)*100):0;
+  const shown=recs.slice(0,45);
+  const W=1240;
+  const H=Math.max(820,440+(shown.length?90+shown.length*42:90)+90);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const now=new Date();
+  _pdfDrawHeader(ctx,W,`سجل حضور وغياب الطالب — ${s.name}`,`كود: ${toArDigits(s.code)} • ${gradeLabel(s)} • الفترة: ${periodTxt}`,toArDigits(`${DAYS[now.getDay()]}، ${fmtDate(ymd(now))}`));
+  let y=206;
+  y=_pdfDrawKpis(ctx,W,y,[
+    {lbl:'أيام الحضور',val:`${toArDigits(pres)} يوم`,sub:'حاضر',bg:'#f2fcf7',bd:'#c6ecd9',top:'#15803d',col:'#15803d'},
+    {lbl:'أيام الغياب',val:`${toArDigits(abs)} يوم`,sub:'غائب',bg:'#fff5f5',bd:'#f5caca',top:'#dc2626',col:'#b91c1c'},
+    {lbl:'نسبة الحضور',val:`${toArDigits(rate)}%`,sub:`من إجمالي ${toArDigits(recs.length)} يوم`,bg:'#fffbf0',bd:'#f3dfb0',top:'#d97706',col:'#b45309'},
+    {lbl:'الصف الدراسي',val:gradeLabel(s),sub:`كود #${toArDigits(s.code)}`,bg:'#f7fbfc',bd:'#d5e6eb',top:'#0d7482',col:'#085763'}
+  ]);
+  y=_pdfDrawSec(ctx,W,y,`سجل الحضور والغياب (${periodTxt})`,`${toArDigits(recs.length)} سجل`,'ok');
+  if(shown.length){
+    y=_pdfDrawTable(ctx,W,y,[{h:'#',w:.08},{h:'اليوم',w:.18},{h:'التاريخ',w:.28},{h:'الحالة',w:.16},{h:'الوقت',w:.16},{h:'الطريقة',w:.14}],shown.map((a,i)=>{
+      const isP=a.status==='present';
+      return[toArDigits(i+1),a.day||dayNameOf(a.date),toArDigits(fmtDate(a.date)),{t:isP?'✔ حاضر':'✖ غائب',c:isP?'#15803d':'#b91c1c',b:true},isP&&a.time?toArDigits(a.time):'—',METHODS[a.method]||'—'];
+    }));
+  }
+  _pdfDrawFooter(ctx,W,y+12,`حضور: ${toArDigits(pres)} • غياب: ${toArDigits(abs)} • النسبة: ${toArDigits(rate)}%`);
+  const out=document.createElement('canvas');out.width=W;out.height=y+76;
+  out.getContext('2d').drawImage(c,0,0);return out;
+}
+async function sendRpStudentPdfWa(studentId,viaWa=true){
+  const s=getStudent(studentId);if(!s)return toast('الطالب غير موجود');
+  const {period}=rpFilteredPeriodInfo();
+  let recs=studentFilteredAttRecords(s.id);
+  let periodUsed=period;
+  if(!recs.length){recs=studentAttRecords(s.id);periodUsed='كامل السجل'}
+  if(!recs.length)return toast('لا يوجد سجل حضور أو غياب لهذا الطالب');
+  const pres=recs.filter(a=>a.status==='present').length;
+  const abs=recs.filter(a=>a.status==='absent').length;
+  const rate=Math.round((pres/recs.length)*100);
+  const fname=`سجل_حضور_${s.code}.pdf`;
+  const msg=`${centerName()}\n📋 سجل حضور وغياب الطالب\nولي أمر الطالب/ة: ${s.name} (كود ${s.code})\nالصف: ${gradeLabel(s)}\nالفترة: ${periodUsed}\n✅ الحضور: ${pres} يوم • ❌ الغياب: ${abs} يوم (${rate}%)\nمرفق السجل بصيغة PDF.`;
+  await deliverReportPdf(studentFilteredAttPdfCanvas(s,recs,periodUsed),fname,`سجل حضور ${s.name}`,msg,s.parentWa||'',viaWa);
+}
+function openRpParentPdfModal(){
+  const rows=reportRows();
+  const uniqIds=[...new Set(rows.map(r=>r.studentId).filter(id=>id&&getStudent(id)))];
+  if(uniqIds.length===1){
+    sendRpStudentPdfWa(uniqIds[0],true);
+    return;
+  }
+  const {period}=rpFilteredPeriodInfo();
+  const pool=(uniqIds.length?uniqIds.map(getStudent):DB.students.slice()).filter(Boolean).sort((a,b)=>+a.code-+b.code);
+  if(!pool.length)return toast('لا يوجد طلاب مسجلون بعد');
+  const renderList=(q)=>{
+    const nq=norm(q),cl=toLatinDigits(q||'').trim();
+    const list=pool.filter(s=>!q||norm(s.name).includes(nq)||String(s.code).includes(cl)||(s.parentWa&&s.parentWa.includes(cl))).slice(0,60);
+    if(!list.length)return '<div class="empty" style="padding:20px">لا يوجد طالب مطابق للبحث</div>';
+    return list.map(s=>{
+      const recs=studentFilteredAttRecords(s.id);
+      const pCnt=recs.filter(a=>a.status==='present').length,aCnt=recs.filter(a=>a.status==='absent').length;
+      const av=esc((s.name||'ط').trim()[0]||'ط');
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--bd);border-radius:12px;background:var(--card,#fff);margin-bottom:7px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1">
+          <span class="rp-av st-${esc(s.stage||'secondary')}">${av}</span>
+          <div style="min-width:0">
+            <b style="display:block;font-size:13.5px">${esc(s.name)} <span class="rp-code-tag">#${toArDigits(s.code)}</span></b>
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px;font-size:11px">
+              <span class="muted">${esc(gradeLabel(s))}</span>
+              <span class="gs-cnt pres">✔ ${toArDigits(pCnt)}</span>
+              <span class="gs-cnt abs">✖ ${toArDigits(aCnt)}</span>
+              ${s.parentWa?`<span class="badge ok" style="font-size:10.5px" dir="ltr">📱 ${esc(s.parentWa)}</span>`:'<span class="badge warn" style="font-size:10.5px">بدون رقم واتس</span>'}
+            </div>
+          </div>
+        </div>
+        <div class="row" style="gap:5px;flex-wrap:nowrap">
+          <button type="button" class="btn sm wa" onclick="sendRpStudentPdfWa('${s.id}',true)">💬 إرسال PDF</button>
+          <button type="button" class="btn sm sec" title="تنزيل PDF" onclick="sendRpStudentPdfWa('${s.id}',false)">📥</button>
+        </div>
+      </div>`;
+    }).join('');
+  };
+  openModal(`
+    <div class="mh">
+      <h3>💬 إرسال سجل الحضور والغياب لولي الأمر (PDF)</h3>
+      <button class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="small muted" style="margin-bottom:10px">اختر الطالب لإرسال سجل حضوره وغيابه عن الفترة المحددة (<b>${esc(period)}</b>) بصيغة PDF إلى واتساب ولي الأمر:</div>
+    <input class="inp" id="rp-wa-q" placeholder="🔍 ابحث باسم الطالب أو الكود أو رقم ولي الأمر..." style="margin-bottom:10px" autocomplete="off">
+    <div id="rp-wa-list" style="max-height:52vh;overflow-y:auto;padding-left:2px">${renderList('')}</div>
+  `);
+  const inp=$('#rp-wa-q');
+  if(inp){inp.oninput=()=>$('#rp-wa-list').innerHTML=renderList(inp.value);setTimeout(()=>inp.focus(),60)}
+}
+if($('#rp-wa-pdf'))$('#rp-wa-pdf').onclick=openRpParentPdfModal;
 if($('#rp-print'))$('#rp-print').onclick=()=>{
   const rows=reportRows();if(!rows.length)return toast('لا توجد سجلات للطباعة');
   const pres=rows.filter(r=>r.status==='present').length,abs=rows.filter(r=>r.status==='absent').length;
