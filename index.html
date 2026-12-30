@@ -10354,7 +10354,7 @@ if($('#top-search')){
             <span class="gs-sub">
               <span>${esc(gradeLabel(s))}</span>
               ${pres?'<span class="badge ok">✅ حاضر اليوم</span>':''}
-              ${studentPayBadgeHtml(s)}
+              ${(()=>{const pst=studentPayStatusText(s);const txt=(!isStudentExempt(s)&&pst.cls==='ok')?'كل الشهور مدفوعة':pst.text;return `<span class="badge ${pst.cls}">${pst.icon} ${esc(txt)}</span>`})()}
             </span>
             <span class="gs-att-row">
               <span class="gs-cnt pres" title="إجمالي مرات الحضور">✔ حضور: ${toArDigits(presCnt)}</span>
