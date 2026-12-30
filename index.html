@@ -93,6 +93,12 @@ svg.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stro
 .gs-info{flex:1;min-width:0}
 .gs-name{font-size:13.5px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .gs-sub{font-size:11.5px;color:var(--mut);margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gs-att-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px}
+.gs-cnt{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.gs-cnt.pres{background:#ecfdf5;color:#15803d;border-color:#bbf7d0}
+.gs-cnt.abs{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+html.dark .gs-cnt.pres{background:rgba(22,163,74,.18);color:#86efac;border-color:rgba(74,222,128,.35)}
+html.dark .gs-cnt.abs{background:rgba(220,38,38,.18);color:#fca5a5;border-color:rgba(248,113,113,.35)}
 .gs-go{font-size:11.5px;font-weight:600;color:var(--pri);white-space:nowrap;opacity:.85}
 .gs-empty{padding:22px 16px;text-align:center;color:var(--mut);font-size:13px}
 .dhead-pills{display:flex;align-items:center;gap:8px;margin-right:auto}
@@ -10221,7 +10227,12 @@ if($('#top-search')){
     }else{
       dd.innerHTML=`<div class="gsearch-dd-hd"><span>نتائج البحث (${gsHits.length})</span><span>اضغط لعرض البيانات الكاملة</span></div>
       <div class="gsearch-dd-list">${gsHits.map((s,i)=>{
-        const pres=DB.attendance.some(a=>a.studentId===s.id&&a.date===t&&a.status==='present');
+        let presCnt=0,absCnt=0,pres=false;
+        for(const a of DB.attendance){
+          if(a.studentId!==s.id)continue;
+          if(a.status==='present'){presCnt++;if(a.date===t)pres=true}
+          else if(a.status==='absent')absCnt++;
+        }
         const init=esc((s.name||'ط').trim()[0]||'ط');
         return `<button type="button" class="gs-item${i===gsIdx?' active':''}" data-gsi="${i}" onmousedown="event.preventDefault();openGsStudent('${s.id}')">
           <span class="gs-av">${init}</span>
@@ -10231,6 +10242,10 @@ if($('#top-search')){
               <span>${esc(gradeLabel(s))}</span>
               ${pres?'<span class="badge ok">✅ حاضر اليوم</span>':''}
               ${studentPayBadgeHtml(s)}
+            </span>
+            <span class="gs-att-row">
+              <span class="gs-cnt pres" title="إجمالي مرات الحضور">✔ حضور: ${toArDigits(presCnt)}</span>
+              <span class="gs-cnt abs" title="إجمالي مرات الغياب">✖ غياب: ${toArDigits(absCnt)}</span>
             </span>
           </span>
           <span class="gs-go">عرض ←</span>
