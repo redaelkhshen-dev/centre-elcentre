@@ -569,6 +569,10 @@ html.dark .rcpt-wa-btn:hover{background:#182e3d;border-color:#4ade80}
 .rcpt-wa-btn small{display:block;font-size:11px;color:#526c7b;font-family:var(--font-mono);margin-top:2px;direction:ltr;text-align:right}
 html.dark .rcpt-wa-btn small{color:#9ab4c4}
 .rcpt-wa-tag{flex:none;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#16a34a,#25d366);color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+.rcpt-wa-hint{margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.78);border:1px dashed #86efac;font-size:11.5px;color:#14532d;line-height:1.5;font-weight:600}
+html.dark .rcpt-wa-hint{background:rgba(15,28,38,.65);border-color:rgba(74,222,128,.32);color:#bbf7d0}
+.rcpt-wa-hint kbd{display:inline-block;padding:1px 6px;border-radius:5px;background:#dcfce7;border:1px solid #86efac;font-family:var(--font-mono);font-weight:800;font-size:11px;color:#166534;direction:ltr}
+html.dark .rcpt-wa-hint kbd{background:#163228;border-color:#22c55e;color:#86efac}
 
 /* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b3a;color:#fff;padding:12px 22px;border-radius:13px;z-index:200;transition:.28s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(15,43,58,.3)}
@@ -8190,15 +8194,20 @@ function showReceipt(pid){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
   const targets=studentWaTargets(s);
+  const isMob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+  const canShareImg=typeof navigator!=='undefined'&&!!navigator.canShare;
   const waBox=targets.length
     ?`<div class="rcpt-wa-box">
-        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل مباشرة على رقم واتساب:</span></div>
+        <div class="rcpt-wa-hd"><span>🖼️ إرسال الوصل كصورة عالية الجودة على واتساب:</span></div>
         <div class="rcpt-wa-grid">
           ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="sendReceiptImgWa('${pid}','${t.num}','${esc(t.label)}')">
             <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
-            <span class="rcpt-wa-tag">💬 إرسال مباشر ⬅</span>
+            <span class="rcpt-wa-tag">🖼️ إرسال الصورة ⬅</span>
           </button>`).join('')}
         </div>
+        ${isMob&&canShareImg
+          ?`<div class="rcpt-wa-hint">💡 على الموبايل: لو الرقم مسجّل في جهات اتصالك اضغط <button type="button" class="btn sm wa" style="padding:3px 9px;font-size:11px;margin:2px 3px" onclick="shareReceiptImgNative('${pid}')">📤 إرفاق الصورة في واتساب</button> لإرسال الصورة كملف مباشرة، أو اضغط الرقم أعلاه لفتح شاته المباشر ولصق/إرفاق الصورة المحفوظة.</div>`
+          :`<div class="rcpt-wa-hint">💡 بالضغط على الرقم: يتم <b>نسخ صورة الوصل فقط</b> وفتح شات الرقم في واتساب فاضياً بدون نص — اضغط <kbd>Ctrl + V</kbd> ثم <kbd>Enter</kbd> لإرسال الصورة فوراً!</div>`}
       </div>`
     :`<div class="rcpt-wa-box">
         <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل على واتساب</span><span class="small muted">لا يوجد رقم مسجّل في ملف الطالب</span></div>
@@ -8210,6 +8219,7 @@ function showReceipt(pid){
     <div class="rcpt-actions">
       <button class="btn" onclick="printReceipt('${pid}')">🖨️ طباعة الوصل</button>
       <button class="btn sec" onclick="downloadReceiptImg('${pid}')">📥 حفظ كصورة HD</button>
+      <button class="btn sec full" onclick="copyReceiptImg('${pid}')">📋 نسخ صورة الوصل للحافظة</button>
       <button class="btn sec full" onclick="sendReceiptPdfWa('${pid}')">📄 تنزيل / إرسال بصيغة PDF</button>
     </div>`);
 }
@@ -8356,20 +8366,46 @@ function canvasesToPdfBlob(canvases,pw){
   push(enc(xr+`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
   return new Blob(parts,{type:'application/pdf'});
 }
+function receiptPngBlobPromise(s,p){
+  const canvas=receiptCanvas(s,p,2);
+  return new Promise((res,rej)=>{
+    canvas.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png');
+  });
+}
+async function copyReceiptBlobSync(blobPromise){
+  if(!(navigator.clipboard&&window.ClipboardItem))return false;
+  try{
+    // Pass Promise directly to ClipboardItem synchronously inside click handler so browser preserves user gesture!
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blobPromise})]);
+    return true;
+  }catch(e){
+    try{
+      const b=await blobPromise;
+      await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);
+      return true;
+    }catch(e2){return false}
+  }
+}
+async function copyReceiptImg(pid){
+  const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
+  const bp=receiptPngBlobPromise(r.s,r.p);
+  const ok=await copyReceiptBlobSync(bp);
+  if(ok)toast('✅ تم نسخ صورة الوصل في الحافظة — اضغط Ctrl+V للصقها كصورة في واتساب!',4200);
+  else{downloadReceiptImg(pid)}
+}
 async function shareReceiptImgNative(pid){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
-  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
-  const canvas=receiptCanvas(s,p,2);
   const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.png`;
-  const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
-  if(blob){
+  try{
+    const blob=await receiptPngBlobPromise(s,p);
     const imgFile=new File([blob],fname,{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[imgFile]})){
-      try{await navigator.share({files:[imgFile],title:'وصل دفع '+s.name,text:payReceiptMsg(s,p)});return}
-      catch(e){if(e&&e.name==='AbortError')return}
+      // Share ONLY the PNG image file (no text field!) so WhatsApp sends it purely as a receipt image
+      await navigator.share({files:[imgFile]});
+      return;
     }
-  }
+  }catch(e){if(e&&e.name==='AbortError')return}
   downloadReceiptImg(pid);
 }
 function downloadReceiptImg(pid){
@@ -8389,56 +8425,50 @@ async function sendReceiptImgWa(pid,targetNum,targetLabel){
     const targets=studentWaTargets(s);
     if(targets.length>1){
       openModal(`<div class="mh"><h3>🖼️ إرسال صورة الوصل على واتساب</h3><button class="x" onclick="closeModal()">✕</button></div>
-        <div class="small muted" style="margin-bottom:10px">اختر الرقم المطلوب فتح محادثته وإرسال صورة وصل شهر <b>${esc(MONTHS[p.month-1])} ${toArDigits(p.year)}</b> للطالب <b>${esc(s.name)}</b> إليه مباشرةً:</div>
+        <div class="small muted" style="margin-bottom:10px">اختر الرقم المطلوب إرسال صورة وصل شهر <b>${esc(MONTHS[p.month-1])} ${toArDigits(p.year)}</b> للطالب <b>${esc(s.name)}</b> إليه مباشرةً:</div>
         <div class="rcpt-wa-grid" style="grid-template-columns:1fr">
           ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="closeModal();sendReceiptImgWa('${pid}','${t.num}','${esc(t.label)}')">
             <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
-            <span class="rcpt-wa-tag">فتح المحادثة وإرسال ⬅</span>
+            <span class="rcpt-wa-tag">🖼️ إرسال الصورة ⬅</span>
           </button>`).join('')}
         </div>
-
         <div style="margin-top:10px;display:flex;justify-content:flex-end"><button type="button" class="btn sm sec" onclick="showReceipt('${pid}')">🧾 معاينة الوصل</button></div>`);
       return;
     }
     if(targets.length===1){targetNum=targets[0].num;targetLabel=targets[0].label}
     else{targetNum='';targetLabel=''}
   }
-  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
-  const canvas=receiptCanvas(s,p,2);
   const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.png`;
-  const msg=payReceiptMsg(s,p);
-  const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
-  // Copy crisp HD PNG image directly to clipboard (so Ctrl+V / keyboard clipboard paste drops the image straight into the opened WhatsApp chat!)
-  let copied=false;
-  if(blob&&navigator.clipboard&&window.ClipboardItem){
-    try{
-      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
-      copied=true;
-    }catch(e){}
-  }
-  // When a direct phone number exists (parent or student): open that exact WhatsApp number chat directly (even if unsaved in contacts!) + save/copy the HD image
+  // 1) Synchronously initiate PNG clipboard write inside user click gesture BEFORE any await!
+  const blobPromise=receiptPngBlobPromise(s,p);
+  const copyTask=copyReceiptBlobSync(blobPromise);
+  let blob=null;
+  try{blob=await blobPromise}catch(e){}
+  const copied=await copyTask;
+
+  // 2) Open direct WhatsApp chat to targetNum WITHOUT ?text=... so NO text message is sent — only the receipt image!
   if(targetNum){
-    const u=blob?URL.createObjectURL(blob):canvas.toDataURL('image/png');
-    const a=document.createElement('a');a.href=u;a.download=fname;a.click();
-    if(blob)setTimeout(()=>URL.revokeObjectURL(u),5000);
-    const waUrl='https://wa.me/'+targetNum+'?text='+encodeURIComponent(msg);
-    window.open(waUrl,'_blank');
+    // If clipboard copy failed (e.g. browser doesn't support image clipboard), auto-download the PNG so user can attach it immediately
+    if(!copied){
+      const u=blob?URL.createObjectURL(blob):receiptCanvas(s,p,2).toDataURL('image/png');
+      const a=document.createElement('a');a.href=u;a.download=fname;a.click();
+      if(blob)setTimeout(()=>URL.revokeObjectURL(u),5000);
+    }
+    window.open('https://wa.me/'+targetNum,'_blank');
     toast(copied
-      ?`🖼️ تم نسخ وتنزيل صورة الوصل HD وفتح واتساب ${targetLabel||'المستلم'} — الصق الصورة (Ctrl+V أو من الحافظة) وأرسل!`
-      :`🖼️ تم تنزيل صورة الوصل HD وفتح واتساب ${targetLabel||'المستلم'} مباشرة — أرفق الصورة واضغط إرسال`,5500);
+      ?`✅ تم نسخ صورة الوصل وفتح شات ${targetLabel||'المستلم'} — اضغط لصق (Ctrl+V أو من حافظة الكيبورد) لإرسال الصورة فوراً!`
+      :`🖼️ تم حفظ صورة الوصل وفتح شات ${targetLabel||'المستلم'} — أرفق الصورة من المعرض/التنزيلات واضغط إرسال`,6000);
     return;
   }
-  // No phone saved: try native image share sheet first, else download + open WhatsApp
+  // 3) No phone saved: share pure image file if supported, else download
   if(blob){
     const imgFile=new File([blob],fname,{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[imgFile]})){
-      try{await navigator.share({files:[imgFile],title:'وصل دفع '+s.name,text:msg});return}
+      try{await navigator.share({files:[imgFile]});return}
       catch(e){if(e&&e.name==='AbortError')return}
     }
   }
-  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=fname;a.click();
-  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
-  toast(copied?'🖼️ تم نسخ صورة الوصل وتنزيلها — الصقها في محادثة واتساب':'🖼️ تم تنزيل صورة الوصل بجودة عالية',5000);
+  downloadReceiptImg(pid);
 }
 async function sendReceiptPdfWa(pid,targetNum,targetLabel){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
