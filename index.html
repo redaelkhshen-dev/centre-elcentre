@@ -1094,36 +1094,85 @@ html.dark #st-stg-tabs .st-cat-btn.active{background:rgba(20,152,166,.26);border
 .pt-top-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .pt-top-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.38);color:#fff;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
 @media (max-width:640px){#pay-top-acts #pay-today-btn{grid-column:1/-1}}
-.pt-stg-acc{border:1.5px solid #bfe0e6;border-radius:14px;overflow:hidden;margin-bottom:10px;background:#fff;box-shadow:0 3px 10px rgba(8,78,89,.05);transition:border-color .18s}
+.pt-hero{background:linear-gradient(135deg,#f4fbfc 0%,#eef7f9 100%);border:1.5px solid #d5e8ed;border-radius:15px;padding:11px;margin-bottom:11px}
+.pt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:7px;margin-bottom:9px}
+.pt-kpi{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:8px 8px;border-radius:12px;background:#fff;border:1px solid #dcebf0;box-shadow:0 2px 6px rgba(8,78,89,.04)}
+.pt-kpi span{font-size:10.5px;font-weight:700;color:#627b8a;white-space:nowrap}
+.pt-kpi b{font-family:var(--font-display);font-size:14.5px;font-weight:800;color:#0e2230;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt-kpi.em{background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 100%);border-color:#bbf7d0}
+.pt-kpi.em b{color:#15803d}
+.pt-kpi.tl{background:linear-gradient(180deg,#ffffff 0%,#eef8fa 100%);border-color:#bfe0e6}
+.pt-kpi.tl b{color:#085763}
+.pt-bar{display:flex;align-items:center;gap:8px}
+.pt-bar-dt{flex:1;min-width:0}
+.pt-bar-dt .adp-trigger,.pt-bar-dt .inp{min-height:38px;padding:7px 10px;font-size:12px;background:#fff;border-radius:11px}
+.pt-tog-btn{flex:none;height:38px;padding:0 10px;border-radius:11px;border:1.5px solid #bfe0e6;background:#fff;color:#085763;font-family:var(--font-sans);font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:.16s}
+.pt-tog-btn:hover{border-color:#0d7482;background:#eef8fa}
+.pt-search-wrap{position:relative;margin-bottom:11px}
+.pt-search-wrap .inp{padding-right:36px;border-radius:12px;height:40px;font-size:13px}
+.pt-search-wrap i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;pointer-events:none;opacity:.7}
+.pt-stg-acc{border:1.5px solid #bfe0e6;border-radius:15px;overflow:hidden;margin-bottom:10px;background:#fff;box-shadow:0 4px 12px rgba(8,78,89,.06);transition:border-color .18s,box-shadow .18s}
 .pt-stg-acc.st-primary{border-color:#bbf7d0}
 .pt-stg-acc.st-prep{border-color:#bfdbfe}
-.pt-stg-acc.open{border-color:#0d7482}
+.pt-stg-acc.open{border-color:#0d7482;box-shadow:0 6px 16px rgba(13,116,130,.11)}
 .pt-stg-acc.st-primary.open{border-color:#16a34a}
 .pt-stg-acc.st-prep.open{border-color:#2563eb}
 .pt-stg-hd{width:100%;display:flex;align-items:center;gap:11px;padding:12px 14px;border:0;background:linear-gradient(135deg,#eef8fa 0%,#ffffff 100%);cursor:pointer;font-family:var(--font-sans);text-align:right;color:#0e2230}
 .pt-stg-acc.st-primary .pt-stg-hd{background:linear-gradient(135deg,#ecfdf5 0%,#ffffff 100%)}
 .pt-stg-acc.st-prep .pt-stg-hd{background:linear-gradient(135deg,#eff6ff 0%,#ffffff 100%)}
 .pt-stg-acc.st-other .pt-stg-hd{background:linear-gradient(135deg,#f4f7f9 0%,#ffffff 100%)}
-.pt-stg-ic{width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:17px;color:#fff;background:linear-gradient(135deg,#085763,#1498a6);box-shadow:0 4px 10px rgba(13,116,130,.2)}
+.pt-stg-ic{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,#085763,#1498a6);box-shadow:0 4px 10px rgba(13,116,130,.2)}
 .pt-stg-acc.st-primary .pt-stg-ic{background:linear-gradient(135deg,#15803d,#22c55e);box-shadow:0 4px 10px rgba(21,128,61,.2)}
 .pt-stg-acc.st-prep .pt-stg-ic{background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 4px 10px rgba(29,78,216,.2)}
 .pt-stg-acc.st-other .pt-stg-ic{background:linear-gradient(135deg,#475569,#64748b)}
 .pt-stg-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.pt-stg-txt b{font-family:var(--font-display);font-size:14px;font-weight:800;color:#0e2230}
-.pt-stg-txt small{font-size:11.5px;color:#5f7887;font-weight:600}
-.pt-stg-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pt-stg-chev{width:28px;height:28px;flex:none;border-radius:999px;display:grid;place-items:center;background:rgba(13,116,130,.1);color:#085763;font-size:14px;font-weight:800;transition:transform .22s ease}
+.pt-stg-txt b{font-family:var(--font-display);font-size:14.5px;font-weight:800;color:#0e2230;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-stg-txt small{font-size:11.5px;color:#5f7887;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-stg-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pt-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;background:#eef8fa;color:#085763;border:1px solid #cce5ea}
+.pt-pill.ok{background:#ecfdf5;color:#15803d;border-color:#bbf7d0}
+.pt-pill.amt{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.pt-stg-chev{width:30px;height:30px;flex:none;border-radius:999px;display:grid;place-items:center;background:rgba(13,116,130,.1);color:#085763;font-size:14px;font-weight:800;transition:transform .22s ease}
 .pt-stg-acc.st-primary .pt-stg-chev{background:rgba(22,163,74,.12);color:#15803d}
 .pt-stg-acc.st-prep .pt-stg-chev{background:rgba(37,99,235,.12);color:#1d4ed8}
 .pt-stg-acc.open .pt-stg-chev{transform:rotate(180deg)}
-.pt-stg-bd{display:none;padding:10px 12px 12px;border-top:1px dashed #d8e8ed;background:#fafdfe}
-.pt-stg-acc.open .pt-stg-bd{display:flex;flex-direction:column;gap:7px}
+.pt-stg-bd{display:none;padding:10px 11px 12px;border-top:1px dashed #d8e8ed;background:#f8fcfd}
+.pt-stg-acc.open .pt-stg-bd{display:flex;flex-direction:column;gap:8px}
+.pt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;border-radius:13px;background:#fff;border:1px solid #dfebf0;box-shadow:0 2px 6px rgba(8,78,89,.04)}
+.pt-row-main{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.pt-row-acts{display:flex;align-items:center;gap:6px;flex:none}
+html.dark .pt-hero{background:linear-gradient(135deg,#13232f 0%,#0f1d27 100%);border-color:#243c4f}
+html.dark .pt-kpi{background:#152836;border-color:#264155}
+html.dark .pt-kpi span{color:#8fa8b8}
+html.dark .pt-kpi b{color:#f0f7fa}
+html.dark .pt-kpi.em{background:linear-gradient(180deg,#152836 0%,#122b23 100%);border-color:rgba(74,222,128,.35)}
+html.dark .pt-kpi.em b{color:#4ade80}
+html.dark .pt-kpi.tl{background:linear-gradient(180deg,#152836 0%,#132a33 100%);border-color:rgba(45,212,191,.35)}
+html.dark .pt-kpi.tl b{color:#5eead4}
+html.dark .pt-tog-btn{background:#152836;border-color:#284357;color:#5eead4}
 html.dark .pt-stg-acc{background:#12212e;border-color:#264155}
 html.dark .pt-stg-hd{background:linear-gradient(135deg,#152836 0%,#12212e 100%)!important;color:#f0f7fa}
 html.dark .pt-stg-txt b{color:#f0f7fa}
 html.dark .pt-stg-txt small{color:#8fa8b8}
+html.dark .pt-pill{background:rgba(20,152,166,.18);color:#5eead4;border-color:rgba(45,212,191,.34)}
+html.dark .pt-pill.ok{background:rgba(22,163,74,.18);color:#86efac;border-color:rgba(74,222,128,.35)}
+html.dark .pt-pill.amt{background:rgba(217,119,6,.2);color:#fcd34d;border-color:rgba(251,191,36,.35)}
 html.dark .pt-stg-bd{background:#0f1c27;border-top-color:#243c4f}
+html.dark .pt-row{background:#152836;border-color:#243c4f}
 html.dark .pt-stg-chev{background:rgba(20,152,166,.22);color:#5eead4}
+@media (max-width:700px){
+  .pt-stg-hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ic txt chev" "pills pills pills";align-items:center;column-gap:10px;row-gap:9px;padding:11px 12px}
+  .pt-stg-ic{grid-area:ic;width:36px;height:36px;font-size:17px}
+  .pt-stg-txt{grid-area:txt}
+  .pt-stg-chev{grid-area:chev;width:30px;height:30px}
+  .pt-stg-pills{grid-area:pills;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;padding-top:9px;border-top:1px dashed rgba(13,116,130,.18)}
+  html.dark .pt-stg-pills{border-top-color:rgba(94,234,212,.18)}
+  .pt-pill{padding:5px 8px;font-size:11.5px}
+  .pt-row{flex-direction:column;align-items:stretch;gap:9px;padding:10px 11px}
+  .pt-row-acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:8px;border-top:1px dashed #e3eef2}
+  html.dark .pt-row-acts{border-top-color:#243c4f}
+  .pt-row-acts .btn{width:100%;justify-content:center;padding:7px 10px;font-size:12px}
+}
 /* Students Directory (Desktop Table + Mobile Cards) */
 .st-stg-primary{background:#ecfdf5!important;color:#15803d!important;border-color:#bbf7d0!important}
 .st-stg-prep{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
@@ -8633,8 +8682,9 @@ function openPaidTodayModal(customDate){
             <small>${toArDigits(stgStCnt)} ${stgStCnt>=3&&stgStCnt<=10?'طلاب':'طالب'}${gradesSummary?' • '+esc(gradesSummary):''}</small>
           </span>
           <span class="pt-stg-pills">
-            <span class="rp-grp-pill ok">✔ ${toArDigits(rows.length)} دفعة</span>
-            ${!isUser&&stgSum?`<span class="rp-grp-pill">${stgSum.toLocaleString('ar-EG')} ج.م</span>`:''}
+            <span class="pt-pill">${toArDigits(stgStCnt)} ${stgStCnt>=3&&stgStCnt<=10?'طلاب':'طالب'}</span>
+            <span class="pt-pill ok">✔ ${toArDigits(rows.length)} دفعة</span>
+            ${!isUser&&stgSum?`<span class="pt-pill amt">💰 ${stgSum.toLocaleString('ar-EG')} ج.م</span>`:''}
           </span>
           <span class="pt-stg-chev">▾</span>
         </button>
@@ -8642,8 +8692,8 @@ function openPaidTodayModal(customDate){
           ${rows.map(({s,p,amt,time,subTxt})=>{
             const av=esc((s.name||'ط').trim()[0]||'ط');
             const mLbl=`${MONTHS[(p.month||1)-1]} ${toArDigits(p.year)}`;
-            return `<div class="att-item">
-              <div class="att-item-r">
+            return `<div class="pt-row">
+              <div class="pt-row-main">
                 <span class="rp-av st-${esc(STAGES[s.stage]?s.stage:'secondary')}">${av}</span>
                 <button type="button" class="rp-st-btn" onclick="showStudent('${s.id}')">
                   <b>${esc(s.name)}</b>
@@ -8657,9 +8707,9 @@ function openPaidTodayModal(customDate){
                   </div>
                 </button>
               </div>
-              <div class="att-item-acts">
+              <div class="pt-row-acts">
                 <button type="button" class="btn sm" onclick="showReceipt('${p.id}')">🧾 الوصل</button>
-                <button type="button" class="btn sm wa" title="نسخ وإرسال صورة الوصل واتساب" onclick="sendReceiptImgWa('${p.id}')">🖼️</button>
+                <button type="button" class="btn sm wa" title="نسخ وإرسال صورة الوصل واتساب" onclick="sendReceiptImgWa('${p.id}')">🖼️ واتساب</button>
               </div>
             </div>`;
           }).join('')}
@@ -8667,25 +8717,24 @@ function openPaidTodayModal(customDate){
       </div>`;
     }).join('');
   };
-  const dateLbl=toArDigits(`${dayNameOf(dt)}، ${fmtDate(dt)}`);
   openModal(`
     <div class="mh">
       <h3>💵 الطلاب الذين دفعوا اليوم</h3>
       <button class="x" onclick="closeModal()">✕</button>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);margin-bottom:10px">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="badge ok" style="font-size:12px;padding:4px 10px">📅 ${esc(dateLbl)}</span>
-        <span class="badge" style="font-size:12px;padding:4px 10px">👥 ${toArDigits(uniqStCount)} طالب (${toArDigits(entries.length)} دفعة)</span>
-        ${!isUser&&totalSum?`<span class="badge ok" style="font-size:12px;padding:4px 10px">💰 ${totalSum.toLocaleString('ar-EG')} ج.م</span>`:''}
+    <div class="pt-hero">
+      <div class="pt-kpis">
+        <div class="pt-kpi tl"><span>عدد الطلاب</span><b>👥 ${toArDigits(uniqStCount)}</b></div>
+        <div class="pt-kpi"><span>عدد الدفعات</span><b>🧾 ${toArDigits(entries.length)}</b></div>
+        ${!isUser?`<div class="pt-kpi em"><span>إجمالي المحصّل</span><b>${totalSum.toLocaleString('ar-EG')} ج.م</b></div>`:''}
       </div>
-      <div class="row" style="gap:6px;align-items:center">
-        <input type="date" class="inp" id="pt-date-inp" value="${esc(dt)}" max="${esc(today())}" style="padding:5px 8px;font-size:12px;width:auto">
-        <button type="button" class="btn sm ghost" id="pt-toggle-all" onclick="toggleAllPtStages()" style="padding:5px 9px;font-size:11.5px;${entries.length?'':'display:none'}">📂 فتح الكل</button>
+      <div class="pt-bar">
+        <div class="pt-bar-dt"><input type="date" class="inp" id="pt-date-inp" value="${esc(dt)}" max="${esc(today())}"></div>
+        <button type="button" class="pt-tog-btn" id="pt-toggle-all" onclick="toggleAllPtStages()" style="${entries.length?'':'display:none'}">📂 فتح الكل</button>
       </div>
     </div>
-    ${entries.length?`<input class="inp" id="pt-search-inp" placeholder="🔍 ابحث باسم الطالب أو الكود..." style="margin-bottom:10px" autocomplete="off">`:''}
-    <div id="pt-modal-body" style="max-height:56vh;overflow-y:auto;padding-left:2px">${buildStages('')}</div>
+    ${entries.length?`<div class="pt-search-wrap"><i>🔍</i><input class="inp" id="pt-search-inp" placeholder="ابحث باسم الطالب أو الكود..." autocomplete="off"></div>`:''}
+    <div id="pt-modal-body" style="max-height:54vh;overflow-y:auto;padding-left:2px">${buildStages('')}</div>
   `);
   const dInp=$('#pt-date-inp');
   if(dInp)dInp.onchange=()=>{if(dInp.value)openPaidTodayModal(dInp.value)};
