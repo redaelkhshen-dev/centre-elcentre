@@ -8190,21 +8190,19 @@ function showReceipt(pid){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
   const targets=studentWaTargets(s);
-  const hasNativeShare=typeof navigator!=='undefined'&&!!navigator.canShare;
   const waBox=targets.length
     ?`<div class="rcpt-wa-box">
-        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل بجودة عالية إلى رقم واتساب مباشرةً:</span></div>
+        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل مباشرة على رقم واتساب:</span></div>
         <div class="rcpt-wa-grid">
           ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="sendReceiptImgWa('${pid}','${t.num}','${esc(t.label)}')">
             <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
-            <span class="rcpt-wa-tag">إرسال ⬅</span>
+            <span class="rcpt-wa-tag">💬 إرسال مباشر ⬅</span>
           </button>`).join('')}
         </div>
-        ${hasNativeShare?`<button type="button" class="btn sm wa" style="width:100%;margin-top:8px;justify-content:center" onclick="shareReceiptImgNative('${pid}')">📤 مشاركة صورة الوصل مباشرة في تطبيق واتساب</button>`:''}
       </div>`
     :`<div class="rcpt-wa-box">
-        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل على واتساب</span><span class="small muted">لا يوجد رقم محفوظ للطالب</span></div>
-        <button type="button" class="btn wa" style="width:100%" onclick="sendReceiptImgWa('${pid}','','')">🖼️ مشاركة / تحميل صورة الوصل لواتساب</button>
+        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل على واتساب</span><span class="small muted">لا يوجد رقم مسجّل في ملف الطالب</span></div>
+        <button type="button" class="btn wa" style="width:100%;justify-content:center" onclick="editStudent('${s.id}')">✏️ إضافة رقم هاتف الطالب أو ولي الأمر</button>
       </div>`;
   openModal(`<div class="mh"><h3>🧾 وصل دفع الشهر</h3><button class="x" onclick="closeModal()">✕</button></div>
     ${receiptHTML(s,p)}
@@ -8390,7 +8388,6 @@ async function sendReceiptImgWa(pid,targetNum,targetLabel){
   if(targetNum===undefined){
     const targets=studentWaTargets(s);
     if(targets.length>1){
-      const hasNativeShare=typeof navigator!=='undefined'&&!!navigator.canShare;
       openModal(`<div class="mh"><h3>🖼️ إرسال صورة الوصل على واتساب</h3><button class="x" onclick="closeModal()">✕</button></div>
         <div class="small muted" style="margin-bottom:10px">اختر الرقم المطلوب فتح محادثته وإرسال صورة وصل شهر <b>${esc(MONTHS[p.month-1])} ${toArDigits(p.year)}</b> للطالب <b>${esc(s.name)}</b> إليه مباشرةً:</div>
         <div class="rcpt-wa-grid" style="grid-template-columns:1fr">
@@ -8399,7 +8396,7 @@ async function sendReceiptImgWa(pid,targetNum,targetLabel){
             <span class="rcpt-wa-tag">فتح المحادثة وإرسال ⬅</span>
           </button>`).join('')}
         </div>
-        ${hasNativeShare?`<button type="button" class="btn sm wa" style="width:100%;margin-top:8px;justify-content:center" onclick="closeModal();shareReceiptImgNative('${pid}')">📤 أو مشاركة الصورة مباشرة عبر تطبيق واتساب</button>`:''}
+
         <div style="margin-top:10px;display:flex;justify-content:flex-end"><button type="button" class="btn sm sec" onclick="showReceipt('${pid}')">🧾 معاينة الوصل</button></div>`);
       return;
     }
@@ -8443,26 +8440,33 @@ async function sendReceiptImgWa(pid,targetNum,targetLabel){
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
   toast(copied?'🖼️ تم نسخ صورة الوصل وتنزيلها — الصقها في محادثة واتساب':'🖼️ تم تنزيل صورة الوصل بجودة عالية',5000);
 }
-async function sendReceiptPdfWa(pid){
+async function sendReceiptPdfWa(pid,targetNum,targetLabel){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
+  if(targetNum===undefined){
+    const targets=studentWaTargets(s);
+    if(targets.length>1){
+      openModal(`<div class="mh"><h3>📄 إرسال الوصل PDF على واتساب</h3><button class="x" onclick="closeModal()">✕</button></div>
+        <div class="small muted" style="margin-bottom:10px">اختر الرقم المطلوب فتح محادثته وإرسال وصل شهر <b>${esc(MONTHS[p.month-1])} ${toArDigits(p.year)}</b> للطالب <b>${esc(s.name)}</b> إليه مباشرةً:</div>
+        <div class="rcpt-wa-grid" style="grid-template-columns:1fr">
+          ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="closeModal();sendReceiptPdfWa('${pid}','${t.num}','${esc(t.label)}')">
+            <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
+            <span class="rcpt-wa-tag">💬 إرسال مباشر ⬅</span>
+          </button>`).join('')}
+        </div>`);
+      return;
+    }
+    if(targets.length===1){targetNum=targets[0].num;targetLabel=targets[0].label}
+    else{targetNum='';targetLabel=''}
+  }
   const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.pdf`;
   const pdfBlob=canvasToPdfBlob(receiptCanvas(s,p,1.5));
-  const pdfFile=new File([pdfBlob],fname,{type:'application/pdf'});
-  // On mobile devices supporting Web Share with files, share PDF directly to WhatsApp!
-  if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){
-    try{
-      await navigator.share({files:[pdfFile],title:'وصل دفع '+s.name,text:payReceiptMsg(s,p)});
-      return;
-    }catch(e){if(e&&e.name==='AbortError')return}
-  }
-  // Desktop / fallback: download the PDF and open parent's WhatsApp chat directly
   const u=URL.createObjectURL(pdfBlob);
   const a=document.createElement('a');a.href=u;a.download=fname;a.click();
   setTimeout(()=>URL.revokeObjectURL(u),4000);
-  if(s.parentWa){
-    window.open(waLink(s.parentWa,payReceiptMsg(s,p)),'_blank');
-    toast('📄 تم تحميل الوصل PDF وفتح واتساب ولي الأمر — أرفق الملف واضغط إرسال',4500);
+  if(targetNum){
+    window.open('https://wa.me/'+targetNum+'?text='+encodeURIComponent(payReceiptMsg(s,p)),'_blank');
+    toast(`📄 تم تحميل الوصل PDF وفتح واتساب ${targetLabel||'المستلم'} مباشرة — أرفق الملف واضغط إرسال`,4500);
   }else{
     toast('📄 تم تحميل وصل الدفع بصيغة PDF');
   }
