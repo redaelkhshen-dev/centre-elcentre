@@ -556,6 +556,19 @@ html.dark .rcpt .rcpt-sign b{color:#095a66!important}
 .rcpt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .rcpt-actions .btn{width:100%;padding:10px 12px;font-size:13px}
 .rcpt-actions .full{grid-column:1/-1}
+.rcpt-wa-box{margin-top:13px;padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);border:1.5px solid #bbf7d0}
+html.dark .rcpt-wa-box{background:linear-gradient(135deg,rgba(22,163,74,.14),rgba(13,116,130,.12));border-color:rgba(74,222,128,.32)}
+.rcpt-wa-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#15803d;margin-bottom:8px}
+html.dark .rcpt-wa-hd{color:#86efac}
+.rcpt-wa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px}
+.rcpt-wa-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;border:1.5px solid #86efac;background:#fff;color:#0e2230;cursor:pointer;font-family:var(--font-sans);text-align:right;transition:.16s;box-shadow:0 2px 7px rgba(22,163,74,.08)}
+.rcpt-wa-btn:hover{border-color:#16a34a;background:#f0fdf4;transform:translateY(-1px);box-shadow:0 5px 12px rgba(22,163,74,.16)}
+html.dark .rcpt-wa-btn{background:#13232f;border-color:rgba(74,222,128,.38);color:#f0f7fa}
+html.dark .rcpt-wa-btn:hover{background:#182e3d;border-color:#4ade80}
+.rcpt-wa-btn b{display:block;font-size:12.5px;font-weight:800;line-height:1.25}
+.rcpt-wa-btn small{display:block;font-size:11px;color:#526c7b;font-family:var(--font-mono);margin-top:2px;direction:ltr;text-align:right}
+html.dark .rcpt-wa-btn small{color:#9ab4c4}
+.rcpt-wa-tag{flex:none;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#16a34a,#25d366);color:#fff;font-size:11px;font-weight:800;white-space:nowrap}
 
 /* Toast */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0f2b3a;color:#fff;padding:12px 22px;border-radius:13px;z-index:200;transition:.28s cubic-bezier(.34,1.56,.64,1);max-width:90vw;text-align:center;box-shadow:0 12px 28px rgba(15,43,58,.3)}
@@ -7621,7 +7634,7 @@ function renderPayments(){
     <td class="pc-amt" data-lbl="المبلغ">${amtCell}</td>
     <td class="pc-acts"><div class="row pay-acts" style="flex-wrap:nowrap;gap:4px">
       ${p
-        ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec admin-only" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال الوصل PDF على واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄 PDF</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
+        ?`${info.isPartial?`<button class="btn sm ok" title="استكمال دفع باقي المدرسين" onclick="openPayModal('${s.id}')">➕ استكمال</button>`:''}<button class="btn sm" title="إظهار وصل الدفع" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm sec admin-only" title="طباعة الوصل" onclick="printReceipt('${p.id}')">🖨️</button><button class="btn sm wa" title="إرسال صورة الوصل على واتساب" onclick="sendReceiptImgWa('${p.id}')">🖼️ واتساب</button><button class="btn sm sec" title="تعديل" onclick="openPayModal('${s.id}')">✏️</button><button class="btn sm rp-del" title="حذف" onclick="delPayment('${p.id}')">🗑</button>`
         :(info.isExempt
           ?`<span class="small muted">معفى من السداد</span>`
           :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 تسجيل دفع</button>`)}
@@ -7854,7 +7867,7 @@ function openPayBreakdownModal(mode){
             </div>
             <div class="att-item-acts">
               ${isPaid&&p
-                ?`<button class="btn sm" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm wa" title="إرسال PDF واتساب" onclick="sendReceiptPdfWa('${p.id}')">📄</button>`
+                ?`<button class="btn sm" onclick="showReceipt('${p.id}')">🧾 الوصل</button><button class="btn sm wa" title="إرسال صورة الوصل واتساب" onclick="sendReceiptImgWa('${p.id}')">🖼️</button>`
                 :`<button class="btn sm ok" onclick="openPayModal('${s.id}')">💵 دفع</button>${s.parentWa?`<a class="btn sm wa" target="_blank" title="تذكير واتساب" href="${waLink(s.parentWa,remMsg)}">💬</a>`:''}`}
             </div>
           </div>`;
@@ -8101,7 +8114,7 @@ function openPayModal(studentId,opts){
         <div class="res-actions">
           <button class="btn sm" onclick="showReceipt('${pid}')">🧾 إظهار الوصل</button>
           <button class="btn sm sec" onclick="printReceipt('${pid}')">🖨️ طباعة</button>
-          <button class="btn sm wa" onclick="sendReceiptPdfWa('${pid}')">📄 واتساب PDF</button>
+          <button class="btn sm wa" onclick="sendReceiptImgWa('${pid}')">🖼️ إرسال صورة واتساب</button>
           <button class="btn sm res-undo" onclick="qsUndoPay('${pid}')">↩️ تراجع</button>
         </div>`);
       renderQsLog();
@@ -8119,8 +8132,22 @@ function delPayment(id){
 /* ============ Payment Receipt (View / Print / PDF WhatsApp) ============ */
 function receiptRecord(pid){
   const p=DB.payments.find(x=>x.id===pid);if(!p)return null;
-  const s=getStudent(p.studentId)||{id:p.studentId,code:p.code,name:p.name,stage:p.stage,grade:p.grade,parentWa:''};
+  const s=getStudent(p.studentId)||{id:p.studentId,code:p.code,name:p.name,stage:p.stage,grade:p.grade,phone:'',parentWa:''};
   return{s,p};
+}
+function studentWaTargets(s){
+  if(!s)return[];
+  const out=[],seen=new Set();
+  const add=(key,label,icon,raw)=>{
+    const clean=String(raw||'').trim();
+    const num=waNumber(clean);
+    if(!num||num.length<8||seen.has(num))return;
+    seen.add(num);
+    out.push({key,label,icon,raw:clean,num});
+  };
+  add('parent','ولي الأمر','👨‍👩‍👦',s.parentWa);
+  add('student','الطالب','🎓',s.phone);
+  return out;
 }
 function receiptNo(p){return 'RCP-'+String(p.year).slice(-2)+pad(p.month)+'-'+p.code}
 function receiptHTML(s,p){
@@ -8162,12 +8189,30 @@ function receiptHTML(s,p){
 function showReceipt(pid){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
+  const targets=studentWaTargets(s);
+  const hasNativeShare=typeof navigator!=='undefined'&&!!navigator.canShare;
+  const waBox=targets.length
+    ?`<div class="rcpt-wa-box">
+        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل بجودة عالية إلى رقم واتساب مباشرةً:</span></div>
+        <div class="rcpt-wa-grid">
+          ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="sendReceiptImgWa('${pid}','${t.num}','${esc(t.label)}')">
+            <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
+            <span class="rcpt-wa-tag">إرسال ⬅</span>
+          </button>`).join('')}
+        </div>
+        ${hasNativeShare?`<button type="button" class="btn sm wa" style="width:100%;margin-top:8px;justify-content:center" onclick="shareReceiptImgNative('${pid}')">📤 مشاركة صورة الوصل مباشرة في تطبيق واتساب</button>`:''}
+      </div>`
+    :`<div class="rcpt-wa-box">
+        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل على واتساب</span><span class="small muted">لا يوجد رقم محفوظ للطالب</span></div>
+        <button type="button" class="btn wa" style="width:100%" onclick="sendReceiptImgWa('${pid}','','')">🖼️ مشاركة / تحميل صورة الوصل لواتساب</button>
+      </div>`;
   openModal(`<div class="mh"><h3>🧾 وصل دفع الشهر</h3><button class="x" onclick="closeModal()">✕</button></div>
     ${receiptHTML(s,p)}
+    ${waBox}
     <div class="rcpt-actions">
       <button class="btn" onclick="printReceipt('${pid}')">🖨️ طباعة الوصل</button>
-      <button class="btn wa" onclick="sendReceiptPdfWa('${pid}')">📄 إرسال PDF واتساب</button>
-      ${s.parentWa?`<a class="btn sec full" target="_blank" href="${waLink(s.parentWa,payReceiptMsg(s,p))}">💬 إرسال الوصل كرسالة نصية على واتساب</a>`:''}
+      <button class="btn sec" onclick="downloadReceiptImg('${pid}')">📥 حفظ كصورة HD</button>
+      <button class="btn sec full" onclick="sendReceiptPdfWa('${pid}')">📄 تنزيل / إرسال بصيغة PDF</button>
     </div>`);
 }
 function printReceipt(pid){
@@ -8175,9 +8220,12 @@ function printReceipt(pid){
   $('#printArea').innerHTML=`<div style="padding:10mm 0">${receiptHTML(r.s,r.p)}</div>`;
   setTimeout(()=>window.print(),150);
 }
-function receiptCanvas(s,p){
+function receiptCanvas(s,p,scale){
+  const sc=scale||2;
   const sumTxt=paidItemsSummary(p);
-  const W=800,H=sumTxt?1040:980,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const W=800,H=sumTxt?1040:980,c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');
+  x.scale(sc,sc);
+  x.imageSmoothingEnabled=true;if('imageSmoothingQuality' in x)x.imageSmoothingQuality='high';
   x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
   // Outer card frame
   x.save();x.beginPath();x.roundRect(24,24,W-48,H-48,28);x.clip();
@@ -8310,11 +8358,96 @@ function canvasesToPdfBlob(canvases,pw){
   push(enc(xr+`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`));
   return new Blob(parts,{type:'application/pdf'});
 }
+async function shareReceiptImgNative(pid){
+  const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
+  const {s,p}=r;
+  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+  const canvas=receiptCanvas(s,p,2);
+  const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.png`;
+  const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+  if(blob){
+    const imgFile=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[imgFile]})){
+      try{await navigator.share({files:[imgFile],title:'وصل دفع '+s.name,text:payReceiptMsg(s,p)});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+  }
+  downloadReceiptImg(pid);
+}
+function downloadReceiptImg(pid){
+  const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
+  const {s,p}=r;
+  const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.png`;
+  const a=document.createElement('a');
+  a.href=receiptCanvas(s,p,2).toDataURL('image/png');
+  a.download=fname;a.click();
+  toast('🖼️ تم حفظ صورة الوصل بجودة عالية');
+}
+async function sendReceiptImgWa(pid,targetNum,targetLabel){
+  const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
+  const {s,p}=r;
+  // If no explicit target chosen and student has BOTH parentWa and distinct student phone, prompt quick choice
+  if(targetNum===undefined){
+    const targets=studentWaTargets(s);
+    if(targets.length>1){
+      const hasNativeShare=typeof navigator!=='undefined'&&!!navigator.canShare;
+      openModal(`<div class="mh"><h3>🖼️ إرسال صورة الوصل على واتساب</h3><button class="x" onclick="closeModal()">✕</button></div>
+        <div class="small muted" style="margin-bottom:10px">اختر الرقم المطلوب فتح محادثته وإرسال صورة وصل شهر <b>${esc(MONTHS[p.month-1])} ${toArDigits(p.year)}</b> للطالب <b>${esc(s.name)}</b> إليه مباشرةً:</div>
+        <div class="rcpt-wa-grid" style="grid-template-columns:1fr">
+          ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="closeModal();sendReceiptImgWa('${pid}','${t.num}','${esc(t.label)}')">
+            <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
+            <span class="rcpt-wa-tag">فتح المحادثة وإرسال ⬅</span>
+          </button>`).join('')}
+        </div>
+        ${hasNativeShare?`<button type="button" class="btn sm wa" style="width:100%;margin-top:8px;justify-content:center" onclick="closeModal();shareReceiptImgNative('${pid}')">📤 أو مشاركة الصورة مباشرة عبر تطبيق واتساب</button>`:''}
+        <div style="margin-top:10px;display:flex;justify-content:flex-end"><button type="button" class="btn sm sec" onclick="showReceipt('${pid}')">🧾 معاينة الوصل</button></div>`);
+      return;
+    }
+    if(targets.length===1){targetNum=targets[0].num;targetLabel=targets[0].label}
+    else{targetNum='';targetLabel=''}
+  }
+  if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+  const canvas=receiptCanvas(s,p,2);
+  const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.png`;
+  const msg=payReceiptMsg(s,p);
+  const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+  // Copy crisp HD PNG image directly to clipboard (so Ctrl+V / keyboard clipboard paste drops the image straight into the opened WhatsApp chat!)
+  let copied=false;
+  if(blob&&navigator.clipboard&&window.ClipboardItem){
+    try{
+      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+      copied=true;
+    }catch(e){}
+  }
+  // When a direct phone number exists (parent or student): open that exact WhatsApp number chat directly (even if unsaved in contacts!) + save/copy the HD image
+  if(targetNum){
+    const u=blob?URL.createObjectURL(blob):canvas.toDataURL('image/png');
+    const a=document.createElement('a');a.href=u;a.download=fname;a.click();
+    if(blob)setTimeout(()=>URL.revokeObjectURL(u),5000);
+    const waUrl='https://wa.me/'+targetNum+'?text='+encodeURIComponent(msg);
+    window.open(waUrl,'_blank');
+    toast(copied
+      ?`🖼️ تم نسخ وتنزيل صورة الوصل HD وفتح واتساب ${targetLabel||'المستلم'} — الصق الصورة (Ctrl+V أو من الحافظة) وأرسل!`
+      :`🖼️ تم تنزيل صورة الوصل HD وفتح واتساب ${targetLabel||'المستلم'} مباشرة — أرفق الصورة واضغط إرسال`,5500);
+    return;
+  }
+  // No phone saved: try native image share sheet first, else download + open WhatsApp
+  if(blob){
+    const imgFile=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[imgFile]})){
+      try{await navigator.share({files:[imgFile],title:'وصل دفع '+s.name,text:msg});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+  }
+  const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=fname;a.click();
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  toast(copied?'🖼️ تم نسخ صورة الوصل وتنزيلها — الصقها في محادثة واتساب':'🖼️ تم تنزيل صورة الوصل بجودة عالية',5000);
+}
 async function sendReceiptPdfWa(pid){
   const r=receiptRecord(pid);if(!r)return toast('الوصل غير موجود');
   const {s,p}=r;
   const fname=`وصل_دفع_${s.code}_${MONTHS[p.month-1]}_${p.year}.pdf`;
-  const pdfBlob=canvasToPdfBlob(receiptCanvas(s,p));
+  const pdfBlob=canvasToPdfBlob(receiptCanvas(s,p,1.5));
   const pdfFile=new File([pdfBlob],fname,{type:'application/pdf'});
   // On mobile devices supporting Web Share with files, share PDF directly to WhatsApp!
   if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){
@@ -9800,7 +9933,7 @@ function qsProcessStudent(st,method){
       <div class="res-actions">
         <button class="btn sm" onclick="showReceipt('${pid}')">🧾 إظهار الوصل</button>
         <button class="btn sm sec" onclick="printReceipt('${pid}')">🖨️ طباعة</button>
-        <button class="btn sm wa" onclick="sendReceiptPdfWa('${pid}')">📄 واتساب PDF</button>
+        <button class="btn sm wa" onclick="sendReceiptImgWa('${pid}')">🖼️ إرسال صورة واتساب</button>
         <button class="btn sm res-undo" onclick="qsUndoPay('${pid}')">↩️ تراجع عن الدفع</button>
       </div>`);
     return false;
@@ -9840,7 +9973,7 @@ function qsProcessStudent(st,method){
     <div class="res-actions">
       <button class="btn sm" onclick="showReceipt('${pid}')">🧾 إظهار الوصل</button>
       <button class="btn sm sec" onclick="printReceipt('${pid}')">🖨️ طباعة</button>
-      <button class="btn sm wa" onclick="sendReceiptPdfWa('${pid}')">📄 واتساب PDF</button>
+      <button class="btn sm wa" onclick="sendReceiptImgWa('${pid}')">🖼️ إرسال صورة واتساب</button>
       <button class="btn sm res-undo" onclick="qsUndoPay('${pid}')">↩️ تراجع عن الدفع</button>
     </div>`);
   renderQsLog();
@@ -9856,7 +9989,7 @@ function renderQsLog(){
     <td>${esc(x.grade)}</td>
     <td>${esc(x.detail)}</td>
     <td><div class="row" style="flex-wrap:nowrap;gap:4px">${x.type==='pay'&&x.payId
-      ?`<button class="btn sm" title="إظهار الوصل" onclick="showReceipt('${x.payId}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${x.payId}')">🖨️</button><button class="btn sm wa" title="إرسال PDF واتساب" onclick="sendReceiptPdfWa('${x.payId}')">📄 PDF</button><button class="btn sm res-undo" title="تراجع عن الدفع" onclick="qsUndoPay('${x.payId}')">↩️</button>`
+      ?`<button class="btn sm" title="إظهار الوصل" onclick="showReceipt('${x.payId}')">🧾 الوصل</button><button class="btn sm sec" title="طباعة الوصل" onclick="printReceipt('${x.payId}')">🖨️</button><button class="btn sm wa" title="إرسال صورة الوصل واتساب" onclick="sendReceiptImgWa('${x.payId}')">🖼️ صورة</button><button class="btn sm res-undo" title="تراجع عن الدفع" onclick="qsUndoPay('${x.payId}')">↩️</button>`
       :`${x.wa?`<a class="btn sm wa" target="_blank" href="${x.wa}">💬 واتساب</a>`:''}${x.attId?`<button class="btn sm res-undo" title="تراجع عن تسجيل الحضور" onclick="qsUndoAtt('${x.attId}')">↩️ تراجع</button>`:''}`}</div></td>
   </tr>`).join(''):'<tr><td colspan="7" class="empty">ابدأ المسح بـ QR أو البحث بالكود أو الاسم لعرض العمليات هنا</td></tr>';
 }
