@@ -559,6 +559,10 @@ html.dark .rcpt .rcpt-sign b{color:#095a66!important}
 .rcpt-wa-box{margin-top:13px;padding:11px 13px;border-radius:14px;background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);border:1.5px solid #bbf7d0}
 html.dark .rcpt-wa-box{background:linear-gradient(135deg,rgba(22,163,74,.14),rgba(13,116,130,.12));border-color:rgba(74,222,128,.32)}
 .rcpt-wa-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#15803d;margin-bottom:8px}
+.rcpt-copy-top{width:100%;justify-content:center;margin-bottom:8px;background:#fff;border:1.5px solid #86efac;color:#14532d;font-weight:800;padding:10px 12px;font-size:13px;border-radius:11px;box-shadow:0 2px 7px rgba(22,163,74,.08)}
+.rcpt-copy-top:hover{background:#f0fdf4;border-color:#16a34a;color:#14532d}
+html.dark .rcpt-copy-top{background:#13232f;border-color:rgba(74,222,128,.38);color:#86efac}
+html.dark .rcpt-copy-top:hover{background:#182e3d;border-color:#4ade80;color:#bbf7d0}
 html.dark .rcpt-wa-hd{color:#86efac}
 .rcpt-wa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px}
 .rcpt-wa-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:11px;border:1.5px solid #86efac;background:#fff;color:#0e2230;cursor:pointer;font-family:var(--font-sans);text-align:right;transition:.16s;box-shadow:0 2px 7px rgba(22,163,74,.08)}
@@ -8199,6 +8203,7 @@ function showReceipt(pid){
   const waBox=targets.length
     ?`<div class="rcpt-wa-box">
         <div class="rcpt-wa-hd"><span>🖼️ إرسال الوصل كصورة عالية الجودة على واتساب:</span></div>
+        <button type="button" class="btn sec rcpt-copy-top" onclick="copyReceiptImg('${pid}')">📋 نسخ صورة الوصل للحافظة</button>
         <div class="rcpt-wa-grid">
           ${targets.map(t=>`<button type="button" class="rcpt-wa-btn" onclick="sendReceiptImgWa('${pid}','${t.num}','${esc(t.label)}')">
             <div><b>${t.icon} واتساب ${esc(t.label)}</b><small>${esc(t.raw)}</small></div>
@@ -8207,10 +8212,11 @@ function showReceipt(pid){
         </div>
         ${isMob&&canShareImg
           ?`<div class="rcpt-wa-hint">💡 على الموبايل: لو الرقم مسجّل في جهات اتصالك اضغط <button type="button" class="btn sm wa" style="padding:3px 9px;font-size:11px;margin:2px 3px" onclick="shareReceiptImgNative('${pid}')">📤 إرفاق الصورة في واتساب</button> لإرسال الصورة كملف مباشرة، أو اضغط الرقم أعلاه لفتح شاته المباشر ولصق/إرفاق الصورة المحفوظة.</div>`
-          :`<div class="rcpt-wa-hint">💡 بالضغط على الرقم: يتم <b>نسخ صورة الوصل فقط</b> وفتح شات الرقم في واتساب فاضياً بدون نص — اضغط <kbd>Ctrl + V</kbd> ثم <kbd>Enter</kbd> لإرسال الصورة فوراً!</div>`}
+          :`<div class="rcpt-wa-hint">💡 انسخ الصورة من الزر أعلاه (أو بالضغط على الرقم مباشرةً) ثم اضغط <kbd>Ctrl + V</kbd> ثم <kbd>Enter</kbd> داخل محادثة واتساب!</div>`}
       </div>`
     :`<div class="rcpt-wa-box">
-        <div class="rcpt-wa-hd"><span>🖼️ إرسال صورة الوصل على واتساب</span><span class="small muted">لا يوجد رقم مسجّل في ملف الطالب</span></div>
+        <div class="rcpt-wa-hd"><span>🖼️ إرسال الوصل كصورة عالية الجودة على واتساب:</span><span class="small muted">لا يوجد رقم مسجّل</span></div>
+        <button type="button" class="btn sec rcpt-copy-top" onclick="copyReceiptImg('${pid}')">📋 نسخ صورة الوصل للحافظة</button>
         <button type="button" class="btn wa" style="width:100%;justify-content:center" onclick="editStudent('${s.id}')">✏️ إضافة رقم هاتف الطالب أو ولي الأمر</button>
       </div>`;
   openModal(`<div class="mh"><h3>🧾 وصل دفع الشهر</h3><button class="x" onclick="closeModal()">✕</button></div>
@@ -8219,7 +8225,6 @@ function showReceipt(pid){
     <div class="rcpt-actions">
       <button class="btn" onclick="printReceipt('${pid}')">🖨️ طباعة الوصل</button>
       <button class="btn sec" onclick="downloadReceiptImg('${pid}')">📥 حفظ كصورة HD</button>
-      <button class="btn sec full" onclick="copyReceiptImg('${pid}')">📋 نسخ صورة الوصل للحافظة</button>
       <button class="btn sec full" onclick="sendReceiptPdfWa('${pid}')">📄 تنزيل / إرسال بصيغة PDF</button>
     </div>`);
 }
